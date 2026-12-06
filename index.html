@@ -963,11 +963,11 @@
 
   <div id="modalSetup" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="w-full sm:max-w-lg bg-n-card dark:bg-n-darkCard rounded-t-3xl sm:rounded-2xl p-5 border border-n-border dark:border-n-darkBorder shadow-xl space-y-3">
-      <div class="flex items-center justify-between"><h3 class="font-bold text-base">วิธีอัปเดตเวอร์ชัน 1.0 (ใช้ลิงก์เดิม)</h3><button type="button" data-close="modalSetup" class="p-1.5 rounded-lg text-n-sub"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+      <div class="flex items-center justify-between"><h3 class="font-bold text-base">วิธีอัปเดตเวอร์ชัน 1.0.1 (GitHub Pages)</h3><button type="button" data-close="modalSetup" class="p-1.5 rounded-lg text-n-sub"><i data-lucide="x" class="w-4 h-4"></i></button></div>
       <ol class="text-sm text-n-sub dark:text-n-darkSub space-y-2 list-decimal list-inside leading-relaxed">
-        <li>วาง <strong class="text-n-ink dark:text-n-darkInk">Code.gs</strong> และ <strong class="text-n-ink dark:text-n-darkInk">index.html</strong> ใหม่ทับใน Apps Script (เก็บ <code>ไม่มีชื่อ.gs</code> ไว้) แล้วกดบันทึก</li>
-        <li>กด <strong class="text-n-ink dark:text-n-darkInk">Deploy → Manage deployments → ไอคอนดินสอ → New version → Deploy</strong></li>
-        <li>การตั้งค่าเป้าหมาย/งบ/หนี้จะถูกซิงค์ลงแท็บ <code>AppConfig</code> ใน Google Sheets อัตโนมัติ (ตรงกันทั้ง iPhone และคอม)</li>
+        <li><strong class="text-n-ink dark:text-n-darkInk">อัปเดตหน้าเว็บ / ไอคอน:</strong> อัปโหลดไฟล์ <code>index.html</code> (หรือรูป <code>icon.png</code> ใหม่) ทับใน GitHub Repo แล้วรอ ~1 นาที แอปบน iPhone จะอัปเดตตามอัตโนมัติ</li>
+        <li><strong class="text-n-ink dark:text-n-darkInk">อัปเดตหลังบ้าน (ถ้ามีแก้ Code.gs):</strong> วางทับเฉพาะ <code>Code.gs</code> ใน Apps Script (เก็บ <code>ไม่มีชื่อ.gs</code> ไว้) → กด <strong>Deploy → Manage deployments → แก้ไข → New version → Deploy</strong> (สิทธิ์ <strong>Anyone</strong>)</li>
+        <li><strong class="text-n-ink dark:text-n-darkInk">ความปลอดภัย &amp; ซิงค์:</strong> ข้อมูลการเงินซิงค์สดกับ Google Sheets + Doc <code>F</code> ส่วนลิงก์ API กับรหัส PIN เก็บไว้เฉพาะในเครื่องนี้</li>
       </ol>
       <button type="button" data-close="modalSetup" class="w-full py-2.5 rounded-xl bg-n-ink dark:bg-n-darkInk text-white dark:text-n-darkBg text-sm font-semibold">ปิด</button>
     </div>
@@ -989,8 +989,8 @@
         shopping_tab: 'แผนช้อปปิ้ง', history_tab: 'ประวัติการซื้อ', settings_title: 'ตั้งค่า & ปรับแต่ง', lang_setting: 'ภาษา / Language', font_setting: 'ขนาดตัวอักษร',
         font_setting_sub: 'ปรับให้อ่านสบายตา', font_normal: 'ปกติ', font_large: 'ใหญ่', theme_setting: 'ธีมสี',
         manage_pockets: 'จัดการกระเป๋าเงิน (Pockets)', manage_pockets_sub: 'ซ่อน/แสดงบนหน้าแรก หรือเปลี่ยนชื่อแสดงผล',
-        export_csv: 'ส่งออกรายการเป็นไฟล์ CSV', export_csv_sub: 'ดาวน์โหลดสำรองข้อมูล', setup_guide: 'วิธีอัปเดตลง Google Apps Script',
-        setup_guide_sub: 'ใช้ลิงก์เดิมบน iPhone', save: 'บันทึก', transfer_title: 'ย้ายเงินระหว่าง Pocket', confirm_transfer: 'ยืนยันการย้ายเงิน'
+        export_csv: 'ส่งออกรายการเป็นไฟล์ CSV', export_csv_sub: 'ดาวน์โหลดสำรองข้อมูล', setup_guide: 'วิธีอัปเดตแอป (GitHub + Apps Script)',
+        setup_guide_sub: 'เวอร์ชัน 1.0.1 · อัปเดตหน้าเว็บและหลังบ้าน', save: 'บันทึก', transfer_title: 'ย้ายเงินระหว่าง Pocket', confirm_transfer: 'ยืนยันการย้ายเงิน'
       },
       en: {
         tab_home: 'Home', tab_summary: 'Summary', tab_goals: 'Goals & Savings', tab_plan: 'Plan & Bills', tab_settings: 'Settings',
@@ -1004,8 +1004,8 @@
         shopping_tab: 'Shopping Plan', history_tab: 'Purchase History', settings_title: 'Settings & Customization', lang_setting: 'Language / ภาษา', font_setting: 'Font Size',
         font_setting_sub: 'Adjust text readability', font_normal: 'Normal', font_large: 'Large', theme_setting: 'Appearance',
         manage_pockets: 'Manage Pockets', manage_pockets_sub: 'Show/hide on Home or rename display label',
-        export_csv: 'Export CSV Backup', export_csv_sub: 'Download all records', setup_guide: 'Apps Script Update Guide',
-        setup_guide_sub: 'Keep existing iPhone icon', save: 'Save', transfer_title: 'Transfer Between Pockets', confirm_transfer: 'Confirm Transfer'
+        export_csv: 'Export CSV Backup', export_csv_sub: 'Download all records', setup_guide: 'Update Guide (GitHub + GAS)',
+        setup_guide_sub: 'v1.0.1 · Web UI & Backend update steps', save: 'Save', transfer_title: 'Transfer Between Pockets', confirm_transfer: 'Confirm Transfer'
       }
     };
 
