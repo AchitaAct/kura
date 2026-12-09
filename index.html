@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kura v2.0.0 — Personal Finance</title>
+  <title>Kura v2.0.1 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -28,7 +28,7 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <!-- Firebase Web SDK (Compat v10) for Kura v2.0.0 Hybrid Auth & Cloud Profile -->
+  <!-- Firebase Web SDK (Compat v10) for Kura v2.0.1 Hybrid Auth & Cloud Profile -->
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -81,7 +81,7 @@
       border-color: #F1F1EF !important;
       box-shadow: 0 0 0 1.5px #F1F1EF;
     }
-    /* v2.0.0 Accent Palette System */
+    /* v2.0.1 Accent Palette System */
     :root {
       --accent: #191919;
       --accent-fg: #FFFFFF;
@@ -174,7 +174,7 @@
           <i data-lucide="wallet" class="w-4 h-4"></i>
         </span>
         <div class="min-w-0 leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight truncate">Kura</span><span id="topVersionBadge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder text-n-sub dark:text-n-darkSub tnum">v2.0.0</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight truncate">Kura</span><span id="topVersionBadge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder text-n-sub dark:text-n-darkSub tnum">v2.0.1</span></div>
           <div class="flex items-center gap-1.5 text-xs text-n-sub dark:text-n-darkSub">
             <span id="modeDot" class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
             <span id="modeText" class="truncate">Preview</span>
@@ -230,6 +230,17 @@
          TAB 1: HOME (Balance + Upcoming Bills + Pockets + List/Calendar View)
     ========================================================== -->
     <div id="view-home" class="tab-view space-y-5">
+      <!-- Onboarding Banner when Google Sheet is not connected yet -->
+      <div id="connectSheetBanner" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300/70 dark:border-amber-800/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <i data-lucide="link-2" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0"></i>
+          <div class="text-xs">
+            <div class="font-bold text-amber-900 dark:text-amber-200">ยังไม่ได้เชื่อมต่อ Google Sheet ของคุณ</div>
+            <div class="text-amber-800/80 dark:text-amber-300/80">วางลิงก์ Apps Script (/exec) เพื่อเริ่มบันทึกข้อมูลจริง (ระบบสร้างแท็บให้เองอัตโนมัติ)</div>
+          </div>
+        </div>
+        <button id="btnBannerConnectSheet" type="button" class="tap shrink-0 px-3.5 py-2 rounded-xl accent-btn text-xs font-bold">เชื่อมต่อเลย</button>
+      </div>
 
       <!-- Main Balance Card -->
       <section data-widget="balance" class="rounded-3xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder p-5 sm:p-6">
@@ -495,7 +506,7 @@
       <section id="debtsSectionCard" class="rounded-3xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm font-bold flex items-center gap-2"><span data-i18n="debts_title">หนี้สิน &amp; เงินรอคืน</span><span id="docFSyncPill" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">ซิงค์แท็บ Debts</span></h3>
+            <h3 class="text-sm font-bold flex items-center gap-2"><span data-i18n="debts_title">หนี้สิน &amp; เงินรอคืน</span><span id="debtsSyncPill" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">ซิงค์แท็บ Debts</span></h3>
             <p class="text-xs text-n-sub dark:text-n-darkSub mt-0.5">แตะการ์ดเพื่อจ่ายคืน/เพิ่มยอด (ซิงค์ตรงแท็บ Debts + Transactions)</p>
             <p id="debtEtaLine" class="text-xs font-medium text-indigo-600 dark:text-indigo-400 mt-1 tnum"></p>
           </div>
@@ -636,7 +647,7 @@
         <span id="cloudSyncBadge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Cloud Sync พร้อมใช้</span>
       </div>
 
-      <!-- Account & Hybrid Cloud Sync Card (v2.0.0) -->
+      <!-- Account & Hybrid Cloud Sync Card (v2.0.1) -->
       <section class="rounded-3xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder overflow-hidden">
         <div id="accountSignedOutBox" class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3">
@@ -734,7 +745,7 @@
           <i data-lucide="chevron-right" class="w-4 h-4 text-n-sub"></i>
         </button>
         <div class="w-full px-5 py-3.5 flex items-center justify-between">
-          <div class="flex items-center gap-3"><i data-lucide="info" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold">เกี่ยวกับ Kura</div><div class="text-xs text-n-sub tnum">เวอร์ชัน 2.0.0 · Hybrid Cloud</div></div></div>
+          <div class="flex items-center gap-3"><i data-lucide="info" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold">เกี่ยวกับ Kura</div><div class="text-xs text-n-sub tnum">เวอร์ชัน 2.0.1 · Hybrid Cloud</div></div></div>
           <span id="devModePill" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">OWNER</span>
         </div>
       </section>
@@ -746,13 +757,13 @@
             <i data-lucide="terminal" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
             <div>
               <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">Developer Tools (Owner Only)</div>
-              <div id="devDiagLine" class="text-[11px] text-n-sub tnum">Kura v2.0.0</div>
+              <div id="devDiagLine" class="text-[11px] text-n-sub tnum">Kura v2.0.1</div>
             </div>
           </div>
           <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-600 text-white">VERIFIED</span>
         </div>
         <button id="btnOpenSetup" type="button" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70">
-          <div class="flex items-center gap-3"><i data-lucide="book-open" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold" data-i18n="setup_guide">วิธีอัปเดตแอป (GitHub + Apps Script)</div><div class="text-xs text-n-sub" data-i18n="setup_guide_sub">เวอร์ชัน 2.0.0 · อัปเดตหน้าเว็บและหลังบ้าน</div></div></div>
+          <div class="flex items-center gap-3"><i data-lucide="book-open" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold" data-i18n="setup_guide">วิธีอัปเดตแอป (GitHub + Apps Script)</div><div class="text-xs text-n-sub" data-i18n="setup_guide_sub">เวอร์ชัน 2.0.1 · อัปเดตหน้าเว็บและหลังบ้าน</div></div></div>
           <i data-lucide="chevron-right" class="w-4 h-4 text-n-sub"></i>
         </button>
         <button id="btnResetLocalCache" type="button" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70">
@@ -834,12 +845,12 @@
           <input id="inDate" type="date" required class="px-3 py-2.5 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" />
         </div>
         <div>
-          <input id="inNote" type="text" placeholder="หมายเหตุ หรือติด #แท็ก (เช่น #รอแม่โอน #หาร3)"
+          <input id="inNote" type="text" placeholder="หมายเหตุ หรือติด #แท็ก (เช่น #รอโอนคืน #หารกัน)"
             class="w-full px-3.5 py-2 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder focus:outline-none" />
           <div class="flex flex-wrap gap-1.5 mt-2">
-            <button type="button" data-tag="#รอแม่โอน" class="tap tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">#รอแม่โอน</button>
-            <button type="button" data-tag="#รอพี่โอน" class="tap tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60">#รอพี่โอน</button>
-            <button type="button" data-tag="#หาร3" class="tap tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200/70 dark:border-purple-800/60">#หาร3</button>
+            <button type="button" data-tag="#รอโอนคืน" class="tap tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">#รอโอนคืน</button>
+            <button type="button" data-tag="#สำรองจ่าย" class="tap tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60">#สำรองจ่าย</button>
+            <button type="button" data-tag="#หารกัน" class="tap tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200/70 dark:border-purple-800/60">#หารกัน</button>
             <button type="button" data-tag="#เติมเกม" class="tap tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-pink-50 dark:bg-pink-950/50 text-pink-700 dark:text-pink-300 border border-pink-200/70 dark:border-pink-800/60">#เติมเกม</button>
           </div>
         </div>
@@ -883,9 +894,9 @@
 
       <div class="grid grid-cols-2 gap-2.5 text-xs">
         <div><label class="text-n-sub">เงินเก็บรายเดือน</label><input id="spMonthly" type="number" step="0.01" value="246" class="sp-field w-full mt-1 px-2.5 py-2 rounded-xl font-bold tnum bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" /></div>
-        <div><label class="text-n-sub">ลงทุน (Dime)</label><input id="spInvest" type="number" step="0.01" value="100" class="sp-field w-full mt-1 px-2.5 py-2 rounded-xl font-bold tnum bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" /></div>
-        <div><label class="text-n-sub">spay (จอย PS5)</label><input id="spSpay" type="number" step="0.01" value="121" class="sp-field w-full mt-1 px-2.5 py-2 rounded-xl font-bold tnum bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" /></div>
-        <div><label class="text-n-sub">คืนหนี้ Dime + พี่</label><input id="spDebt" type="number" step="0.01" value="200" class="sp-field w-full mt-1 px-2.5 py-2 rounded-xl font-bold tnum bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" /></div>
+        <div><label class="text-n-sub">ลงทุน (Invest)</label><input id="spInvest" type="number" step="0.01" value="100" class="sp-field w-full mt-1 px-2.5 py-2 rounded-xl font-bold tnum bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" /></div>
+        <div><label class="text-n-sub">ผ่อนชำระ / บิล (Installment)</label><input id="spSpay" type="number" step="0.01" value="121" class="sp-field w-full mt-1 px-2.5 py-2 rounded-xl font-bold tnum bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" /></div>
+        <div><label class="text-n-sub">คืนหนี้รายสัปดาห์ (Debt)</label><input id="spDebt" type="number" step="0.01" value="200" class="sp-field w-full mt-1 px-2.5 py-2 rounded-xl font-bold tnum bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" /></div>
         <div><label class="text-n-sub">Food (75 × วัน)</label><input id="spFood" type="number" step="0.01" value="300" class="sp-field w-full mt-1 px-2.5 py-2 rounded-xl font-bold tnum bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" /></div>
         <div><label class="text-n-sub">ค่ารถ (75 × วัน)</label><input id="spTrans" type="number" step="0.01" value="300" class="sp-field w-full mt-1 px-2.5 py-2 rounded-xl font-bold tnum bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" /></div>
         <div><label class="text-n-sub">shopping budget</label><input id="spShop" type="number" step="0.01" value="900" class="sp-field w-full mt-1 px-2.5 py-2 rounded-xl font-bold tnum bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" /></div>
@@ -1163,7 +1174,7 @@
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div><label class="text-[11px] text-n-sub">วันที่ซื้อ</label><input id="ptDate" type="date" required class="w-full mt-1 px-3 py-2 rounded-xl text-xs bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" /></div>
-          <div><label class="text-[11px] text-n-sub">หมายเหตุ</label><input id="ptNote" type="text" placeholder="Dime! Fast (ฟรีค่าคอม)" class="w-full mt-1 px-3 py-2 rounded-xl text-xs bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" /></div>
+          <div><label class="text-[11px] text-n-sub">หมายเหตุ</label><input id="ptNote" type="text" placeholder="โบรกเกอร์ / หมายเหตุ (ไม่บังคับ)" class="w-full mt-1 px-3 py-2 rounded-xl text-xs bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" /></div>
         </div>
         <label class="flex items-center gap-2 text-xs text-n-sub cursor-pointer">
           <input id="ptDeductPocket" type="checkbox" checked class="w-4 h-4 rounded" />
@@ -1193,7 +1204,7 @@
     </div>
   </div>
 
-  <!-- Modal: Kura v2.0.0 Firebase Login / Register -->
+  <!-- Modal: Kura v2.0.1 Firebase Login / Register -->
   <div id="modalAuth" class="hidden fixed inset-0 z-[55] bg-black/60 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="modal-panel w-full sm:max-w-md bg-n-card dark:bg-n-darkCard rounded-t-3xl sm:rounded-2xl p-6 border border-n-border dark:border-n-darkBorder shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -1226,7 +1237,7 @@
       <form id="formEmailAuth" class="space-y-3">
         <div id="authNameWrap" class="hidden">
           <label class="text-[11px] text-n-sub">ชื่อที่แสดง (Display Name)</label>
-          <input id="authName" type="text" placeholder="เช่น Achita" class="w-full mt-1 px-3 py-2.5 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" />
+          <input id="authName" type="text" placeholder="เช่น ชื่อเล่นของคุณ" class="w-full mt-1 px-3 py-2.5 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" />
         </div>
         <div>
           <label class="text-[11px] text-n-sub">อีเมล</label>
@@ -1288,7 +1299,7 @@
         tab_home_short: 'หน้าแรก', tab_summary_short: 'สรุป', tab_goals_short: 'เป้าหมาย', tab_plan_short: 'แผน/บิล', tab_settings_short: 'ตั้งค่า',
         add_record: 'จดเพิ่ม', transfer: 'ย้ายเงิน', weekly_split: 'แจงเงินอาทิตย์', weekly_split_short: 'แจงอาทิตย์', view_summary: 'ดูสรุป',
         total_balance: 'ยอดเงินรวมทุก Pocket', income: 'รายรับ', spending: 'รายจ่าย', transfers: 'ย้ายเงิน', remaining: 'คงเหลือสุทธิ',
-        upcoming_bills: 'บิลที่รอตัดรอบนี้', pending_reimb: 'รอโอนคืน (แม่ / พี่)', your_pockets: 'กระเป๋าเงินของคุณ', customize: 'ปรับแต่ง',
+        upcoming_bills: 'บิลที่รอตัดรอบนี้', pending_reimb: 'รอโอนคืน / เงินสำรองจ่าย', your_pockets: 'กระเป๋าเงินของคุณ', customize: 'ปรับแต่ง',
         view_list: 'รายการ', view_calendar: 'ปฏิทิน', set_budgets: 'ตั้งงบประมาณ', by_category: 'หมวดหมู่', by_pocket: 'Pocket', by_tag: '# แท็ก',
         monthly_archive: 'ประวัติสะสมรายเดือน', goals_title: 'เป้าหมาย & เงินเก็บ', new_goal: 'เพิ่มเป้าหมาย', active_budgets: 'งบคุมรายจ่าย',
         active_budgets_sub: 'ติดตามงบรายเดือนและรายสัปดาห์', edit: 'แก้ไข', debts_title: 'หนี้สิน & เงินรอคืน', bills_tab: 'บิล & สมาชิก',
@@ -1296,7 +1307,7 @@
         font_setting_sub: 'ปรับให้อ่านสบายตา', font_normal: 'ปกติ', font_large: 'ใหญ่', theme_setting: 'ธีมสี',
         manage_pockets: 'จัดการกระเป๋าเงิน (Pockets)', manage_pockets_sub: 'ซ่อน/แสดงบนหน้าแรก หรือเปลี่ยนชื่อแสดงผล',
         export_csv: 'ส่งออกรายการเป็นไฟล์ CSV', export_csv_sub: 'ดาวน์โหลดสำรองข้อมูล', setup_guide: 'วิธีอัปเดตแอป (GitHub + Apps Script)',
-        setup_guide_sub: 'เวอร์ชัน 2.0.0 · อัปเดตหน้าเว็บและหลังบ้าน', save: 'บันทึก', transfer_title: 'ย้ายเงินระหว่าง Pocket', confirm_transfer: 'ยืนยันการย้ายเงิน'
+        setup_guide_sub: 'เวอร์ชัน 2.0.1 · อัปเดตหน้าเว็บและหลังบ้าน', save: 'บันทึก', transfer_title: 'ย้ายเงินระหว่าง Pocket', confirm_transfer: 'ยืนยันการย้ายเงิน'
       },
       en: {
         tab_home: 'Home', tab_summary: 'Summary', tab_goals: 'Goals & Savings', tab_plan: 'Plan & Bills', tab_settings: 'Settings',
@@ -1311,7 +1322,7 @@
         font_setting_sub: 'Adjust text readability', font_normal: 'Normal', font_large: 'Large', theme_setting: 'Appearance',
         manage_pockets: 'Manage Pockets', manage_pockets_sub: 'Show/hide on Home or rename display label',
         export_csv: 'Export CSV Backup', export_csv_sub: 'Download all records', setup_guide: 'Update Guide (GitHub + GAS)',
-        setup_guide_sub: 'v2.0.0 · Web UI & Backend update steps', save: 'Save', transfer_title: 'Transfer Between Pockets', confirm_transfer: 'Confirm Transfer'
+        setup_guide_sub: 'v2.0.1 · Web UI & Backend update steps', save: 'Save', transfer_title: 'Transfer Between Pockets', confirm_transfer: 'Confirm Transfer'
       }
     };
 
@@ -1352,11 +1363,11 @@
         { id: 'b3', name: 'ค่ารถ (คงเหลือสัปดาห์นี้)', limit: 150, mode: 'pocket', source: 'pocket:ค่ารถ', color: '#10B981' },
         { id: 'b4', name: 'freedom (คงเหลือ)', limit: 500, mode: 'pocket', source: 'pocket:freedom', color: '#6366F1' }
       ],
-      debts: { kpp: 0, sis: 0, mom: 0, meiji: 0, tmn: 0 },
+      debts: {},
       goals: [
-        { id: 'g1', name: 'SSD 2TB (ASUS TUF เฟส 1)', target: 9500, source: 'bigfund', manualVal: 0, monthlyPace: 1500, color: '#6366F1', note: 'กองทุนของใหญ่ 50% · พ.ค.–ก.ค. 70' },
-        { id: 'g2', name: 'เงินเก็บจ่ายรายปี', target: 1189, source: 'เงินเก็บจ่ายรายปี', manualVal: 0, monthlyPace: 200, color: '#10B981', note: 'Grab · GoodNotes · Kaspersky' },
-        { id: 'g3', name: 'พอร์ตลงทุน Dime', target: 2000, source: 'ลงทุน', manualVal: 0, monthlyPace: 400, color: '#0EA5E9', note: '+100 ฿/สัปดาห์' },
+        { id: 'g1', name: 'เป้าหมายใหญ่ (Big Goal)', target: 10000, source: 'bigfund', manualVal: 0, monthlyPace: 1500, color: '#6366F1', note: 'เก็บสะสมเพื่อของชิ้นใหญ่' },
+        { id: 'g2', name: 'เงินเก็บจ่ายรายปี', target: 2000, source: 'เงินเก็บจ่ายรายปี', manualVal: 0, monthlyPace: 200, color: '#10B981', note: 'ค่าสมาชิกรายปี & ประกัน' },
+        { id: 'g3', name: 'พอร์ตลงทุน (Investment)', target: 5000, source: 'ลงทุน', manualVal: 0, monthlyPace: 400, color: '#0EA5E9', note: 'DCA สะสมระยะยาว' },
         { id: 'g4', name: 'เงินสำรองฉุกเฉิน', target: 3000, source: 'เงินสำรองฉุกเฉิน', manualVal: 0, monthlyPace: 500, color: '#F59E0B', note: 'กันสำรอง' }
       ]
     };
@@ -1385,7 +1396,7 @@
     let histPage = 1;
     const PAGE_SIZE = 15;
     // ============================================================
-    // KURA v2.0.0 HYBRID AUTH & CLOUD PROFILE (Firebase Auth + Firestore)
+    // KURA v2.0.1 HYBRID AUTH & CLOUD PROFILE (Firebase Auth + Firestore)
     // ============================================================
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyBkS0IG0jBxup3eZMe67OIL62Rw3sttG4Y",
@@ -1574,21 +1585,11 @@
       if (appData.debtsData && Array.isArray(appData.debtsData.items)) {
         return appData.debtsData;
       }
-      const d = (appData.docDebts && appData.docDebts.linked) ? appData.docDebts : (prefs.debts || {});
-      const items = [
-        { rowIndex: null, key: 'sis', name: 'ค้างพี่สาว', category: 'หนี้ที่เราค้าง', kind: 'owe', amount: Number(d.sis) || 0, account: '', note: '' },
-        { rowIndex: null, key: 'kpp', name: 'ค้าง Dime / KKP', category: 'หนี้ที่เราค้าง', kind: 'owe', amount: Number(d.kpp) || 0, account: 'KKP / Dime!', note: '' },
-        { rowIndex: null, key: 'tmn', name: 'ค้าง TMN', category: 'หนี้ที่เราค้าง', kind: 'owe', amount: Number(d.tmn) || 0, account: 'TrueMoney', note: '' },
-        { rowIndex: null, key: 'mom', name: 'แม่ติดเรา (Mom)', category: 'คนอื่นติดเรา', kind: 'receivable', amount: Number(d.mom) || 0, account: 'รอโอนคืน', note: '' },
-        { rowIndex: null, key: 'meiji', name: 'พี่ติดเรา (Meiji)', category: 'คนอื่นติดเรา', kind: 'receivable', amount: Number(d.meiji) || 0, account: 'รอโอนคืน', note: '' }
-      ];
-      const totalOwe = items.filter(x => x.kind === 'owe').reduce((s, x) => s + x.amount, 0);
-      const totalReceivable = items.filter(x => x.kind === 'receivable').reduce((s, x) => s + x.amount, 0);
       return {
-        source: (appData.docDebts && appData.docDebts.linked) ? 'doc_f' : 'preview',
-        linked: Boolean(appData.docDebts && appData.docDebts.linked),
-        items,
-        summary: { totalOwe, totalReceivable, totalHolding: 0, net: totalReceivable - totalOwe }
+        source: 'sheet',
+        linked: false,
+        items: [],
+        summary: { totalOwe: 0, totalReceivable: 0, totalHolding: 0, net: 0 }
       };
     }
 
@@ -1734,6 +1735,8 @@
 
     function renderHome() {
       applyHomeWidgets();
+      const csBanner = document.getElementById('connectSheetBanner');
+      if (csBanner) csBanner.classList.toggle('hidden', Boolean(isGAS));
       const m = appData.monthlyHistory[monthIdx] || { ym: '2026-12', income: 0, expense: 0 };
       document.getElementById('homeMonthLabel').querySelector('span').textContent = monthLabel(m);
       document.getElementById('homeTotal').textContent = money(appData.totalBalance);
@@ -1781,7 +1784,7 @@
       // Pending reimbursements (Synced dynamically from Debts tab!)
       const receivables = debtVm.items.filter(x => x.kind === 'receivable' && x.amount > 0);
       const totalRec = Number(debtVm.summary.totalReceivable) || 0;
-      const taggedPending = appData.transactions.filter(tx => (tx.note || '').includes('#รอแม่โอน') || (tx.note || '').includes('#รอพี่โอน'));
+      const taggedPending = appData.transactions.filter(tx => /(#รอโอนคืน|#สำรองจ่าย|#รอแม่โอน|#รอพี่โอน)/.test(tx.note || ''));
       document.getElementById('reimbTotalText').textContent = moneyShort(totalRec) + ' ฿';
       const rPanel = document.getElementById('reimbPanel');
       rPanel.innerHTML = (receivables.length
@@ -2381,11 +2384,11 @@
       });
 
       const debtVm = getDebtsViewModel();
-      const syncPill = document.getElementById('docFSyncPill');
+      const syncPill = document.getElementById('debtsSyncPill');
       if (syncPill) {
         syncPill.textContent = debtVm.source === 'sheet'
           ? 'ซิงค์แท็บ Debts สด'
-          : (debtVm.linked ? 'ซิงค์ Doc F (Fallback)' : 'Debts (Preview)');
+          : 'แท็บ Debts (Preview)';
       }
       const totalOwed = Number(debtVm.summary.totalOwe) || 0;
       const totalRec = Number(debtVm.summary.totalReceivable) || 0;
@@ -2405,6 +2408,9 @@
       }
       const dWrap = document.getElementById('debtsGrid');
       dWrap.innerHTML = '';
+      if (!debtVm.items.length) {
+        dWrap.innerHTML = '<div class="col-span-full py-6 text-center text-xs text-n-sub">ยังไม่มีรายการหนี้หรือเงินรอโอนคืน — กดปุ่ม <strong>+ เพิ่มหนี้</strong> เพื่อเริ่มบันทึก</div>';
+      }
       debtVm.items.forEach((it, idx) => {
         const colorCls = it.kind === 'receivable'
           ? 'text-emerald-600 dark:text-emerald-400'
@@ -2640,8 +2646,8 @@
       if (devSec) devSec.classList.toggle('hidden', !devOn);
       if (devPill) devPill.classList.toggle('hidden', !devOn);
       if (diagLine) {
-        const dSrc = (appData.debtsData && appData.debtsData.source === 'sheet') ? 'Debts Tab' : 'Doc F';
-        diagLine.textContent = `v2.0.0 · ${appData.mode === 'live' ? 'Live' : 'Preview'} · ${appData.transactions.length} tx · ${dSrc}`;
+        const dSrc = (appData.debtsData && appData.debtsData.linked) ? 'Debts Tab (Live)' : 'Debts Tab (Preview)';
+        diagLine.textContent = `v2.0.1 · ${appData.mode === 'live' ? 'Live' : 'Preview'} · ${appData.transactions.length} tx · ${dSrc}`;
       }
     }
 
@@ -2875,12 +2881,12 @@
       const rows = [
         { date: today, desc: 'เงินเก็บรายเดือน', pocket: 'เงินเก็บรายเดือน', amount: Number(document.getElementById('spMonthly').value) || 0, note: 'แจงเงินอาทิตย์' },
         { date: today, desc: 'ลงทุน', pocket: 'ลงทุน', amount: Number(document.getElementById('spInvest').value) || 0, note: 'แจงเงินอาทิตย์' },
-        { date: today, desc: 'spay', pocket: 'spay', amount: Number(document.getElementById('spSpay').value) || 0, note: 'ผ่อนจอย PS5' },
+        { date: today, desc: 'spay', pocket: 'spay', amount: Number(document.getElementById('spSpay').value) || 0, note: 'ผ่อนชำระรายสัปดาห์' },
         { date: today, desc: 'Food', pocket: 'Food', amount: Number(document.getElementById('spFood').value) || 0, note: 'แจงเงินอาทิตย์' },
         { date: today, desc: 'ค่ารถ', pocket: 'ค่ารถ', amount: Number(document.getElementById('spTrans').value) || 0, note: 'แจงเงินอาทิตย์' },
         { date: today, desc: 'shopping budget', pocket: 'shopping budget', amount: Number(document.getElementById('spShop').value) || 0, note: 'แจงเงินอาทิตย์' },
         { date: today, desc: 'freedom', pocket: 'freedom', amount: Number(document.getElementById('spFree').value) || 0, note: 'แจงเงินอาทิตย์' },
-        { date: today, desc: 'คืนหนี้รายสัปดาห์', pocket: 'อื่นๆ / หนี้', amount: -(Number(document.getElementById('spDebt').value) || 0), note: 'Dime + พี่สาว' }
+        { date: today, desc: 'คืนหนี้รายสัปดาห์', pocket: 'อื่นๆ / หนี้', amount: -(Number(document.getElementById('spDebt').value) || 0), note: 'คืนหนี้รายสัปดาห์' }
       ].filter(r => r.amount !== 0);
 
       if (isGAS) {
@@ -2930,6 +2936,11 @@
           appData = data;
           if (data.cloudPrefs) { prefs = { ...DEFAULT_PREFS, ...data.cloudPrefs }; try { localStorage.setItem('mm_v4_prefs', JSON.stringify(prefs)); } catch (e) {} }
           renderAll(); showToast('ซิงค์ล่าสุดแล้ว');
+        }).withFailureHandler(err => {
+          document.getElementById('modeDot').className = 'w-1.5 h-1.5 rounded-full shrink-0 bg-rose-500';
+          document.getElementById('modeText').textContent = 'เชื่อมต่อไม่สำเร็จ (เช็กลิงก์/PIN)';
+          showToast('ซิงค์ไม่สำเร็จ: ' + (err && err.message ? err.message : 'เช็กลิงก์ /exec หรือ PIN'));
+          renderAll();
         }).getDashboardData();
       } else { renderAll(); showToast('รีเฟรชแล้ว'); }
     }
@@ -3556,7 +3567,7 @@
         const afterSb = sb - (Number(it.price) || 0);
         const bigNow = sb * 0.5;
         const bigAfter = Math.max(0, afterSb) * 0.5;
-        const ssdGoal = (prefs.goals || []).find(g => g.source === 'bigfund') || { name: 'SSD 2TB', target: 9500, monthlyPace: 1500 };
+        const ssdGoal = (prefs.goals || []).find(g => g.source === 'bigfund') || { name: 'เป้าหมายใหญ่', target: 10000, monthlyPace: 1500 };
         const pace = Number(ssdGoal.monthlyPace) || 1500;
         const weeksDelay = pace > 0 ? (((Number(it.price) || 0) * 0.5) / (pace / 4.33)) : 0;
         const verdict = afterSb >= 0
@@ -3674,6 +3685,14 @@
         updateSlidingIndicator('planSubSeg', '.plan-subview-btn.seg-active');
       });
       switchTab('home');
+      const openApiConfigModal = () => {
+        const cfg = getApiConfig() || {};
+        document.getElementById('inApiUrl').value = cfg.url || '';
+        document.getElementById('inApiPin').value = cfg.pin || '';
+        document.getElementById('modalApiConfig').classList.remove('hidden');
+      };
+      const bannerBtn = document.getElementById('btnBannerConnectSheet');
+      if (bannerBtn) bannerBtn.addEventListener('click', openApiConfigModal);
       document.getElementById('btnOpenApiConfig').addEventListener('click', () => {
         const cfg = getApiConfig() || {};
         document.getElementById('inApiUrl').value = cfg.url || '';
