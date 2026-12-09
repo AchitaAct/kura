@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Money — Personal Finance</title>
+  <title>Kura v1.1.0 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -36,9 +36,47 @@
     .tnum { font-variant-numeric: tabular-nums; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .tap { transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease; }
-    .tap:active { transform: scale(0.985); }
+    .tap {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.16s ease,
+                  border-color 0.16s ease,
+                  box-shadow 0.18s ease,
+                  opacity 0.15s ease;
+      will-change: transform;
+    }
+    .tap:active { transform: scale(0.94); }
+    @media (hover: hover) and (pointer: fine) {
+      .tap:hover {
+        transform: translateY(-1.5px);
+        box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.08);
+      }
+      .dark .tap:hover {
+        box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.38);
+      }
+      .tap:hover:active {
+        transform: scale(0.95) translateY(0);
+        box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+      }
+    }
     .bar-fill { transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes modalPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes tabFade {
+      0% { opacity: 0; transform: translateY(4px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .modal-panel { animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tab-view:not(.hidden) { animation: tabFade 0.18s ease-out; }
+    .pocket-card-active {
+      border-color: #191919 !important;
+      box-shadow: 0 0 0 1.5px #191919;
+    }
+    .dark .pocket-card-active {
+      border-color: #F1F1EF !important;
+      box-shadow: 0 0 0 1.5px #F1F1EF;
+    }
   </style>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -59,7 +97,7 @@
           <i data-lucide="wallet" class="w-4 h-4"></i>
         </span>
         <div class="min-w-0 leading-tight">
-          <div class="font-bold text-base tracking-tight truncate">Money</div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight truncate">Kura</span><span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder text-n-sub dark:text-n-darkSub tnum">v1.1.0</span></div>
           <div class="flex items-center gap-1.5 text-xs text-n-sub dark:text-n-darkSub">
             <span id="modeDot" class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
             <span id="modeText" class="truncate">Preview</span>
@@ -84,11 +122,11 @@
     <div class="hidden md:block">
       <div class="max-w-4xl mx-auto px-6 flex items-center justify-between">
         <div class="flex items-center gap-5">
-          <button type="button" data-tab="home" class="desk-tab py-2.5 text-sm font-medium border-b-2 transition" data-i18n="tab_home">หน้าแรก</button>
-          <button type="button" data-tab="summary" class="desk-tab py-2.5 text-sm font-medium border-b-2 transition" data-i18n="tab_summary">สรุปรายเดือน</button>
-          <button type="button" data-tab="goals" class="desk-tab py-2.5 text-sm font-medium border-b-2 transition" data-i18n="tab_goals">เป้าหมาย &amp; เงินเก็บ</button>
-          <button type="button" data-tab="plan" class="desk-tab py-2.5 text-sm font-medium border-b-2 transition" data-i18n="tab_plan">แผนช้อป &amp; บิล</button>
-          <button type="button" data-tab="settings" class="desk-tab py-2.5 text-sm font-medium border-b-2 transition" data-i18n="tab_settings">ตั้งค่า</button>
+          <button type="button" data-tab="home" class="tap desk-tab py-2.5 text-sm font-medium border-b-2 transition" data-i18n="tab_home">หน้าแรก</button>
+          <button type="button" data-tab="summary" class="tap desk-tab py-2.5 text-sm font-medium border-b-2 transition" data-i18n="tab_summary">สรุปรายเดือน</button>
+          <button type="button" data-tab="goals" class="tap desk-tab py-2.5 text-sm font-medium border-b-2 transition" data-i18n="tab_goals">เป้าหมาย &amp; เงินเก็บ</button>
+          <button type="button" data-tab="plan" class="tap desk-tab py-2.5 text-sm font-medium border-b-2 transition" data-i18n="tab_plan">แผนช้อป &amp; บิล</button>
+          <button type="button" data-tab="settings" class="tap desk-tab py-2.5 text-sm font-medium border-b-2 transition" data-i18n="tab_settings">ตั้งค่า</button>
         </div>
         <div class="flex items-center gap-1.5 py-1.5">
           <button id="btnSplitDesk" type="button" class="tap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder">
@@ -162,10 +200,25 @@
         </div>
       </section>
 
-      <!-- Upcoming Bills + Pending Reimbursements (#รอแม่โอน / #รอพี่โอน) -->
+      <!-- Pockets Grid (Prominent, scannable, tappable cards!) -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-n-sub dark:text-n-darkSub" data-i18n="your_pockets">กระเป๋าเงินของคุณ</h2>
+            <span id="pocketCountPill" class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder text-n-sub tnum">0</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button type="button" id="btnToggleAllPockets" class="hidden tap text-xs font-semibold text-n-sub hover:text-n-ink dark:hover:text-n-darkInk px-2 py-0.5 rounded-lg bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder"></button>
+            <button type="button" id="btnManagePocketsQuick" class="tap text-xs font-medium text-n-sub hover:text-n-ink dark:hover:text-n-darkInk underline underline-offset-2" data-i18n="customize">ปรับแต่ง</button>
+          </div>
+        </div>
+        <div id="homePocketsStrip" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+      </section>
+
+      <!-- Upcoming Bills + Pending Reimbursements -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <section class="rounded-2xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder overflow-hidden">
-          <button id="btnToggleFuture" type="button" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70 transition">
+          <button id="btnToggleFuture" type="button" class="tap w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70">
             <div class="flex items-center gap-2 min-w-0">
               <span id="futureCountBadge" class="w-6 h-6 rounded-full bg-n-ink dark:bg-n-darkInk text-white dark:text-n-darkBg text-xs font-bold flex items-center justify-center shrink-0">7</span>
               <span class="text-sm font-semibold truncate" data-i18n="upcoming_bills">บิลที่รอตัดรอบนี้</span>
@@ -179,13 +232,13 @@
         </section>
 
         <section class="rounded-2xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder overflow-hidden">
-          <button id="btnToggleSplit" type="button" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70 transition">
+          <button id="btnToggleSplit" type="button" class="tap w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70">
             <div class="flex items-center gap-2 min-w-0">
               <span id="reimbBadge" class="w-6 h-6 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold flex items-center justify-center shrink-0">#</span>
-              <span class="text-sm font-semibold truncate" data-i18n="pending_reimb">รอโอนคืน (แม่ / พี่)</span>
+              <span class="text-sm font-semibold truncate" data-i18n="pending_reimb">รอโอนคืน / เงินสำรองจ่าย</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <span id="reimbTotalText" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 tnum">200 ฿</span>
+              <span id="reimbTotalText" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 tnum">0 ฿</span>
               <i id="reimbChevron" data-lucide="chevron-down" class="w-4 h-4 text-n-sub transition-transform"></i>
             </div>
           </button>
@@ -193,24 +246,15 @@
         </section>
       </div>
 
-      <!-- Pockets Strip -->
-      <section class="space-y-2">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-n-sub dark:text-n-darkSub" data-i18n="your_pockets">กระเป๋าเงินของคุณ</h2>
-          <button type="button" id="btnManagePocketsQuick" class="text-xs font-medium text-n-sub hover:text-n-ink dark:hover:text-n-darkInk underline underline-offset-2" data-i18n="customize">ปรับแต่ง</button>
-        </div>
-        <div id="homePocketsStrip" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
-      </section>
-
       <!-- Activity Header: List | Calendar Toggle + Search + Pocket Filter -->
       <section class="space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="inline-flex p-1 rounded-xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder">
-              <button type="button" data-feedmode="list" class="feed-mode-btn px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+              <button type="button" data-feedmode="list" class="tap feed-mode-btn px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
                 <i data-lucide="list" class="w-3.5 h-3.5"></i> <span data-i18n="view_list">รายการ</span>
               </button>
-              <button type="button" data-feedmode="calendar" class="feed-mode-btn px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+              <button type="button" data-feedmode="calendar" class="tap feed-mode-btn px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
                 <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> <span data-i18n="view_calendar">ปฏิทิน</span>
               </button>
             </div>
@@ -561,17 +605,17 @@
   <!-- Mobile Bottom Bar -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-n-card/95 dark:bg-n-darkCard/95 backdrop-blur-md border-t border-n-border dark:border-n-darkBorder">
     <div class="grid grid-cols-5 h-16 px-1">
-      <button type="button" data-tab="home" class="mob-tab flex flex-col items-center justify-center gap-1 text-[11px] font-medium"><i data-lucide="home" class="w-4 h-4"></i><span data-i18n="tab_home_short">หน้าแรก</span></button>
-      <button type="button" data-tab="summary" class="mob-tab flex flex-col items-center justify-center gap-1 text-[11px] font-medium"><i data-lucide="pie-chart" class="w-4 h-4"></i><span data-i18n="tab_summary_short">สรุป</span></button>
-      <button type="button" data-tab="goals" class="mob-tab flex flex-col items-center justify-center gap-1 text-[11px] font-medium"><i data-lucide="target" class="w-4 h-4"></i><span data-i18n="tab_goals_short">เป้าหมาย</span></button>
-      <button type="button" data-tab="plan" class="mob-tab flex flex-col items-center justify-center gap-1 text-[11px] font-medium"><i data-lucide="shopping-bag" class="w-4 h-4"></i><span data-i18n="tab_plan_short">แผน/บิล</span></button>
-      <button type="button" data-tab="settings" class="mob-tab flex flex-col items-center justify-center gap-1 text-[11px] font-medium"><i data-lucide="sliders" class="w-4 h-4"></i><span data-i18n="tab_settings_short">ตั้งค่า</span></button>
+      <button type="button" data-tab="home" class="tap mob-tab flex flex-col items-center justify-center gap-1 text-[11px] font-medium"><i data-lucide="home" class="w-4 h-4"></i><span data-i18n="tab_home_short">หน้าแรก</span></button>
+      <button type="button" data-tab="summary" class="tap mob-tab flex flex-col items-center justify-center gap-1 text-[11px] font-medium"><i data-lucide="pie-chart" class="w-4 h-4"></i><span data-i18n="tab_summary_short">สรุป</span></button>
+      <button type="button" data-tab="goals" class="tap mob-tab flex flex-col items-center justify-center gap-1 text-[11px] font-medium"><i data-lucide="target" class="w-4 h-4"></i><span data-i18n="tab_goals_short">เป้าหมาย</span></button>
+      <button type="button" data-tab="plan" class="tap mob-tab flex flex-col items-center justify-center gap-1 text-[11px] font-medium"><i data-lucide="shopping-bag" class="w-4 h-4"></i><span data-i18n="tab_plan_short">แผน/บิล</span></button>
+      <button type="button" data-tab="settings" class="tap mob-tab flex flex-col items-center justify-center gap-1 text-[11px] font-medium"><i data-lucide="sliders" class="w-4 h-4"></i><span data-i18n="tab_settings_short">ตั้งค่า</span></button>
     </div>
   </nav>
 
-  <!-- Modal: Add / Edit / Delete Transaction (with #Tag Chips!) -->
+  <!-- Modal: Add / Edit / Delete Transaction (with #Tag Chips & Smart Pocket Confirm!) -->
   <div id="modalAdd" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full sm:max-w-md bg-n-card dark:bg-n-darkCard rounded-t-3xl sm:rounded-2xl p-5 border border-n-border dark:border-n-darkBorder shadow-xl">
+    <div class="modal-panel w-full sm:max-w-md max-h-[92vh] overflow-y-auto bg-n-card dark:bg-n-darkCard rounded-t-3xl sm:rounded-2xl p-5 border border-n-border dark:border-n-darkBorder shadow-xl">
       <div class="flex items-center justify-between mb-3.5">
         <h3 id="modalTxTitle" class="font-bold text-base">จดรายการใหม่</h3>
         <button type="button" data-close="modalAdd" class="p-1.5 rounded-lg text-n-sub"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -592,13 +636,7 @@
           </div>
         </div>
       </div>
-      <div class="flex gap-1.5 overflow-x-auto no-scrollbar mb-3">
-        <button type="button" data-preset="ค่าข้าว|Food" class="preset-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder">ค่าข้าว</button>
-        <button type="button" data-preset="ค่าน้ำ|Food" class="preset-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder">ค่าน้ำ</button>
-        <button type="button" data-preset="ค่า BTS|ค่ารถ" class="preset-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder">BTS</button>
-        <button type="button" data-preset="เติมเกม|shopping budget" class="preset-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder">เติมเกม</button>
-        <button type="button" data-preset="7-11|freedom" class="preset-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder">7-11</button>
-      </div>
+      <div id="txQuickPresets" class="flex gap-1.5 overflow-x-auto no-scrollbar mb-3"></div>
       <form id="formAdd" class="space-y-3">
         <input type="hidden" id="editTxId" />
         <input type="hidden" id="editRowIndex" />
@@ -610,6 +648,15 @@
           class="w-full px-3.5 py-3 rounded-xl text-2xl font-bold tnum bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder focus:outline-none" />
         <input id="inDesc" type="text" required placeholder="รายละเอียด"
           class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder focus:outline-none" />
+        <div id="pocketSuggestBox" class="hidden rounded-xl px-3 py-2.5 bg-indigo-50/90 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0 leading-snug">
+            <span class="font-semibold text-indigo-700 dark:text-indigo-300" id="pocketSuggestText">แนะนำกระเป๋า...</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="btnAcceptPocketSuggest" class="tap px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-[11px]">ใช่เลย</button>
+            <button type="button" id="btnDismissPocketSuggest" class="tap px-2 py-1 rounded-lg bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder text-n-sub font-semibold text-[11px]">ข้าม</button>
+          </div>
+        </div>
         <div class="grid grid-cols-2 gap-2.5">
           <select id="inPocket" required class="px-3 py-2.5 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder"></select>
           <input id="inDate" type="date" required class="px-3 py-2.5 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" />
@@ -618,14 +665,14 @@
           <input id="inNote" type="text" placeholder="หมายเหตุ หรือติด #แท็ก (เช่น #รอแม่โอน #หาร3)"
             class="w-full px-3.5 py-2 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder focus:outline-none" />
           <div class="flex flex-wrap gap-1.5 mt-2">
-            <button type="button" data-tag="#รอแม่โอน" class="tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">#รอแม่โอน</button>
-            <button type="button" data-tag="#รอพี่โอน" class="tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60">#รอพี่โอน</button>
-            <button type="button" data-tag="#หาร3" class="tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200/70 dark:border-purple-800/60">#หาร3</button>
-            <button type="button" data-tag="#เติมเกม" class="tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-pink-50 dark:bg-pink-950/50 text-pink-700 dark:text-pink-300 border border-pink-200/70 dark:border-pink-800/60">#เติมเกม</button>
+            <button type="button" data-tag="#รอแม่โอน" class="tap tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">#รอแม่โอน</button>
+            <button type="button" data-tag="#รอพี่โอน" class="tap tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60">#รอพี่โอน</button>
+            <button type="button" data-tag="#หาร3" class="tap tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200/70 dark:border-purple-800/60">#หาร3</button>
+            <button type="button" data-tag="#เติมเกม" class="tap tag-chip px-2 py-0.5 rounded-md text-[11px] font-medium bg-pink-50 dark:bg-pink-950/50 text-pink-700 dark:text-pink-300 border border-pink-200/70 dark:border-pink-800/60">#เติมเกม</button>
           </div>
         </div>
         <div class="flex gap-2 pt-1">
-          <button id="btnDeleteTx" type="button" class="hidden px-4 py-2.5 rounded-xl border border-rose-300 text-rose-600 text-xs font-bold">ลบรายการ</button>
+          <button id="btnDeleteTx" type="button" class="hidden tap px-4 py-2.5 rounded-xl border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-bold">ลบรายการ</button>
           <button id="btnSaveTx" type="submit" class="tap flex-1 py-2.5 rounded-xl bg-n-ink dark:bg-n-darkInk text-white dark:text-n-darkBg font-bold text-sm" data-i18n="save">บันทึก</button>
         </div>
       </form>
@@ -940,6 +987,25 @@
     </div>
   </div>
 
+  <!-- Modal: Universal Confirmation Dialog (Safer Deletes & Actions) -->
+  <div id="modalConfirmAction" class="hidden fixed inset-0 z-[60] bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-panel w-full sm:max-w-sm bg-n-card dark:bg-n-darkCard rounded-t-3xl sm:rounded-2xl p-5 border border-n-border dark:border-n-darkBorder shadow-2xl space-y-4">
+      <div class="flex items-start gap-3">
+        <span id="confirmIconWrap" class="w-10 h-10 rounded-2xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </span>
+        <div class="min-w-0">
+          <h3 id="confirmActionTitle" class="font-bold text-base">ยืนยันการลบ?</h3>
+          <p id="confirmActionMsg" class="text-xs text-n-sub dark:text-n-darkSub mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btnConfirmCancel" type="button" class="tap py-2.5 rounded-xl bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder text-xs font-bold">ยกเลิก</button>
+        <button id="btnConfirmOk" type="button" class="tap py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">ยืนยันลบ</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal: GitHub Pages <-> Apps Script API Connection -->
   <div id="modalApiConfig" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="w-full sm:max-w-md bg-n-card dark:bg-n-darkCard rounded-t-3xl sm:rounded-2xl p-5 border border-n-border dark:border-n-darkBorder shadow-xl space-y-3.5">
@@ -1179,8 +1245,12 @@
       document.getElementById('homeIncome').textContent = '+' + moneyShort(m.income);
       document.getElementById('homeSpending').textContent = moneyShort(m.expense);
 
-      // Safe-to-Spend Daily (Food + ค่ารถ + freedom) / days left in week (until Sunday)
-      const spendable = Math.max(0, getPocket('Food')) + Math.max(0, getPocket('ค่ารถ')) + Math.max(0, getPocket('freedom'));
+      // Universal Safe-to-Spend Daily: uses daily spending pockets if present, otherwise all positive visible non-savings pockets
+      const visiblePockets = appData.pockets.filter(p => !prefs.hiddenPockets.includes(p.name));
+      const dailyNames = ['Food', 'ค่ารถ', 'freedom', 'อาหาร', 'เดินทาง', 'ใช้จ่าย', 'Daily', 'Spending'];
+      const matchedDaily = visiblePockets.filter(p => dailyNames.some(k => p.name.toLowerCase() === k.toLowerCase()));
+      const spendPool = matchedDaily.length ? matchedDaily : visiblePockets.filter(p => !/(เก็บ|ลงทุน|สำรอง|saving|invest|reserve|spay|debt|หนี้)/i.test(p.name));
+      const spendable = (spendPool.length ? spendPool : visiblePockets).reduce((s, p) => s + Math.max(0, Number(p.balance) || 0), 0);
       const dow = new Date().getDay(); // 0=Sun, 1=Mon..6=Sat
       const daysLeft = dow === 0 ? 1 : (7 - dow + 1);
       const dailySafe = spendable / daysLeft;
@@ -1212,17 +1282,61 @@
         ${taggedPending.length ? '<div class="pt-1.5 border-t border-n-border dark:border-n-darkBorder text-n-sub">แท็กรอโอน: ' + taggedPending.map(x => x.desc + ' (' + moneyShort(Math.abs(x.amount)) + ')').join(', ') + '</div>' : ''}
       `;
 
-      // Pockets strip
+      // Pockets Grid (Prominent, clear, tappable filter + 1-tap quick add)
       const strip = document.getElementById('homePocketsStrip');
       strip.innerHTML = '';
-      appData.pockets.filter(p => !prefs.hiddenPockets.includes(p.name)).forEach(p => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tap shrink-0 min-w-[134px] text-left rounded-2xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder px-3.5 py-3 hover:border-neutral-400';
-        btn.innerHTML = `<div class="text-xs text-n-sub dark:text-n-darkSub truncate">${pocketLabel(p.name)}</div><div class="text-base font-bold mt-1 tnum ${p.balance < 0 ? 'text-rose-600 dark:text-rose-400' : ''}">${money(p.balance)} ฿</div>`;
-        btn.addEventListener('click', () => { document.getElementById('txPocketFilter').value = p.name; renderFeed(); });
-        strip.appendChild(btn);
+      const activeFilter = document.getElementById('txPocketFilter').value;
+      const shownPockets = appData.pockets.filter(p => !prefs.hiddenPockets.includes(p.name));
+      const countPill = document.getElementById('pocketCountPill');
+      if (countPill) countPill.textContent = shownPockets.length;
+      const toggleBtn = document.getElementById('btnToggleAllPockets');
+      const maxCompact = 6;
+      if (toggleBtn) {
+        if (shownPockets.length > maxCompact) {
+          toggleBtn.classList.remove('hidden');
+          toggleBtn.textContent = window._showAllPockets
+            ? (prefs.lang === 'en' ? 'Show less' : 'ย่อลง')
+            : (prefs.lang === 'en' ? `Show all (${shownPockets.length})` : `ดูทั้งหมด (${shownPockets.length})`);
+        } else {
+          toggleBtn.classList.add('hidden');
+        }
+      }
+      const listToRender = (shownPockets.length > maxCompact && !window._showAllPockets) ? shownPockets.slice(0, maxCompact) : shownPockets;
+      const accentColors = ['#10B981','#6366F1','#F59E0B','#EC4899','#06B6D4','#8B5CF6','#F97316','#14B8A6','#64748B'];
+      listToRender.forEach((p, idx) => {
+        const isActive = activeFilter === p.name;
+        const neg = Number(p.balance) < 0;
+        const dotColor = neg ? '#E11D48' : accentColors[idx % accentColors.length];
+        const card = document.createElement('div');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.className = 'tap cursor-pointer select-none rounded-2xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder p-3.5 flex flex-col justify-between gap-2 relative ' + (isActive ? 'pocket-card-active' : '');
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${dotColor}"></span>
+              <span class="text-xs font-semibold text-n-sub dark:text-n-darkSub truncate">${pocketLabel(p.name)}</span>
+            </div>
+            <button type="button" class="quick-add-pocket tap w-6 h-6 rounded-lg bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder flex items-center justify-center text-n-sub hover:text-n-ink dark:hover:text-n-darkInk shrink-0" title="${prefs.lang === 'en' ? 'Add to ' + pocketLabel(p.name) : 'จดเข้า ' + pocketLabel(p.name)}">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div class="flex items-baseline justify-between gap-1">
+            <div class="text-lg font-bold tnum tracking-tight ${neg ? 'text-rose-600 dark:text-rose-400' : ''}">${money(p.balance)} <span class="text-xs font-semibold text-n-sub">฿</span></div>
+            ${isActive ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-n-ink dark:bg-n-darkInk text-white dark:text-n-darkBg">${prefs.lang === 'en' ? 'Filtered' : 'กรองอยู่'}</span>` : ''}
+          </div>`;
+        card.querySelector('.quick-add-pocket').addEventListener('click', ev => {
+          ev.stopPropagation();
+          openTxModal(null, p.name);
+        });
+        card.addEventListener('click', () => {
+          const sel = document.getElementById('txPocketFilter');
+          sel.value = (sel.value === p.name) ? 'all' : p.name;
+          renderHome();
+        });
+        strip.appendChild(card);
       });
+      if (window.lucide) lucide.createIcons();
 
       // Feed mode buttons
       document.querySelectorAll('.feed-mode-btn').forEach(b => {
@@ -1724,7 +1838,7 @@
         b.className = 'plan-subview-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition ' + (a ? 'bg-n-ink dark:bg-n-darkInk text-white dark:text-n-darkBg' : 'text-n-sub');
       });
       const fb = appData.subscriptions.filter(s => billFilter === 'all' || s.type === billFilter);
-      document.getElementById('billsSummaryLine').textContent = `รายเดือนจ่ายแล้ว ${appData.subscriptions.filter(s => s.type === 'รายเดือน' && s.paid).length}/10 (982.16 ฿/เดือน)`;
+      const _mSubs = (appData.subscriptions || []).filter(s => s.type === 'รายเดือน'); const _mPaid = _mSubs.filter(s => s.paid).length; const _mSum = _mSubs.reduce((a, x) => a + (Number(x.price) || 0), 0); document.getElementById('billsSummaryLine').textContent = (prefs.lang === 'en' ? `Monthly paid ${_mPaid}/${_mSubs.length} (${money(_mSum)} ฿/mo)` : `รายเดือนจ่ายแล้ว ${_mPaid}/${_mSubs.length} (${money(_mSum)} ฿/เดือน)`);
       const bList = document.getElementById('billsList'); bList.innerHTML = '';
       fb.forEach(s => {
         const row = document.createElement('div'); row.className = 'px-4 py-3.5 flex items-center justify-between gap-3';
@@ -1861,7 +1975,46 @@
       const opts = names.map(n => `<option value="${n}">${pocketLabel(n)}</option>`).join('');
       document.getElementById('inPocket').innerHTML = opts + '<option value="อื่นๆ / หนี้">อื่นๆ / หนี้</option>';
       document.getElementById('trFrom').innerHTML = opts; document.getElementById('trTo').innerHTML = opts;
-      document.getElementById('trFrom').value = 'freedom'; document.getElementById('trTo').value = 'shopping budget';
+      if (names.includes('freedom')) document.getElementById('trFrom').value = 'freedom';
+      else if (names[0]) document.getElementById('trFrom').value = names[0];
+      if (names.includes('shopping budget')) document.getElementById('trTo').value = 'shopping budget';
+      else if (names[1]) document.getElementById('trTo').value = names[1];
+      renderQuickPresets();
+    }
+
+    function renderQuickPresets() {
+      const wrap = document.getElementById('txQuickPresets');
+      if (!wrap) return;
+      // Dynamically learn top 5 most frequent expenses from the user's own history!
+      const freq = {};
+      (appData.transactions || []).forEach(tx => {
+        if (tx.amount >= 0 || !tx.desc || !tx.pocket) return;
+        const d = tx.desc.trim();
+        if (d.length > 24 || /โอน|รับโอน|เคลียร์|กดตัง|ยืม/i.test(d)) return;
+        const k = d + '|' + tx.pocket;
+        freq[k] = (freq[k] || 0) + 1;
+      });
+      let top = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => k.split('|'));
+      if (!top.length) {
+        const defP = (appData.pockets[0] && appData.pockets[0].name) || '';
+        top = [['ค่าข้าว', defP], ['ค่าน้ำ', defP], ['เดินทาง', defP], ['ของใช้', defP]];
+      }
+      wrap.innerHTML = '';
+      top.forEach(([desc, pocket]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tap shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder';
+        btn.textContent = desc;
+        btn.addEventListener('click', () => {
+          document.getElementById('inDesc').value = desc;
+          if (pocket && [...document.getElementById('inPocket').options].some(o => o.value === pocket)) {
+            document.getElementById('inPocket').value = pocket;
+          }
+          hidePocketSuggest();
+          document.getElementById('inAmt').focus();
+        });
+        wrap.appendChild(btn);
+      });
     }
 
     function switchTab(tab) {
@@ -1873,28 +2026,87 @@
       if (tab === 'summary') renderSummary();
     }
 
-    function openTxModal(tx = null) {
-      document.getElementById('modalTxTitle').textContent = tx ? 'แก้ไข / ลบรายการ' : 'จดรายการใหม่';
+    let _pendingConfirmFn = null;
+    let _suggestedPocketName = null;
+
+    function openConfirmModal({ title, message, confirmText = 'ยืนยันลบ', onConfirm }) {
+      document.getElementById('confirmActionTitle').textContent = title || 'ยืนยันการทำรายการ?';
+      document.getElementById('confirmActionMsg').textContent = message || '';
+      document.getElementById('btnConfirmOk').textContent = confirmText;
+      _pendingConfirmFn = onConfirm;
+      document.getElementById('modalConfirmAction').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function hidePocketSuggest() {
+      _suggestedPocketName = null;
+      const box = document.getElementById('pocketSuggestBox');
+      if (box) box.classList.add('hidden');
+    }
+
+    // Universal data-driven pocket suggestion: learns from the user's OWN transaction history!
+    function suggestPocketFromHistory(queryText) {
+      const q = String(queryText || '').trim().toLowerCase();
+      if (q.length < 2) return null;
+      const tokens = q.split(/[\s,()\-/·#]+/).filter(w => w.length >= 2);
+      if (!tokens.length) return null;
+      const validPockets = new Set((appData.pockets || []).map(p => p.name));
+      const scores = {};
+      (appData.transactions || []).forEach(tx => {
+        if (!tx.pocket || !validPockets.has(tx.pocket)) return;
+        const hay = ((tx.desc || '') + ' ' + (tx.note || '')).toLowerCase();
+        if (!hay.trim()) return;
+        if (hay.includes(q)) {
+          scores[tx.pocket] = (scores[tx.pocket] || 0) + 5;
+        } else {
+          let hits = 0;
+          tokens.forEach(tok => { if (hay.includes(tok)) hits++; });
+          if (hits > 0) scores[tx.pocket] = (scores[tx.pocket] || 0) + hits * 2;
+        }
+      });
+      const best = Object.entries(scores).sort((a, b) => b[1] - a[1])[0];
+      return (best && best[1] >= 2) ? best[0] : null;
+    }
+
+    function maybePromptPocketSuggestion(sourceText) {
+      const suggested = suggestPocketFromHistory(sourceText);
+      const current = document.getElementById('inPocket').value;
+      if (!suggested || suggested === current) { hidePocketSuggest(); return; }
+      _suggestedPocketName = suggested;
+      document.getElementById('pocketSuggestText').textContent = prefs.lang === 'en'
+        ? `Suggested pocket: "${pocketLabel(suggested)}" — use this?`
+        : `เดาว่าเข้ากระเป๋า "${pocketLabel(suggested)}" — ใช่ไหม?`;
+      document.getElementById('pocketSuggestBox').classList.remove('hidden');
+    }
+
+    function openTxModal(tx = null, prefillPocket = null) {
+      document.getElementById('modalTxTitle').textContent = tx ? (prefs.lang === 'en' ? 'Edit / Delete' : 'แก้ไข / ลบรายการ') : (prefs.lang === 'en' ? 'New Transaction' : 'จดรายการใหม่');
       document.getElementById('editTxId').value = tx ? tx.id : '';
       document.getElementById('editRowIndex').value = tx ? (tx.rowIndex || '') : '';
       document.getElementById('inAmt').value = tx ? Math.abs(tx.amount) : '';
       document.getElementById('inDesc').value = tx ? tx.desc : '';
-      document.getElementById('inPocket').value = tx ? tx.pocket : 'Food';
+      const pocketSel = document.getElementById('inPocket');
+      const desired = tx ? tx.pocket : (prefillPocket || (appData.pockets.some(p => p.name === 'Food') ? 'Food' : (appData.pockets[0] ? appData.pockets[0].name : '')));
+      if ([...pocketSel.options].some(o => o.value === desired)) pocketSel.value = desired;
       document.getElementById('inDate').value = tx ? tx.date : new Date().toISOString().slice(0, 10);
       document.getElementById('inNote').value = tx ? (tx.note || '') : '';
       txType = (tx && tx.amount > 0) ? 'income' : 'expense';
       updateTxTypeButtons();
+      hidePocketSuggest();
+      const slipWrap = document.getElementById('slipStatusWrap');
+      if (slipWrap) slipWrap.classList.add('hidden');
       document.getElementById('btnDeleteTx').classList.toggle('hidden', !tx);
       document.getElementById('modalAdd').classList.remove('hidden');
     }
 
     function updateTxTypeButtons() {
-      const a = 'py-2 rounded-lg text-xs font-bold bg-n-ink text-white dark:bg-n-darkInk dark:text-n-darkBg';
-      const i = 'py-2 rounded-lg text-xs font-bold text-n-sub';
+      const a = 'tap py-2 rounded-lg text-xs font-bold bg-n-ink text-white dark:bg-n-darkInk dark:text-n-darkBg';
+      const i = 'tap py-2 rounded-lg text-xs font-bold text-n-sub';
       document.getElementById('btnTypeExp').className = txType === 'expense' ? a : i;
       document.getElementById('btnTypeInc').className = txType === 'income' ? a : i;
     }
 
+    // Optimistic UI Save: instant feedback, zero perceived lag, background cloud sync with safe rollback!
     function handleSaveTx(e) {
       e.preventDefault();
       const editId = document.getElementById('editTxId').value;
@@ -1904,25 +2116,30 @@
       const payload = { date: document.getElementById('inDate').value, desc: document.getElementById('inDesc').value.trim(), pocket: document.getElementById('inPocket').value, amount, note: document.getElementById('inNote').value.trim() };
       if (!payload.desc || raw <= 0) return;
 
-      if (isGAS) {
-        const done = data => { appData = data; document.getElementById('modalAdd').classList.add('hidden'); renderAll(); showToast(editId ? 'อัปเดตรายการแล้ว' : 'บันทึกลง Google Sheets แล้ว'); };
-        if (editId && rowIndex) google.script.run.withSuccessHandler(done).updateTransaction(Number(rowIndex), payload);
-        else google.script.run.withSuccessHandler(done).addTransaction(payload);
-      } else {
-        if (editId) {
-          const old = appData.transactions.find(x => x.id === editId);
-          if (old) {
-            const op = appData.pockets.find(x => x.name === old.pocket); if (op) op.balance -= old.amount;
-            Object.assign(old, payload);
-            const np = appData.pockets.find(x => x.name === payload.pocket); if (np) np.balance += payload.amount;
-          }
-        } else {
-          appData.transactions.unshift({ id: 'tx-' + Date.now(), rowIndex: 999, category: 'จิปาถะ & อื่นๆ', ...payload });
-          const p = appData.pockets.find(x => x.name === payload.pocket); if (p) p.balance += amount;
+      const snapshot = JSON.parse(JSON.stringify(appData));
+      // Optimistically update local UI right away
+      if (editId) {
+        const old = appData.transactions.find(x => x.id === editId);
+        if (old) {
+          const op = appData.pockets.find(x => x.name === old.pocket); if (op) op.balance = Math.round((op.balance - old.amount) * 100) / 100;
+          Object.assign(old, payload);
+          const np = appData.pockets.find(x => x.name === payload.pocket); if (np) np.balance = Math.round((np.balance + payload.amount) * 100) / 100;
         }
-        appData.totalBalance = appData.pockets.reduce((s, x) => s + x.balance, 0);
-        document.getElementById('modalAdd').classList.add('hidden');
-        renderAll();
+      } else {
+        appData.transactions.unshift({ id: 'opt-' + Date.now(), rowIndex: 999999, category: 'จิปาถะ & อื่นๆ', ...payload });
+        const p = appData.pockets.find(x => x.name === payload.pocket); if (p) p.balance = Math.round((p.balance + amount) * 100) / 100;
+      }
+      appData.totalBalance = Math.round(appData.pockets.reduce((s, x) => s + (Number(x.balance) || 0), 0) * 100) / 100;
+      document.getElementById('modalAdd').classList.add('hidden');
+      renderAll();
+
+      if (isGAS) {
+        showToast(prefs.lang === 'en' ? 'Saved · Syncing to Sheets...' : 'จดแล้ว · กำลังซิงก์ลงชีต...');
+        const done = data => { appData = data; renderAll(); showToast(editId ? 'อัปเดตลง Google Sheets แล้ว ✓' : 'บันทึกลง Google Sheets แล้ว ✓'); };
+        const fail = err => { appData = snapshot; renderAll(); showToast('ซิงก์ไม่สำเร็จ: ' + (err && err.message ? err.message : 'ลองใหม่อีกครั้ง')); };
+        if (editId && rowIndex && Number(rowIndex) < 999999) google.script.run.withSuccessHandler(done).withFailureHandler(fail).updateTransaction(Number(rowIndex), payload);
+        else google.script.run.withSuccessHandler(done).withFailureHandler(fail).addTransaction(payload);
+      } else {
         showToast(editId ? 'แก้ไขแล้ว (Preview)' : 'บันทึกแล้ว (Preview)');
       }
     }
@@ -1930,17 +2147,34 @@
     function handleDeleteTx() {
       const editId = document.getElementById('editTxId').value;
       const rowIndex = document.getElementById('editRowIndex').value;
+      const desc = document.getElementById('inDesc').value.trim();
+      const amt = document.getElementById('inAmt').value;
       if (!editId) return;
-      if (isGAS && rowIndex) {
-        google.script.run.withSuccessHandler(data => { appData = data; document.getElementById('modalAdd').classList.add('hidden'); renderAll(); showToast('ลบรายการในชีตแล้ว'); }).deleteTransaction(Number(rowIndex));
-      } else {
-        const old = appData.transactions.find(x => x.id === editId);
-        if (old) { const op = appData.pockets.find(x => x.name === old.pocket); if (op) op.balance -= old.amount; }
-        appData.transactions = appData.transactions.filter(x => x.id !== editId);
-        appData.totalBalance = appData.pockets.reduce((s, x) => s + x.balance, 0);
-        document.getElementById('modalAdd').classList.add('hidden');
-        renderAll(); showToast('ลบรายการแล้ว (Preview)');
-      }
+      openConfirmModal({
+        title: prefs.lang === 'en' ? 'Delete this transaction?' : 'ยืนยันลบรายการนี้?',
+        message: prefs.lang === 'en'
+          ? `"${desc}" (${amt} ฿) will be permanently removed and your pocket balance will be recalculated.`
+          : `รายการ "${desc}" (${amt} ฿) จะถูกลบออกและคำนวณยอดกระเป๋าใหม่ทันที`,
+        confirmText: prefs.lang === 'en' ? 'Delete' : 'ลบรายการ',
+        onConfirm: () => {
+          const snapshot = JSON.parse(JSON.stringify(appData));
+          const old = appData.transactions.find(x => x.id === editId);
+          if (old) { const op = appData.pockets.find(x => x.name === old.pocket); if (op) op.balance = Math.round((op.balance - old.amount) * 100) / 100; }
+          appData.transactions = appData.transactions.filter(x => x.id !== editId);
+          appData.totalBalance = Math.round(appData.pockets.reduce((s, x) => s + (Number(x.balance) || 0), 0) * 100) / 100;
+          document.getElementById('modalAdd').classList.add('hidden');
+          renderAll();
+          if (isGAS && rowIndex && Number(rowIndex) < 999999) {
+            showToast('กำลังลบจาก Google Sheets...');
+            google.script.run
+              .withSuccessHandler(data => { appData = data; renderAll(); showToast('ลบรายการในชีตแล้ว ✓'); })
+              .withFailureHandler(err => { appData = snapshot; renderAll(); showToast('ลบไม่สำเร็จ: ' + (err && err.message || 'ลองใหม่')); })
+              .deleteTransaction(Number(rowIndex));
+          } else {
+            showToast('ลบรายการแล้ว (Preview)');
+          }
+        }
+      });
     }
 
     // Flexible Weekly Auto-Split Calculator
@@ -1995,8 +2229,16 @@
     }
 
     function handleToggleSub(rowIndex, paid) {
-      if (isGAS) google.script.run.withSuccessHandler(data => { appData = data; renderAll(); showToast('อัปเดตบิลแล้ว'); }).toggleSubscriptionPaid(rowIndex, paid);
-      else { const s = appData.subscriptions.find(x => x.rowIndex === rowIndex); if (s) s.paid = paid; renderAll(); }
+      const snapshot = JSON.parse(JSON.stringify(appData));
+      const s = appData.subscriptions.find(x => x.rowIndex === rowIndex);
+      if (s) s.paid = paid;
+      renderAll();
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler(data => { appData = data; renderAll(); showToast('อัปเดตบิลแล้ว ✓'); })
+          .withFailureHandler(() => { appData = snapshot; renderAll(); showToast('อัปเดตบิลไม่สำเร็จ'); })
+          .toggleSubscriptionPaid(rowIndex, paid);
+      }
     }
 
     function refreshData() {
@@ -2053,7 +2295,18 @@
       document.getElementById('btnDeleteTx').addEventListener('click', handleDeleteTx);
       document.getElementById('btnAddGoal').addEventListener('click', () => openGoalModal(null));
       document.getElementById('goalSource').addEventListener('change', e => document.getElementById('goalManualWrap').classList.toggle('hidden', e.target.value !== 'manual'));
-      document.getElementById('btnDeleteGoal').addEventListener('click', () => { prefs.goals = prefs.goals.filter(x => x.id !== document.getElementById('goalId').value); savePrefs(); document.getElementById('modalGoal').classList.add('hidden'); renderGoals(); showToast('ลบเป้าหมายแล้ว'); });
+      document.getElementById('btnDeleteGoal').addEventListener('click', () => {
+        const gName = document.getElementById('goalName').value.trim();
+        openConfirmModal({
+          title: prefs.lang === 'en' ? 'Delete this goal?' : 'ยืนยันลบเป้าหมายนี้?',
+          message: `"${gName}"`,
+          confirmText: prefs.lang === 'en' ? 'Delete' : 'ลบเป้าหมาย',
+          onConfirm: () => {
+            prefs.goals = prefs.goals.filter(x => x.id !== document.getElementById('goalId').value);
+            savePrefs(); document.getElementById('modalGoal').classList.add('hidden'); renderGoals(); showToast('ลบเป้าหมายแล้ว ✓');
+          }
+        });
+      });
       document.getElementById('formGoal').addEventListener('submit', e => {
         e.preventDefault();
         const id = document.getElementById('goalId').value;
@@ -2075,8 +2328,16 @@
       document.getElementById('btnEditBudgets').addEventListener('click', () => openBudgetModal(null));
       document.getElementById('btnDeleteBudget').addEventListener('click', () => {
         const id = document.getElementById('bgId').value;
-        prefs.budgetItems = (prefs.budgetItems || DEFAULT_PREFS.budgetItems).filter(x => x.id !== id);
-        savePrefs(); document.getElementById('modalBudgets').classList.add('hidden'); renderGoals(); showToast('ลบงบแล้ว');
+        const bName = document.getElementById('bgName').value.trim();
+        openConfirmModal({
+          title: prefs.lang === 'en' ? 'Delete this budget cap?' : 'ยืนยันลบงบคุมรายจ่ายนี้?',
+          message: `"${bName}"`,
+          confirmText: prefs.lang === 'en' ? 'Delete' : 'ลบงบ',
+          onConfirm: () => {
+            prefs.budgetItems = (prefs.budgetItems || DEFAULT_PREFS.budgetItems).filter(x => x.id !== id);
+            savePrefs(); document.getElementById('modalBudgets').classList.add('hidden'); renderGoals(); showToast('ลบงบแล้ว ✓');
+          }
+        });
       });
       document.getElementById('formBudgets').addEventListener('submit', e => {
         e.preventDefault();
@@ -2139,7 +2400,31 @@
       document.querySelectorAll('.grp-btn').forEach(b => b.addEventListener('click', () => { groupBy = b.dataset.groupby; renderSummary(); }));
       document.querySelectorAll('.plan-subview-btn').forEach(b => b.addEventListener('click', () => { planSubview = b.dataset.subview; renderPlanAndBills(); }));
       document.querySelectorAll('.bill-filter').forEach(b => b.addEventListener('click', () => { billFilter = b.dataset.billtype; renderPlanAndBills(); }));
-      document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => { const [d, p] = b.dataset.preset.split('|'); document.getElementById('inDesc').value = d; document.getElementById('inPocket').value = p; document.getElementById('inAmt').focus(); }));
+      document.getElementById('btnConfirmCancel').addEventListener('click', () => { _pendingConfirmFn = null; document.getElementById('modalConfirmAction').classList.add('hidden'); });
+      document.getElementById('btnConfirmOk').addEventListener('click', () => {
+        const fn = _pendingConfirmFn; _pendingConfirmFn = null;
+        document.getElementById('modalConfirmAction').classList.add('hidden');
+        if (typeof fn === 'function') fn();
+      });
+      document.getElementById('btnAcceptPocketSuggest').addEventListener('click', () => {
+        if (_suggestedPocketName) {
+          document.getElementById('inPocket').value = _suggestedPocketName;
+          showToast((prefs.lang === 'en' ? 'Pocket set to ' : 'เลือกกระเป๋า ') + pocketLabel(_suggestedPocketName));
+        }
+        hidePocketSuggest();
+      });
+      document.getElementById('btnDismissPocketSuggest').addEventListener('click', hidePocketSuggest);
+      document.getElementById('inPocket').addEventListener('change', hidePocketSuggest);
+      let _descSuggestTimer = null;
+      document.getElementById('inDesc').addEventListener('input', e => {
+        clearTimeout(_descSuggestTimer);
+        const val = e.target.value;
+        _descSuggestTimer = setTimeout(() => maybePromptPocketSuggestion(val), 280);
+      });
+      document.getElementById('btnToggleAllPockets').addEventListener('click', () => {
+        window._showAllPockets = !window._showAllPockets;
+        renderHome();
+      });
       document.querySelectorAll('.tag-chip').forEach(b => b.addEventListener('click', () => { const n = document.getElementById('inNote'); if (!n.value.includes(b.dataset.tag)) n.value = (n.value + ' ' + b.dataset.tag).trim(); }));
 
       document.getElementById('btnTypeExp').addEventListener('click', () => { txType = 'expense'; updateTxTypeButtons(); });
@@ -2150,12 +2435,26 @@
         const fromPocket = document.getElementById('trFrom').value, toPocket = document.getElementById('trTo').value, amount = Math.abs(parseFloat(document.getElementById('trAmt').value) || 0), note = document.getElementById('trNote').value.trim();
         if (fromPocket === toPocket || amount <= 0) { showToast('เลือก Pocket ให้ต่างกัน'); return; }
         const today = new Date().toISOString().slice(0, 10);
-        if (isGAS) google.script.run.withSuccessHandler(data => { appData = data; document.getElementById('modalTransfer').classList.add('hidden'); document.getElementById('formTransfer').reset(); renderAll(); showToast('ย้ายเงินแล้ว'); }).transferBetweenPockets({ date: today, fromPocket, toPocket, amount, note });
-        else {
-          const pf = appData.pockets.find(x => x.name === fromPocket), pt = appData.pockets.find(x => x.name === toPocket);
-          if (pf) pf.balance -= amount; if (pt) pt.balance += amount;
-          appData.transactions.unshift({ id: 't' + Date.now() + 'b', rowIndex: 999, date: today, desc: 'รับโอนจาก ' + fromPocket, pocket: toPocket, amount, note }, { id: 't' + Date.now() + 'a', rowIndex: 999, date: today, desc: 'โอนไป ' + toPocket, pocket: fromPocket, amount: -amount, note });
-          document.getElementById('modalTransfer').classList.add('hidden'); document.getElementById('formTransfer').reset(); renderAll(); showToast('ย้ายเงินแล้ว (Preview)');
+        const snapshot = JSON.parse(JSON.stringify(appData));
+        const pf = appData.pockets.find(x => x.name === fromPocket), pt = appData.pockets.find(x => x.name === toPocket);
+        if (pf) pf.balance = Math.round((pf.balance - amount) * 100) / 100;
+        if (pt) pt.balance = Math.round((pt.balance + amount) * 100) / 100;
+        appData.transactions.unshift(
+          { id: 't' + Date.now() + 'b', rowIndex: 999999, date: today, desc: 'รับโอนจาก ' + fromPocket, pocket: toPocket, amount, note },
+          { id: 't' + Date.now() + 'a', rowIndex: 999999, date: today, desc: 'โอนไป ' + toPocket, pocket: fromPocket, amount: -amount, note }
+        );
+        document.getElementById('modalTransfer').classList.add('hidden');
+        document.getElementById('formTransfer').reset();
+        populateSelects();
+        renderAll();
+        if (isGAS) {
+          showToast('ย้ายเงินแล้ว · กำลังซิงก์...');
+          google.script.run
+            .withSuccessHandler(data => { appData = data; renderAll(); showToast('ย้ายเงินลงชีตแล้ว ✓'); })
+            .withFailureHandler(() => { appData = snapshot; renderAll(); showToast('ย้ายเงินไม่สำเร็จ'); })
+            .transferBetweenPockets({ date: today, fromPocket, toPocket, amount, note });
+        } else {
+          showToast('ย้ายเงินแล้ว (Preview)');
         }
       });
 
@@ -2180,13 +2479,28 @@
       document.querySelectorAll('.hist-filter').forEach(b => b.addEventListener('click', () => { histFilter = b.dataset.histfilter; renderPlanAndBills(); }));
       document.getElementById('btnDeleteHist').addEventListener('click', () => {
         const rIdx = Number(document.getElementById('histRowIndex').value);
+        const itemName = document.getElementById('histItem').value.trim();
         if (!rIdx) return;
-        if (isGAS) {
-          google.script.run.withSuccessHandler(d => { appData = d; document.getElementById('modalHistory').classList.add('hidden'); renderAll(); showToast('ลบจากประวัติการซื้อแล้ว'); }).deletePurchaseHistoryItem(rIdx);
-        } else {
-          appData.purchaseHistory = (appData.purchaseHistory || []).filter(x => x.rowIndex !== rIdx);
-          document.getElementById('modalHistory').classList.add('hidden'); renderPlanAndBills(); showToast('ลบแล้ว (Preview)');
-        }
+        openConfirmModal({
+          title: prefs.lang === 'en' ? 'Delete history item?' : 'ยืนยันลบประวัติการซื้อนี้?',
+          message: `"${itemName}"`,
+          confirmText: prefs.lang === 'en' ? 'Delete' : 'ลบรายการ',
+          onConfirm: () => {
+            const snapshot = JSON.parse(JSON.stringify(appData));
+            appData.purchaseHistory = (appData.purchaseHistory || []).filter(x => x.rowIndex !== rIdx);
+            document.getElementById('modalHistory').classList.add('hidden');
+            renderPlanAndBills();
+            if (isGAS) {
+              showToast('กำลังลบจากชีต...');
+              google.script.run
+                .withSuccessHandler(d => { appData = d; renderAll(); showToast('ลบจากประวัติการซื้อแล้ว ✓'); })
+                .withFailureHandler(() => { appData = snapshot; renderAll(); showToast('ลบไม่สำเร็จ'); })
+                .deletePurchaseHistoryItem(rIdx);
+            } else {
+              showToast('ลบแล้ว (Preview)');
+            }
+          }
+        });
       });
       document.getElementById('formHistory').addEventListener('submit', e => {
         e.preventDefault();
@@ -2221,23 +2535,83 @@
           document.head.appendChild(s);
         });
       }
+      // Canvas preprocessor: boosts contrast & clears light watermarks (ideal for ttb, K PLUS, SCB, Dime!, etc.)
+      function preprocessSlipImage(file) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          const url = URL.createObjectURL(file);
+          img.onload = () => {
+            try {
+              const targetW = Math.min(1800, Math.max(1100, img.naturalWidth));
+              const scale = targetW / img.naturalWidth;
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.round(img.naturalWidth * scale);
+              canvas.height = Math.round(img.naturalHeight * scale);
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+              const d = imgData.data;
+              for (let i = 0; i < d.length; i += 4) {
+                const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                // Suppress light watermark backgrounds (>205 -> pure white) and sharpen dark text (<145 -> deep ink)
+                const v = lum > 205 ? 255 : (lum < 135 ? Math.max(0, lum * 0.55) : Math.min(255, (lum - 135) * 3.6));
+                d[i] = d[i + 1] = d[i + 2] = v;
+              }
+              ctx.putImageData(imgData, 0, 0);
+              URL.revokeObjectURL(url);
+              resolve(canvas);
+            } catch (e) {
+              URL.revokeObjectURL(url);
+              resolve(file);
+            }
+          };
+          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('โหลดรูปสลิปไม่สำเร็จ')); };
+          img.src = url;
+        });
+      }
+
       function parseThaiSlipText(rawText) {
         const text = String(rawText || '').replace(/\r/g, '');
         const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+        // Strip fee/reference/balance noise lines BEFORE extracting amount (prevents picking up ค่าธรรมเนียม 0.00!)
+        const cleanLines = lines.filter(l => !/(ค่าธรรมเนียม|fee\b|ยอดคงเหลือ|balance|เลขที่อ้างอิง|รหัสอ้างอิง|ref\.?\s*no)/i.test(l));
+        const cleanText = cleanLines.join('\n');
+
+        // Detect bank / source tag
+        let bank = '';
+        if (/\bttb\b|ทีทีบี|ทหารไทยธนชาต/i.test(text)) bank = 'ttb';
+        else if (/k\s*plus|กสิกร|kasikorn/i.test(text)) bank = 'K PLUS';
+        else if (/\bscb\b|ไทยพาณิชย์/i.test(text)) bank = 'SCB';
+        else if (/krungthai|กรุงไทย|\bktb\b/i.test(text)) bank = 'KTB';
+        else if (/truemoney|ทรูมันนี่/i.test(text)) bank = 'TrueMoney';
+        else if (/\bdime\b/i.test(text)) bank = 'Dime!';
+        else if (/xsolla|pok[eé]mon/i.test(text)) bank = 'XSolla';
+
         let amount = null;
+        // Support standard decimals AND split-font decimals like ttb ("150 .00", "1,250. 00", "150\n.00")
         const amtPatterns = [
-          /(?:จำนวน|จํานวน|amount|ยอดเงิน|ยอดโอน|รวม)[^\d]{0,12}([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]{2})|[0-9]+\.[0-9]{2})/i,
-          /([0-9]{1,3}(?:,[0-9]{3})*\.[0-9]{2})\s*(?:บาท|THB|฿)/i,
-          /(?:THB|฿)\s*([0-9]{1,3}(?:,[0-9]{3})*\.[0-9]{2})/i,
-          /\b([0-9]{1,3}(?:,[0-9]{3})*\.[0-9]{2})\b/
+          /(?:จำนวน|จํานวน|amount|ยอดเงิน|ยอดโอน|ค่าใช้จ่ายรวม|รวมทั้งสิ้น|total)[^\d]{0,14}([0-9]{1,3}(?:,[0-9]{3})*(?:\s*\.\s*[0-9]{2})|[0-9]+\s*\.\s*[0-9]{2})/i,
+          /([0-9]{1,3}(?:,[0-9]{3})*\s*\.\s*[0-9]{2})\s*(?:บาท|THB|฿)/i,
+          /(?:THB|฿)\s*([0-9]{1,3}(?:,[0-9]{3})*\s*\.\s*[0-9]{2})/i,
+          /(?:^|\s)([0-9]{1,3}(?:,[0-9]{3})*\s*\.\s*[0-9]{2})(?:\s|$)/m
         ];
         for (const rx of amtPatterns) {
-          const m = text.match(rx);
+          const m = cleanText.match(rx);
           if (m && m[1]) {
-            const val = parseFloat(m[1].replace(/,/g, ''));
+            const val = parseFloat(m[1].replace(/[,\s]/g, ''));
             if (val > 0 && val < 1000000) { amount = val; break; }
           }
         }
+        // Fallback: scan all decimal numbers in cleanText and pick the largest sensible non-zero amount
+        if (!amount) {
+          const allNums = [...cleanText.matchAll(/([0-9]{1,3}(?:,[0-9]{3})*\s*\.\s*[0-9]{2})/g)]
+            .map(m => parseFloat(m[1].replace(/[,\s]/g, '')))
+            .filter(v => v > 0 && v < 1000000);
+          if (allNums.length) amount = allNums[0];
+        }
+
         let dateStr = null;
         const thMonths = { 'ม.ค.':1,'ก.พ.':2,'มี.ค.':3,'เม.ย.':4,'พ.ค.':5,'มิ.ย.':6,'ก.ค.':7,'ส.ค.':8,'ก.ย.':9,'ต.ค.':10,'พ.ย.':11,'ธ.ค.':12 };
         const enMonths = { jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12 };
@@ -2254,18 +2628,21 @@
             dateStr = `${y}-${String(enMonths[mEn[2].toLowerCase().slice(0,3)]).padStart(2,'0')}-${String(parseInt(mEn[1],10)).padStart(2,'0')}`;
           }
         }
+        const mTime = text.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+        const timeStr = mTime ? `${mTime[1].padStart(2,'0')}:${mTime[2]}` : '';
+
         let recipient = '';
         for (let i = 0; i < lines.length; i++) {
-          if (/^(ไปยัง|ผู้รับ|to\b)/i.test(lines[i])) {
-            const after = lines[i].replace(/^(ไปยัง|ผู้รับ|to)\s*:?\s*/i, '').trim();
+          if (/^(ไปยัง|ผู้รับ|ถึง|to\b|รายการ|merchant)/i.test(lines[i])) {
+            const after = lines[i].replace(/^(ไปยัง|ผู้รับ|ถึง|to|รายการ|merchant)\s*:?\s*/i, '').trim();
             recipient = after || (lines[i + 1] || '');
             break;
           }
-          if (/^(นาย|นาง|นางสาว|บจก|บริษัท|ร้าน|PromptPay|Shopee|Grab|7-Eleven|TrueMoney)/i.test(lines[i])) {
+          if (/^(นาย|นาง|นางสาว|บจก|บริษัท|ร้าน|PromptPay|Shopee|Grab|7-Eleven|TrueMoney|BTS|MRT|MuvMi)/i.test(lines[i])) {
             recipient = lines[i];
           }
         }
-        return { amount, dateStr, recipient: recipient.slice(0, 50) };
+        return { amount, dateStr, timeStr, bank, recipient: recipient.slice(0, 50) };
       }
 
       document.getElementById('inSlipFile').addEventListener('change', async (e) => {
@@ -2276,26 +2653,47 @@
         const pctEl = document.getElementById('slipProgressPct');
         const bar = document.getElementById('slipProgressBar');
         wrap.classList.remove('hidden');
-        txt.textContent = 'กำลังเตรียมตัวอ่านสลิป...'; pctEl.textContent = '10%'; bar.style.width = '10%';
+        txt.textContent = 'กำลังปรับความคมชัดภาพสลิป...'; pctEl.textContent = '10%'; bar.style.width = '10%';
         try {
-          const T = await loadTesseract();
-          const res = await T.recognize(file, 'tha+eng', {
+          const [T, processedCanvas] = await Promise.all([loadTesseract(), preprocessSlipImage(file)]);
+          const runOcr = (src, basePct, spanPct, label) => T.recognize(src, 'tha+eng', {
             logger: m => {
               if (m.status === 'recognizing text' && typeof m.progress === 'number') {
-                const p = Math.max(15, Math.round(m.progress * 100));
-                txt.textContent = 'กำลังอ่านข้อความจากสลิป...';
+                const p = Math.min(98, basePct + Math.round(m.progress * spanPct));
+                txt.textContent = label;
                 pctEl.textContent = p + '%';
                 bar.style.width = p + '%';
               }
             }
           });
-          const parsed = parseThaiSlipText(res.data && res.data.text);
+          let res = await runOcr(processedCanvas, 15, 70, 'กำลังอ่านข้อความจากสลิป...');
+          let parsed = parseThaiSlipText(res.data && res.data.text);
+          // Second pass on original image if amount wasn't detected
+          if (!parsed.amount) {
+            res = await runOcr(file, 85, 13, 'กำลังตรวจสอบยอดเงินรอบที่ 2...');
+            const fallback = parseThaiSlipText(res.data && res.data.text);
+            parsed = {
+              amount: fallback.amount || parsed.amount,
+              dateStr: parsed.dateStr || fallback.dateStr,
+              timeStr: parsed.timeStr || fallback.timeStr,
+              bank: parsed.bank || fallback.bank,
+              recipient: parsed.recipient || fallback.recipient
+            };
+          }
           if (parsed.amount) document.getElementById('inAmt').value = parsed.amount;
           if (parsed.dateStr) document.getElementById('inDate').value = parsed.dateStr;
-          if (parsed.recipient && !document.getElementById('inDesc').value) document.getElementById('inDesc').value = 'โอน ' + parsed.recipient;
+          if (parsed.recipient && !document.getElementById('inDesc').value) document.getElementById('inDesc').value = parsed.recipient;
           const noteEl = document.getElementById('inNote');
+          const metaParts = [parsed.bank, parsed.timeStr].filter(Boolean).join(' ');
+          if (metaParts && !noteEl.value.includes(metaParts)) noteEl.value = (noteEl.value + ' ' + metaParts).trim();
           if (!noteEl.value.includes('#สลิป')) noteEl.value = (noteEl.value + ' #สลิป').trim();
-          txt.textContent = parsed.amount ? `อ่านสำเร็จ: ${parsed.amount} ฿${parsed.dateStr ? ' · ' + parsed.dateStr : ''}` : 'อ่านสลิปแล้ว แต่ไม่พบยอดเงิน กรุณากรอกเอง';
+
+          // Ask user to confirm suggested pocket based on their own history
+          maybePromptPocketSuggestion([parsed.recipient, parsed.bank, document.getElementById('inDesc').value].filter(Boolean).join(' '));
+
+          txt.textContent = parsed.amount
+            ? `อ่านสำเร็จ${parsed.bank ? ' (' + parsed.bank + ')' : ''}: ${parsed.amount} ฿${parsed.dateStr ? ' · ' + parsed.dateStr : ''}`
+            : 'อ่านสลิปแล้ว แต่ไม่พบยอดเงิน กรุณากรอกเอง';
           pctEl.textContent = '100%'; bar.style.width = '100%';
           showToast(parsed.amount ? `ดึงยอด ${parsed.amount} ฿ จากสลิปแล้ว` : 'กรุณาตรวจสอบยอดเงินจากสลิป');
         } catch (err) {
