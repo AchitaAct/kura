@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kura v1.1.0 — Personal Finance</title>
+  <title>Kura v1.2.0 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -77,6 +77,79 @@
       border-color: #F1F1EF !important;
       box-shadow: 0 0 0 1.5px #F1F1EF;
     }
+    /* v1.2.0 Accent Palette System */
+    :root {
+      --accent: #191919;
+      --accent-fg: #FFFFFF;
+      --accent-soft: rgba(25, 25, 25, 0.08);
+    }
+    .dark {
+      --accent: #F1F1EF;
+      --accent-fg: #161617;
+      --accent-soft: rgba(241, 241, 239, 0.12);
+    }
+    html[data-accent="indigo"] { --accent: #4F46E5; --accent-fg: #FFFFFF; --accent-soft: rgba(79, 70, 229, 0.14); }
+    html.dark[data-accent="indigo"] { --accent: #818CF8; --accent-fg: #0F172A; --accent-soft: rgba(129, 140, 248, 0.18); }
+    html[data-accent="emerald"] { --accent: #059669; --accent-fg: #FFFFFF; --accent-soft: rgba(5, 150, 105, 0.14); }
+    html.dark[data-accent="emerald"] { --accent: #34D399; --accent-fg: #064E3B; --accent-soft: rgba(52, 211, 153, 0.18); }
+    html[data-accent="rose"] { --accent: #E11D48; --accent-fg: #FFFFFF; --accent-soft: rgba(225, 29, 72, 0.14); }
+    html.dark[data-accent="rose"] { --accent: #FB7185; --accent-fg: #4C0519; --accent-soft: rgba(251, 113, 133, 0.18); }
+    html[data-accent="amber"] { --accent: #D97706; --accent-fg: #FFFFFF; --accent-soft: rgba(217, 119, 6, 0.14); }
+    html.dark[data-accent="amber"] { --accent: #FBBF24; --accent-fg: #451A03; --accent-soft: rgba(251, 191, 36, 0.18); }
+    html[data-accent="sky"] { --accent: #0284C7; --accent-fg: #FFFFFF; --accent-soft: rgba(2, 132, 199, 0.14); }
+    html.dark[data-accent="sky"] { --accent: #38BDF8; --accent-fg: #082F49; --accent-soft: rgba(56, 189, 248, 0.18); }
+
+    .accent-btn { background-color: var(--accent) !important; color: var(--accent-fg) !important; }
+    .accent-ring { border-color: var(--accent) !important; box-shadow: 0 0 0 1.5px var(--accent) !important; }
+    .pocket-card-active { border-color: var(--accent) !important; box-shadow: 0 0 0 1.5px var(--accent) !important; }
+    .dark .pocket-card-active { border-color: var(--accent) !important; box-shadow: 0 0 0 1.5px var(--accent) !important; }
+
+    /* Smooth CSS Grid Accordion */
+    .acc-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .acc-wrap.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .acc-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    /* Sliding Segmented Control */
+    .seg-control { position: relative; }
+    .seg-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 0.65rem;
+      background-color: var(--accent);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), width 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .seg-control > button { position: relative; z-index: 1; }
+
+    /* Smooth Animations */
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .stagger-in { animation: fadeSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes billFlash {
+      0% { box-shadow: 0 0 0 0 var(--accent); background-color: var(--accent-soft); }
+      50% { box-shadow: 0 0 0 3px var(--accent-soft); background-color: var(--accent-soft); }
+      100% { box-shadow: 0 0 0 0 transparent; background-color: transparent; }
+    }
+    .bill-flash { animation: billFlash 1.5s ease-out; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
   </style>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -93,11 +166,11 @@
   <header class="sticky top-0 z-30 bg-n-bg/92 dark:bg-n-darkBg/92 backdrop-blur-md border-b border-n-border dark:border-n-darkBorder">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="w-8 h-8 rounded-xl bg-n-ink dark:bg-n-darkInk text-white dark:text-n-darkBg flex items-center justify-center shrink-0">
+        <span class="w-8 h-8 rounded-xl accent-btn flex items-center justify-center shrink-0">
           <i data-lucide="wallet" class="w-4 h-4"></i>
         </span>
         <div class="min-w-0 leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight truncate">Kura</span><span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder text-n-sub dark:text-n-darkSub tnum">v1.1.0</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight truncate">Kura</span><span id="topVersionBadge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder text-n-sub dark:text-n-darkSub tnum">v1.2.0</span></div>
           <div class="flex items-center gap-1.5 text-xs text-n-sub dark:text-n-darkSub">
             <span id="modeDot" class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
             <span id="modeText" class="truncate">Preview</span>
@@ -151,7 +224,7 @@
     <div id="view-home" class="tab-view space-y-5">
 
       <!-- Main Balance Card -->
-      <section class="rounded-3xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder p-5 sm:p-6">
+      <section data-widget="balance" class="rounded-3xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder p-5 sm:p-6">
         <div class="flex items-center justify-between gap-2 mb-4">
           <div class="inline-flex items-center gap-1 bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder rounded-xl px-1.5 py-1">
             <button type="button" id="homePrevMonth" class="tap p-1 rounded-lg hover:bg-neutral-200/70 dark:hover:bg-neutral-700"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
@@ -164,7 +237,7 @@
             <button type="button" id="btnSplitMob" class="md:hidden tap inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder">
               <i data-lucide="split" class="w-3.5 h-3.5"></i> <span data-i18n="weekly_split_short">แจงอาทิตย์</span>
             </button>
-            <button type="button" id="btnGoSummary" class="tap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-n-ink dark:bg-n-darkInk text-white dark:text-n-darkBg">
+            <button type="button" id="btnGoSummary" class="tap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold accent-btn">
               <i data-lucide="pie-chart" class="w-3.5 h-3.5"></i> <span data-i18n="view_summary">ดูสรุป</span>
             </button>
           </div>
@@ -201,7 +274,7 @@
       </section>
 
       <!-- Pockets Grid (Prominent, scannable, tappable cards!) -->
-      <section class="space-y-2.5">
+      <section data-widget="pockets" class="space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <h2 class="text-xs font-bold uppercase tracking-wider text-n-sub dark:text-n-darkSub" data-i18n="your_pockets">กระเป๋าเงินของคุณ</h2>
@@ -215,20 +288,24 @@
         <div id="homePocketsStrip" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
       </section>
 
-      <!-- Upcoming Bills + Pending Reimbursements -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <!-- Upcoming Bills + Pending Reimbursements (Smooth Accordion + Direct Jump) -->
+      <div data-widget="bills_reimb" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <section class="rounded-2xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder overflow-hidden">
           <button id="btnToggleFuture" type="button" class="tap w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70">
             <div class="flex items-center gap-2 min-w-0">
-              <span id="futureCountBadge" class="w-6 h-6 rounded-full bg-n-ink dark:bg-n-darkInk text-white dark:text-n-darkBg text-xs font-bold flex items-center justify-center shrink-0">7</span>
+              <span id="futureCountBadge" class="w-6 h-6 rounded-full accent-btn text-xs font-bold flex items-center justify-center shrink-0">0</span>
               <span class="text-sm font-semibold truncate" data-i18n="upcoming_bills">บิลที่รอตัดรอบนี้</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <span id="futureTotalText" class="text-xs font-semibold text-n-sub dark:text-n-darkSub tnum"></span>
-              <i id="futureChevron" data-lucide="chevron-down" class="w-4 h-4 text-n-sub transition-transform"></i>
+              <i id="futureChevron" data-lucide="chevron-down" class="w-4 h-4 text-n-sub transition-transform duration-300"></i>
             </div>
           </button>
-          <div id="futureBillsPanel" class="hidden border-t border-n-border dark:border-n-darkBorder divide-y divide-n-border dark:divide-n-darkBorder"></div>
+          <div id="futureBillsWrap" class="acc-wrap">
+            <div class="acc-inner">
+              <div id="futureBillsPanel" class="border-t border-n-border dark:border-n-darkBorder divide-y divide-n-border dark:divide-n-darkBorder"></div>
+            </div>
+          </div>
         </section>
 
         <section class="rounded-2xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder overflow-hidden">
@@ -239,26 +316,32 @@
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <span id="reimbTotalText" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 tnum">0 ฿</span>
-              <i id="reimbChevron" data-lucide="chevron-down" class="w-4 h-4 text-n-sub transition-transform"></i>
+              <i id="reimbChevron" data-lucide="chevron-down" class="w-4 h-4 text-n-sub transition-transform duration-300"></i>
             </div>
           </button>
-          <div id="reimbPanel" class="hidden border-t border-n-border dark:border-n-darkBorder p-3.5 text-xs space-y-2"></div>
+          <div id="reimbWrap" class="acc-wrap">
+            <div class="acc-inner">
+              <div id="reimbPanel" class="border-t border-n-border dark:border-n-darkBorder p-3.5 text-xs space-y-2"></div>
+            </div>
+          </div>
         </section>
       </div>
 
-      <!-- Activity Header: List | Calendar Toggle + Search + Pocket Filter -->
-      <section class="space-y-3">
+      <!-- Activity Header: List | Calendar Sliding Toggle + Preview/Full + Pagination -->
+      <section data-widget="activity" class="space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="inline-flex p-1 rounded-xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder">
-              <button type="button" data-feedmode="list" class="tap feed-mode-btn px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+          <div class="flex items-center flex-wrap gap-2">
+            <div id="feedModeSeg" class="seg-control inline-flex p-1 rounded-xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder">
+              <span class="seg-indicator"></span>
+              <button type="button" data-feedmode="list" class="feed-mode-btn px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
                 <i data-lucide="list" class="w-3.5 h-3.5"></i> <span data-i18n="view_list">รายการ</span>
               </button>
-              <button type="button" data-feedmode="calendar" class="tap feed-mode-btn px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+              <button type="button" data-feedmode="calendar" class="feed-mode-btn px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
                 <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> <span data-i18n="view_calendar">ปฏิทิน</span>
               </button>
             </div>
-            <button id="btnClearDateFilter" type="button" class="hidden text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200"></button>
+            <button id="btnToggleActivityScope" type="button" class="tap px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder text-n-sub hover:text-n-ink dark:hover:text-n-darkInk"></button>
+            <button id="btnClearDateFilter" type="button" class="hidden tap text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200"></button>
           </div>
 
           <div class="flex gap-2">
@@ -280,8 +363,9 @@
           <div id="calendarBillsBanner" class="hidden mt-3 pt-3 border-t border-n-border dark:border-n-darkBorder space-y-1.5"></div>
         </div>
 
-        <!-- Day-Grouped List (Tap any row to Edit/Delete!) -->
+        <!-- Day-Grouped List (Preview Today / Selected Date / Full Paginated) -->
         <div id="dayGroupedFeed" class="space-y-3"></div>
+        <div id="txPagination"></div>
       </section>
     </div>
 
@@ -400,16 +484,19 @@
         <div id="goalBudgetsList" class="space-y-3"></div>
       </section>
 
-      <section class="rounded-3xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder p-5 space-y-3">
-        <div class="flex items-center justify-between gap-2">
+      <section id="debtsSectionCard" class="rounded-3xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm font-bold flex items-center gap-2"><span data-i18n="debts_title">หนี้สิน &amp; เงินรอคืน</span><span id="docFSyncPill" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">ซิงค์ Doc F</span></h3>
-            <p class="text-xs text-n-sub dark:text-n-darkSub mt-0.5">แตะการ์ดเพื่อจ่ายคืน/เพิ่มยอด (อัปเดตทั้ง Google Doc F และ Sheet)</p>
+            <h3 class="text-sm font-bold flex items-center gap-2"><span data-i18n="debts_title">หนี้สิน &amp; เงินรอคืน</span><span id="docFSyncPill" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">ซิงค์แท็บ Debts</span></h3>
+            <p class="text-xs text-n-sub dark:text-n-darkSub mt-0.5">แตะการ์ดเพื่อจ่ายคืน/เพิ่มยอด (ซิงค์ตรงแท็บ Debts + Transactions)</p>
             <p id="debtEtaLine" class="text-xs font-medium text-indigo-600 dark:text-indigo-400 mt-1 tnum"></p>
           </div>
-          <button type="button" id="btnEditDebts" class="tap text-xs font-semibold px-3 py-1.5 rounded-xl bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder">ปรับยอด</button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btnAddDebt" class="tap text-xs font-semibold px-3 py-1.5 rounded-xl accent-btn">+ เพิ่มหนี้</button>
+            <button type="button" id="btnEditDebts" class="tap text-xs font-semibold px-3 py-1.5 rounded-xl bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder">ปรับยอด</button>
+          </div>
         </div>
-        <div id="debtsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+        <div id="debtsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
       </section>
       </div>
 
@@ -466,10 +553,11 @@
          TAB 4: SHOPPING PLAN & BILLS
     ========================================================== -->
     <div id="view-plan" class="tab-view hidden space-y-5">
-      <div class="flex gap-1.5 p-1 rounded-2xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder w-fit">
-        <button type="button" data-subview="bills" class="plan-subview-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition" data-i18n="bills_tab">บิล &amp; สมาชิก</button>
-        <button type="button" data-subview="shopping" class="plan-subview-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition" data-i18n="shopping_tab">แผนช้อปปิ้ง</button>
-        <button type="button" data-subview="history" class="plan-subview-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition" data-i18n="history_tab">ประวัติการซื้อ</button>
+      <div id="planSubSeg" class="seg-control inline-flex gap-1 p-1 rounded-2xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder w-fit">
+        <span class="seg-indicator"></span>
+        <button type="button" data-subview="bills" class="plan-subview-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition-colors" data-i18n="bills_tab">บิล &amp; สมาชิก</button>
+        <button type="button" data-subview="shopping" class="plan-subview-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition-colors" data-i18n="shopping_tab">แผนช้อปปิ้ง</button>
+        <button type="button" data-subview="history" class="plan-subview-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition-colors" data-i18n="history_tab">ประวัติการซื้อ</button>
       </div>
       <div id="subview-bills" class="space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -493,6 +581,7 @@
           </div>
         </div>
         <div id="shopList" class="rounded-3xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder divide-y divide-n-border dark:divide-n-darkBorder overflow-hidden"></div>
+        <div id="shopPagination"></div>
       </div>
       <div id="subview-history" class="hidden space-y-3">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -526,6 +615,7 @@
           </div>
         </div>
         <div id="historyList" class="rounded-3xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder divide-y divide-n-border dark:divide-n-darkBorder overflow-hidden"></div>
+        <div id="histPagination"></div>
       </div>
     </div>
 
@@ -561,9 +651,31 @@
           </div>
         </div>
         <div class="px-5 py-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3"><i data-lucide="palette" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold">สีเน้นของแอป (Accent Color)</div><div class="text-xs text-n-sub">ปรับสีปุ่มและแท็บให้เข้ากับสไตล์คุณ</div></div></div>
+          <div id="accentPicker" class="flex items-center gap-1.5">
+            <button type="button" data-accent="mono" title="Mono" class="accent-swatch tap w-6 h-6 rounded-full bg-neutral-900 dark:bg-neutral-100 border-2 border-transparent"></button>
+            <button type="button" data-accent="indigo" title="Indigo" class="accent-swatch tap w-6 h-6 rounded-full bg-indigo-600 border-2 border-transparent"></button>
+            <button type="button" data-accent="emerald" title="Emerald" class="accent-swatch tap w-6 h-6 rounded-full bg-emerald-600 border-2 border-transparent"></button>
+            <button type="button" data-accent="rose" title="Rose" class="accent-swatch tap w-6 h-6 rounded-full bg-rose-600 border-2 border-transparent"></button>
+            <button type="button" data-accent="amber" title="Amber" class="accent-swatch tap w-6 h-6 rounded-full bg-amber-500 border-2 border-transparent"></button>
+            <button type="button" data-accent="sky" title="Sky" class="accent-swatch tap w-6 h-6 rounded-full bg-sky-500 border-2 border-transparent"></button>
+          </div>
+        </div>
+        <div class="px-5 py-4 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3"><i data-lucide="bell-ring" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold">แจ้งเตือนบิลใกล้ตัดรอบ (Gmail)</div><div class="text-xs text-n-sub">เช็กทุกเช้า 08:00 น. · เตือนก่อนตัด 1–2 วัน</div></div></div>
           <button type="button" id="btnToggleBillReminder" class="w-12 h-7 rounded-full p-0.5 transition bg-neutral-300 dark:bg-neutral-700 shrink-0"><span id="billReminderKnob" class="block w-6 h-6 rounded-full bg-white transform transition translate-x-0"></span></button>
         </div>
+      </section>
+
+      <section class="rounded-3xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder overflow-hidden">
+        <div class="px-5 py-4 border-b border-n-border dark:border-n-darkBorder flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-bold">จัดแต่งหน้าแรก (Home Widgets)</div>
+            <div class="text-xs text-n-sub">เลือกเปิด/ปิด หรือจัดลำดับส่วนที่อยากให้โชว์บนหน้าแรก</div>
+          </div>
+          <button type="button" id="btnResetHomeWidgets" class="tap text-xs font-semibold text-n-sub hover:text-n-ink dark:hover:text-n-darkInk underline underline-offset-2">ค่าเริ่มต้น</button>
+        </div>
+        <div id="settingsHomeWidgetsList" class="divide-y divide-n-border dark:divide-n-darkBorder"></div>
       </section>
 
       <section class="rounded-3xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder overflow-hidden">
@@ -579,12 +691,34 @@
           <div class="flex items-center gap-3"><i data-lucide="download" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold" data-i18n="export_csv">ส่งออกรายการเป็นไฟล์ CSV</div><div class="text-xs text-n-sub" data-i18n="export_csv_sub">ดาวน์โหลดสำรองข้อมูล</div></div></div>
           <i data-lucide="chevron-right" class="w-4 h-4 text-n-sub"></i>
         </button>
+        <button id="btnAppVersionTap" type="button" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70">
+          <div class="flex items-center gap-3"><i data-lucide="info" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold">เกี่ยวกับ Kura</div><div id="versionTapSub" class="text-xs text-n-sub tnum">เวอร์ชัน 1.2.0</div></div></div>
+          <span id="devModePill" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">DEV</span>
+        </button>
+      </section>
+
+      <!-- Developer Tools (Shown only in Dev Mode: ?dev=1 or tap version 5x) -->
+      <section id="devToolsSection" class="hidden rounded-3xl bg-n-card dark:bg-n-darkCard border border-indigo-300/60 dark:border-indigo-800/70 divide-y divide-n-border dark:divide-n-darkBorder overflow-hidden">
+        <div class="px-5 py-3.5 bg-indigo-50/60 dark:bg-indigo-950/30 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="terminal" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+            <div>
+              <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">Developer Tools</div>
+              <div id="devDiagLine" class="text-[11px] text-n-sub tnum">Kura v1.2.0</div>
+            </div>
+          </div>
+          <button id="btnDisableDevMode" type="button" class="tap px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder text-n-sub">ปิด Dev Mode</button>
+        </div>
         <button id="btnOpenApiConfig" type="button" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70">
           <div class="flex items-center gap-3"><i data-lucide="link" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold">เชื่อมต่อ Google Apps Script API</div><div id="apiStatusSub" class="text-xs text-n-sub">ตั้งค่าลิงก์ /exec และรหัส PIN (เก็บเฉพาะในเครื่องนี้)</div></div></div>
           <i data-lucide="chevron-right" class="w-4 h-4 text-n-sub"></i>
         </button>
         <button id="btnOpenSetup" type="button" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70">
-          <div class="flex items-center gap-3"><i data-lucide="book-open" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold" data-i18n="setup_guide">วิธีอัปเดตลง Google Apps Script</div><div class="text-xs text-n-sub" data-i18n="setup_guide_sub">ใช้ลิงก์เดิมบน iPhone ไม่ต้องสร้างไอคอนใหม่</div></div></div>
+          <div class="flex items-center gap-3"><i data-lucide="book-open" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold" data-i18n="setup_guide">วิธีอัปเดตแอป (GitHub + Apps Script)</div><div class="text-xs text-n-sub" data-i18n="setup_guide_sub">เวอร์ชัน 1.2.0 · อัปเดตหน้าเว็บและหลังบ้าน</div></div></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-n-sub"></i>
+        </button>
+        <button id="btnResetLocalCache" type="button" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70">
+          <div class="flex items-center gap-3"><i data-lucide="rotate-ccw" class="w-4 h-4 text-rose-500"></i><div><div class="text-sm font-semibold text-rose-600 dark:text-rose-400">ล้างแคชตั้งค่าในเครื่อง</div><div class="text-xs text-n-sub">รีเซ็ต UI Prefs กลับค่าเริ่มต้น (ไม่ลบข้อมูลใน Sheet)</div></div></div>
           <i data-lucide="chevron-right" class="w-4 h-4 text-n-sub"></i>
         </button>
       </section>
@@ -597,7 +731,7 @@
     <button id="btnTransferFab" type="button" aria-label="Transfer" class="tap w-11 h-11 rounded-full bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder shadow-lg flex items-center justify-center">
       <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
     </button>
-    <button id="btnAddFab" type="button" class="tap inline-flex items-center gap-2 px-4 py-3 rounded-full bg-n-ink dark:bg-n-darkInk text-white dark:text-n-darkBg shadow-lg text-sm font-semibold">
+    <button id="btnAddFab" type="button" class="tap inline-flex items-center gap-2 px-4 py-3 rounded-full accent-btn shadow-lg text-sm font-semibold">
       <i data-lucide="plus" class="w-4 h-4"></i> <span data-i18n="add_record">จดเพิ่ม</span>
     </button>
   </div>
@@ -834,18 +968,12 @@
   </div>
 
   <div id="modalDebts" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full sm:max-w-md bg-n-card dark:bg-n-darkCard rounded-t-3xl sm:rounded-2xl p-5 border border-n-border dark:border-n-darkBorder shadow-xl">
-      <div class="flex items-center justify-between mb-3"><h3 class="font-bold text-base">อัปเดตหนี้ (ซิงค์ Doc F + Sheet)</h3><button type="button" data-close="modalDebts" class="p-1.5 rounded-lg text-n-sub"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+    <div class="modal-panel w-full sm:max-w-md bg-n-card dark:bg-n-darkCard rounded-t-3xl sm:rounded-2xl p-5 border border-n-border dark:border-n-darkBorder shadow-xl">
+      <div class="flex items-center justify-between mb-3"><h3 class="font-bold text-base">อัปเดตหนี้ (ซิงค์แท็บ Debts)</h3><button type="button" data-close="modalDebts" class="p-1.5 rounded-lg text-n-sub"><i data-lucide="x" class="w-4 h-4"></i></button></div>
       <form id="formDebts" class="space-y-3">
         <div>
-          <label class="text-xs text-n-sub">เลือกรายการใน Google Doc F</label>
-          <select id="debtKey" class="w-full mt-1 px-3 py-2.5 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder">
-            <option value="kpp">ค้าง Dime / KKP</option>
-            <option value="sis">ค้างพี่สาว</option>
-            <option value="mom">แม่ติดเรา (Mom)</option>
-            <option value="meiji">พี่ติดเรา (Meiji)</option>
-            <option value="tmn">ค้าง TMN</option>
-          </select>
+          <label class="text-xs text-n-sub">เลือกรายการหนี้ / เงินรอคืน</label>
+          <select id="debtKey" class="w-full mt-1 px-3 py-2.5 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder"></select>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <select id="debtAction" class="px-3 py-2.5 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder">
@@ -854,16 +982,37 @@
           </select>
           <input id="debtAmount" type="number" step="0.01" min="0.01" required placeholder="จำนวนเงิน (฿)" class="px-3 py-2.5 rounded-xl text-base font-bold tnum bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" />
         </div>
+        <input id="debtNote" type="text" placeholder="หมายเหตุ (ไม่บังคับ)" class="w-full px-3 py-2 rounded-xl text-xs bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" />
         <label class="flex items-center gap-2 text-xs text-n-sub">
           <input id="debtLogSheet" type="checkbox" checked class="rounded" />
-          <span>ลงรายการในแท็บ Transactions ของ Money management ด้วย</span>
+          <span>ลงรายการในแท็บ Transactions ด้วย</span>
         </label>
         <select id="debtPocket" class="w-full px-3 py-2 rounded-xl text-xs bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder">
           <option value="freedom">Pocket: freedom</option>
           <option value="อื่นๆ / หนี้">ไม่หัก Pocket (คอลัมน์ว่าง)</option>
           <option value="shopping budget">Pocket: shopping budget</option>
         </select>
-        <button type="submit" class="tap w-full py-2.5 rounded-xl bg-n-ink dark:bg-n-darkInk text-white dark:text-n-darkBg text-sm font-bold">บันทึกและซิงค์ Doc F</button>
+        <button type="submit" class="tap w-full py-2.5 rounded-xl accent-btn text-sm font-bold">บันทึกและซิงค์แท็บ Debts</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalAddDebt" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-panel w-full sm:max-w-md bg-n-card dark:bg-n-darkCard rounded-t-3xl sm:rounded-2xl p-5 border border-n-border dark:border-n-darkBorder shadow-xl">
+      <div class="flex items-center justify-between mb-3"><h3 class="font-bold text-base">เพิ่มรายการหนี้ / เงินรอคืนใหม่</h3><button type="button" data-close="modalAddDebt" class="p-1.5 rounded-lg text-n-sub"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+      <form id="formAddDebt" class="space-y-3">
+        <input id="newDebtName" type="text" required placeholder="ชื่อเจ้าหนี้ / ลูกหนี้ (เช่น เพื่อน, บัตรเครดิต)" class="w-full px-3 py-2.5 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="newDebtCat" class="px-3 py-2.5 rounded-xl text-xs bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder">
+            <option value="หนี้ที่เราค้าง">หนี้ที่เราค้าง</option>
+            <option value="คนอื่นติดเรา">คนอื่นติดเรา</option>
+            <option value="เงินพักรอจ่าย">เงินพักรอจ่าย</option>
+          </select>
+          <input id="newDebtAmount" type="number" step="0.01" min="0" required placeholder="จำนวนเงิน (฿)" class="px-3 py-2.5 rounded-xl text-sm font-bold tnum bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" />
+        </div>
+        <input id="newDebtAccount" type="text" placeholder="บัญชี / ช่องทาง (ไม่บังคับ)" class="w-full px-3 py-2 rounded-xl text-xs bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" />
+        <input id="newDebtNote" type="text" placeholder="หมายเหตุ (ไม่บังคับ)" class="w-full px-3 py-2 rounded-xl text-xs bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" />
+        <button type="submit" class="tap w-full py-2.5 rounded-xl accent-btn text-sm font-bold">บันทึกลงแท็บ Debts</button>
       </form>
     </div>
   </div>
@@ -1056,7 +1205,7 @@
         font_setting_sub: 'ปรับให้อ่านสบายตา', font_normal: 'ปกติ', font_large: 'ใหญ่', theme_setting: 'ธีมสี',
         manage_pockets: 'จัดการกระเป๋าเงิน (Pockets)', manage_pockets_sub: 'ซ่อน/แสดงบนหน้าแรก หรือเปลี่ยนชื่อแสดงผล',
         export_csv: 'ส่งออกรายการเป็นไฟล์ CSV', export_csv_sub: 'ดาวน์โหลดสำรองข้อมูล', setup_guide: 'วิธีอัปเดตแอป (GitHub + Apps Script)',
-        setup_guide_sub: 'เวอร์ชัน 1.0.1 · อัปเดตหน้าเว็บและหลังบ้าน', save: 'บันทึก', transfer_title: 'ย้ายเงินระหว่าง Pocket', confirm_transfer: 'ยืนยันการย้ายเงิน'
+        setup_guide_sub: 'เวอร์ชัน 1.2.0 · อัปเดตหน้าเว็บและหลังบ้าน', save: 'บันทึก', transfer_title: 'ย้ายเงินระหว่าง Pocket', confirm_transfer: 'ยืนยันการย้ายเงิน'
       },
       en: {
         tab_home: 'Home', tab_summary: 'Summary', tab_goals: 'Goals & Savings', tab_plan: 'Plan & Bills', tab_settings: 'Settings',
@@ -1071,7 +1220,7 @@
         font_setting_sub: 'Adjust text readability', font_normal: 'Normal', font_large: 'Large', theme_setting: 'Appearance',
         manage_pockets: 'Manage Pockets', manage_pockets_sub: 'Show/hide on Home or rename display label',
         export_csv: 'Export CSV Backup', export_csv_sub: 'Download all records', setup_guide: 'Update Guide (GitHub + GAS)',
-        setup_guide_sub: 'v1.0.1 · Web UI & Backend update steps', save: 'Save', transfer_title: 'Transfer Between Pockets', confirm_transfer: 'Confirm Transfer'
+        setup_guide_sub: 'v1.2.0 · Web UI & Backend update steps', save: 'Save', transfer_title: 'Transfer Between Pockets', confirm_transfer: 'Confirm Transfer'
       }
     };
 
@@ -1098,7 +1247,13 @@
     };
 
     const DEFAULT_PREFS = {
-      lang: 'th', theme: 'light', fontSize: 'normal', privacy: false,
+      lang: 'th', theme: 'light', fontSize: 'normal', privacy: false, accent: 'mono',
+      homeWidgets: [
+        { id: 'balance', visible: true },
+        { id: 'pockets', visible: true },
+        { id: 'bills_reimb', visible: true },
+        { id: 'activity', visible: true }
+      ],
       hiddenPockets: [], pocketAliases: {},
       budgetItems: [
         { id: 'b1', name: 'เติมเกม (เพดานรายเดือน)', limit: 379, mode: 'spent', source: 'cat:เติมเกม', color: '#EC4899' },
@@ -1133,6 +1288,130 @@
     let catTrendChart = null;
     let pendingBuyItem = null;
     const shopUndoMap = {};
+    let activityView = 'preview'; // 'preview' (today / latest) | 'full' (paginated)
+    let txPage = 1;
+    let shopPage = 1;
+    let histPage = 1;
+    const PAGE_SIZE = 15;
+    let _verTapCount = 0;
+    let _verTapTimer = null;
+
+    function isDevMode() {
+      try {
+        const sp = new URLSearchParams(location.search);
+        if (sp.get('dev') === '1') { localStorage.setItem('kura_dev_mode', '1'); return true; }
+        if (sp.get('dev') === '0') { localStorage.removeItem('kura_dev_mode'); return false; }
+        return localStorage.getItem('kura_dev_mode') === '1';
+      } catch (e) { return false; }
+    }
+    function setDevMode(on) {
+      try {
+        if (on) localStorage.setItem('kura_dev_mode', '1');
+        else localStorage.removeItem('kura_dev_mode');
+      } catch (e) {}
+      renderSettings();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getTodayBangkokIso() {
+      try {
+        const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' });
+        return fmt.format(new Date());
+      } catch (e) {
+        return new Date().toISOString().slice(0, 10);
+      }
+    }
+
+    function updateSlidingIndicator(segId, activeSelector) {
+      const seg = document.getElementById(segId);
+      if (!seg) return;
+      const ind = seg.querySelector('.seg-indicator');
+      const activeBtn = seg.querySelector(activeSelector);
+      if (!ind || !activeBtn) return;
+      ind.style.width = activeBtn.offsetWidth + 'px';
+      ind.style.transform = 'translateX(' + activeBtn.offsetLeft + 'px)';
+    }
+
+    function renderPaginationBar(containerId, currentPage, totalItems, pageSize, onPageChange) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+      if (totalPages <= 1) { el.innerHTML = ''; return; }
+      const page = Math.min(Math.max(1, currentPage), totalPages);
+      const startIdx = (page - 1) * pageSize + 1;
+      const endIdx = Math.min(totalItems, page * pageSize);
+
+      const pages = [];
+      if (totalPages <= 7) {
+        for (let i = 1; i <= totalPages; i++) pages.push(i);
+      } else {
+        pages.push(1);
+        if (page > 3) pages.push('...');
+        for (let i = Math.max(2, page - 1); i <= Math.min(totalPages - 1, page + 1); i++) pages.push(i);
+        if (page < totalPages - 2) pages.push('...');
+        pages.push(totalPages);
+      }
+
+      el.innerHTML = `
+        <div class="mt-3 flex flex-col sm:flex-row items-center justify-between gap-2 px-1">
+          <span class="text-[11px] text-n-sub tnum">แสดง ${startIdx}–${endIdx} จาก ${totalItems} รายการ (หน้า ${page}/${totalPages})</span>
+          <div class="flex items-center gap-1 flex-wrap justify-center">
+            <button type="button" data-p="${page - 1}" ${page <= 1 ? 'disabled' : ''} class="pg-btn tap px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-n-border dark:border-n-darkBorder bg-n-card dark:bg-n-darkCard disabled:opacity-35">‹</button>
+            ${pages.map(p => p === '...'
+              ? '<span class="px-1.5 text-xs text-n-sub">…</span>'
+              : `<button type="button" data-p="${p}" class="pg-btn tap min-w-[32px] px-2.5 py-1.5 rounded-xl text-xs font-semibold tnum border ${p === page ? 'accent-btn border-transparent shadow-sm' : 'border-n-border dark:border-n-darkBorder bg-n-card dark:bg-n-darkCard text-n-sub hover:text-n-ink dark:hover:text-n-darkInk'}">${p}</button>`
+            ).join('')}
+            <button type="button" data-p="${page + 1}" ${page >= totalPages ? 'disabled' : ''} class="pg-btn tap px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-n-border dark:border-n-darkBorder bg-n-card dark:bg-n-darkCard disabled:opacity-35">›</button>
+          </div>
+        </div>`;
+      el.querySelectorAll('.pg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextP = Number(btn.dataset.p);
+          if (nextP >= 1 && nextP <= totalPages && nextP !== page) onPageChange(nextP);
+        });
+      });
+    }
+
+    function getDebtsViewModel() {
+      if (appData.debtsData && Array.isArray(appData.debtsData.items)) {
+        return appData.debtsData;
+      }
+      const d = (appData.docDebts && appData.docDebts.linked) ? appData.docDebts : (prefs.debts || {});
+      const items = [
+        { rowIndex: null, key: 'sis', name: 'ค้างพี่สาว', category: 'หนี้ที่เราค้าง', kind: 'owe', amount: Number(d.sis) || 0, account: '', note: '' },
+        { rowIndex: null, key: 'kpp', name: 'ค้าง Dime / KKP', category: 'หนี้ที่เราค้าง', kind: 'owe', amount: Number(d.kpp) || 0, account: 'KKP / Dime!', note: '' },
+        { rowIndex: null, key: 'tmn', name: 'ค้าง TMN', category: 'หนี้ที่เราค้าง', kind: 'owe', amount: Number(d.tmn) || 0, account: 'TrueMoney', note: '' },
+        { rowIndex: null, key: 'mom', name: 'แม่ติดเรา (Mom)', category: 'คนอื่นติดเรา', kind: 'receivable', amount: Number(d.mom) || 0, account: 'รอโอนคืน', note: '' },
+        { rowIndex: null, key: 'meiji', name: 'พี่ติดเรา (Meiji)', category: 'คนอื่นติดเรา', kind: 'receivable', amount: Number(d.meiji) || 0, account: 'รอโอนคืน', note: '' }
+      ];
+      const totalOwe = items.filter(x => x.kind === 'owe').reduce((s, x) => s + x.amount, 0);
+      const totalReceivable = items.filter(x => x.kind === 'receivable').reduce((s, x) => s + x.amount, 0);
+      return {
+        source: (appData.docDebts && appData.docDebts.linked) ? 'doc_f' : 'preview',
+        linked: Boolean(appData.docDebts && appData.docDebts.linked),
+        items,
+        summary: { totalOwe, totalReceivable, totalHolding: 0, net: totalReceivable - totalOwe }
+      };
+    }
+
+    function jumpToBillInPlan(billName) {
+      planSubview = 'bills';
+      billFilter = 'all';
+      switchTab('plan');
+      renderPlanAndBills();
+      setTimeout(() => {
+        const rows = document.querySelectorAll('#billsList [data-billname]');
+        for (const row of rows) {
+          if (row.dataset.billname === billName) {
+            row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            row.classList.remove('bill-flash');
+            void row.offsetWidth;
+            row.classList.add('bill-flash');
+            break;
+          }
+        }
+      }, 120);
+    }
     // GitHub Pages <-> Google Apps Script JSON API Bridge
     function getApiConfig() {
       try { return JSON.parse(localStorage.getItem('mm_api_cfg') || 'null'); } catch (e) { return null; }
@@ -1206,6 +1485,12 @@
       const html = document.documentElement;
       html.classList.toggle('dark', prefs.theme === 'dark');
       html.classList.toggle('text-lg-mode', prefs.fontSize === 'large');
+      html.setAttribute('data-accent', prefs.accent || 'mono');
+      document.querySelectorAll('.accent-swatch').forEach(sw => {
+        const active = sw.dataset.accent === (prefs.accent || 'mono');
+        sw.style.transform = active ? 'scale(1.18)' : 'scale(1)';
+        sw.style.boxShadow = active ? '0 0 0 2px #fff, 0 0 0 4px var(--accent)' : 'none';
+      });
       document.getElementById('themeIcon').setAttribute('data-lucide', prefs.theme === 'dark' ? 'sun' : 'moon');
       document.getElementById('eyeIcon').setAttribute('data-lucide', prefs.privacy ? 'eye-off' : 'eye');
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (I18N[prefs.lang][k]) el.textContent = I18N[prefs.lang][k]; });
@@ -1236,11 +1521,26 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    function applyHomeWidgets() {
+      const host = document.getElementById('view-home');
+      if (!host) return;
+      const list = (Array.isArray(prefs.homeWidgets) && prefs.homeWidgets.length) ? prefs.homeWidgets : DEFAULT_PREFS.homeWidgets;
+      list.forEach(w => {
+        const sec = host.querySelector(`[data-widget="${w.id}"]`);
+        if (sec) {
+          sec.classList.toggle('hidden', !w.visible);
+          host.appendChild(sec);
+        }
+      });
+    }
+
     function renderHome() {
+      applyHomeWidgets();
       const m = appData.monthlyHistory[monthIdx] || { ym: '2026-12', income: 0, expense: 0 };
       document.getElementById('homeMonthLabel').querySelector('span').textContent = monthLabel(m);
       document.getElementById('homeTotal').textContent = money(appData.totalBalance);
-      const totalDebt = (Number(prefs.debts.kpp) || 0) + (Number(prefs.debts.sis) || 0);
+      const debtVm = getDebtsViewModel();
+      const totalDebt = Number(debtVm.summary.totalOwe) || 0;
       document.getElementById('homeNetWorth').textContent = (prefs.lang === 'en' ? 'Net worth (after debt): ' : 'สุทธิหลังหักหนี้: ') + money(appData.totalBalance - totalDebt) + ' ฿';
       document.getElementById('homeIncome').textContent = '+' + moneyShort(m.income);
       document.getElementById('homeSpending').textContent = moneyShort(m.expense);
@@ -1261,26 +1561,43 @@
           : `ใช้ได้อีกวันละ ~${moneyShort(dailySafe)} ฿ (เหลือ ${daysLeft} วันในสัปดาห์)`;
       }
 
-      // Upcoming bills
+      // Upcoming bills (Tap any row to jump directly to Bills tab!)
       const unpaid = appData.subscriptions.filter(s => !s.paid);
       document.getElementById('futureCountBadge').textContent = unpaid.length;
       document.getElementById('futureTotalText').textContent = moneyShort(unpaid.reduce((s, x) => s + x.price, 0)) + ' ฿';
-      document.getElementById('futureBillsPanel').innerHTML = unpaid.length ? unpaid.map(b => `
-        <div class="px-4 py-2.5 flex items-center justify-between text-xs">
-          <span><strong>${b.name}</strong> <span class="text-n-sub">· ${b.dueText}</span></span>
-          <span class="font-bold tnum">${moneyShort(b.price)} ฿</span>
-        </div>`).join('') : '<div class="px-4 py-3 text-xs text-n-sub">จ่ายครบทุกบิลแล้ว</div>';
+      const fPanel = document.getElementById('futureBillsPanel');
+      if (unpaid.length) {
+        fPanel.innerHTML = unpaid.map(b => `
+          <button type="button" data-jumpbill="${String(b.name).replace(/"/g, '&quot;')}" class="bill-jump-row w-full text-left px-4 py-2.5 flex items-center justify-between gap-2 text-xs hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70 transition">
+            <span class="truncate"><strong>${b.name}</strong> <span class="text-n-sub">· ${b.dueText}</span></span>
+            <span class="flex items-center gap-1 shrink-0 font-bold tnum">${moneyShort(b.price)} ฿ <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-n-sub"></i></span>
+          </button>`).join('') + `
+          <button type="button" id="btnJumpAllBills" class="w-full px-4 py-2 text-center text-[11px] font-semibold text-n-sub hover:text-n-ink dark:hover:text-n-darkInk bg-n-bg/40 dark:bg-n-darkElev/40 transition">เปิดหน้าจัดการบิลทั้งหมด →</button>`;
+        fPanel.querySelectorAll('.bill-jump-row').forEach(btn => btn.addEventListener('click', () => jumpToBillInPlan(btn.dataset.jumpbill)));
+        const jumpAll = document.getElementById('btnJumpAllBills');
+        if (jumpAll) jumpAll.addEventListener('click', () => { planSubview = 'bills'; billFilter = 'all'; switchTab('plan'); renderPlanAndBills(); });
+      } else {
+        fPanel.innerHTML = '<div class="px-4 py-3 text-xs text-n-sub">จ่ายครบทุกบิลแล้ว ✓</div>';
+      }
 
-      // Pending reimbursements (Mom + Sister + tagged #รอแม่โอน / #รอพี่โอน)
-      const momOwe = Number(prefs.debts.mom) || 0;
-      const sisOwe = Number(prefs.debts.meiji) || 0;
+      // Pending reimbursements (Synced dynamically from Debts tab!)
+      const receivables = debtVm.items.filter(x => x.kind === 'receivable' && x.amount > 0);
+      const totalRec = Number(debtVm.summary.totalReceivable) || 0;
       const taggedPending = appData.transactions.filter(tx => (tx.note || '').includes('#รอแม่โอน') || (tx.note || '').includes('#รอพี่โอน'));
-      document.getElementById('reimbTotalText').textContent = moneyShort(momOwe + sisOwe) + ' ฿';
-      document.getElementById('reimbPanel').innerHTML = `
-        <div class="flex justify-between"><span>แม่ติดเรา (Mom)</span><strong class="tnum">${moneyShort(momOwe)} ฿</strong></div>
-        <div class="flex justify-between"><span>พี่ติดเรา (Meiji)</span><strong class="tnum">${moneyShort(sisOwe)} ฿</strong></div>
-        ${taggedPending.length ? '<div class="pt-1.5 border-t border-n-border dark:border-n-darkBorder text-n-sub">แท็กรอโอน: ' + taggedPending.map(x => x.desc + ' (' + moneyShort(Math.abs(x.amount)) + ')').join(', ') + '</div>' : ''}
-      `;
+      document.getElementById('reimbTotalText').textContent = moneyShort(totalRec) + ' ฿';
+      const rPanel = document.getElementById('reimbPanel');
+      rPanel.innerHTML = (receivables.length
+        ? receivables.map(x => `<div class="flex justify-between gap-2"><span class="truncate">${x.name}</span><strong class="tnum shrink-0">${moneyShort(x.amount)} ฿</strong></div>`).join('')
+        : '<div class="text-n-sub">ไม่มีรายการรอโอนคืน</div>') +
+        (taggedPending.length ? '<div class="pt-1.5 border-t border-n-border dark:border-n-darkBorder text-n-sub">แท็กรอโอน: ' + taggedPending.map(x => x.desc + ' (' + moneyShort(Math.abs(x.amount)) + ')').join(', ') + '</div>' : '') +
+        '<button type="button" id="btnJumpDebtsFromHome" class="w-full mt-1 pt-2 border-t border-n-border dark:border-n-darkBorder text-center text-[11px] font-semibold text-n-sub hover:text-n-ink dark:hover:text-n-darkInk transition">ดูหนี้สินและเงินรอคืนทั้งหมด →</button>';
+      const jumpDebtsBtn = document.getElementById('btnJumpDebtsFromHome');
+      if (jumpDebtsBtn) jumpDebtsBtn.addEventListener('click', () => {
+        goalSubview = 'goals';
+        switchTab('goals');
+        renderGoals();
+        setTimeout(() => { const sec = document.getElementById('debtsSectionCard'); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+      });
 
       // Pockets Grid (Prominent, clear, tappable filter + 1-tap quick add)
       const strip = document.getElementById('homePocketsStrip');
@@ -1338,12 +1655,14 @@
       });
       if (window.lucide) lucide.createIcons();
 
-      // Feed mode buttons
+      // Feed mode buttons (Sliding Pill Indicator)
       document.querySelectorAll('.feed-mode-btn').forEach(b => {
         const a = b.dataset.feedmode === feedMode;
-        b.className = 'feed-mode-btn px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ' +
-          (a ? 'bg-n-ink dark:bg-n-darkInk text-white dark:text-n-darkBg' : 'text-n-sub');
+        b.className = 'feed-mode-btn px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ' +
+          (a ? 'seg-active' : 'text-n-sub');
+        b.style.color = a ? 'var(--accent-fg)' : '';
       });
+      requestAnimationFrame(() => updateSlidingIndicator('feedModeSeg', '.feed-mode-btn.seg-active'));
       document.getElementById('calendarViewBox').classList.toggle('hidden', feedMode !== 'calendar');
       if (feedMode === 'calendar') renderCalendar(m.ym);
       renderFeed();
@@ -1436,6 +1755,8 @@
 
     function renderFeed() {
       const container = document.getElementById('dayGroupedFeed');
+      const pgEl = document.getElementById('txPagination');
+      const scopeBtn = document.getElementById('btnToggleActivityScope');
       const q = (document.getElementById('txSearch').value || '').trim().toLowerCase();
       const pf = document.getElementById('txPocketFilter').value;
 
@@ -1447,6 +1768,21 @@
         clearBtn.classList.add('hidden');
       }
 
+      const hasQueryOrPocket = Boolean(q) || (pf && pf !== 'all');
+      const isDateSelected = Boolean(selectedDateFilter);
+      const effectiveFull = activityView === 'full' || hasQueryOrPocket;
+
+      if (scopeBtn) {
+        if (isDateSelected) {
+          scopeBtn.classList.add('hidden');
+        } else {
+          scopeBtn.classList.remove('hidden');
+          scopeBtn.textContent = effectiveFull
+            ? (prefs.lang === 'en' ? 'Today Preview' : 'ย่อเหลือวันนี้')
+            : (prefs.lang === 'en' ? `All (${appData.transactions.length})` : `ดูทั้งหมด (${appData.transactions.length})`);
+        }
+      }
+
       const filtered = appData.transactions.filter(tx => {
         if (selectedDateFilter && tx.date !== selectedDateFilter) return false;
         if (pf && pf !== 'all' && tx.pocket !== pf) return false;
@@ -1454,22 +1790,66 @@
         return true;
       });
 
-      const groups = {};
-      filtered.forEach(tx => { if (!groups[tx.date]) groups[tx.date] = []; groups[tx.date].push(tx); });
-      const dates = Object.keys(groups).sort().reverse();
-
       container.innerHTML = '';
-      if (!dates.length) {
-        container.innerHTML = '<div class="py-10 text-center text-sm text-n-sub">ไม่มีรายการที่ตรงเงื่อนไข</div>';
+      if (pgEl) pgEl.innerHTML = '';
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="py-10 text-center text-sm text-n-sub">${isDateSelected ? 'ไม่มีรายการในวันที่ ' + selectedDateFilter : 'ไม่มีรายการที่ตรงเงื่อนไข'}</div>`;
         return;
       }
 
-      dates.forEach(d => {
+      let itemsToRender = filtered;
+      let previewBannerHtml = '';
+
+      if (isDateSelected) {
+        // Show ALL items for the clicked calendar date without truncation
+        itemsToRender = filtered;
+      } else if (!effectiveFull) {
+        // Preview mode on Home: Today's transactions (or latest active day if today has none)
+        const todayIso = getTodayBangkokIso();
+        const todayItems = filtered.filter(tx => tx.date === todayIso);
+        if (todayItems.length) {
+          itemsToRender = todayItems;
+          previewBannerHtml = `<div class="flex items-center justify-between px-1 text-xs text-n-sub"><span>รายการวันนี้ (${todayIso}) · ${todayItems.length} รายการ</span><button type="button" class="open-full-feed font-semibold underline underline-offset-2 hover:text-n-ink dark:hover:text-n-darkInk">ดูรายการทั้งหมด →</button></div>`;
+        } else {
+          const allDates = [...new Set(filtered.map(tx => tx.date))].sort().reverse();
+          const latestDate = allDates[0];
+          itemsToRender = filtered.filter(tx => tx.date === latestDate);
+          previewBannerHtml = `<div class="flex items-center justify-between px-1 text-xs text-n-sub"><span>วันนี้ (${todayIso}) ยังไม่มีรายการ · แสดงวันล่าสุด (${latestDate})</span><button type="button" class="open-full-feed font-semibold underline underline-offset-2 hover:text-n-ink dark:hover:text-n-darkInk">ดูทั้งหมด →</button></div>`;
+        }
+      } else {
+        // Full mode: Paginate 15 items per page (1 2 3 4 5...)
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (txPage > totalPages) txPage = 1;
+        const start = (txPage - 1) * PAGE_SIZE;
+        itemsToRender = filtered.slice(start, start + PAGE_SIZE);
+        renderPaginationBar('txPagination', txPage, filtered.length, PAGE_SIZE, p => {
+          txPage = p;
+          renderFeed();
+          const actSec = document.querySelector('[data-widget="activity"]');
+          if (actSec) actSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      if (previewBannerHtml) {
+        const bDiv = document.createElement('div');
+        bDiv.innerHTML = previewBannerHtml;
+        const openBtn = bDiv.querySelector('.open-full-feed');
+        if (openBtn) openBtn.addEventListener('click', () => { activityView = 'full'; txPage = 1; renderFeed(); });
+        container.appendChild(bDiv);
+      }
+
+      const groups = {};
+      itemsToRender.forEach(tx => { if (!groups[tx.date]) groups[tx.date] = []; groups[tx.date].push(tx); });
+      const dates = Object.keys(groups).sort().reverse();
+
+      dates.forEach((d, gIdx) => {
         const items = groups[d];
         const dayInc = items.filter(x => x.amount > 0).reduce((s, x) => s + x.amount, 0);
         const dayExp = items.filter(x => x.amount < 0).reduce((s, x) => s + Math.abs(x.amount), 0);
         const box = document.createElement('div');
-        box.className = 'rounded-2xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder overflow-hidden';
+        box.className = 'stagger-in rounded-2xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder overflow-hidden';
+        box.style.animationDelay = Math.min(gIdx * 35, 180) + 'ms';
         box.innerHTML = `
           <div class="px-4 py-2 bg-n-bg/70 dark:bg-n-darkElev/70 border-b border-n-border dark:border-n-darkBorder flex items-center justify-between text-xs">
             <span class="font-bold tnum">${d}</span>
@@ -1802,29 +2182,53 @@
         bWrap.appendChild(btn);
       });
 
-      const d = (appData.docDebts && appData.docDebts.linked) ? appData.docDebts : prefs.debts;
-      document.getElementById('docFSyncPill').textContent = (appData.docDebts && appData.docDebts.linked) ? 'ซิงค์ Doc F สด' : 'Doc F (Preview)';
-      const totalOwed = (Number(d.kpp) || 0) + (Number(d.sis) || 0) + (Number(d.tmn) || 0);
+      const debtVm = getDebtsViewModel();
+      const syncPill = document.getElementById('docFSyncPill');
+      if (syncPill) {
+        syncPill.textContent = debtVm.source === 'sheet'
+          ? 'ซิงค์แท็บ Debts สด'
+          : (debtVm.linked ? 'ซิงค์ Doc F (Fallback)' : 'Debts (Preview)');
+      }
+      const totalOwed = Number(debtVm.summary.totalOwe) || 0;
+      const totalRec = Number(debtVm.summary.totalReceivable) || 0;
       const debtEtaEl = document.getElementById('debtEtaLine');
       if (debtEtaEl) {
         debtEtaEl.textContent = totalOwed <= 0
-          ? 'ปลดหนี้ครบทั้งหมดแล้ว!'
-          : `ยอดค้างรวม ${moneyShort(totalOwed)} ฿ · คาดว่าปิดครบ: ${formatGoalEta(totalOwed, 800)} (เรตคืน 200 ฿/สัปดาห์)`;
+          ? `ปลดหนี้ครบทั้งหมดแล้ว! · รอโอนคืน ${moneyShort(totalRec)} ฿`
+          : `หนี้ค้างรวม ${moneyShort(totalOwed)} ฿ · รอโอนคืน ${moneyShort(totalRec)} ฿ · คาดว่าปิดครบ: ${formatGoalEta(totalOwed, 800)}`;
+      }
+      // Populate modalDebts dropdown dynamically from Debts tab
+      const debtSel = document.getElementById('debtKey');
+      if (debtSel) {
+        debtSel.innerHTML = debtVm.items.map((it, idx) => {
+          const val = it.rowIndex ? ('row:' + it.rowIndex) : (it.key || ('idx:' + idx));
+          return `<option value="${val}">${it.name} (${moneyShort(it.amount)} ฿)</option>`;
+        }).join('');
       }
       const dWrap = document.getElementById('debtsGrid');
       dWrap.innerHTML = '';
-      [
-        { k: 'kpp', l: 'ค้าง Dime', v: d.kpp, c: 'text-rose-600 dark:text-rose-400' },
-        { k: 'sis', l: 'ค้างพี่สาว', v: d.sis, c: 'text-rose-600 dark:text-rose-400' },
-        { k: 'mom', l: 'แม่ติดเรา', v: d.mom, c: 'text-emerald-600 dark:text-emerald-400' },
-        { k: 'meiji', l: 'พี่ติดเรา', v: d.meiji, c: 'text-emerald-600 dark:text-emerald-400' },
-        { k: 'tmn', l: 'ค้าง TMN', v: d.tmn || 0, c: 'text-amber-600 dark:text-amber-400' }
-      ].forEach(x => {
+      debtVm.items.forEach((it, idx) => {
+        const colorCls = it.kind === 'receivable'
+          ? 'text-emerald-600 dark:text-emerald-400'
+          : (it.kind === 'holding' ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400');
+        const badgeCls = it.kind === 'receivable'
+          ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+          : (it.kind === 'holding' ? 'bg-amber-500/12 text-amber-700 dark:text-amber-300' : 'bg-rose-500/12 text-rose-700 dark:text-rose-300');
+        const selVal = it.rowIndex ? ('row:' + it.rowIndex) : (it.key || ('idx:' + idx));
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = 'tap text-left rounded-2xl bg-n-bg dark:bg-n-darkElev p-3.5 hover:border-neutral-400 border border-transparent';
-        card.innerHTML = `<div class="text-xs text-n-sub">${x.l}</div><div class="text-base font-bold mt-1 tnum ${x.c}">${moneyShort(x.v)} ฿</div>`;
-        card.addEventListener('click', () => { document.getElementById('debtKey').value = x.k; document.getElementById('modalDebts').classList.remove('hidden'); });
+        card.className = 'tap text-left rounded-2xl bg-n-bg dark:bg-n-darkElev p-3.5 hover:border-neutral-400 border border-transparent flex flex-col justify-between gap-1.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-semibold truncate">${it.name}</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-md shrink-0 ${badgeCls}">${it.category}</span>
+          </div>
+          <div class="text-base font-bold tnum ${colorCls}">${moneyShort(it.amount)} ฿</div>
+          ${it.account || it.note ? `<div class="text-[10px] text-n-sub truncate">${it.account || it.note}</div>` : ''}`;
+        card.addEventListener('click', () => {
+          if (debtSel) debtSel.value = selVal;
+          document.getElementById('modalDebts').classList.remove('hidden');
+        });
         dWrap.appendChild(card);
       });
     }
@@ -1835,13 +2239,15 @@
       document.getElementById('subview-history').classList.toggle('hidden', planSubview !== 'history');
       document.querySelectorAll('.plan-subview-btn').forEach(b => {
         const a = b.dataset.subview === planSubview;
-        b.className = 'plan-subview-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition ' + (a ? 'bg-n-ink dark:bg-n-darkInk text-white dark:text-n-darkBg' : 'text-n-sub');
+        b.className = 'plan-subview-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition-colors ' + (a ? 'seg-active' : 'text-n-sub');
+        b.style.color = a ? 'var(--accent-fg)' : '';
       });
+      requestAnimationFrame(() => updateSlidingIndicator('planSubSeg', '.plan-subview-btn.seg-active'));
       const fb = appData.subscriptions.filter(s => billFilter === 'all' || s.type === billFilter);
       const _mSubs = (appData.subscriptions || []).filter(s => s.type === 'รายเดือน'); const _mPaid = _mSubs.filter(s => s.paid).length; const _mSum = _mSubs.reduce((a, x) => a + (Number(x.price) || 0), 0); document.getElementById('billsSummaryLine').textContent = (prefs.lang === 'en' ? `Monthly paid ${_mPaid}/${_mSubs.length} (${money(_mSum)} ฿/mo)` : `รายเดือนจ่ายแล้ว ${_mPaid}/${_mSubs.length} (${money(_mSum)} ฿/เดือน)`);
       const bList = document.getElementById('billsList'); bList.innerHTML = '';
       fb.forEach(s => {
-        const row = document.createElement('div'); row.className = 'px-4 py-3.5 flex items-center justify-between gap-3';
+        const row = document.createElement('div'); row.className = 'px-4 py-3.5 flex items-center justify-between gap-3 transition-colors'; row.dataset.billname = s.name;
         row.innerHTML = `<div class="min-w-0"><div class="text-sm font-semibold truncate">${s.name}</div><div class="text-xs text-n-sub">${s.detail} · ${s.dueText}</div></div><div class="flex items-center gap-3 shrink-0"><span class="text-sm font-bold tnum">${moneyShort(s.price)} ฿</span><button type="button" class="bill-toggle w-11 h-6 rounded-full p-0.5 transition ${s.paid ? 'bg-emerald-600' : 'bg-neutral-300 dark:bg-neutral-700'}"><span class="block w-5 h-5 rounded-full bg-white transform transition ${s.paid ? 'translate-x-5' : 'translate-x-0'}"></span></button></div>`;
         row.querySelector('.bill-toggle').addEventListener('click', () => handleToggleSub(s.rowIndex, !s.paid));
         bList.appendChild(row);
@@ -1856,7 +2262,17 @@
       const shTotal = appData.shoppingTotal || appData.shoppingPlan.reduce((acc, x) => acc + (x.price || 0), 0);
       document.getElementById('shopMetaLine').textContent = `${appData.shoppingPlan.length} รายการ (รวม ${moneyShort(shTotal)} ฿) · Shopping Budget: ${money(sb)} ฿`;
       const sWrap = document.getElementById('shopList'); sWrap.innerHTML = '';
-      filteredShop.forEach(it => {
+      const shopTotalPages = Math.max(1, Math.ceil(filteredShop.length / PAGE_SIZE));
+      if (shopPage > shopTotalPages) shopPage = 1;
+      const pagedShop = filteredShop.slice((shopPage - 1) * PAGE_SIZE, shopPage * PAGE_SIZE);
+      renderPaginationBar('shopPagination', shopPage, filteredShop.length, PAGE_SIZE, p => {
+        shopPage = p; renderPlanAndBills();
+        const el = document.getElementById('subview-shopping'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      if (!pagedShop.length) {
+        sWrap.innerHTML = '<div class="p-8 text-center text-xs text-n-sub">ไม่พบรายการในแผนช้อปปิ้ง</div>';
+      }
+      pagedShop.forEach(it => {
         const ok = sb >= it.price, owned = (it.period || '').includes('มีแล้ว');
         const row = document.createElement('div');
         row.className = 'px-4 py-4 flex items-center justify-between gap-3';
@@ -1925,10 +2341,17 @@
       });
       const hWrap = document.getElementById('historyList');
       hWrap.innerHTML = '';
-      if (!filteredHist.length) {
+      const histTotalPages = Math.max(1, Math.ceil(filteredHist.length / PAGE_SIZE));
+      if (histPage > histTotalPages) histPage = 1;
+      const pagedHist = filteredHist.slice((histPage - 1) * PAGE_SIZE, histPage * PAGE_SIZE);
+      renderPaginationBar('histPagination', histPage, filteredHist.length, PAGE_SIZE, p => {
+        histPage = p; renderPlanAndBills();
+        const el = document.getElementById('subview-history'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      if (!pagedHist.length) {
         hWrap.innerHTML = '<div class="p-8 text-center text-xs text-n-sub">ไม่พบรายการในประวัติการซื้อ</div>';
       } else {
-        filteredHist.forEach(it => {
+        pagedHist.forEach(it => {
           const isSold = Number(it.sellPrice) > 0 || (it.status || '').includes('ขายแล้ว');
           const row = document.createElement('button');
           row.type = 'button';
@@ -1965,6 +2388,63 @@
         row.querySelector('.vis-btn').addEventListener('click', () => { if (hidden) prefs.hiddenPockets = prefs.hiddenPockets.filter(x => x !== p.name); else prefs.hiddenPockets.push(p.name); savePrefs(); renderAll(); });
         list.appendChild(row);
       });
+
+      // Home Widgets Organizer
+      const wList = document.getElementById('settingsHomeWidgetsList');
+      if (wList) {
+        const wMeta = {
+          balance: { label: 'การ์ดยอดเงินรวม & Safe-to-Spend', icon: 'wallet' },
+          pockets: { label: 'กระเป๋าเงินของคุณ (Pockets)', icon: 'grid-2x2' },
+          bills_reimb: { label: 'บิลรอตัด & รอโอนคืน', icon: 'receipt' },
+          activity: { label: 'รายการเคลื่อนไหว & ปฏิทิน', icon: 'calendar-days' }
+        };
+        if (!Array.isArray(prefs.homeWidgets) || !prefs.homeWidgets.length) {
+          prefs.homeWidgets = JSON.parse(JSON.stringify(DEFAULT_PREFS.homeWidgets));
+        }
+        wList.innerHTML = '';
+        prefs.homeWidgets.forEach((w, idx) => {
+          const meta = wMeta[w.id] || { label: w.id, icon: 'layout' };
+          const row = document.createElement('div');
+          row.className = 'px-5 py-3 flex items-center justify-between gap-2';
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <i data-lucide="${meta.icon}" class="w-4 h-4 text-n-sub shrink-0"></i>
+              <span class="text-sm font-medium truncate ${w.visible ? '' : 'line-through text-n-sub'}">${meta.label}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" ${idx === 0 ? 'disabled' : ''} class="w-up tap w-7 h-7 rounded-lg border border-n-border dark:border-n-darkBorder flex items-center justify-center text-xs disabled:opacity-30">↑</button>
+              <button type="button" ${idx === prefs.homeWidgets.length - 1 ? 'disabled' : ''} class="w-down tap w-7 h-7 rounded-lg border border-n-border dark:border-n-darkBorder flex items-center justify-center text-xs disabled:opacity-30">↓</button>
+              <button type="button" class="w-vis tap px-2.5 py-1 rounded-lg text-xs font-semibold border ${w.visible ? 'accent-btn border-transparent' : 'border-n-border text-n-sub'}">${w.visible ? 'แสดง' : 'ซ่อน'}</button>
+            </div>`;
+          row.querySelector('.w-up').addEventListener('click', () => {
+            if (idx === 0) return;
+            [prefs.homeWidgets[idx - 1], prefs.homeWidgets[idx]] = [prefs.homeWidgets[idx], prefs.homeWidgets[idx - 1]];
+            savePrefs(); renderHome(); renderSettings(); if (window.lucide) lucide.createIcons();
+          });
+          row.querySelector('.w-down').addEventListener('click', () => {
+            if (idx >= prefs.homeWidgets.length - 1) return;
+            [prefs.homeWidgets[idx], prefs.homeWidgets[idx + 1]] = [prefs.homeWidgets[idx + 1], prefs.homeWidgets[idx]];
+            savePrefs(); renderHome(); renderSettings(); if (window.lucide) lucide.createIcons();
+          });
+          row.querySelector('.w-vis').addEventListener('click', () => {
+            w.visible = !w.visible;
+            savePrefs(); renderHome(); renderSettings(); if (window.lucide) lucide.createIcons();
+          });
+          wList.appendChild(row);
+        });
+      }
+
+      // Systematic Developer Mode UI
+      const devOn = isDevMode();
+      const devSec = document.getElementById('devToolsSection');
+      const devPill = document.getElementById('devModePill');
+      const diagLine = document.getElementById('devDiagLine');
+      if (devSec) devSec.classList.toggle('hidden', !devOn);
+      if (devPill) devPill.classList.toggle('hidden', !devOn);
+      if (diagLine) {
+        const dSrc = (appData.debtsData && appData.debtsData.source === 'sheet') ? 'Debts Tab' : 'Doc F';
+        diagLine.textContent = `v1.2.0 · ${appData.mode === 'live' ? 'Live' : 'Preview'} · ${appData.transactions.length} tx · ${dSrc}`;
+      }
     }
 
     function populateSelects() {
@@ -2021,6 +2501,10 @@
       activeTab = tab;
       document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
       document.getElementById('view-' + tab).classList.remove('hidden');
+      requestAnimationFrame(() => {
+        if (tab === 'home') updateSlidingIndicator('feedModeSeg', '.feed-mode-btn.seg-active');
+        if (tab === 'plan') updateSlidingIndicator('planSubSeg', '.plan-subview-btn.seg-active');
+      });
       document.querySelectorAll('.desk-tab').forEach(b => { const a = b.dataset.tab === tab; b.className = 'desk-tab py-2.5 text-sm font-medium border-b-2 transition ' + (a ? 'border-n-ink dark:border-n-darkInk text-n-ink dark:text-n-darkInk font-semibold' : 'border-transparent text-n-sub'); });
       document.querySelectorAll('.mob-tab').forEach(b => { const a = b.dataset.tab === tab; b.className = 'mob-tab flex flex-col items-center justify-center gap-1 text-[11px] font-semibold ' + (a ? 'text-n-ink dark:text-n-darkInk' : 'text-n-sub'); });
       if (tab === 'summary') renderSummary();
@@ -2270,8 +2754,52 @@
       document.getElementById('btnGoSummary').addEventListener('click', () => switchTab('summary'));
       document.getElementById('btnManagePocketsQuick').addEventListener('click', () => switchTab('settings'));
       document.getElementById('btnJumpBudgets').addEventListener('click', () => switchTab('goals'));
-      document.getElementById('btnToggleFuture').addEventListener('click', () => { document.getElementById('futureBillsPanel').classList.toggle('hidden'); document.getElementById('futureChevron').classList.toggle('rotate-180'); });
-      document.getElementById('btnToggleSplit').addEventListener('click', () => { document.getElementById('reimbPanel').classList.toggle('hidden'); document.getElementById('reimbChevron').classList.toggle('rotate-180'); });
+      document.getElementById('btnToggleFuture').addEventListener('click', () => { document.getElementById('futureBillsWrap').classList.toggle('open'); document.getElementById('futureChevron').classList.toggle('rotate-180'); });
+      document.getElementById('btnToggleSplit').addEventListener('click', () => { document.getElementById('reimbWrap').classList.toggle('open'); document.getElementById('reimbChevron').classList.toggle('rotate-180'); });
+      document.getElementById('btnToggleActivityScope').addEventListener('click', () => {
+        activityView = activityView === 'full' ? 'preview' : 'full';
+        txPage = 1;
+        renderFeed();
+      });
+      document.querySelectorAll('.accent-swatch').forEach(sw => sw.addEventListener('click', () => {
+        prefs.accent = sw.dataset.accent;
+        savePrefs();
+        applyPrefsUI();
+        renderHome();
+        renderPlanAndBills();
+        renderSettings();
+        if (window.lucide) lucide.createIcons();
+        showToast('เปลี่ยนสีเน้นแล้ว ✓');
+      }));
+      document.getElementById('btnResetHomeWidgets').addEventListener('click', () => {
+        prefs.homeWidgets = JSON.parse(JSON.stringify(DEFAULT_PREFS.homeWidgets));
+        savePrefs(); renderHome(); renderSettings(); if (window.lucide) lucide.createIcons(); showToast('รีเซ็ตหน้าแรกแล้ว');
+      });
+      document.getElementById('btnAppVersionTap').addEventListener('click', () => {
+        if (isDevMode()) { showToast('เปิดโหมดนักพัฒนาอยู่แล้ว'); return; }
+        _verTapCount++;
+        clearTimeout(_verTapTimer);
+        _verTapTimer = setTimeout(() => { _verTapCount = 0; }, 2200);
+        if (_verTapCount >= 5) {
+          _verTapCount = 0;
+          setDevMode(true);
+          showToast('เปิดโหมดนักพัฒนา (Developer Mode) แล้ว ✓');
+        } else if (_verTapCount >= 2) {
+          showToast(`แตะอีก ${5 - _verTapCount} ครั้งเพื่อเปิดโหมดนักพัฒนา`);
+        }
+      });
+      document.getElementById('btnDisableDevMode').addEventListener('click', () => {
+        setDevMode(false);
+        showToast('ปิดโหมดนักพัฒนาแล้ว');
+      });
+      document.getElementById('btnResetLocalCache').addEventListener('click', () => {
+        openConfirmModal({
+          title: 'ล้างแคชตั้งค่าในเครื่อง?',
+          message: 'รีเซ็ตธีมและการจัดหน้าแรกในเครื่องนี้กลับค่าเริ่มต้น (ข้อมูลใน Google Sheet ไม่หาย)',
+          confirmText: 'ล้างแคช',
+          onConfirm: () => { localStorage.removeItem('mm_v4_prefs'); location.reload(); }
+        });
+      });
       document.getElementById('btnClearDateFilter').addEventListener('click', () => { selectedDateFilter = ''; renderHome(); });
 
       ['btnAddDesk','btnAddFab'].forEach(id => document.getElementById(id).addEventListener('click', () => openTxModal(null)));
@@ -2349,24 +2877,59 @@
       });
 
       document.getElementById('btnEditDebts').addEventListener('click', () => document.getElementById('modalDebts').classList.remove('hidden'));
+      document.getElementById('btnAddDebt').addEventListener('click', () => document.getElementById('modalAddDebt').classList.remove('hidden'));
+      document.getElementById('formAddDebt').addEventListener('submit', e => {
+        e.preventDefault();
+        const payload = {
+          name: document.getElementById('newDebtName').value.trim(),
+          category: document.getElementById('newDebtCat').value,
+          amount: Number(document.getElementById('newDebtAmount').value) || 0,
+          account: document.getElementById('newDebtAccount').value.trim(),
+          note: document.getElementById('newDebtNote').value.trim()
+        };
+        if (!payload.name) return;
+        if (isGAS) {
+          showToast('กำลังบันทึกลงแท็บ Debts...');
+          google.script.run.withSuccessHandler(d => {
+            appData = d;
+            document.getElementById('modalAddDebt').classList.add('hidden');
+            document.getElementById('formAddDebt').reset();
+            renderAll(); showToast('เพิ่มรายการหนี้ลงแท็บ Debts แล้ว ✓');
+          }).addDebtItem(payload);
+        } else {
+          if (!appData.debtsData) appData.debtsData = getDebtsViewModel();
+          const kind = payload.category.includes('คนอื่น') ? 'receivable' : (payload.category.includes('พัก') ? 'holding' : 'owe');
+          appData.debtsData.items.push({ rowIndex: null, ...payload, kind });
+          document.getElementById('modalAddDebt').classList.add('hidden');
+          document.getElementById('formAddDebt').reset();
+          renderAll(); showToast('เพิ่มรายการหนี้แล้ว (Preview)');
+        }
+      });
       document.getElementById('formDebts').addEventListener('submit', e => {
         e.preventDefault();
-        const key = document.getElementById('debtKey').value;
+        const rawKey = document.getElementById('debtKey').value;
         const sign = Number(document.getElementById('debtAction').value) || -1;
         const amt = Math.abs(Number(document.getElementById('debtAmount').value) || 0);
         const logToSheet = document.getElementById('debtLogSheet').checked;
         const pocket = document.getElementById('debtPocket').value;
+        const note = (document.getElementById('debtNote') ? document.getElementById('debtNote').value.trim() : '') || 'ซิงค์จากแอป';
         if (amt <= 0) return;
         const delta = sign * amt;
+        const payload = rawKey.startsWith('row:')
+          ? { rowIndex: Number(rawKey.slice(4)), delta, logToSheet, pocket, note }
+          : { key: rawKey, delta, logToSheet, pocket, note };
         if (isGAS) {
+          showToast('กำลังอัปเดตแท็บ Debts...');
           google.script.run.withSuccessHandler(d => {
             appData = d;
             if (d.docDebts && d.docDebts.linked) prefs.debts = d.docDebts;
             document.getElementById('modalDebts').classList.add('hidden'); document.getElementById('formDebts').reset();
-            renderAll(); showToast('อัปเดต Google Doc F & Sheet แล้ว');
-          }).adjustDebtAndSync({ key, delta, logToSheet, pocket, note: 'ซิงค์จากแอป' });
+            renderAll(); showToast('อัปเดตแท็บ Debts & Sheet แล้ว ✓');
+          }).adjustDebtAndSync(payload);
         } else {
-          prefs.debts[key] = Math.max(0, Math.round(((prefs.debts[key] || 0) + delta) * 100) / 100);
+          if (prefs.debts && rawKey in prefs.debts) {
+            prefs.debts[rawKey] = Math.max(0, Math.round(((prefs.debts[rawKey] || 0) + delta) * 100) / 100);
+          }
           savePrefs(); document.getElementById('modalDebts').classList.add('hidden'); document.getElementById('formDebts').reset();
           renderAll(); showToast('อัปเดตหนี้แล้ว (Preview)');
         }
@@ -2458,9 +3021,9 @@
         }
       });
 
-      document.getElementById('txSearch').addEventListener('input', renderFeed);
+      document.getElementById('txSearch').addEventListener('input', () => { txPage = 1; renderFeed(); });
       document.getElementById('txPocketFilter').addEventListener('change', renderFeed);
-      document.getElementById('shopSearch').addEventListener('input', renderPlanAndBills);
+      document.getElementById('shopSearch').addEventListener('input', () => { shopPage = 1; renderPlanAndBills(); });
 
       // Purchase History Modal & Handlers
       window.openHistoryModal = (it = null) => {
@@ -2475,7 +3038,7 @@
         document.getElementById('modalHistory').classList.remove('hidden');
       };
       document.getElementById('btnAddHistItem').addEventListener('click', () => openHistoryModal(null));
-      document.getElementById('histSearch').addEventListener('input', renderPlanAndBills);
+      document.getElementById('histSearch').addEventListener('input', () => { histPage = 1; renderPlanAndBills(); });
       document.querySelectorAll('.hist-filter').forEach(b => b.addEventListener('click', () => { histFilter = b.dataset.histfilter; renderPlanAndBills(); }));
       document.getElementById('btnDeleteHist').addEventListener('click', () => {
         const rIdx = Number(document.getElementById('histRowIndex').value);
@@ -2824,6 +3387,10 @@
         }
       });
 
+      window.addEventListener('resize', () => {
+        updateSlidingIndicator('feedModeSeg', '.feed-mode-btn.seg-active');
+        updateSlidingIndicator('planSubSeg', '.plan-subview-btn.seg-active');
+      });
       switchTab('home');
       document.getElementById('btnOpenApiConfig').addEventListener('click', () => {
         const cfg = getApiConfig() || {};
