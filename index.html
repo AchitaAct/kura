@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kura v1.2.0 — Personal Finance</title>
+  <title>Kura v2.0.0 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -28,6 +28,10 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <!-- Firebase Web SDK (Compat v10) for Kura v2.0.0 Hybrid Auth & Cloud Profile -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
   <style>
     * { -webkit-tap-highlight-color: transparent; }
     html { font-size: 16px; }
@@ -77,7 +81,7 @@
       border-color: #F1F1EF !important;
       box-shadow: 0 0 0 1.5px #F1F1EF;
     }
-    /* v1.2.0 Accent Palette System */
+    /* v2.0.0 Accent Palette System */
     :root {
       --accent: #191919;
       --accent-fg: #FFFFFF;
@@ -170,7 +174,7 @@
           <i data-lucide="wallet" class="w-4 h-4"></i>
         </span>
         <div class="min-w-0 leading-tight">
-          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight truncate">Kura</span><span id="topVersionBadge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder text-n-sub dark:text-n-darkSub tnum">v1.2.0</span></div>
+          <div class="flex items-center gap-1.5"><span class="font-bold text-base tracking-tight truncate">Kura</span><span id="topVersionBadge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder text-n-sub dark:text-n-darkSub tnum">v2.0.0</span></div>
           <div class="flex items-center gap-1.5 text-xs text-n-sub dark:text-n-darkSub">
             <span id="modeDot" class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
             <span id="modeText" class="truncate">Preview</span>
@@ -179,6 +183,10 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnTopAccount" type="button" aria-label="Account" class="tap h-10 px-2.5 rounded-xl flex items-center gap-1.5 text-xs font-semibold text-n-ink dark:text-n-darkInk bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder">
+          <span id="topUserAvatar" class="w-6 h-6 rounded-full accent-btn flex items-center justify-center text-[11px] font-bold overflow-hidden shrink-0"><i data-lucide="user" class="w-3.5 h-3.5"></i></span>
+          <span id="topUserName" class="hidden sm:inline max-w-[84px] truncate">เข้าสู่ระบบ</span>
+        </button>
         <button id="btnPrivacy" type="button" aria-label="Hide balances" class="tap w-10 h-10 rounded-xl flex items-center justify-center text-n-sub dark:text-n-darkSub bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder">
           <i id="eyeIcon" data-lucide="eye" class="w-4 h-4"></i>
         </button>
@@ -628,6 +636,40 @@
         <span id="cloudSyncBadge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Cloud Sync พร้อมใช้</span>
       </div>
 
+      <!-- Account & Hybrid Cloud Sync Card (v2.0.0) -->
+      <section class="rounded-3xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder overflow-hidden">
+        <div id="accountSignedOutBox" class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-2xl accent-btn flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-5 h-5"></i></span>
+            <div>
+              <div class="text-sm font-bold">เข้าสู่ระบบ Kura Account</div>
+              <div class="text-xs text-n-sub mt-0.5">ซิงค์ลิงก์ Google Sheet และตั้งค่าข้ามอุปกรณ์อัตโนมัติ</div>
+            </div>
+          </div>
+          <button id="btnSettingsOpenAuth" type="button" class="tap px-4 py-2.5 rounded-xl accent-btn text-xs font-bold shrink-0">เข้าสู่ระบบ / สมัครสมาชิก</button>
+        </div>
+
+        <div id="accountSignedInBox" class="hidden divide-y divide-n-border dark:divide-n-darkBorder">
+          <div class="p-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="settingsUserAvatar" class="w-11 h-11 rounded-2xl accent-btn flex items-center justify-center font-bold text-sm overflow-hidden shrink-0">U</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span id="settingsUserName" class="text-sm font-bold truncate">User</span>
+                  <span id="settingsRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder text-n-sub">Member</span>
+                </div>
+                <div id="settingsUserEmail" class="text-xs text-n-sub truncate">user@example.com</div>
+              </div>
+            </div>
+            <button id="btnSignOut" type="button" class="tap px-3 py-2 rounded-xl text-xs font-semibold border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 shrink-0">ออกจากระบบ</button>
+          </div>
+          <button id="btnOpenApiConfig" type="button" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70">
+            <div class="flex items-center gap-3"><i data-lucide="link" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold">เชื่อมต่อ Google Sheet ของฉัน (Apps Script)</div><div id="apiStatusSub" class="text-xs text-n-sub">ซิงค์ลิงก์ /exec ข้ามทุกเครื่องผ่านบัญชีของคุณ</div></div></div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-n-sub"></i>
+          </button>
+        </div>
+      </section>
+
       <section class="rounded-3xl bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder divide-y divide-n-border dark:divide-n-darkBorder overflow-hidden">
         <div class="px-5 py-4 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3"><i data-lucide="globe" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold" data-i18n="lang_setting">ภาษา / Language</div><div class="text-xs text-n-sub">ไทย / English</div></div></div>
@@ -691,30 +733,26 @@
           <div class="flex items-center gap-3"><i data-lucide="download" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold" data-i18n="export_csv">ส่งออกรายการเป็นไฟล์ CSV</div><div class="text-xs text-n-sub" data-i18n="export_csv_sub">ดาวน์โหลดสำรองข้อมูล</div></div></div>
           <i data-lucide="chevron-right" class="w-4 h-4 text-n-sub"></i>
         </button>
-        <button id="btnAppVersionTap" type="button" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70">
-          <div class="flex items-center gap-3"><i data-lucide="info" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold">เกี่ยวกับ Kura</div><div id="versionTapSub" class="text-xs text-n-sub tnum">เวอร์ชัน 1.2.0</div></div></div>
-          <span id="devModePill" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">DEV</span>
-        </button>
+        <div class="w-full px-5 py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3"><i data-lucide="info" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold">เกี่ยวกับ Kura</div><div class="text-xs text-n-sub tnum">เวอร์ชัน 2.0.0 · Hybrid Cloud</div></div></div>
+          <span id="devModePill" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">OWNER</span>
+        </div>
       </section>
 
-      <!-- Developer Tools (Shown only in Dev Mode: ?dev=1 or tap version 5x) -->
+      <!-- Developer Tools (Strictly unlocked only when authenticated user role === 'owner') -->
       <section id="devToolsSection" class="hidden rounded-3xl bg-n-card dark:bg-n-darkCard border border-indigo-300/60 dark:border-indigo-800/70 divide-y divide-n-border dark:divide-n-darkBorder overflow-hidden">
         <div class="px-5 py-3.5 bg-indigo-50/60 dark:bg-indigo-950/30 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <i data-lucide="terminal" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
             <div>
-              <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">Developer Tools</div>
-              <div id="devDiagLine" class="text-[11px] text-n-sub tnum">Kura v1.2.0</div>
+              <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">Developer Tools (Owner Only)</div>
+              <div id="devDiagLine" class="text-[11px] text-n-sub tnum">Kura v2.0.0</div>
             </div>
           </div>
-          <button id="btnDisableDevMode" type="button" class="tap px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-n-card dark:bg-n-darkCard border border-n-border dark:border-n-darkBorder text-n-sub">ปิด Dev Mode</button>
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-600 text-white">VERIFIED</span>
         </div>
-        <button id="btnOpenApiConfig" type="button" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70">
-          <div class="flex items-center gap-3"><i data-lucide="link" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold">เชื่อมต่อ Google Apps Script API</div><div id="apiStatusSub" class="text-xs text-n-sub">ตั้งค่าลิงก์ /exec และรหัส PIN (เก็บเฉพาะในเครื่องนี้)</div></div></div>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-n-sub"></i>
-        </button>
         <button id="btnOpenSetup" type="button" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70">
-          <div class="flex items-center gap-3"><i data-lucide="book-open" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold" data-i18n="setup_guide">วิธีอัปเดตแอป (GitHub + Apps Script)</div><div class="text-xs text-n-sub" data-i18n="setup_guide_sub">เวอร์ชัน 1.2.0 · อัปเดตหน้าเว็บและหลังบ้าน</div></div></div>
+          <div class="flex items-center gap-3"><i data-lucide="book-open" class="w-4 h-4 text-n-sub"></i><div><div class="text-sm font-semibold" data-i18n="setup_guide">วิธีอัปเดตแอป (GitHub + Apps Script)</div><div class="text-xs text-n-sub" data-i18n="setup_guide_sub">เวอร์ชัน 2.0.0 · อัปเดตหน้าเว็บและหลังบ้าน</div></div></div>
           <i data-lucide="chevron-right" class="w-4 h-4 text-n-sub"></i>
         </button>
         <button id="btnResetLocalCache" type="button" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-n-bg/70 dark:hover:bg-n-darkElev/70">
@@ -1155,6 +1193,59 @@
     </div>
   </div>
 
+  <!-- Modal: Kura v2.0.0 Firebase Login / Register -->
+  <div id="modalAuth" class="hidden fixed inset-0 z-[55] bg-black/60 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-panel w-full sm:max-w-md bg-n-card dark:bg-n-darkCard rounded-t-3xl sm:rounded-2xl p-6 border border-n-border dark:border-n-darkBorder shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl accent-btn flex items-center justify-center"><i data-lucide="wallet" class="w-4 h-4"></i></span>
+          <div>
+            <h3 id="authModalTitle" class="font-bold text-base">เข้าสู่ระบบ Kura</h3>
+            <p class="text-xs text-n-sub">ซิงค์บัญชีและตั้งค่า Google Sheet ข้ามอุปกรณ์</p>
+          </div>
+        </div>
+        <button type="button" data-close="modalAuth" class="p-1.5 rounded-lg text-n-sub"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <button id="btnGoogleSignIn" type="button" class="tap w-full py-2.5 px-4 rounded-xl bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder flex items-center justify-center gap-2.5 text-sm font-semibold hover:border-neutral-400">
+        <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        <span>ดำเนินการต่อด้วย Google</span>
+      </button>
+
+      <div class="flex items-center gap-3 text-[11px] text-n-sub">
+        <div class="flex-1 h-px bg-n-border dark:bg-n-darkBorder"></div>
+        <span>หรือใช้อีเมล</span>
+        <div class="flex-1 h-px bg-n-border dark:bg-n-darkBorder"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder">
+        <button id="authTabLogin" type="button" class="py-1.5 rounded-lg text-xs font-semibold accent-btn">เข้าสู่ระบบ</button>
+        <button id="authTabRegister" type="button" class="py-1.5 rounded-lg text-xs font-semibold text-n-sub">สมัครสมาชิก</button>
+      </div>
+
+      <form id="formEmailAuth" class="space-y-3">
+        <div id="authNameWrap" class="hidden">
+          <label class="text-[11px] text-n-sub">ชื่อที่แสดง (Display Name)</label>
+          <input id="authName" type="text" placeholder="เช่น Achita" class="w-full mt-1 px-3 py-2.5 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" />
+        </div>
+        <div>
+          <label class="text-[11px] text-n-sub">อีเมล</label>
+          <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full mt-1 px-3 py-2.5 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] text-n-sub">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</label>
+            <button id="btnResetPassword" type="button" class="text-[11px] font-semibold text-n-sub hover:text-n-ink dark:hover:text-n-darkInk underline">ลืมรหัสผ่าน?</button>
+          </div>
+          <input id="authPassword" type="password" required minlength="6" placeholder="••••••••" class="w-full mt-1 px-3 py-2.5 rounded-xl text-sm bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder" />
+        </div>
+        <div id="authErrorMsg" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-3 py-2 rounded-xl"></div>
+        <button id="btnEmailAuthSubmit" type="submit" class="tap w-full py-2.5 rounded-xl accent-btn text-sm font-bold">เข้าสู่ระบบ</button>
+      </form>
+      <button id="btnContinueGuest" type="button" class="w-full text-center text-xs text-n-sub hover:text-n-ink dark:hover:text-n-darkInk py-1">ข้ามไปก่อน (ใช้งานเฉพาะเครื่องนี้)</button>
+    </div>
+  </div>
+
   <!-- Modal: GitHub Pages <-> Apps Script API Connection -->
   <div id="modalApiConfig" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="w-full sm:max-w-md bg-n-card dark:bg-n-darkCard rounded-t-3xl sm:rounded-2xl p-5 border border-n-border dark:border-n-darkBorder shadow-xl space-y-3.5">
@@ -1205,7 +1296,7 @@
         font_setting_sub: 'ปรับให้อ่านสบายตา', font_normal: 'ปกติ', font_large: 'ใหญ่', theme_setting: 'ธีมสี',
         manage_pockets: 'จัดการกระเป๋าเงิน (Pockets)', manage_pockets_sub: 'ซ่อน/แสดงบนหน้าแรก หรือเปลี่ยนชื่อแสดงผล',
         export_csv: 'ส่งออกรายการเป็นไฟล์ CSV', export_csv_sub: 'ดาวน์โหลดสำรองข้อมูล', setup_guide: 'วิธีอัปเดตแอป (GitHub + Apps Script)',
-        setup_guide_sub: 'เวอร์ชัน 1.2.0 · อัปเดตหน้าเว็บและหลังบ้าน', save: 'บันทึก', transfer_title: 'ย้ายเงินระหว่าง Pocket', confirm_transfer: 'ยืนยันการย้ายเงิน'
+        setup_guide_sub: 'เวอร์ชัน 2.0.0 · อัปเดตหน้าเว็บและหลังบ้าน', save: 'บันทึก', transfer_title: 'ย้ายเงินระหว่าง Pocket', confirm_transfer: 'ยืนยันการย้ายเงิน'
       },
       en: {
         tab_home: 'Home', tab_summary: 'Summary', tab_goals: 'Goals & Savings', tab_plan: 'Plan & Bills', tab_settings: 'Settings',
@@ -1220,7 +1311,7 @@
         font_setting_sub: 'Adjust text readability', font_normal: 'Normal', font_large: 'Large', theme_setting: 'Appearance',
         manage_pockets: 'Manage Pockets', manage_pockets_sub: 'Show/hide on Home or rename display label',
         export_csv: 'Export CSV Backup', export_csv_sub: 'Download all records', setup_guide: 'Update Guide (GitHub + GAS)',
-        setup_guide_sub: 'v1.2.0 · Web UI & Backend update steps', save: 'Save', transfer_title: 'Transfer Between Pockets', confirm_transfer: 'Confirm Transfer'
+        setup_guide_sub: 'v2.0.0 · Web UI & Backend update steps', save: 'Save', transfer_title: 'Transfer Between Pockets', confirm_transfer: 'Confirm Transfer'
       }
     };
 
@@ -1293,24 +1384,131 @@
     let shopPage = 1;
     let histPage = 1;
     const PAGE_SIZE = 15;
-    let _verTapCount = 0;
-    let _verTapTimer = null;
+    // ============================================================
+    // KURA v2.0.0 HYBRID AUTH & CLOUD PROFILE (Firebase Auth + Firestore)
+    // ============================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBkS0IG0jBxup3eZMe67OIL62Rw3sttG4Y",
+      authDomain: "kura-finance.firebaseapp.com",
+      projectId: "kura-finance",
+      storageBucket: "kura-finance.firebasestorage.app",
+      messagingSenderId: "649348467159",
+      appId: "1:649348467159:web:1d0b2401c13c91db0f6392"
+    };
 
-    function isDevMode() {
-      try {
-        const sp = new URLSearchParams(location.search);
-        if (sp.get('dev') === '1') { localStorage.setItem('kura_dev_mode', '1'); return true; }
-        if (sp.get('dev') === '0') { localStorage.removeItem('kura_dev_mode'); return false; }
-        return localStorage.getItem('kura_dev_mode') === '1';
-      } catch (e) { return false; }
+    let fbAuth = null;
+    let fbDb = null;
+    let currentUser = null;
+    let currentUserRole = 'user';
+    let authMode = 'login';
+
+    try {
+      if (typeof firebase !== 'undefined' && firebase.initializeApp) {
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        fbAuth = firebase.auth();
+        fbDb = firebase.firestore();
+      }
+    } catch (e) {
+      console.warn('Firebase init skipped:', e);
     }
-    function setDevMode(on) {
-      try {
-        if (on) localStorage.setItem('kura_dev_mode', '1');
-        else localStorage.removeItem('kura_dev_mode');
-      } catch (e) {}
+
+    // Strict Role-Based Developer Mode: ONLY true when Firestore profile role === 'owner'
+    function isDevMode() {
+      return Boolean(currentUser && currentUserRole === 'owner');
+    }
+
+    function updateAccountUI() {
+      const topName = document.getElementById('topUserName');
+      const topAv = document.getElementById('topUserAvatar');
+      const outBox = document.getElementById('accountSignedOutBox');
+      const inBox = document.getElementById('accountSignedInBox');
+      const setAv = document.getElementById('settingsUserAvatar');
+      const setName = document.getElementById('settingsUserName');
+      const setEmail = document.getElementById('settingsUserEmail');
+      const roleBadge = document.getElementById('settingsRoleBadge');
+
+      if (currentUser) {
+        const name = currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : 'Kura User');
+        const initial = name.charAt(0).toUpperCase();
+        if (topName) topName.textContent = name;
+        const avatarHtml = currentUser.photoURL
+          ? `<img src="${currentUser.photoURL}" alt="" class="w-full h-full object-cover" referrerpolicy="no-referrer" />`
+          : initial;
+        if (topAv) topAv.innerHTML = avatarHtml;
+        if (setAv) setAv.innerHTML = avatarHtml;
+        if (setName) setName.textContent = name;
+        if (setEmail) setEmail.textContent = currentUser.email || '';
+        if (roleBadge) {
+          const isOwner = currentUserRole === 'owner';
+          roleBadge.textContent = isOwner ? 'Owner' : 'Member';
+          roleBadge.className = isOwner
+            ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300'
+            : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-n-bg dark:bg-n-darkElev border border-n-border dark:border-n-darkBorder text-n-sub';
+        }
+        if (outBox) outBox.classList.add('hidden');
+        if (inBox) inBox.classList.remove('hidden');
+      } else {
+        if (topName) topName.textContent = 'เข้าสู่ระบบ';
+        if (topAv) topAv.innerHTML = '<i data-lucide="user" class="w-3.5 h-3.5"></i>';
+        if (outBox) outBox.classList.remove('hidden');
+        if (inBox) inBox.classList.add('hidden');
+      }
       renderSettings();
       if (window.lucide) lucide.createIcons();
+    }
+
+    async function syncUserProfileFromCloud(user) {
+      if (!fbDb || !user) return;
+      const ref = fbDb.collection('users').doc(user.uid);
+      const localCfg = getApiConfig() || {};
+      try {
+        const snap = await ref.get();
+        if (!snap.exists) {
+          await ref.set({
+            email: user.email || '',
+            displayName: user.displayName || (user.email ? user.email.split('@')[0] : 'Kura User'),
+            photoURL: user.photoURL || '',
+            role: 'user',
+            apiUrl: localCfg.url || '',
+            apiPin: localCfg.pin || '',
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          currentUserRole = 'user';
+        } else {
+          const data = snap.data() || {};
+          currentUserRole = data.role === 'owner' ? 'owner' : 'user';
+          if (data.apiUrl && (data.apiUrl !== localCfg.url || (data.apiPin || '') !== (localCfg.pin || ''))) {
+            saveApiConfig(data.apiUrl, data.apiPin || '');
+            showToast('ซิงค์การเชื่อมต่อ Google Sheet จากบัญชีแล้ว ✓');
+            setTimeout(() => location.reload(), 650);
+            return;
+          } else if (!data.apiUrl && localCfg.url) {
+            // Auto-migrate existing device's Sheet config up to cloud account
+            await ref.update({
+              apiUrl: localCfg.url,
+              apiPin: localCfg.pin || '',
+              updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('Firestore profile sync error:', err);
+      }
+      updateAccountUI();
+    }
+
+    async function saveApiConfigToCloud(url, pin) {
+      if (!fbDb || !currentUser) return;
+      try {
+        await fbDb.collection('users').doc(currentUser.uid).update({
+          apiUrl: String(url || '').trim(),
+          apiPin: String(pin || '').trim(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (err) {
+        console.warn('Cloud API config save error:', err);
+      }
     }
 
     function getTodayBangkokIso() {
@@ -2443,7 +2641,7 @@
       if (devPill) devPill.classList.toggle('hidden', !devOn);
       if (diagLine) {
         const dSrc = (appData.debtsData && appData.debtsData.source === 'sheet') ? 'Debts Tab' : 'Doc F';
-        diagLine.textContent = `v1.2.0 · ${appData.mode === 'live' ? 'Live' : 'Preview'} · ${appData.transactions.length} tx · ${dSrc}`;
+        diagLine.textContent = `v2.0.0 · ${appData.mode === 'live' ? 'Live' : 'Preview'} · ${appData.transactions.length} tx · ${dSrc}`;
       }
     }
 
@@ -2775,23 +2973,107 @@
         prefs.homeWidgets = JSON.parse(JSON.stringify(DEFAULT_PREFS.homeWidgets));
         savePrefs(); renderHome(); renderSettings(); if (window.lucide) lucide.createIcons(); showToast('รีเซ็ตหน้าแรกแล้ว');
       });
-      document.getElementById('btnAppVersionTap').addEventListener('click', () => {
-        if (isDevMode()) { showToast('เปิดโหมดนักพัฒนาอยู่แล้ว'); return; }
-        _verTapCount++;
-        clearTimeout(_verTapTimer);
-        _verTapTimer = setTimeout(() => { _verTapCount = 0; }, 2200);
-        if (_verTapCount >= 5) {
-          _verTapCount = 0;
-          setDevMode(true);
-          showToast('เปิดโหมดนักพัฒนา (Developer Mode) แล้ว ✓');
-        } else if (_verTapCount >= 2) {
-          showToast(`แตะอีก ${5 - _verTapCount} ครั้งเพื่อเปิดโหมดนักพัฒนา`);
+      const setAuthTabMode = (mode) => {
+        authMode = mode;
+        const isReg = mode === 'register';
+        document.getElementById('authModalTitle').textContent = isReg ? 'สมัครสมาชิก Kura' : 'เข้าสู่ระบบ Kura';
+        document.getElementById('authNameWrap').classList.toggle('hidden', !isReg);
+        document.getElementById('btnEmailAuthSubmit').textContent = isReg ? 'สร้างบัญชีใหม่' : 'เข้าสู่ระบบ';
+        document.getElementById('authTabLogin').className = 'py-1.5 rounded-lg text-xs font-semibold ' + (!isReg ? 'accent-btn' : 'text-n-sub');
+        document.getElementById('authTabRegister').className = 'py-1.5 rounded-lg text-xs font-semibold ' + (isReg ? 'accent-btn' : 'text-n-sub');
+        document.getElementById('authErrorMsg').classList.add('hidden');
+      };
+      const showAuthError = (msg) => {
+        const el = document.getElementById('authErrorMsg');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      };
+      document.getElementById('authTabLogin').addEventListener('click', () => setAuthTabMode('login'));
+      document.getElementById('authTabRegister').addEventListener('click', () => setAuthTabMode('register'));
+      document.getElementById('btnSettingsOpenAuth').addEventListener('click', () => { setAuthTabMode('login'); document.getElementById('modalAuth').classList.remove('hidden'); });
+      document.getElementById('btnTopAccount').addEventListener('click', () => {
+        if (currentUser) switchTab('settings');
+        else { setAuthTabMode('login'); document.getElementById('modalAuth').classList.remove('hidden'); }
+      });
+      document.getElementById('btnContinueGuest').addEventListener('click', () => document.getElementById('modalAuth').classList.add('hidden'));
+
+      document.getElementById('btnGoogleSignIn').addEventListener('click', async () => {
+        if (!fbAuth) { showAuthError('ไม่สามารถเชื่อมต่อ Firebase Auth ได้'); return; }
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          await fbAuth.signInWithPopup(provider);
+          document.getElementById('modalAuth').classList.add('hidden');
+          showToast('เข้าสู่ระบบด้วย Google แล้ว ✓');
+        } catch (err) {
+          if (err && err.code === 'auth/popup-blocked') {
+            fbAuth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
+          } else {
+            showAuthError(err.message || 'เข้าสู่ระบบไม่สำเร็จ');
+          }
         }
       });
-      document.getElementById('btnDisableDevMode').addEventListener('click', () => {
-        setDevMode(false);
-        showToast('ปิดโหมดนักพัฒนาแล้ว');
+
+      document.getElementById('formEmailAuth').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!fbAuth) { showAuthError('ไม่สามารถเชื่อมต่อ Firebase Auth ได้'); return; }
+        const email = document.getElementById('authEmail').value.trim();
+        const pass = document.getElementById('authPassword').value;
+        const name = document.getElementById('authName').value.trim();
+        document.getElementById('authErrorMsg').classList.add('hidden');
+        try {
+          if (authMode === 'register') {
+            const cred = await fbAuth.createUserWithEmailAndPassword(email, pass);
+            if (name && cred.user) await cred.user.updateProfile({ displayName: name });
+            showToast('สร้างบัญชีสำเร็จแล้ว ✓');
+          } else {
+            await fbAuth.signInWithEmailAndPassword(email, pass);
+            showToast('เข้าสู่ระบบแล้ว ✓');
+          }
+          document.getElementById('modalAuth').classList.add('hidden');
+          document.getElementById('formEmailAuth').reset();
+        } catch (err) {
+          const map = {
+            'auth/invalid-credential': 'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
+            'auth/email-already-in-use': 'อีเมลนี้มีบัญชีอยู่แล้ว ลองกดเข้าสู่ระบบแทนครับ',
+            'auth/weak-password': 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร',
+            'auth/invalid-email': 'รูปแบบอีเมลไม่ถูกต้อง'
+          };
+          showAuthError(map[err.code] || err.message || 'เกิดข้อผิดพลาด');
+        }
       });
+
+      document.getElementById('btnResetPassword').addEventListener('click', async () => {
+        if (!fbAuth) return;
+        const email = document.getElementById('authEmail').value.trim();
+        if (!email) { showAuthError('กรอกอีเมลของคุณก่อน แล้วค่อยกดลืมรหัสผ่านครับ'); return; }
+        try {
+          await fbAuth.sendPasswordResetEmail(email);
+          showToast('ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลแล้ว ✓');
+        } catch (err) {
+          showAuthError(err.message || 'ส่งอีเมลไม่สำเร็จ');
+        }
+      });
+
+      document.getElementById('btnSignOut').addEventListener('click', async () => {
+        if (!fbAuth) return;
+        await fbAuth.signOut();
+        currentUser = null;
+        currentUserRole = 'user';
+        updateAccountUI();
+        showToast('ออกจากระบบแล้ว');
+      });
+
+      if (fbAuth) {
+        fbAuth.onAuthStateChanged(user => {
+          currentUser = user;
+          if (user) {
+            syncUserProfileFromCloud(user);
+          } else {
+            currentUserRole = 'user';
+            updateAccountUI();
+          }
+        });
+      }
       document.getElementById('btnResetLocalCache').addEventListener('click', () => {
         openConfirmModal({
           title: 'ล้างแคชตั้งค่าในเครื่อง?',
@@ -3398,9 +3680,12 @@
         document.getElementById('inApiPin').value = cfg.pin || '';
         document.getElementById('modalApiConfig').classList.remove('hidden');
       });
-      document.getElementById('formApiConfig').addEventListener('submit', e => {
+      document.getElementById('formApiConfig').addEventListener('submit', async e => {
         e.preventDefault();
-        saveApiConfig(document.getElementById('inApiUrl').value, document.getElementById('inApiPin').value);
+        const u = document.getElementById('inApiUrl').value;
+        const p = document.getElementById('inApiPin').value;
+        saveApiConfig(u, p);
+        await saveApiConfigToCloud(u, p);
         document.getElementById('modalApiConfig').classList.add('hidden');
         location.reload();
       });
@@ -3417,7 +3702,11 @@
       } else {
         renderAll();
         if (location.protocol.startsWith('http') && !location.hostname.includes('googleusercontent.com')) {
-          document.getElementById('modalApiConfig').classList.remove('hidden');
+          setTimeout(() => {
+            if (!currentUser && !getApiConfig()) {
+              document.getElementById('modalAuth').classList.remove('hidden');
+            }
+          }, 450);
         }
       }
     });
