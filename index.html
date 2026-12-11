@@ -1116,8 +1116,8 @@
       from { opacity: 0; transform: translate3d(-20px, 0, 0); }
       to   { opacity: 1; transform: translate3d(0, 0, 0); }
     }
-    .kura-anim-right { animation: kuraSlideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .kura-anim-left  { animation: kuraSlideInLeft  0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .kura-anim-right { animation: kuraSlideInRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
+    .kura-anim-left  { animation: kuraSlideInLeft  0.24s cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
     @keyframes kuraSpin { to { transform: rotate(360deg); } }
     .kura-spin { animation: kuraSpin 0.85s linear infinite; }
     #kuraSyncBanner {
@@ -2476,11 +2476,8 @@
               <stop offset="76%" stop-color="#38BDF8" stop-opacity="0.0"/>
               <stop offset="100%" stop-color="#67E8F9" stop-opacity="0.34"/>
             </linearGradient>
-            <filter id="${uid}_sh" x="-20%" y="-40%" width="140%" height="180%">
-              <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.22"/>
-            </filter>
           </defs>
-          <path class="lens-body" fill="url(#${uid}_bevel)" fill-opacity="0.32" stroke="url(#${uid}_rim)" stroke-width="1.65" filter="url(#${uid}_sh)"/>
+          <path class="lens-body" fill="url(#${uid}_bevel)" fill-opacity="0.32" stroke="url(#${uid}_rim)" stroke-width="1.65"/>
           <path class="lens-inner" fill="none" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="0.85"/>
           <path class="lens-prism" fill="none" stroke="#38BDF8" stroke-opacity="0.34" stroke-width="1.05"/>
         </svg>`;
@@ -2495,9 +2492,20 @@
       let dragging = false, scrubbingMode = false, tapGlide = false, holdTimer = null;
       let pointerId = null, startX = 0, didDrag = false;
       let lastHoverIdx = -1, rafId = null, lastNavW = 0;
+      let cachedItems = [], cachedMetrics = [], cachedH = 36, cachedNavRect = null;
+      let lastRenderW = -1, lastRenderH = -1, lastDarkFlag = null;
 
-      // Use pure layout coordinates (offsetLeft/offsetWidth) so CSS scale() NEVER causes measurement jitter!
+      // Cache pure layout coordinates (offsetLeft/offsetWidth) so 60fps lens frames cause ZERO layout reflow!
+      function refreshNavMetrics() {
+        cachedItems = items();
+        cachedMetrics = cachedItems.map(el => ({ x: el.offsetLeft, w: el.offsetWidth }));
+        const sh = slider.offsetHeight || (nav.offsetHeight - 8);
+        if (sh > 16) cachedH = sh;
+        cachedNavRect = nav.getBoundingClientRect();
+      }
       function measureItem(el) {
+        const idx = cachedItems.indexOf(el);
+        if (idx !== -1 && cachedMetrics[idx] && cachedMetrics[idx].w > 0) return cachedMetrics[idx];
         return { x: el.offsetLeft, w: el.offsetWidth };
       }
 
@@ -2522,20 +2530,20 @@
 
       // Zoom ONLY the tab item actually inside/passing through the droplet lens [minX, maxX]!
       function updateRimMagnification(minX, maxX, active) {
-        const list = items();
+        const list = cachedItems.length ? cachedItems : items();
         const lensCx = (minX + maxX) / 2;
         const lensHalf = Math.max(16, (maxX - minX) / 2);
         const strength = scrubbingMode ? 1.0 : 0.45;
-        list.forEach(btn => {
+        for (let i = 0; i < list.length; i++) {
+          const btn = list[i];
           let tgtSx = 1, tgtSy = 1;
           if (active && state.glassEffects) {
-            const m = measureItem(btn);
+            const m = cachedMetrics[i] || measureItem(btn);
             const bLeft = m.x, bRight = m.x + m.w;
             const overlap = Math.max(0, Math.min(bRight, maxX) - Math.max(bLeft, minX));
             if (overlap > 4) {
               const bx = m.x + m.w / 2;
               const norm = Math.abs(bx - lensCx) / lensHalf;
-              // Crisp 1.04x inside droplet, subtle 1.12x optical lens bulge only right at the curved rim
               const rimFactor = Math.exp(-Math.pow((norm - 0.82) / 0.28, 2));
               const insideBoost = Math.min(1, overlap / Math.max(12, m.w)) * 0.04;
               tgtSx = 1 + (insideBoost + 0.11 * rimFactor) * strength;
@@ -2547,33 +2555,39 @@
           btn._sy = (btn._sy || 1) + (tgtSy - (btn._sy || 1)) * magK;
           if (Math.abs(btn._sx - 1) > 0.003 || Math.abs(btn._sy - 1) > 0.003) {
             btn.style.transform = `scale(${btn._sx.toFixed(3)}, ${btn._sy.toFixed(3)})`;
-          } else {
+          } else if (btn._sx !== 1 || btn._sy !== 1) {
             btn._sx = 1; btn._sy = 1;
             btn.style.transform = '';
           }
-        });
+        }
       }
 
       function renderLens(minX, maxX, stretch) {
         const w = Math.max(24, maxX - minX);
-        const h = Math.max(24, slider.offsetHeight || (nav.offsetHeight - 8));
-        // Sleek horizontal aerodynamic flatten (no waist pinch!) when dragging fast
+        const h = Math.max(24, cachedH || 36);
         const sqY = Math.max(0.82, 1 - stretch * 0.0024);
         slider.style.transform = `translate3d(${minX.toFixed(2)}px, 0, 0) scaleY(${sqY.toFixed(3)})`;
-        slider.style.width = `${w.toFixed(2)}px`;
-        lensSvg.setAttribute('viewBox', `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`);
-        const d = buildMetaballPath(w, h, 0);
-        lensBody.setAttribute('d', d);
-        lensInner.setAttribute('d', d);
-        lensPrism.setAttribute('d', d);
-        lensBody.setAttribute('fill-opacity', state.dark ? '0.24' : '0.40');
-        const active = nav.classList.contains('scrubbing') || nav.classList.contains('tapping');
+        if (Math.abs(w - lastRenderW) > 0.25 || Math.abs(h - lastRenderH) > 0.25) {
+          lastRenderW = w; lastRenderH = h;
+          slider.style.width = `${w.toFixed(2)}px`;
+          lensSvg.setAttribute('viewBox', `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`);
+          const d = buildMetaballPath(w, h, 0);
+          lensBody.setAttribute('d', d);
+          lensInner.setAttribute('d', d);
+          lensPrism.setAttribute('d', d);
+        }
+        if (lastDarkFlag !== state.dark) {
+          lastDarkFlag = state.dark;
+          lensBody.setAttribute('fill-opacity', state.dark ? '0.24' : '0.40');
+        }
+        const active = scrubbingMode || tapGlide;
         updateRimMagnification(minX, maxX, active);
       }
 
       function syncToActive(instant = false) {
         const active = nav.querySelector('.nav-item.active') || items()[0];
         if (!active || nav.offsetParent === null) return;
+        refreshNavMetrics();
         const m = measureItem(active);
         rawTargetL = m.x; rawTargetR = m.x + m.w;
         if (instant) {
@@ -2642,18 +2656,17 @@
       }
 
       function updateFromClientX(clientX, isClickDown = false) {
-        const nr = nav.getBoundingClientRect();
-        const list = items();
+        const nr = cachedNavRect || nav.getBoundingClientRect();
+        const list = cachedItems.length ? cachedItems : items();
         const relX = Math.max(4, Math.min(nr.width - 4, clientX - nr.left));
         let nearestIdx = 0, bestDist = Infinity;
-        list.forEach((btn, idx) => {
-          const m = measureItem(btn);
+        for (let idx = 0; idx < list.length; idx++) {
+          const m = cachedMetrics[idx] || measureItem(list[idx]);
           const cx = m.x + m.w / 2;
           const d = Math.abs(relX - cx);
           if (d < bestDist) { bestDist = d; nearestIdx = idx; }
-        });
-        const chosen = list[nearestIdx];
-        const m = measureItem(chosen);
+        }
+        const m = cachedMetrics[nearestIdx] || measureItem(list[nearestIdx]);
         const pad = scrubbingMode ? 12 : 4;
         const lensW = m.w + pad;
         if (isClickDown || !scrubbingMode) {
@@ -2673,12 +2686,14 @@
         const btn = e.target.closest('.nav-item');
         if (!btn) return;
         clearTimeout(holdTimer);
+        refreshNavMetrics();
         pointerId = e.pointerId;
         startX = e.clientX;
         didDrag = false;
         dragging = true;
         scrubbingMode = false;
         tapGlide = true;
+        window._kuraNavScrubbing = false;
         nav.setPointerCapture(pointerId);
         nav.classList.add('tapping');
         nav.classList.remove('scrubbing');
@@ -2686,6 +2701,7 @@
         holdTimer = setTimeout(() => {
           if (dragging && !scrubbingMode) {
             scrubbingMode = true;
+            window._kuraNavScrubbing = true;
             nav.classList.remove('tapping');
             nav.classList.add('scrubbing');
             updateFromClientX(startX, true);
@@ -2693,7 +2709,7 @@
           }
         }, 140);
 
-        const list = items();
+        const list = cachedItems;
         lastHoverIdx = list.findIndex(b => b.classList.contains('active'));
         const clickedIdx = list.indexOf(btn);
         if (clickedIdx !== -1) {
@@ -2701,7 +2717,7 @@
             haptic(6);
             selectIndex(clickedIdx, list);
           }
-          const m = measureItem(list[clickedIdx]);
+          const m = cachedMetrics[clickedIdx] || measureItem(list[clickedIdx]);
           rawTargetL = m.x;
           rawTargetR = m.x + m.w;
         }
@@ -2715,6 +2731,7 @@
           if (!scrubbingMode) {
             clearTimeout(holdTimer);
             scrubbingMode = true;
+            window._kuraNavScrubbing = true;
             nav.classList.remove('tapping');
             nav.classList.add('scrubbing');
           }
@@ -2731,10 +2748,18 @@
         dragging = false;
         const wasScrub = scrubbingMode;
         scrubbingMode = false;
+        window._kuraNavScrubbing = false;
         nav.classList.remove('scrubbing');
         try { nav.releasePointerCapture(pointerId); } catch(_){}
         const active = nav.querySelector('.nav-item.active');
-        if (active) onSelect(active);
+        if (wasScrub && active) {
+          // Flush any deferred heavy tab render right when scrubbing finishes
+          if (window._kuraFlushTabRender) window._kuraFlushTabRender();
+        } else if (!didDrag && active) {
+          // Tap on already-active tab (e.g. reset scroll/subtab)
+          const idx = (cachedItems.length ? cachedItems : items()).indexOf(active);
+          if (idx === lastHoverIdx) onSelect(active);
+        }
         if (wasScrub) {
           nav.classList.remove('tapping');
           tapGlide = false;
@@ -2764,15 +2789,52 @@
     }
 
     const MAIN_TAB_ORDER = ['home', 'summary', 'goals', 'bills', 'debts', 'settings'];
+    const _tabDirty = { home: true, summary: true, goals: true, bills: true, debts: true, settings: true };
+    let _tabRenderTimer = null;
+    function markAllTabsDirty() {
+      _tabDirty.home = _tabDirty.summary = _tabDirty.goals = _tabDirty.bills = _tabDirty.debts = _tabDirty.settings = true;
+    }
+    function refreshIcons(rootEl) {
+      if (!window.lucide) return;
+      try {
+        if (rootEl) {
+          if (!rootEl.querySelector('[data-lucide]')) return;
+          lucide.createIcons({ root: rootEl });
+        } else {
+          lucide.createIcons();
+        }
+      } catch (_) {
+        try { lucide.createIcons(); } catch (__) {}
+      }
+    }
+    function renderTabIfDirty(tab) {
+      if (tab === 'summary' && _tabDirty.summary) { _tabDirty.summary = false; renderSummaryTab(); }
+      else if (tab === 'goals' && _tabDirty.goals) { _tabDirty.goals = false; renderGoalsAndPort(); renderBudgets(); }
+      else if (tab === 'bills' && _tabDirty.bills) { _tabDirty.bills = false; renderBillsAndShop(); }
+      else if (tab === 'debts' && _tabDirty.debts) { _tabDirty.debts = false; renderDebts(); }
+      else if (tab === 'home') {
+        if (_tabDirty.home) _tabDirty.home = false;
+        fluidEngine.resize();
+        if (fluidEngine.wake) fluidEngine.wake();
+      }
+    }
+    window._kuraFlushTabRender = () => {
+      clearTimeout(_tabRenderTimer);
+      renderTabIfDirty(state.activeTab);
+    };
     function animatePanelTransition(el, dir = 'forward') {
       if (!el) return;
       el.classList.remove('kura-anim-right', 'kura-anim-left');
-      void el.offsetWidth;
-      el.classList.add(dir === 'back' ? 'kura-anim-left' : 'kura-anim-right');
+      // Avoid synchronous offsetWidth reflow during fast scrubbing
+      if (window._kuraNavScrubbing) return;
+      requestAnimationFrame(() => {
+        el.classList.add(dir === 'back' ? 'kura-anim-left' : 'kura-anim-right');
+      });
     }
 
     function switchMainTab(tab) {
       const prevTab = state.activeTab;
+      if (prevTab === tab) return;
       const oldIdx = MAIN_TAB_ORDER.indexOf(prevTab);
       const newIdx = MAIN_TAB_ORDER.indexOf(tab);
       const dir = (oldIdx !== -1 && newIdx !== -1 && newIdx < oldIdx) ? 'back' : 'forward';
@@ -2780,22 +2842,23 @@
       document.querySelectorAll('.tab-panel').forEach(p => {
         const isTarget = p.id === 'tab-' + tab;
         p.classList.toggle('hidden', !isTarget);
-        if (isTarget && prevTab !== tab) animatePanelTransition(p, dir);
+        if (isTarget) animatePanelTransition(p, dir);
       });
       ['mainNavDesktop', 'mainNavMobile'].forEach(id => {
         const nav = document.getElementById(id);
         if (!nav) return;
         nav.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       });
-      if (tab === 'summary') renderSummaryTab();
-      if (tab === 'goals') { renderGoalsAndPort(); renderBudgets(); }
-      if (tab === 'bills') renderBillsAndShop();
-      if (tab === 'debts') renderDebts();
-      requestAnimationFrame(() => {
-        syncAllNavSliders(false);
-        if (tab === 'home') { fluidEngine.resize(); if (fluidEngine.wake) fluidEngine.wake(); }
-        if (tab === 'goals') renderPortfolioCharts();
-      });
+      clearTimeout(_tabRenderTimer);
+      if (window._kuraNavScrubbing) {
+        // Defer heavy DOM/chart rebuild until user pauses or releases scrub
+        _tabRenderTimer = setTimeout(() => renderTabIfDirty(state.activeTab), 90);
+      } else {
+        requestAnimationFrame(() => {
+          syncAllNavSliders(false);
+          renderTabIfDirty(tab);
+        });
+      }
     }
 
     // =========================================================================
@@ -3011,7 +3074,7 @@
           bindDropletPointer(el, p.id);
           labelsWrap.appendChild(el);
         });
-        if (window.lucide) lucide.createIcons();
+        refreshIcons(labelsWrap);
       }
 
       // Fluid Telekinesis Morph State (smooth peel-off + vertex-by-vertex shape morph!)
@@ -3776,6 +3839,79 @@
       document.getElementById('chkEn').classList.toggle('hidden', state.lang !== 'en');
     }
 
+    // Reusable Search + Pagination helpers for all high-volume lists (Transactions, Shopping, History, DCA, Debts, Bills)
+    const _uiPage = { tx: 1, shop: 1, hist: 1, dca: 1, debt: 1, bill: 1 };
+    const _uiSearch = { shop: '', hist: '', dca: '', debt: '', bill: '' };
+    function kuraIsGrandTotalRow(item) {
+      const n = String((item && item.name) || '').trim();
+      const d = String((item && item.date) || '').trim();
+      return /รวมทั้งหมด|grand total|ยอดสุทธิ|^total$/i.test(n) || /รวมทั้งหมด|grand total|ยอดสุทธิ|^total$/i.test(d);
+    }
+    function paginateList(arr, key, pageSize) {
+      const total = arr.length;
+      const totalPages = Math.max(1, Math.ceil(total / pageSize));
+      const cur = Math.min(Math.max(1, _uiPage[key] || 1), totalPages);
+      _uiPage[key] = cur;
+      const start = (cur - 1) * pageSize;
+      return { items: arr.slice(start, start + pageSize), page: cur, totalPages, total, start: start + 1, end: Math.min(total, start + pageSize) };
+    }
+    function renderPaginationBar(key, page, totalPages, total, start, end) {
+      if (totalPages <= 1) return '';
+      return `
+        <div class="flex items-center justify-between gap-2 pt-2 text-xs">
+          <span class="txt-sub font-mono text-[11px]">${start}–${end} / ${total}</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-pg-key="${key}" data-pg-to="${Math.max(1, page - 1)}" ${page <= 1 ? 'disabled' : ''} class="tap px-3 py-1.5 rounded-full border border-tok txt-ink disabled:opacity-35">‹ ${L('ก่อนหน้า','Prev','前へ','上一页')}</button>
+            <span class="px-2.5 py-1 rounded-full bg-muted-tok font-mono text-[11px] txt-ink">${page} / ${totalPages}</span>
+            <button type="button" data-pg-key="${key}" data-pg-to="${Math.min(totalPages, page + 1)}" ${page >= totalPages ? 'disabled' : ''} class="tap px-3 py-1.5 rounded-full border border-tok txt-ink disabled:opacity-35">${L('ถัดไป','Next','次へ','下一页')} ›</button>
+          </div>
+        </div>`;
+    }
+    function renderSearchHeader(key, placeholder, totalCount, addBtnAttr, addBtnLabel) {
+      const val = (_uiSearch[key] || '').replace(/"/g, '&quot;');
+      return `
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <div class="relative flex-1 min-w-[180px]">
+            <input type="text" data-search-key="${key}" value="${val}" placeholder="${placeholder}" class="w-full px-3.5 py-2 rounded-full border border-tok bg-[var(--surface)] text-xs txt-ink placeholder:opacity-55 focus:outline-none focus:border-white/30" />
+            ${val ? `<button type="button" data-clear-search="${key}" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs txt-sub hover:txt-ink px-1">×</button>` : ''}
+          </div>
+          <span class="text-[11px] font-mono txt-sub px-1">${totalCount} ${L('รายการ','items','件','项')}</span>
+          ${addBtnAttr ? `<button type="button" ${addBtnAttr} class="tap btn-accent px-3 py-1.5 rounded-full text-xs font-semibold shrink-0">+ ${addBtnLabel}</button>` : ''}
+        </div>`;
+    }
+    document.addEventListener('click', (e) => {
+      const pgBtn = e.target.closest ? e.target.closest('[data-pg-key]') : null;
+      if (pgBtn && !pgBtn.disabled) {
+        const k = pgBtn.dataset.pgKey;
+        _uiPage[k] = parseInt(pgBtn.dataset.pgTo, 10) || 1;
+        if (k === 'tx') renderHome();
+        else if (k === 'shop' || k === 'hist' || k === 'bill') renderBillsAndShop();
+        else if (k === 'dca') renderGoalsAndPort();
+        else if (k === 'debt') renderDebts();
+        return;
+      }
+      const clr = e.target.closest ? e.target.closest('[data-clear-search]') : null;
+      if (clr) {
+        const k = clr.dataset.clearSearch;
+        _uiSearch[k] = ''; _uiPage[k] = 1;
+        if (k === 'shop' || k === 'hist' || k === 'bill') renderBillsAndShop();
+        else if (k === 'dca') renderGoalsAndPort();
+        else if (k === 'debt') renderDebts();
+      }
+    });
+    document.addEventListener('input', (e) => {
+      const inp = e.target && e.target.dataset ? e.target.dataset.searchKey : null;
+      if (!inp) return;
+      const pos = e.target.selectionStart;
+      _uiSearch[inp] = e.target.value;
+      _uiPage[inp] = 1;
+      if (inp === 'shop' || inp === 'hist' || inp === 'bill') renderBillsAndShop();
+      else if (inp === 'dca') renderGoalsAndPort();
+      else if (inp === 'debt') renderDebts();
+      const restored = document.querySelector(`[data-search-key="${inp}"]`);
+      if (restored) { restored.focus(); try { restored.setSelectionRange(pos, pos); } catch(_){} }
+    });
+
     function renderHome() {
       const total = state.pockets.reduce((s, p) => s + p.balance, 0);
       const debtNetImpact = state.debts
@@ -4056,9 +4192,11 @@
       }
       document.getElementById('txStatusLabel').textContent = statusMsg;
 
-      // Group by Date (v2.0.1 Minimalist Feed!)
+      // Paginate when showing many transactions (30/page) so 600+ rows stay instant!
+      const txPg = paginateList(shown, 'tx', 30);
+      const pagedShown = txPg.items;
       const groups = {};
-      shown.forEach(tx => {
+      pagedShown.forEach(tx => {
         const k = tx.date || 'ไม่ระบุวันที่';
         if (!groups[k]) groups[k] = [];
         groups[k].push(tx);
@@ -4102,7 +4240,7 @@
                 }).join('')}
               </div>
             </div>`;
-        }).join('');
+        }).join('') + renderPaginationBar('tx', txPg.page, txPg.totalPages, txPg.total, txPg.start, txPg.end);
       }
       listEl.onclick = (e) => {
         const delBtn = e.target.closest ? e.target.closest('[data-del-tx]') : null;
@@ -4150,7 +4288,7 @@
           openQuickTxModal(el.dataset.gridPid);
         });
       });
-      if (window.lucide) lucide.createIcons();
+      refreshIcons(document.getElementById('pocketGridWrap'));
     }
 
     function renderGoalsAndPort() {
@@ -4232,7 +4370,7 @@
           if (row) return openEditDcaModal(row.dataset.rowDca);
         };
       }
-      if (window.lucide) lucide.createIcons();
+      refreshIcons(document.getElementById('tab-goals'));
       renderPortfolioCharts();
     }
 
@@ -4334,26 +4472,34 @@
         if (row) return openEditBillModal(row.dataset.rowBill);
       };
 
-      // Shopping Plan (Add / Edit / Delete + Buy confirmation with checkboxes)
+      // Shopping Plan (Price-only clean card + Search + Pagination + Add/Edit/Delete/Buy)
       const shopWrap = document.getElementById('subpanel-shopping');
-      shopWrap.innerHTML = state.shopping.map(s => {
-        const pct = Math.min(100, Math.round((s.saved / Math.max(1, s.price)) * 100));
-        return `
-          <div class="k-card p-4 space-y-2.5 cursor-pointer hover:brightness-105 transition" data-row-shop="${s.id}">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <div class="text-sm font-semibold txt-ink">${DN(s.name)}</div>
-                <div class="text-[11px] txt-sub font-mono">${fmtMoney(s.saved)} / ${fmtMoney(s.price)} (${pct}%)</div>
+      const sq = (_uiSearch.shop || '').trim().toLowerCase();
+      const filteredShop = (state.shopping || []).filter(s => {
+        if (!s || kuraIsGrandTotalRow(s)) return false;
+        if (!sq) return true;
+        return `${s.name || ''} ${s.spec || ''} ${s.category || ''} ${s.when || ''}`.toLowerCase().includes(sq);
+      });
+      const shopPg = paginateList(filteredShop, 'shop', 20);
+      const shopCards = shopPg.items.map(s => `
+          <div class="k-card px-4 py-3.5 cursor-pointer hover:brightness-105 transition" data-row-shop="${s.id}">
+            <div class="flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-semibold txt-ink truncate">${DN(s.name)}</div>
+                ${(s.spec || s.when) ? `<div class="text-[11px] txt-sub truncate mt-0.5">${[s.spec, s.when].filter(Boolean).join(' · ')}</div>` : ''}
               </div>
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="font-mono text-sm font-bold txt-ink mr-1">${fmtMoney(s.price)}</span>
                 <button type="button" class="tap px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-medium" data-buy-shop="${s.id}">${L('ซื้อแล้ว','Bought','購入済','已购买')}</button>
                 <button type="button" class="p-1.5 txt-sub hover:txt-ink cursor-pointer" data-edit-shop="${s.id}" title="${L('แก้ไขแผนช้อป','Edit item','編集','编辑')}"><i data-lucide="pencil" class="w-3.5 h-3.5 pointer-events-none"></i></button>
                 <button type="button" class="p-1.5 txt-sub hover:text-rose-400 cursor-pointer" data-del-shop="${s.id}" title="${L('ลบ','Delete','削除','删除')}"><i data-lucide="trash-2" class="w-3.5 h-3.5 pointer-events-none"></i></button>
               </div>
             </div>
-            <div class="h-1.5 rounded-full bg-muted-tok overflow-hidden"><div class="h-full rounded-full bg-sky-400" style="width:${pct}%"></div></div>
-          </div>`;
-      }).join('') || `<div class="k-card p-6 text-center text-xs txt-sub">${L('ยังไม่มีแผนช้อปปิ้ง','No shopping plans yet','買物リストはまだありません','暂无购物计划')}</div>`;
+          </div>`).join('') || `<div class="k-card p-6 text-center text-xs txt-sub">${sq ? L('ไม่พบรายการที่ค้นหา','No matching items','見つかりません','未找到匹配项') : L('ยังไม่มีแผนช้อปปิ้ง','No shopping plans yet','買物リストはまだありません','暂无购物计划')}</div>`;
+      shopWrap.innerHTML =
+        renderSearchHeader('shop', L('ค้นหาแผนช้อปปิ้ง...','Search shopping plan...','買物リストを検索...','搜索购物计划...'), filteredShop.length, '', '') +
+        `<div class="space-y-2.5">${shopCards}</div>` +
+        renderPaginationBar('shop', shopPg.page, shopPg.totalPages, shopPg.total, shopPg.start, shopPg.end);
       shopWrap.onclick = (e) => {
         const buyBtn = e.target.closest ? e.target.closest('[data-buy-shop]') : null;
         if (buyBtn) return openBuyShoppingModal(buyBtn.dataset.buyShop);
@@ -4369,15 +4515,22 @@
         if (row) return openEditShopModal(row.dataset.rowShop);
       };
 
-      // Purchase History (Add / Edit / Delete)
+      // Purchase History (Filter out Grand Total + Search + Pagination + Add/Edit/Delete)
       const histWrap = document.getElementById('subpanel-history');
-      histWrap.innerHTML = (state.purchaseHistory || []).map(ph => {
+      const hq = (_uiSearch.hist || '').trim().toLowerCase();
+      const cleanHist = (state.purchaseHistory || []).filter(ph => ph && !kuraIsGrandTotalRow(ph));
+      const filteredHist = cleanHist.filter(ph => {
+        if (!hq) return true;
+        return `${ph.name || ''} ${ph.date || ''} ${ph.note || ''}`.toLowerCase().includes(hq);
+      });
+      const histPg = paginateList(filteredHist, 'hist', 20);
+      const histCards = histPg.items.map(ph => {
         const pk = state.pockets.find(p => p.id === ph.pocketId);
         return `
           <div class="k-card px-4 py-3 flex items-center justify-between gap-2 cursor-pointer hover:brightness-105 transition" data-row-ph="${ph.id}">
             <div class="min-w-0">
               <div class="text-sm font-medium txt-ink truncate">${DN(ph.name)}</div>
-              <div class="text-[11px] txt-sub">${fmtDate(ph.date)}${pk ? ' · ' + DN(pk.name, pk.customName) : ''}</div>
+              <div class="text-[11px] txt-sub truncate">${ph.date ? fmtDate(ph.date) : '—'}${ph.note ? ' · ' + ph.note : (pk ? ' · ' + DN(pk.name, pk.customName) : '')}</div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <span class="font-mono text-sm font-semibold txt-ink">${fmtMoney(ph.price)}</span>
@@ -4385,7 +4538,11 @@
               <button type="button" class="p-1.5 txt-sub hover:text-rose-400 cursor-pointer" data-del-ph="${ph.id}" title="${L('ลบ','Delete','削除','删除')}"><i data-lucide="trash-2" class="w-3.5 h-3.5 pointer-events-none"></i></button>
             </div>
           </div>`;
-      }).join('') || `<div class="k-card p-6 text-center text-xs txt-sub">${L('ยังไม่มีประวัติการซื้อ','No purchase history yet','購入履歴はまだありません','暂无购买记录')}</div>`;
+      }).join('') || `<div class="k-card p-6 text-center text-xs txt-sub">${hq ? L('ไม่พบประวัติที่ค้นหา','No matching history','見つかりません','未找到匹配记录') : L('ยังไม่มีประวัติการซื้อ','No purchase history yet','購入履歴はまだありません','暂无购买记录')}</div>`;
+      histWrap.innerHTML =
+        renderSearchHeader('hist', L('ค้นหาประวัติการซื้อ...','Search purchase history...','購入履歴を検索...','搜索购买记录...'), filteredHist.length, '', '') +
+        `<div class="space-y-2.5">${histCards}</div>` +
+        renderPaginationBar('hist', histPg.page, histPg.totalPages, histPg.total, histPg.start, histPg.end);
       histWrap.onclick = (e) => {
         const editBtn = e.target.closest ? e.target.closest('[data-edit-ph]') : null;
         if (editBtn) return openEditPhModal(editBtn.dataset.editPh);
@@ -4398,7 +4555,7 @@
         const row = e.target.closest ? e.target.closest('[data-row-ph]') : null;
         if (row) return openEditPhModal(row.dataset.rowPh);
       };
-      if (window.lucide) lucide.createIcons();
+      refreshIcons(document.getElementById('tab-bills'));
     }
 
     function renderDebts() {
@@ -4428,12 +4585,17 @@
         renderDebts();
       };
 
-      const list = state.debts.filter(d =>
-        (state.subDebt === 'all' || d.type === state.subDebt) &&
-        (state.debtCatFilter === 'all' || d.category === state.debtCatFilter)
-      );
+      const dq = (_uiSearch.debt || '').trim().toLowerCase();
+      const list = state.debts.filter(d => {
+        if (state.subDebt !== 'all' && d.type !== state.subDebt) return false;
+        if (state.debtCatFilter !== 'all' && d.category !== state.debtCatFilter) return false;
+        if (dq && !`${d.title || ''} ${d.party || ''} ${d.note || ''}`.toLowerCase().includes(dq)) return false;
+        return true;
+      });
+      const debtPg = paginateList(list, 'debt', 15);
+      const debtSearchBar = renderSearchHeader('debt', L('ค้นหารายการหนี้สิน...','Search debts...','借入・貸付を検索...','搜索债务...'), list.length, '', '');
 
-      document.getElementById('debtList').innerHTML = list.length ? list.map(d => {
+      document.getElementById('debtList').innerHTML = debtSearchBar + (debtPg.items.length ? debtPg.items.map(d => {
         const rem = Math.max(0, d.total - d.paid);
         const pct = Math.min(100, Math.round((d.paid / Math.max(1, d.total)) * 100));
         const catObj = DEBT_CATS.find(c => c.id === d.category) || DEBT_CATS[0];
@@ -4471,7 +4633,7 @@
               </div>
             </div>
           </div>`;
-      }).join('') : `<div class="k-card p-8 text-center text-xs txt-sub">${state.lang==='th'?'ไม่มีรายการในหมวดนี้':'No entries in this filter'}</div>`;
+      }).join('') + renderPaginationBar('debt', debtPg.page, debtPg.totalPages, debtPg.total, debtPg.start, debtPg.end) : `<div class="k-card p-8 text-center text-xs txt-sub">${state.lang==='th'?'ไม่มีรายการในหมวดนี้':'No entries in this filter'}</div>`);
 
       const dlEl = document.getElementById('debtList');
       if (dlEl) {
@@ -4490,7 +4652,7 @@
           if (row) return openDebtModal(row.dataset.rowDebt);
         };
       }
-      if (window.lucide) lucide.createIcons();
+      refreshIcons(document.getElementById('tab-debts'));
     }
 
     function renderSettings() {
@@ -4644,7 +4806,7 @@
         const row = e.target.closest ? e.target.closest('[data-row-budget]') : null;
         if (row) return openEditBudgetModal(row.dataset.rowBudget);
       };
-      if (window.lucide) lucide.createIcons();
+      refreshIcons(document.getElementById('tab-settings'));
     }
 
     function renderSummaryTab() {
@@ -5599,7 +5761,7 @@
     document.getElementById('btnTxListView').onclick = () => { state.txViewMode = 'list'; renderHome(); };
     document.getElementById('btnTxCalView').onclick = () => { state.txViewMode = 'calendar'; renderHome(); };
     document.getElementById('btnTxShowAll').onclick = () => { state.txShowAll = !state.txShowAll; state.txSelectedDate = null; renderHome(); };
-    document.getElementById('txSearchInput').addEventListener('input', (e) => { state.txSearch = e.target.value; renderHome(); });
+    document.getElementById('txSearchInput').addEventListener('input', (e) => { state.txSearch = e.target.value; _uiPage.tx = 1; renderHome(); });
     document.getElementById('txPocketFilter').addEventListener('change', (e) => { state.txFilterPocket = e.target.value; renderHome(); });
 
     document.getElementById('sumPrevMonth').onclick = () => {
@@ -5940,6 +6102,8 @@
           state.bills.push({ id:'b'+Date.now(), name, amount, day, pocketId:'p5', paid:false });
           closeModal(); renderAll();
         };
+      } else if (state.subBill === 'history') {
+        openEditPhModal(null);
       } else {
         openModal(`
           <div class="flex items-center justify-between"><h3 class="text-sm font-bold txt-ink">${th?'เพิ่มแผนช้อปปิ้ง':'New Shopping Plan'}</h3><button onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button></div>
@@ -6420,17 +6584,18 @@
         <div class="flex items-center justify-between"><h3 class="text-sm font-bold txt-ink">${L('แก้ไขแผนช้อปปิ้ง','Edit Shopping Plan','買物リストを編集','编辑购物计划')}</h3><button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button></div>
         <div class="space-y-3 text-xs">
           <input id="esName" value="${escAttr(s.name)}" placeholder="${escAttr(L('ชื่อสินค้า','Item name','商品名','商品名称'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
-          <div class="grid grid-cols-2 gap-2">
-            <div><div class="txt-sub mb-1">${L('ออมแล้ว','Saved','貯蓄済','已存')}</div><input id="esSaved" type="number" value="${s.saved}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/></div>
-            <div><div class="txt-sub mb-1">${L('ราคาเป้าหมาย','Target Price','目標価格','目标价格')}</div><input id="esPrice" type="number" value="${s.price}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/></div>
+          <div>
+            <div class="txt-sub mb-1">${L('ราคา','Price','価格','价格')}</div>
+            <input id="esPrice" type="number" value="${s.price}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
           </div>
+          <input id="esSpec" value="${escAttr(s.spec || '')}" placeholder="${escAttr(L('รายละเอียด / สเปก (ไม่บังคับ)','Details / Spec (optional)','詳細・スペック','详情/规格'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
           <button type="button" id="btnSaveEs" class="w-full py-2.5 rounded-xl btn-accent font-semibold">${L('บันทึกการแก้ไข','Save Changes','変更を保存','保存修改')}</button>
         </div>
       `);
       document.getElementById('btnSaveEs').onclick = () => {
         s.name = document.getElementById('esName').value.trim() || s.name;
-        s.saved = Math.max(0, parseFloat(document.getElementById('esSaved').value) || 0);
         s.price = Math.max(1, parseFloat(document.getElementById('esPrice').value) || s.price);
+        s.spec = (document.getElementById('esSpec').value || '').trim();
         closeModal(); renderAll(); showToast(L('อัปเดตแผนช้อปปิ้งแล้ว','Shopping item updated','買物リストを更新しました','购物计划已更新'));
       };
     }
@@ -6821,11 +6986,26 @@
       }
       updateGasBadgeInit();
 
-      window._kuraSaveGasToCloud = function(u, pin) {
-        if (fbDb && fbUser) {
-          fbDb.collection('users').doc(fbUser.uid).collection('kura').doc('gas_config')
-            .set({ gasUrl: u || '', gasPin: pin || '', updatedAt: new Date().toISOString() }, { merge: true }).catch(() => {});
+      function saveToUserCloudDoc(payload) {
+        if (!fbDb || !fbUser) return;
+        try {
+          fbDb.collection('users').doc(fbUser.uid).set(payload, { merge: true }).catch((err) => {
+            console.warn('Firestore save warning:', err);
+          });
+        } catch (err) {
+          console.warn('Firestore save error:', err);
         }
+      }
+      window._kuraSaveGasToCloud = function(u, pin) {
+        const cleanUrl = String(u || '').trim();
+        const cleanPin = String(pin || '').trim();
+        saveToUserCloudDoc({
+          apiUrl: cleanUrl,
+          apiPin: cleanPin,
+          gasUrl: cleanUrl,
+          gasPin: cleanPin,
+          updatedAt: new Date().toISOString()
+        });
       };
 
       // Real Manual & Auto Google Sheet Sync (Pull / Push)
@@ -6900,10 +7080,17 @@
               const mergedSnap = extractPersistable();
               try { localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedSnap)); } catch(_) {}
               if (fbDb && fbUser) {
+                const fbPayload = {
+                  apiUrl: gasUrl || '',
+                  apiPin: gasPin || '',
+                  gasUrl: gasUrl || '',
+                  gasPin: gasPin || '',
+                  updatedAt: new Date().toISOString()
+                };
                 try {
-                  fbDb.collection('users').doc(fbUser.uid).collection('kura').doc('v3_state')
-                    .set({ snapshot: mergedSnap, updatedAt: new Date().toISOString() }, { merge: true }).catch(() => {});
+                  if (JSON.stringify(mergedSnap).length < 850000) fbPayload.v3Snapshot = mergedSnap;
                 } catch (_) {}
+                saveToUserCloudDoc(fbPayload);
               }
               _origRenderAll();
               _restoring = false;
@@ -6934,6 +7121,7 @@
 
       function persistAll() {
         if (_restoring) return;
+        markAllTabsDirty();
         const snap = extractPersistable();
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(snap));
@@ -6951,25 +7139,34 @@
             if (gasUrl) {
               fetch(gasUrl, {
                 method: 'POST',
+                redirect: 'follow',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ action: 'saveFullState', pin: gasPin, args: [snap] })
-              }).then(() => {
-                window._kuraGasSyncUI(L(`ซิงก์อัตโนมัติ ${nowStr()}`, `Auto-synced ${nowStr()}`, `自動同期 ${nowStr()}`, `自动同步 ${nowStr()}`), true);
+              }).then(r => r.json().catch(() => ({ ok: true }))).then(res => {
+                if (res && res.ok === false) {
+                  window._kuraGasSyncUI(L('อัปเดต Sheet ไม่สำเร็จ · ตรวจ PIN/URL','Sheet update failed · check PIN/URL','同期失敗','同步失败'), false);
+                } else {
+                  window._kuraGasSyncUI(L(`บันทึกลง Sheet แล้ว ${nowStr()}`, `Saved to Sheet ${nowStr()}`, `シートへ保存 ${nowStr()}`, `已保存到表格 ${nowStr()}`), true);
+                }
               }).catch(() => {});
             }
           }
           if (fbDb && fbUser) {
+            const fbPayload = {
+              apiUrl: localStorage.getItem(GAS_URL_KEY) || '',
+              apiPin: localStorage.getItem(GAS_PIN_KEY) || '',
+              updatedAt: new Date().toISOString()
+            };
             try {
-              fbDb.collection('users').doc(fbUser.uid).collection('kura').doc('v3_state')
-                .set({ snapshot: snap, updatedAt: new Date().toISOString() }, { merge: true })
-                .catch(() => {});
+              if (JSON.stringify(snap).length < 850000) fbPayload.v3Snapshot = snap;
             } catch (_) {}
+            saveToUserCloudDoc(fbPayload);
           }
         }, 800);
       }
 
       const _origRenderAll = renderAll;
-      renderAll = function() { _origRenderAll(); persistAll(); };
+      renderAll = function() { _origRenderAll(); _tabDirty.home = _tabDirty.summary = _tabDirty.goals = _tabDirty.bills = _tabDirty.debts = _tabDirty.settings = false; persistAll(); };
       const _origApplyTheme = applyTheme;
       applyTheme = function() { _origApplyTheme(); persistAll(); };
       const _origApplyLanguage = applyLanguage;
@@ -7121,9 +7318,13 @@
         btnGateGoogle.onclick = async () => {
           if (!fbAuth) return;
           if (gateErr) gateErr.classList.add('hidden');
+          const prov = new firebase.auth.GoogleAuthProvider();
           try {
-            await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+            await fbAuth.signInWithPopup(prov);
           } catch (err) {
+            if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+              try { await fbAuth.signInWithRedirect(prov); return; } catch (_) {}
+            }
             if (gateErr) { gateErr.textContent = err.message || 'เข้าสู่ระบบด้วย Google ไม่สำเร็จ'; gateErr.classList.remove('hidden'); }
           }
         };
@@ -7164,6 +7365,7 @@
         if (typeof firebase !== 'undefined' && firebase.initializeApp) {
           if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
           fbAuth = firebase.auth();
+          try { fbAuth.getRedirectResult().catch(() => {}); } catch (_) {}
           fbDb = firebase.firestore();
           fbAuth.onAuthStateChanged(async (user) => {
             fbUser = user;
@@ -7177,28 +7379,59 @@
               return;
             }
             if (user) {
-              // Restore GAS config saved in Firestore (for cross-device sync)
+              let cloudUrl = '', cloudPin = '', cloudSnap = null;
+              // 1) Read primary user document users/{uid} (compatible with v2.0.1 & Firestore rules)
               try {
-                const gdoc = await fbDb.collection('users').doc(user.uid).collection('kura').doc('gas_config').get();
-                if (gdoc.exists && gdoc.data() && gdoc.data().gasUrl) {
-                  localStorage.setItem(GAS_URL_KEY, gdoc.data().gasUrl);
-                  if (gdoc.data().gasPin) localStorage.setItem(GAS_PIN_KEY, gdoc.data().gasPin);
-                  updateGasBadgeInit();
+                const udoc = await fbDb.collection('users').doc(user.uid).get();
+                if (udoc.exists && udoc.data()) {
+                  const udata = udoc.data();
+                  cloudUrl = String(udata.apiUrl || udata.gasUrl || '').trim();
+                  cloudPin = String(udata.apiPin || udata.gasPin || '').trim();
+                  if (udata.v3Snapshot && typeof udata.v3Snapshot === 'object') cloudSnap = udata.v3Snapshot;
                 }
-              } catch (_) {}
-              // Pull Firestore snapshot
-              try {
-                const doc = await fbDb.collection('users').doc(user.uid).collection('kura').doc('v3_state').get();
-                if (doc.exists && doc.data() && doc.data().snapshot) {
-                  _restoring = true;
-                  const snap = doc.data().snapshot;
-                  if (snap.backdrop === 'aurora') snap.backdrop = 'stardust';
-                  Object.assign(state, snap);
-                  _origRenderAll();
-                  _restoring = false;
-                }
-              } catch (_) {}
-              // If GAS URL is configured, pull fresh Google Sheet data silently
+              } catch (err) { console.warn('User doc read error:', err); }
+
+              // 2) Fallback: check legacy v3 subcollection only if primary doc had no URL/snapshot
+              if (!cloudUrl) {
+                try {
+                  const gdoc = await fbDb.collection('users').doc(user.uid).collection('kura').doc('gas_config').get();
+                  if (gdoc.exists && gdoc.data() && gdoc.data().gasUrl) {
+                    cloudUrl = String(gdoc.data().gasUrl).trim();
+                    cloudPin = String(gdoc.data().gasPin || '').trim();
+                  }
+                } catch (_) {}
+              }
+              if (!cloudSnap) {
+                try {
+                  const sdoc = await fbDb.collection('users').doc(user.uid).collection('kura').doc('v3_state').get();
+                  if (sdoc.exists && sdoc.data() && sdoc.data().snapshot) cloudSnap = sdoc.data().snapshot;
+                } catch (_) {}
+              }
+
+              // 3) Bidirectional sync of Google Sheet URL & PIN between this device and cloud account
+              const localUrl = (localStorage.getItem(GAS_URL_KEY) || '').trim();
+              const localPin = (localStorage.getItem(GAS_PIN_KEY) || '').trim();
+              if (cloudUrl) {
+                localStorage.setItem(GAS_URL_KEY, cloudUrl);
+                if (cloudPin) localStorage.setItem(GAS_PIN_KEY, cloudPin);
+                updateGasBadgeInit();
+              } else if (localUrl) {
+                // Auto-migrate existing device's Sheet config up to users/{uid} so phone/other devices get it!
+                window._kuraSaveGasToCloud(localUrl, localPin);
+              }
+
+              // 4) Restore Firestore snapshot immediately for instant render on new devices
+              if (cloudSnap && hasFinancialData(cloudSnap)) {
+                _restoring = true;
+                if (cloudSnap.backdrop === 'aurora') cloudSnap.backdrop = 'stardust';
+                Object.assign(state, cloudSnap);
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(extractPersistable())); } catch (_) {}
+                _origRenderAll();
+                _tabDirty.home = _tabDirty.summary = _tabDirty.goals = _tabDirty.bills = _tabDirty.debts = _tabDirty.settings = false;
+                _restoring = false;
+              }
+
+              // 5) Pull fresh Google Sheet data if URL is configured (shows sync loading banner)
               if (localStorage.getItem(GAS_URL_KEY)) {
                 window._kuraSyncSheet('pull', true);
               }
