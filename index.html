@@ -996,11 +996,10 @@
 
     /* Splash & Toast */
     #splashScreen {
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #splashScreen.splash-hide {
       opacity: 0;
-      transform: scale(1.05);
       pointer-events: none;
     }
     @keyframes splashPop {
@@ -1131,6 +1130,43 @@
       </svg>
     </div>
   </div>
+  <!-- LOGIN GATE (Default before sign-in in Production) -->
+  <div id="authGate" class="hidden fixed inset-0 z-[95] flex items-center justify-center p-4" style="background:var(--bg)">
+    <div class="k-card w-full max-w-sm p-6 space-y-5 shadow-2xl">
+      <div class="text-center space-y-2">
+        <div class="inline-flex items-center justify-center">
+          <svg width="56" height="56" class="w-14 h-14 txt-ink" viewBox="0 0 128 128" fill="none">
+            <circle cx="64" cy="40" r="18" fill="#4FD1C5"/>
+            <path d="M27 50C27 43.37 32.37 38 39 38H44.6C43.5 40.7 43 43.5 43 46.5H39C36.79 46.5 35 48.29 35 50.5C35 52.71 36.79 54.5 39 54.5H89C91.21 54.5 93 52.71 93 50.5C93 48.29 91.21 46.5 89 46.5H85C85 43.5 84.5 40.7 83.4 38H89C95.63 38 101 43.37 101 50V57H27V50Z" fill="currentColor"/>
+            <path d="M27 52C27 56.42 30.58 60 35 60H92C97.52 60 102 64.48 102 70V72H86C78.27 72 72 78.27 72 86C72 93.73 78.27 100 86 100H102V102C102 107.52 97.52 112 92 112H37C31.48 112 27 107.52 27 102V52Z" fill="currentColor"/>
+            <rect x="77" y="76.5" width="29" height="19" rx="9.5" fill="currentColor"/>
+            <circle cx="86.5" cy="86" r="4.3" style="fill:var(--bg)"/>
+          </svg>
+        </div>
+        <h2 class="text-lg font-bold txt-ink">เข้าสู่ระบบ Kura</h2>
+        <p class="text-xs txt-sub">ลงชื่อเข้าใช้เพื่อซิงก์กระเป๋าและข้อมูลการเงินของคุณ</p>
+      </div>
+      <button id="btnGateGoogle" type="button" class="tap w-full py-2.5 px-4 rounded-2xl bg-white text-neutral-900 font-semibold text-xs flex items-center justify-center gap-2.5 shadow hover:opacity-95 transition">
+        <span class="w-5 h-5 rounded-full bg-neutral-100 font-bold flex items-center justify-center text-xs">G</span>
+        <span>เข้าสู่ระบบด้วย Google</span>
+      </button>
+      <div class="flex items-center gap-3 text-[11px] txt-sub">
+        <div class="flex-1 h-px bg-[var(--border)]"></div>
+        <span>หรือใช้อีเมลและรหัสผ่าน</span>
+        <div class="flex-1 h-px bg-[var(--border)]"></div>
+      </div>
+      <form id="formGateEmail" class="space-y-2.5">
+        <input id="gateEmail" type="email" required placeholder="อีเมล (Email)" class="w-full px-3.5 py-2.5 rounded-xl bg-muted-tok border border-tok text-xs txt-ink" />
+        <input id="gatePass" type="password" required minlength="6" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)" class="w-full px-3.5 py-2.5 rounded-xl bg-muted-tok border border-tok text-xs txt-ink" />
+        <div id="gateError" class="hidden text-[11px] text-rose-400 px-1"></div>
+        <button id="btnGateSubmit" type="submit" class="tap w-full py-2.5 rounded-2xl btn-accent text-xs font-semibold">เข้าสู่ระบบ</button>
+      </form>
+      <div class="text-center">
+        <button id="btnGateToggleMode" type="button" class="text-[11px] txt-sub hover:txt-ink underline">ยังไม่มีบัญชี? สมัครสมาชิกใหม่</button>
+      </div>
+    </div>
+  </div>
+
 
   <!-- PIN LOCK OVERLAY -->
   <div id="pinOverlay" class="fixed inset-0 z-[98] hidden flex-col items-center justify-center p-6 no-select" style="background:var(--bg)">
@@ -1319,9 +1355,6 @@
           <span id="pocketCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-muted-tok txt-sub">0</span>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btnDemoInflow" class="tap lg-pill px-3 py-1.5 rounded-full text-xs font-medium text-emerald-500 dark:text-emerald-400">
-            <span data-i18n="demo_inflow">+5,000 ทดสอบน้ำไหล</span>
-          </button>
           <div class="inline-flex p-0.5 rounded-full bg-muted-tok border border-tok">
             <button id="btnViewGrid" class="px-2.5 py-1 rounded-full text-xs txt-sub transition" title="Card Grid"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i></button>
             <button id="btnViewFluid" class="px-2.5 py-1 rounded-full text-xs txt-ink bg-white/15 transition" title="Fluid Chamber"><i data-lucide="droplet" class="w-3.5 h-3.5"></i></button>
@@ -1627,11 +1660,17 @@
           <div class="k-card p-4 space-y-3 cursor-pointer hover:brightness-105 transition" data-row-debt="${d.id}">
             <div class="flex items-center justify-between gap-2">
               <div class="text-xs font-semibold txt-ink" data-i18n="set_conn_title">การเชื่อมต่อ &amp; การแสดงผล</div>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] bg-emerald-500/15 text-emerald-400 font-medium" data-i18n="set_cloud_active">Cloud Sync (AppConfig) ทำงานอยู่</span>
+              <span id="cloudSyncBadge" class="px-2.5 py-0.5 rounded-full text-[10px] bg-amber-500/15 text-amber-400 font-medium">รอเชื่อมต่อ Sheet</span>
             </div>
-            <div class="flex items-center justify-between text-xs py-1.5 border-t border-tok">
-              <div><div class="txt-ink font-medium" data-i18n="set_gsheet_title">เชื่อมต่อ Google Sheet (Apps Script)</div><div class="text-[11px] txt-sub" data-i18n="set_gsheet_sub">พร้อมซิงก์ในเวอร์ชัน Production</div></div>
-              <span class="text-emerald-400 text-[11px]" data-i18n="set_connected">เชื่อมต่อแล้ว</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs py-2 border-t border-tok">
+              <div class="min-w-0">
+                <div class="txt-ink font-medium" data-i18n="set_gsheet_title">เชื่อมต่อ Google Sheet (Apps Script)</div>
+                <div id="gsheetSyncSub" class="text-[11px] txt-sub">ยังไม่ตั้งค่า URL · กดตั้งค่าเพื่อซิงก์ข้อมูล</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btnConfigGas" type="button" class="tap lg-pill px-2.5 py-1 rounded-full text-[11px] font-medium txt-ink">ตั้งค่า URL</button>
+                <button id="btnSyncNow" type="button" class="tap btn-accent px-3 py-1 rounded-full text-[11px] font-semibold inline-flex items-center gap-1"><i data-lucide="refresh-cw" class="w-3 h-3"></i><span>ซิงก์ตอนนี้</span></button>
+              </div>
             </div>
             <div class="flex items-center justify-between text-xs py-1.5 border-t border-tok">
               <div><div class="txt-ink font-medium" data-i18n="set_font_size">ขนาดตัวอักษร</div><div class="text-[11px] txt-sub" data-i18n="set_font_sub">ปรับให้อ่านสบายตา</div></div>
@@ -1688,13 +1727,6 @@
               <i data-lucide="chevron-right" class="w-4 h-4 txt-sub"></i>
             </button>
           </div>
-          <div class="k-card p-4 flex items-center justify-between">
-            <div>
-              <div class="text-xs font-semibold txt-ink">Kura v3.0.0 Preview</div>
-              <div class="text-[11px] txt-sub" data-i18n="replay_splash_sub">ทดสอบดูหน้าปกโลโก้ตอนเปิดแอปอีกครั้ง</div>
-            </div>
-            <button id="btnReplaySplash" class="tap lg-pill px-3.5 py-1.5 rounded-full text-xs font-medium" data-i18n="btn_replay">เล่นหน้าปก</button>
-          </div>
         </div>
 
         <!-- Sub-Page: Account -->
@@ -1704,29 +1736,35 @@
             <h3 class="text-sm font-bold txt-ink" data-i18n="set_account">บัญชีและการเชื่อมต่อ</h3>
           </div>
           <div class="k-card p-5 space-y-3">
-            <div class="flex items-center justify-between p-3 rounded-2xl bg-muted-tok cursor-pointer hover:brightness-105 transition" data-row-dca="${d.id}">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full bg-white text-neutral-900 font-bold flex items-center justify-center text-sm shadow">G</div>
-                <div>
+            <div class="text-[11px] txt-sub pb-1" id="accountMinHint">สามารถผูกได้ทั้ง Google และ Email &amp; Password (ต้องมีอย่างน้อย 1 บัญชีที่เชื่อมต่ออยู่เสมอ)</div>
+            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-muted-tok">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-white text-neutral-900 font-bold flex items-center justify-center text-sm shadow shrink-0">G</div>
+                <div class="min-w-0">
                   <div class="text-sm font-semibold txt-ink">Google Account</div>
-                  <div class="text-xs txt-sub" data-i18n="set_google_ok">เชื่อมต่อแล้ว · Cloud Sync ปกติ</div>
+                  <div id="googleLinkSub" class="text-xs txt-sub truncate">ยังไม่ได้เชื่อมต่อ</div>
                 </div>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] bg-emerald-500/15 text-emerald-500 font-medium">Linked</span>
+              <button id="btnToggleGoogleLink" type="button" class="tap lg-pill px-3 py-1.5 rounded-full text-xs font-semibold shrink-0">ผูกบัญชี Google</button>
             </div>
-            <div class="flex items-center justify-between p-3 rounded-2xl bg-muted-tok">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center"><i data-lucide="mail" class="w-4 h-4"></i></div>
-                <div>
+            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-muted-tok">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0"><i data-lucide="mail" class="w-4 h-4"></i></div>
+                <div class="min-w-0">
                   <div class="text-sm font-semibold txt-ink">Email &amp; Password</div>
-                  <div id="emailLinkSub" class="text-xs txt-sub" data-i18n="set_not_linked">ยังไม่ได้ผูกบัญชี</div>
+                  <div id="emailLinkSub" class="text-xs txt-sub truncate" data-i18n="set_not_linked">ยังไม่ได้ผูกบัญชี</div>
                 </div>
               </div>
-              <button id="btnToggleEmailLink" class="tap btn-accent px-3 py-1.5 rounded-full text-xs font-semibold" data-i18n="set_link_btn">ผูกบัญชี</button>
+              <button id="btnToggleEmailLink" type="button" class="tap btn-accent px-3 py-1.5 rounded-full text-xs font-semibold shrink-0" data-i18n="set_link_btn">ผูกอีเมล</button>
+            </div>
+            <div class="pt-2 border-t border-tok">
+              <button id="btnSignOutAccount" type="button" class="tap w-full py-2.5 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-semibold inline-flex items-center justify-center gap-2 transition">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+                <span id="lblSignOutBtn">ออกจากระบบ</span>
+              </button>
             </div>
           </div>
         </div>
-
         <!-- Sub-Page: Appearance (Themes + Light/Dark + Glass/Solid Mode + 5 Backdrops incl. None) -->
         <div id="sub-appearance" class="settings-page settings-sub space-y-4">
           <div class="flex items-center gap-3">
@@ -5285,13 +5323,14 @@
     // Splash Screen
     function playSplash() {
       const sp = document.getElementById('splashScreen');
+      if (!sp) return;
       sp.classList.remove('splash-hide');
       sp.style.display = 'flex';
-      setTimeout(() => { sp.classList.add('splash-hide'); setTimeout(() => sp.style.display='none', 420); }, 1050);
+      setTimeout(() => { sp.classList.add('splash-hide'); setTimeout(() => sp.style.display='none', 680); }, 950);
     }
     document.getElementById('splashScreen').onclick = () => {
       const sp = document.getElementById('splashScreen');
-      sp.classList.add('splash-hide'); setTimeout(() => sp.style.display='none', 380);
+      sp.classList.add('splash-hide'); setTimeout(() => sp.style.display='none', 680);
     };
 
     // Settings Push Sub-Pages
@@ -5505,17 +5544,8 @@
     document.getElementById('btnQuickTransfer').onclick = openTransferModal;
     document.getElementById('btnAddPocket').onclick = () => openPocketSettingsModal(null);
     document.getElementById('btnAddDebt').onclick = () => openDebtModal(null);
-    document.getElementById('btnReplaySplash').onclick = playSplash;
     document.getElementById('btnViewFluid').onclick = () => { state.pocketView='fluid'; renderHome(); fluidEngine.resize(); };
     document.getElementById('btnViewGrid').onclick = () => { state.pocketView='grid'; renderHome(); };
-    document.getElementById('btnDemoInflow').onclick = () => {
-      saveUndoSnapshot();
-      const target = state.pockets[Math.floor(Math.random() * state.pockets.length)];
-      target.balance += 5000;
-      fluidEngine.syncBodies(target.id);
-      renderAll();
-      showToast(state.lang==='th' ? `เติม +5,000 เข้า "${target.name}"` : `Added +5,000 to "${target.name}"`, true);
-    };
     document.getElementById('btnToggleGlass').onclick = () => { state.glassEffects = !state.glassEffects; haptic(8); renderAll(); };
     document.getElementById('btnModeLight').onclick = () => { state.dark = false; renderAll(); };
     document.getElementById('btnModeDark').onclick = () => { state.dark = true; renderAll(); };
@@ -5532,11 +5562,6 @@
       else openPinPad('setup');
     };
     document.getElementById('btnTestPin').onclick = () => openPinPad('unlock');
-    document.getElementById('btnToggleEmailLink').onclick = () => {
-      state.emailLinked = !state.emailLinked;
-      document.getElementById('emailLinkSub').textContent = state.emailLinked ? 'เชื่อมต่อแล้ว (Email Linked)' : 'ยังไม่ได้ผูกบัญชี';
-      document.getElementById('btnToggleEmailLink').textContent = state.emailLinked ? 'ยกเลิก' : 'ผูกบัญชี';
-    };
 
     // Export / Import JSON & CSV
     document.getElementById('btnExportJson').onclick = () => {
@@ -6453,7 +6478,97 @@
 
   
     // =========================================================================
-    // KURA v3.0.0 PRODUCTION PERSISTENCE, CLOUD SYNC & PWA ENGINE
+    // GOOGLE SHEET SYNC UI & ACCOUNT LINKING HELPERS
+    // =========================================================================
+    window._kuraGasSyncUI = function(statusText, connected) {
+      const sub = document.getElementById('gsheetSyncSub');
+      const badge = document.getElementById('cloudSyncBadge');
+      if (sub && statusText) sub.textContent = statusText;
+      if (badge) {
+        badge.textContent = connected ? L('Cloud Sync (AppConfig) ทำงานอยู่','Cloud Sync Active','クラウド同期中','云端同步已开启') : L('รอเชื่อมต่อ Sheet','Sheet Not Linked','シート未連携','待连接表格');
+        badge.className = connected
+          ? 'px-2.5 py-0.5 rounded-full text-[10px] bg-emerald-500/15 text-emerald-400 font-medium'
+          : 'px-2.5 py-0.5 rounded-full text-[10px] bg-amber-500/15 text-amber-400 font-medium';
+      }
+    };
+
+    window.openGasConfigModal = function() {
+      let curUrl = '', curPin = '';
+      try { curUrl = localStorage.getItem('kura_v3_gas_url') || ''; curPin = localStorage.getItem('kura_v3_gas_pin') || ''; } catch(_) {}
+      openModal(`
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold txt-ink">${L('ตั้งค่าเชื่อมต่อ Google Sheet','Google Sheet Connection','Googleシート接続設定','Google 表格连接设置')}</h3>
+          <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="text-[11px] txt-sub block mb-1">Web App URL (${L('ลงท้ายด้วย /exec','ends with /exec','/exec で終わるURL','以 /exec 结尾')})</label>
+            <input id="inGasUrl" type="url" value="${curUrl.replace(/"/g,'&quot;')}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 rounded-xl bg-muted-tok border border-tok txt-ink font-mono text-[11px]" />
+          </div>
+          <div>
+            <label class="text-[11px] txt-sub block mb-1">PIN (${L('ถ้าตั้งไว้ใน Code.gs — ไม่มีเว้นว่างได้','Optional if set in Code.gs','Code.gsで設定時のみ','如在 Code.gs 中设置了 PIN')})</label>
+            <input id="inGasPin" type="password" value="${curPin.replace(/"/g,'&quot;')}" placeholder="Optional PIN" class="w-full p-2.5 rounded-xl bg-muted-tok border border-tok txt-ink text-xs" />
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" id="btnGasPull" class="py-2 rounded-xl lg-pill text-xs font-medium">${L('ดึงข้อมูลจาก Sheet','Pull from Sheet','シートから取得','从表格拉取')}</button>
+            <button type="button" id="btnGasPush" class="py-2 rounded-xl lg-pill text-xs font-medium">${L('ส่งข้อมูลขึ้น Sheet','Push to Sheet','シートへ送信','推送至表格')}</button>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl lg-pill text-xs font-medium">${L('ยกเลิก','Cancel','キャンセル','取消')}</button>
+            <button type="button" id="btnSaveGasCfg" class="flex-1 py-2.5 rounded-xl btn-accent text-xs font-semibold">${L('บันทึกและซิงก์','Save & Sync','保存して同期','保存并同步')}</button>
+          </div>
+        </div>
+      `);
+      const saveInputs = () => {
+        const u = (document.getElementById('inGasUrl').value || '').trim();
+        const pin = (document.getElementById('inGasPin').value || '').trim();
+        try {
+          if (u) localStorage.setItem('kura_v3_gas_url', u); else localStorage.removeItem('kura_v3_gas_url');
+          if (pin) localStorage.setItem('kura_v3_gas_pin', pin); else localStorage.removeItem('kura_v3_gas_pin');
+        } catch(_) {}
+        if (window._kuraSaveGasToCloud) window._kuraSaveGasToCloud(u, pin);
+        return { u, pin };
+      };
+      document.getElementById('btnSaveGasCfg').onclick = () => {
+        const { u } = saveInputs();
+        closeModal();
+        if (!u) { window._kuraGasSyncUI(L('ยังไม่ตั้งค่า URL · กดตั้งค่าเพื่อซิงก์ข้อมูล','URL not set','URL未設定','尚未设置 URL'), false); showToast(L('ล้างการเชื่อมต่อ Sheet แล้ว','Cleared Sheet URL','URLを削除しました','已清除连接')); return; }
+        if (window._kuraSyncSheet) window._kuraSyncSheet('pull');
+        else { window._kuraGasSyncUI(L('บันทึก URL แล้ว (พร้อมซิงก์บนเว็บจริง)','URL saved','URLを保存しました','已保存 URL'), true); showToast(L('บันทึก URL แล้ว','URL saved','保存しました','已保存')); }
+      };
+      document.getElementById('btnGasPull').onclick = () => {
+        const { u } = saveInputs();
+        if (!u) return showToast(L('กรุณากรอก Web App URL ก่อน','Please enter Web App URL','URLを入力してください','请先输入 URL'));
+        closeModal();
+        if (window._kuraSyncSheet) window._kuraSyncSheet('pull');
+        else showToast(L('ดึงข้อมูลได้บนเว็บจริง (Production)','Pull works in Production','本番環境で同期できます','请在正式版中同步'));
+      };
+      document.getElementById('btnGasPush').onclick = () => {
+        const { u } = saveInputs();
+        if (!u) return showToast(L('กรุณากรอก Web App URL ก่อน','Please enter Web App URL','URLを入力してください','请先输入 URL'));
+        closeModal();
+        if (window._kuraSyncSheet) window._kuraSyncSheet('push');
+        else showToast(L('ส่งข้อมูลได้บนเว็บจริง (Production)','Push works in Production','本番環境で同期できます','请在正式版中同步'));
+      };
+    };
+
+    const _btnCfgGas = document.getElementById('btnConfigGas');
+    if (_btnCfgGas) _btnCfgGas.onclick = () => window.openGasConfigModal();
+    const _btnSyncNow = document.getElementById('btnSyncNow');
+    if (_btnSyncNow) _btnSyncNow.onclick = () => {
+      let u = ''; try { u = localStorage.getItem('kura_v3_gas_url') || ''; } catch(_) {}
+      if (!u && !(typeof google !== 'undefined' && google.script && google.script.run)) {
+        window.openGasConfigModal();
+      } else if (window._kuraSyncSheet) {
+        window._kuraSyncSheet('pull');
+      } else {
+        showToast(L('ซิงก์ข้อมูลเรียบร้อย','Synced','同期しました','已同步'));
+      }
+    };
+
+  
+    // =========================================================================
+    // KURA v3.0.0 PRODUCTION AUTH GATE, PROVIDER LINKING, GOOGLE SHEET SYNC & PWA
     // =========================================================================
     (function initKuraProduction() {
       const STORAGE_KEY = 'kura_v3_state_v1';
@@ -6472,7 +6587,30 @@
       let syncTimer = null;
       let _restoring = false;
 
-      // 1. Restore from localStorage immediately on boot
+      let _pinUnlockedThisSession = false;
+
+      // 0. Zero-Default Production State (All balances & lists start at 0 before login)
+      function resetStateToZero() {
+        state.pockets = [];
+        state.txs = [];
+        state.presets = [];
+        state.goals = [];
+        state.budgets = [];
+        state.portfolio = [];
+        state.bills = [];
+        state.shopping = [];
+        state.purchaseHistory = [];
+        state.debts = [];
+        state.splitRules = [];
+        state.splitRemainderTo = '';
+        state.safePockets = [];
+        state.gmailBillReminder = false;
+        state.privacy = false;
+        state.pinCode = null;
+      }
+      resetStateToZero();
+
+      // 1. Restore from localStorage only if user has previously saved real session data
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
@@ -6483,6 +6621,7 @@
           }
         }
       } catch (e) { console.warn('Local restore skipped:', e); }
+      if (state.startHidden) state.privacy = true;
 
       function extractPersistable() {
         return {
@@ -6507,6 +6646,86 @@
         };
       }
 
+      const nowStr = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      function updateGasBadgeInit() {
+        const gasUrl = localStorage.getItem(GAS_URL_KEY) || '';
+        if (isGAS || gasUrl) {
+          window._kuraGasSyncUI(L('เชื่อมต่อ Google Sheet แล้ว · กดซิงก์ได้ทันที','Connected to Google Sheet','Googleシート接続済み','已连接 Google 表格'), true);
+        } else {
+          window._kuraGasSyncUI(L('ยังไม่ตั้งค่า URL · กด "ตั้งค่า URL" เพื่อเชื่อมต่อ Sheet','Not configured · tap Set URL','URL未設定 · 設定を押してください','未设置 URL · 请点击设置'), false);
+        }
+      }
+      updateGasBadgeInit();
+
+      window._kuraSaveGasToCloud = function(u, pin) {
+        if (fbDb && fbUser) {
+          fbDb.collection('users').doc(fbUser.uid).collection('kura').doc('gas_config')
+            .set({ gasUrl: u || '', gasPin: pin || '', updatedAt: new Date().toISOString() }, { merge: true }).catch(() => {});
+        }
+      };
+
+      // Real Manual & Auto Google Sheet Sync (Pull / Push)
+      window._kuraSyncSheet = async function(mode = 'pull', silent = false) {
+        const gasUrl = localStorage.getItem(GAS_URL_KEY) || '';
+        const gasPin = localStorage.getItem(GAS_PIN_KEY) || '';
+        if (!isGAS && !gasUrl) {
+          if (!silent) window.openGasConfigModal();
+          return;
+        }
+        const syncBtn = document.getElementById('btnSyncNow');
+        if (syncBtn) syncBtn.disabled = true;
+        try {
+          if (mode === 'push') {
+            const snap = extractPersistable();
+            if (isGAS) {
+              google.script.run.saveFullState(snap);
+            } else {
+              const resp = await fetch(gasUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'saveFullState', pin: gasPin, args: [snap] })
+              });
+              const data = await resp.json().catch(() => ({ ok: true }));
+              if (data && data.ok === false) throw new Error(data.error || 'Push failed');
+            }
+            window._kuraGasSyncUI(L(`ส่งข้อมูลขึ้น Sheet แล้ว · ${nowStr()}`, `Pushed to Sheet · ${nowStr()}`, `送信完了 · ${nowStr()}`, `已推送至表格 · ${nowStr()}`), true);
+            if (!silent) showToast(L('ส่งข้อมูลขึ้น Google Sheet สำเร็จ ✓','Pushed to Google Sheet ✓','Googleシートへ送信しました ✓','已推送至 Google 表格 ✓'));
+          } else {
+            let cloud = null;
+            if (isGAS) {
+              cloud = await new Promise((res) => google.script.run.withSuccessHandler(res).withFailureHandler(() => res(null)).getFullState());
+            } else {
+              const sep = gasUrl.includes('?') ? '&' : '?';
+              const resp = await fetch(`${gasUrl}${sep}api=1&mode=state&pin=${encodeURIComponent(gasPin)}`);
+              const data = await resp.json();
+              if (!data || data.ok === false) throw new Error((data && data.error) || 'Sync error');
+              cloud = data.state;
+            }
+            if (cloud && typeof cloud === 'object' && Array.isArray(cloud.pockets)) {
+              _restoring = true;
+              if (cloud.backdrop === 'aurora') cloud.backdrop = 'stardust';
+              Object.assign(state, cloud);
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(extractPersistable())); } catch(_) {}
+              _origRenderAll();
+              _restoring = false;
+              window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ข้อมูลตรงกับ Sheet`, `Synced ${nowStr()}`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
+              if (!silent) showToast(L('ดึงข้อมูลล่าสุดจาก Google Sheet แล้ว ✓','Synced from Google Sheet ✓','Googleシートと同期しました ✓','已从 Google 表格同步 ✓'));
+            } else {
+              // Sheet has no v3 snapshot yet -> push current state to initialize AppConfig!B1
+              await window._kuraSyncSheet('push', true);
+              window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
+              if (!silent) showToast(L('บันทึกข้อมูลเริ่มต้นขึ้น Google Sheet แล้ว ✓','Initialized Google Sheet snapshot ✓','初期データを送信しました ✓','已初始化云端快照 ✓'));
+            }
+          }
+        } catch (err) {
+          window._kuraGasSyncUI(L('ซิงก์ไม่สำเร็จ · ตรวจ URL หรือ PIN','Sync failed · check URL/PIN','同期失敗 · URL/PIN確認','同步失败 · 请检查 URL/PIN'), false);
+          if (!silent) showToast(L('ซิงก์ไม่สำเร็จ: ','Sync failed: ','同期失敗: ','同步失败: ') + (err.message || ''));
+        } finally {
+          if (syncBtn) syncBtn.disabled = false;
+        }
+      };
+
       function persistAll() {
         if (_restoring) return;
         const snap = extractPersistable();
@@ -6528,6 +6747,8 @@
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ action: 'saveFullState', pin: gasPin, args: [snap] })
+              }).then(() => {
+                window._kuraGasSyncUI(L(`ซิงก์อัตโนมัติ ${nowStr()}`, `Auto-synced ${nowStr()}`, `自動同期 ${nowStr()}`, `自动同步 ${nowStr()}`), true);
               }).catch(() => {});
             }
           }
@@ -6540,96 +6761,315 @@
       }
 
       const _origRenderAll = renderAll;
-      renderAll = function() {
-        _origRenderAll();
-        persistAll();
-      };
+      renderAll = function() { _origRenderAll(); persistAll(); };
       const _origApplyTheme = applyTheme;
-      applyTheme = function() {
-        _origApplyTheme();
-        persistAll();
-      };
+      applyTheme = function() { _origApplyTheme(); persistAll(); };
       const _origApplyLanguage = applyLanguage;
-      applyLanguage = function() {
-        _origApplyLanguage();
-        persistAll();
-      };
+      applyLanguage = function() { _origApplyLanguage(); persistAll(); };
 
-      // 2. Pull cloud state from Apps Script on boot (if available)
-      if (isGAS) {
-        try {
-          google.script.run.withSuccessHandler((cloud) => {
-            if (cloud && typeof cloud === 'object' && Array.isArray(cloud.pockets)) {
-              _restoring = true;
-              if (cloud.backdrop === 'aurora') cloud.backdrop = 'stardust';
-              Object.assign(state, cloud);
-              _origRenderAll();
-              _restoring = false;
-            }
-          }).getFullState();
-        } catch (e) {}
+      // 2. Email & Password Link Modal (Real linkWithCredential — NEVER triggers Google!)
+      function openEmailLinkModal() {
+        if (!fbUser) return;
+        openModal(`
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold txt-ink">${L('ผูกอีเมลและรหัสผ่าน','Link Email & Password','メール＆パスワード連携','绑定邮箱和密码')}</h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form id="formLinkEmail" class="space-y-3 text-xs">
+            <div>
+              <label class="text-[11px] txt-sub block mb-1">${L('อีเมล','Email','メールアドレス','邮箱')}</label>
+              <input id="linkEmailIn" type="email" required value="${(fbUser.email || '').replace(/"/g,'&quot;')}" placeholder="you@example.com" class="w-full p-2.5 rounded-xl bg-muted-tok border border-tok txt-ink text-xs" />
+            </div>
+            <div>
+              <label class="text-[11px] txt-sub block mb-1">${L('ตั้งรหัสผ่าน (อย่างน้อย 6 ตัวอักษร)','Password (min 6 chars)','パスワード（6文字以上）','密码（至少6位）')}</label>
+              <input id="linkPassIn" type="password" required minlength="6" placeholder="••••••••" class="w-full p-2.5 rounded-xl bg-muted-tok border border-tok txt-ink text-xs" />
+            </div>
+            <div id="linkEmailErr" class="hidden text-[11px] text-rose-400"></div>
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl lg-pill text-xs font-medium">${L('ยกเลิก','Cancel','キャンセル','取消')}</button>
+              <button type="submit" class="flex-1 py-2.5 rounded-xl btn-accent text-xs font-semibold">${L('ยืนยันการผูกอีเมล','Link Email','連携する','确认绑定')}</button>
+            </div>
+          </form>
+        `);
+        document.getElementById('formLinkEmail').onsubmit = async (e) => {
+          e.preventDefault();
+          const em = document.getElementById('linkEmailIn').value.trim();
+          const pw = document.getElementById('linkPassIn').value;
+          const errEl = document.getElementById('linkEmailErr');
+          try {
+            const cred = firebase.auth.EmailAuthProvider.credential(em, pw);
+            await fbUser.linkWithCredential(cred);
+            await fbUser.reload();
+            fbUser = fbAuth.currentUser;
+            renderAccountProviders();
+            closeModal();
+            showToast(L('ผูกอีเมลและรหัสผ่านสำเร็จ ✓','Email & Password linked ✓','メールを連携しました ✓','邮箱绑定成功 ✓'));
+          } catch (err) {
+            errEl.textContent = err.message || 'ไม่สามารถผูกอีเมลได้';
+            errEl.classList.remove('hidden');
+          }
+        };
       }
 
-      // 3. Initialize Firebase Auth + Firestore Sync
+      // 3. Render Real Account Provider States (Enforcing Minimum 1 Linked Account!)
+      function renderAccountProviders() {
+        const gSub = document.getElementById('googleLinkSub');
+        const gBtn = document.getElementById('btnToggleGoogleLink');
+        const eSub = document.getElementById('emailLinkSub');
+        const eBtn = document.getElementById('btnToggleEmailLink');
+        const outBtn = document.getElementById('btnSignOutAccount');
+        const gate = document.getElementById('authGate');
+
+        if (!fbUser) {
+          if (gate && fbAuth) gate.classList.remove('hidden');
+          if (gSub) gSub.textContent = L('ยังไม่ได้เชื่อมต่อ','Not linked','未連携','未绑定');
+          if (eSub) eSub.textContent = L('ยังไม่ได้ผูกบัญชี','Not linked','未連携','未绑定');
+          if (outBtn) outBtn.classList.add('hidden');
+          return;
+        }
+        if (gate) gate.classList.add('hidden');
+        if (outBtn) outBtn.classList.remove('hidden');
+
+        const providers = fbUser.providerData || [];
+        const googleProv = providers.find(p => p.providerId === 'google.com');
+        const emailProv = providers.find(p => p.providerId === 'password');
+        const count = providers.length;
+        const canUnlink = count > 1;
+
+        if (gSub) gSub.textContent = googleProv ? `${googleProv.email || fbUser.email || ''} · ${L('เชื่อมต่อแล้ว','Linked','連携済み','已绑定')}` : L('ยังไม่ได้เชื่อมต่อ','Not linked','未連携','未绑定');
+        if (gBtn) {
+          if (googleProv) {
+            gBtn.textContent = canUnlink ? L('ยกเลิกการผูก','Unlink','解除','解绑') : L('บัญชีหลัก','Primary','メイン','主账户');
+            gBtn.className = canUnlink
+              ? 'tap px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 bg-rose-500/15 text-rose-400 border border-rose-500/30'
+              : 'px-3 py-1.5 rounded-full text-xs font-medium shrink-0 bg-emerald-500/15 text-emerald-400 opacity-85 cursor-not-allowed';
+            gBtn.onclick = async () => {
+              if (!canUnlink) return showToast(L('ต้องมีอย่างน้อย 1 บัญชีที่เชื่อมต่ออยู่เสมอ','At least 1 linked account is required','最低1つのアカウント連携が必要です','至少需要保留 1 个已绑定账户'));
+              if (!confirm(L('ต้องการยกเลิกการผูก Google Account ใช่ไหม?','Unlink Google Account?','Googleアカウントの連携を解除しますか？','确定解绑 Google 账户？'))) return;
+              try {
+                await fbUser.unlink('google.com');
+                await fbUser.reload();
+                fbUser = fbAuth.currentUser;
+                renderAccountProviders();
+                showToast(L('ยกเลิกการผูก Google Account แล้ว','Google Account unlinked','Google連携を解除しました','已解绑 Google 账户'));
+              } catch (err) { showToast(err.message || 'Unlink failed'); }
+            };
+          } else {
+            gBtn.textContent = L('ผูก Google','Link Google','Google連携','绑定 Google');
+            gBtn.className = 'tap btn-accent px-3 py-1.5 rounded-full text-xs font-semibold shrink-0';
+            gBtn.onclick = async () => {
+              try {
+                await fbUser.linkWithPopup(new firebase.auth.GoogleAuthProvider());
+                await fbUser.reload();
+                fbUser = fbAuth.currentUser;
+                renderAccountProviders();
+                showToast(L('ผูก Google Account สำเร็จ ✓','Google Account linked ✓','Google連携完了 ✓','Google 绑定成功 ✓'));
+              } catch (err) { showToast(err.message || 'Link failed'); }
+            };
+          }
+        }
+
+        if (eSub) eSub.textContent = emailProv ? `${emailProv.email || fbUser.email || ''} · ${L('เชื่อมต่อแล้ว','Linked','連携済み','已绑定')}` : L('ยังไม่ได้ผูกบัญชี','Not linked','未連携','未绑定');
+        if (eBtn) {
+          if (emailProv) {
+            eBtn.textContent = canUnlink ? L('ยกเลิกการผูก','Unlink','解除','解绑') : L('บัญชีหลัก','Primary','メイン','主账户');
+            eBtn.className = canUnlink
+              ? 'tap px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 bg-rose-500/15 text-rose-400 border border-rose-500/30'
+              : 'px-3 py-1.5 rounded-full text-xs font-medium shrink-0 bg-emerald-500/15 text-emerald-400 opacity-85 cursor-not-allowed';
+            eBtn.onclick = async () => {
+              if (!canUnlink) return showToast(L('ต้องมีอย่างน้อย 1 บัญชีที่เชื่อมต่ออยู่เสมอ','At least 1 linked account is required','最低1つのアカウント連携が必要です','至少需要保留 1 个已绑定账户'));
+              if (!confirm(L('ต้องการยกเลิกการผูก Email & Password ใช่ไหม?','Unlink Email & Password?','メール連携を解除しますか？','确定解绑邮箱密码？'))) return;
+              try {
+                await fbUser.unlink('password');
+                await fbUser.reload();
+                fbUser = fbAuth.currentUser;
+                renderAccountProviders();
+                showToast(L('ยกเลิกการผูกอีเมลแล้ว','Email unlinked','メール連携を解除しました','已解绑邮箱'));
+              } catch (err) { showToast(err.message || 'Unlink failed'); }
+            };
+          } else {
+            eBtn.textContent = L('ผูกอีเมล','Link Email','メール連携','绑定邮箱');
+            eBtn.className = 'tap btn-accent px-3 py-1.5 rounded-full text-xs font-semibold shrink-0';
+            eBtn.onclick = () => openEmailLinkModal();
+          }
+        }
+      }
+
+      // 4. Wire Auth Gate (Sign In / Sign Up) & Sign Out Button
+      let gateSignUpMode = false;
+      const btnGateToggle = document.getElementById('btnGateToggleMode');
+      const btnGateSubmit = document.getElementById('btnGateSubmit');
+      const gateErr = document.getElementById('gateError');
+      if (btnGateToggle) {
+        btnGateToggle.onclick = () => {
+          gateSignUpMode = !gateSignUpMode;
+          if (btnGateSubmit) btnGateSubmit.textContent = gateSignUpMode ? 'สมัครสมาชิกและเข้าสู่ระบบ' : 'เข้าสู่ระบบ';
+          btnGateToggle.textContent = gateSignUpMode ? 'มีบัญชีอยู่แล้ว? กลับไปเข้าสู่ระบบ' : 'ยังไม่มีบัญชี? สมัครสมาชิกใหม่';
+          if (gateErr) gateErr.classList.add('hidden');
+        };
+      }
+      const btnGateGoogle = document.getElementById('btnGateGoogle');
+      if (btnGateGoogle) {
+        btnGateGoogle.onclick = async () => {
+          if (!fbAuth) return;
+          if (gateErr) gateErr.classList.add('hidden');
+          try {
+            await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+          } catch (err) {
+            if (gateErr) { gateErr.textContent = err.message || 'เข้าสู่ระบบด้วย Google ไม่สำเร็จ'; gateErr.classList.remove('hidden'); }
+          }
+        };
+      }
+      const formGateEmail = document.getElementById('formGateEmail');
+      if (formGateEmail) {
+        formGateEmail.onsubmit = async (e) => {
+          e.preventDefault();
+          if (!fbAuth) return;
+          const em = document.getElementById('gateEmail').value.trim();
+          const pw = document.getElementById('gatePass').value;
+          if (gateErr) gateErr.classList.add('hidden');
+          try {
+            if (gateSignUpMode) await fbAuth.createUserWithEmailAndPassword(em, pw);
+            else await fbAuth.signInWithEmailAndPassword(em, pw);
+          } catch (err) {
+            if (gateErr) { gateErr.textContent = err.message || 'อีเมลหรือรหัสผ่านไม่ถูกต้อง'; gateErr.classList.remove('hidden'); }
+          }
+        };
+      }
+      const btnSignOut = document.getElementById('btnSignOutAccount');
+      if (btnSignOut) {
+        btnSignOut.onclick = async () => {
+          if (!fbAuth) return;
+          if (!confirm(L('ต้องการออกจากระบบใช่ไหม?','Sign out of Kura?','ログアウトしますか？','确定退出登录？'))) return;
+          await fbAuth.signOut();
+          _restoring = true;
+          resetStateToZero();
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+          _origRenderAll();
+          _restoring = false;
+          showToast(L('ออกจากระบบแล้ว','Signed out','ログアウトしました','已退出登录'));
+        };
+      }
+
+      // 5. Initialize Firebase Auth + Firestore Sync + Auto-load GAS URL
       try {
         if (typeof firebase !== 'undefined' && firebase.initializeApp) {
           if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
           fbAuth = firebase.auth();
           fbDb = firebase.firestore();
-          fbAuth.onAuthStateChanged((user) => {
+          fbAuth.onAuthStateChanged(async (user) => {
             fbUser = user;
             state.emailLinked = Boolean(user);
-            const elSub = document.getElementById('emailLinkSub');
-            const elBtn = document.getElementById('btnToggleEmailLink');
+            renderAccountProviders();
+            if (!user) {
+              _restoring = true;
+              resetStateToZero();
+              _origRenderAll();
+              _restoring = false;
+              return;
+            }
             if (user) {
-              if (elSub) elSub.textContent = user.email || L('เชื่อมต่อแล้ว','Connected','連携済み','已绑定');
-              if (elBtn) elBtn.textContent = L('ออกจากระบบ','Sign Out','ログアウト','退出登录');
-              fbDb.collection('users').doc(user.uid).collection('kura').doc('v3_state').get()
-                .then((doc) => {
-                  if (doc.exists && doc.data() && doc.data().snapshot) {
-                    _restoring = true;
-                    const snap = doc.data().snapshot;
-                    if (snap.backdrop === 'aurora') snap.backdrop = 'stardust';
-                    Object.assign(state, snap);
-                    _origRenderAll();
-                    _restoring = false;
-                  }
-                }).catch(() => {});
-            } else {
-              if (elSub) elSub.textContent = L('ยังไม่ได้ผูกบัญชี','Not linked','未連携','未绑定账户');
-              if (elBtn) elBtn.textContent = L('ผูกบัญชี','Link','連携する','绑定');
+              // Restore GAS config saved in Firestore (for cross-device sync)
+              try {
+                const gdoc = await fbDb.collection('users').doc(user.uid).collection('kura').doc('gas_config').get();
+                if (gdoc.exists && gdoc.data() && gdoc.data().gasUrl) {
+                  localStorage.setItem(GAS_URL_KEY, gdoc.data().gasUrl);
+                  if (gdoc.data().gasPin) localStorage.setItem(GAS_PIN_KEY, gdoc.data().gasPin);
+                  updateGasBadgeInit();
+                }
+              } catch (_) {}
+              // Pull Firestore snapshot
+              try {
+                const doc = await fbDb.collection('users').doc(user.uid).collection('kura').doc('v3_state').get();
+                if (doc.exists && doc.data() && doc.data().snapshot) {
+                  _restoring = true;
+                  const snap = doc.data().snapshot;
+                  if (snap.backdrop === 'aurora') snap.backdrop = 'stardust';
+                  Object.assign(state, snap);
+                  _origRenderAll();
+                  _restoring = false;
+                }
+              } catch (_) {}
+              // If GAS URL is configured, pull fresh Google Sheet data silently
+              if (localStorage.getItem(GAS_URL_KEY)) {
+                window._kuraSyncSheet('pull', true);
+              }
             }
           });
-          const linkBtn = document.getElementById('btnToggleEmailLink');
-          if (linkBtn) {
-            linkBtn.onclick = () => {
-              if (fbUser) {
-                fbAuth.signOut().then(() => showToast(L('ออกจากระบบแล้ว','Signed out','ログアウトしました','已退出登录')));
-              } else {
-                const provider = new firebase.auth.GoogleAuthProvider();
-                fbAuth.signInWithPopup(provider)
-                  .then(() => showToast(L('เชื่อมต่อบัญชีเรียบร้อย','Account linked','アカウントを連携しました','账户绑定成功')))
-                  .catch(() => {
-                    state.emailLinked = !state.emailLinked;
-                    renderSettings();
-                  });
-              }
-            };
-          }
         }
       } catch (e) { console.warn('Firebase init skipped:', e); }
 
-      // 4. Register Service Worker for PWA offline support (HTTPS / localhost only)
+      // 6. Pull cloud state from Apps Script if running inside GAS
+      if (isGAS) {
+        window._kuraSyncSheet('pull', true);
+      }
+
+      // 7. Register Service Worker (HTTPS / localhost only)
       if ('serviceWorker' in navigator && !isGAS && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
         });
       }
 
-      // Re-render once with restored state
+      // Wire Gmail Bill Reminder toggle to real Code.gs setBillReminderEnabled
+      const _origGmailBtn = document.getElementById('btnToggleGmailBill');
+      if (_origGmailBtn) {
+        const _prevGmailClick = _origGmailBtn.onclick;
+        _origGmailBtn.onclick = async () => {
+          if (_prevGmailClick) _prevGmailClick();
+          persistAll();
+          const enabled = Boolean(state.gmailBillReminder);
+          const gasUrl = localStorage.getItem(GAS_URL_KEY) || '';
+          const gasPin = localStorage.getItem(GAS_PIN_KEY) || '';
+          try {
+            if (isGAS) {
+              google.script.run.setBillReminderEnabled(enabled);
+              showToast(enabled ? L('เปิดแจ้งเตือนบิลทาง Gmail (08:00 ทุกวัน) แล้ว ✓','Daily 08:00 Gmail bill alerts enabled ✓','毎朝8時のメール通知をオンにしました ✓','已开启每日 08:00 邮件提醒 ✓') : L('ปิดแจ้งเตือนบิลทาง Gmail แล้ว','Gmail bill alerts disabled','メール通知をオフにしました','已关闭邮件提醒'));
+            } else if (gasUrl) {
+              const resp = await fetch(gasUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'setBillReminderEnabled', pin: gasPin, args: [enabled] })
+              });
+              const d = await resp.json().catch(() => ({ ok: true }));
+              if (d && d.ok === false) throw new Error(d.error || 'Error');
+              showToast(enabled ? L('เปิดแจ้งเตือนบิลทาง Gmail (08:00 ทุกวัน) แล้ว ✓','Daily 08:00 Gmail bill alerts enabled ✓','毎朝8時のメール通知をオンにしました ✓','已开启每日 08:00 邮件提醒 ✓') : L('ปิดแจ้งเตือนบิลทาง Gmail แล้ว','Gmail bill alerts disabled','メール通知をオフにしました','已关闭邮件提醒'));
+            } else {
+              showToast(L('บันทึกแล้ว · กรุณาตั้งค่า URL Google Sheet เพื่อให้ส่งเมลอัตโนมัติ','Saved · set Google Sheet URL to enable email triggers','保存済み · 自動メールにはシートURL設定が必要です','已保存 · 请配置表格 URL 以启用自动邮件'));
+            }
+          } catch (err) {
+            showToast(L('ตั้งค่าแจ้งเตือนเมลไม่สำเร็จ: ','Email trigger failed: ','通知設定エラー: ','邮件提醒设置失败: ') + (err.message || ''));
+          }
+        };
+      }
+
+      // Ensure PIN setup/disable persists immediately & auto-unlock check on boot
+      const _origSetupPinBtn = document.getElementById('btnSetupPin');
+      if (_origSetupPinBtn) {
+        const _prevPinClick = _origSetupPinBtn.onclick;
+        _origSetupPinBtn.onclick = () => {
+          if (_prevPinClick) _prevPinClick();
+          persistAll();
+        };
+      }
+      const _origRenderSettingsProd = renderSettings;
+      renderSettings = function() {
+        _origRenderSettingsProd();
+        persistAll();
+      };
+
       _restoring = true;
+      if (state.startHidden) state.privacy = true;
       _origRenderAll();
       _restoring = false;
+
+      // Auto-lock with 4-digit PIN on boot if PIN is enabled and user is signed in (or inside GAS)
+      setTimeout(() => {
+        if (state.pinCode && !_pinUnlockedThisSession && (isGAS || fbUser)) {
+          _pinUnlockedThisSession = true;
+          openPinPad('unlock');
+        }
+      }, 1150);
     })();
   </script>
 </body>
