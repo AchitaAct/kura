@@ -6590,20 +6590,26 @@
       let _pinUnlockedThisSession = false;
 
       // 0. Zero-Default Production State (All balances & lists start at 0 before login)
+      function hasFinancialData(obj) {
+        if (!obj || typeof obj !== 'object') return false;
+        return ['pockets', 'txs', 'bills', 'shopping', 'purchaseHistory', 'dcas', 'debts', 'goals', 'budgets']
+          .some((k) => Array.isArray(obj[k]) && obj[k].length > 0);
+      }
+
       function resetStateToZero() {
         state.pockets = [];
         state.txs = [];
         state.presets = [];
         state.goals = [];
         state.budgets = [];
-        state.portfolio = [];
+        state.dcas = [];
         state.bills = [];
         state.shopping = [];
         state.purchaseHistory = [];
         state.debts = [];
         state.splitRules = [];
-        state.splitRemainderTo = '';
-        state.safePockets = [];
+        state.splitRemainderId = '';
+        state.safePocketIds = [];
         state.gmailBillReminder = false;
         state.privacy = false;
         state.pinCode = null;
@@ -6634,13 +6640,13 @@
           glassBlur: state.glassBlur, glassEffects: state.glassEffects,
           fontSize: state.fontSize, startHidden: state.startHidden, pinCode: state.pinCode,
           pocketView: state.pocketView,
-          safeMode: state.safeMode, safeDays: state.safeDays, safePayday: state.safePayday,
-          safeTargetDate: state.safeTargetDate, safeBuffer: state.safeBuffer,
+          safeMode: state.safeMode, safeCycle: state.safeCycle, safeDaysLeft: state.safeDaysLeft,
+          safePayday: state.safePayday, safeTargetDate: state.safeTargetDate, safeBuffer: state.safeBuffer,
           safeDeductBills: state.safeDeductBills, safeDisplayUnit: state.safeDisplayUnit,
-          safePockets: state.safePockets, gmailBillReminder: state.gmailBillReminder,
-          splitDays: state.splitDays, splitRemainderTo: state.splitRemainderTo, splitRules: state.splitRules,
+          safePocketIds: state.safePocketIds, gmailBillReminder: state.gmailBillReminder,
+          splitCycle: state.splitCycle, splitDays: state.splitDays, splitRemainderId: state.splitRemainderId, splitRules: state.splitRules,
           pockets: state.pockets, txs: state.txs, presets: state.presets,
-          goals: state.goals, budgets: state.budgets, portfolio: state.portfolio,
+          goals: state.goals, budgets: state.budgets, dcas: state.dcas,
           bills: state.bills, shopping: state.shopping, purchaseHistory: state.purchaseHistory,
           debts: state.debts
         };
@@ -6679,12 +6685,12 @@
           if (mode === 'push') {
             const snap = extractPersistable();
             if (isGAS) {
-              google.script.run.saveFullState(snap);
+              google.script.run.saveFullState(snap, true);
             } else {
               const resp = await fetch(gasUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action: 'saveFullState', pin: gasPin, args: [snap] })
+                body: JSON.stringify({ action: 'saveFullState', pin: gasPin, args: [snap, true] })
               });
               const data = await resp.json().catch(() => ({ ok: true }));
               if (data && data.ok === false) throw new Error(data.error || 'Push failed');
@@ -6702,20 +6708,29 @@
               if (!data || data.ok === false) throw new Error((data && data.error) || 'Sync error');
               cloud = data.state;
             }
-            if (cloud && typeof cloud === 'object' && Array.isArray(cloud.pockets)) {
+            if (cloud && typeof cloud === 'object' && hasFinancialData(cloud)) {
               _restoring = true;
               if (cloud.backdrop === 'aurora') cloud.backdrop = 'stardust';
               Object.assign(state, cloud);
-              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(extractPersistable())); } catch(_) {}
+              const mergedSnap = extractPersistable();
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedSnap)); } catch(_) {}
+              if (fbDb && fbUser) {
+                fbDb.collection('users').doc(fbUser.uid).collection('kura').doc('v3_state')
+                  .set({ snapshot: mergedSnap, updatedAt: new Date().toISOString() }, { merge: true }).catch(() => {});
+              }
               _origRenderAll();
               _restoring = false;
-              window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ข้อมูลตรงกับ Sheet`, `Synced ${nowStr()}`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
-              if (!silent) showToast(L('ดึงข้อมูลล่าสุดจาก Google Sheet แล้ว ✓','Synced from Google Sheet ✓','Googleシートと同期しました ✓','已从 Google 表格同步 ✓'));
-            } else {
-              // Sheet has no v3 snapshot yet -> push current state to initialize AppConfig!B1
+              const pCnt = Array.isArray(state.pockets) ? state.pockets.length : 0;
+              const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
+              window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
+              if (!silent) showToast(L(`ดึงข้อมูลจาก Google Sheet แล้ว ✓ (${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced from Google Sheet ✓ (${pCnt} pockets · ${tCnt} txs)`,`Googleシートと同期しました ✓`,`已从 Google 表格同步 ✓`));
+            } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
-              if (!silent) showToast(L('บันทึกข้อมูลเริ่มต้นขึ้น Google Sheet แล้ว ✓','Initialized Google Sheet snapshot ✓','初期データを送信しました ✓','已初始化云端快照 ✓'));
+              if (!silent) showToast(L('บันทึกข้อมูลขึ้น Google Sheet แล้ว ✓','Initialized Google Sheet snapshot ✓','初期データを送信しました ✓','已初始化云端快照 ✓'));
+            } else {
+              window._kuraGasSyncUI(L(`เชื่อมต่อแล้ว · ยังไม่มีข้อมูลใน Sheet (${nowStr()})`, `Connected · Sheet is empty (${nowStr()})`, `接続済み · データなし`, `已连接 · 表格为空`), true);
+              if (!silent) showToast(L('เชื่อมต่อ Sheet แล้ว แต่ยังไม่มีข้อมูลในชีต (ลองอัปเดต Code.gs เวอร์ชันใหม่ถ้ามีข้อมูลในแท็บ Pocket)','Connected, but no data found in Sheet','シートにデータがありません','未在表格中找到数据'));
             }
           }
         } catch (err) {
