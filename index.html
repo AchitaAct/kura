@@ -5902,11 +5902,15 @@
         const newPkId = document.getElementById('etxPk').value;
         const oldPk = state.pockets.find(p => p.id === tx.pocketId);
         const newPk = state.pockets.find(p => p.id === newPkId);
-        if (oldPk) oldPk.balance -= (tx.type==='income' ? tx.amount : -tx.amount);
+        const oldSigned = (typeof tx.signedAmount === 'number' && !isNaN(tx.signedAmount)) ? tx.signedAmount : (tx.type==='income' ? tx.amount : -tx.amount);
+        const newSigned = (typeof tx.signedAmount === 'number' && !isNaN(tx.signedAmount)) ? (tx.signedAmount >= 0 ? Math.abs(newAmt) : -Math.abs(newAmt)) : (tx.type==='income' ? Math.abs(newAmt) : -Math.abs(newAmt));
+        if (oldPk) oldPk.balance -= oldSigned;
         tx.title = document.getElementById('etxTitle').value.trim() || tx.title;
-        tx.amount = newAmt;
+        tx.amount = Math.abs(newAmt);
+        tx.signedAmount = newSigned;
+        if (newPkId !== tx.pocketId) delete tx.sheetPocket;
         tx.pocketId = newPkId;
-        if (newPk) newPk.balance += (tx.type==='income' ? newAmt : -newAmt);
+        if (newPk) newPk.balance += newSigned;
         closeModal(); renderAll();
       };
     }

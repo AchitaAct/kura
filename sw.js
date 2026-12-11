@@ -1,5 +1,5 @@
 // Kura v3.0.0 Service Worker
-const CACHE_NAME = 'kura-v3.0.0-final9-cache';
+const CACHE_NAME = 'kura-v3.0.0-final10-cache';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon.png'];
 
 self.addEventListener('install', (event) => {
