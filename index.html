@@ -1106,7 +1106,33 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.45);
       cursor: pointer;
     }
-</style>
+
+    /* Directional Page & Sub-Tab Transitions (Forward & Back) */
+    @keyframes kuraSlideInRight {
+      from { opacity: 0; transform: translate3d(20px, 0, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes kuraSlideInLeft {
+      from { opacity: 0; transform: translate3d(-20px, 0, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .kura-anim-right { animation: kuraSlideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .kura-anim-left  { animation: kuraSlideInLeft  0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes kuraSpin { to { transform: rotate(360deg); } }
+    .kura-spin { animation: kuraSpin 0.85s linear infinite; }
+    #kuraSyncBanner {
+      position: fixed; top: 14px; left: 50%; transform: translate(-50%, -18px);
+      z-index: 9998; display: inline-flex; align-items: center; gap: 9px;
+      padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--surface, #111827); color: var(--ink, #f8fafc);
+      border: 1px solid var(--border-strong, rgba(255,255,255,0.14));
+      box-shadow: 0 12px 32px rgba(0,0,0,0.32); backdrop-filter: blur(14px);
+      opacity: 0; pointer-events: none; transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: calc(100vw - 24px); white-space: nowrap;
+    }
+    #kuraSyncBanner.show { opacity: 1; transform: translate(-50%, 0); }
+
+  </style>
   <meta name="theme-color" content="#090C12" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -1116,6 +1142,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 </head>
 <body>
+  <div id="kuraSyncBanner" role="status" aria-live="polite"><span id="kuraSyncIcon"></span><span id="kuraSyncText"></span></div>
   <div id="backdropLayer"></div>
 
   <!-- LAUNCH SPLASH (TRANSPARENT LOGO ONLY — NO BLACK BOX) -->
@@ -1681,7 +1708,7 @@
             </div>
             <div class="flex items-center justify-between text-xs py-1.5 border-t border-tok">
               <div><div class="txt-ink font-medium" data-i18n="set_gmail_bill">แจ้งเตือนบิลใกล้ตัดรอบ (Gmail)</div><div class="text-[11px] txt-sub" data-i18n="set_gmail_sub">เช็กทุกเช้า 08:00 น. · เตือนก่อนตัด 1–2 วัน</div></div>
-              <button id="btnToggleGmailBill" class="w-10 h-6 rounded-full bg-emerald-500 relative transition"><span class="w-4 h-4 rounded-full bg-white absolute top-1 left-5 transition-all"></span></button>
+              <button id="btnToggleGmailBill" class="w-10 h-6 rounded-full bg-white/15 relative transition"><span class="w-4 h-4 rounded-full bg-white absolute top-1 left-1 transition-all"></span></button>
             </div>
           </div>
           <h2 class="text-base font-bold txt-ink px-1" data-i18n="nav_settings">ตั้งค่า</h2>
@@ -2037,7 +2064,7 @@
       sumTrendCat: 'all',
       billCycleFilter: 'all',
       fontSize: 'normal',
-      gmailBillReminder: true,
+      gmailBillReminder: false,
       budgets: [
         { id:'bg1', name:'ค่าอาหาร & เครื่องดื่ม (เพดานรายเดือน)', spent: 1850, limit: 3500, color:'#F59E0B' },
         { id:'bg2', name:'บันเทิง & งานอดิเรก (เพดานรายเดือน)', spent: 420, limit: 1000, color:'#EC4899' }
@@ -2736,9 +2763,25 @@
       Object.values(scrubControllers).forEach(c => c.sync(instant));
     }
 
+    const MAIN_TAB_ORDER = ['home', 'summary', 'goals', 'bills', 'debts', 'settings'];
+    function animatePanelTransition(el, dir = 'forward') {
+      if (!el) return;
+      el.classList.remove('kura-anim-right', 'kura-anim-left');
+      void el.offsetWidth;
+      el.classList.add(dir === 'back' ? 'kura-anim-left' : 'kura-anim-right');
+    }
+
     function switchMainTab(tab) {
+      const prevTab = state.activeTab;
+      const oldIdx = MAIN_TAB_ORDER.indexOf(prevTab);
+      const newIdx = MAIN_TAB_ORDER.indexOf(tab);
+      const dir = (oldIdx !== -1 && newIdx !== -1 && newIdx < oldIdx) ? 'back' : 'forward';
       state.activeTab = tab;
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        const isTarget = p.id === 'tab-' + tab;
+        p.classList.toggle('hidden', !isTarget);
+        if (isTarget && prevTab !== tab) animatePanelTransition(p, dir);
+      });
       ['mainNavDesktop', 'mainNavMobile'].forEach(id => {
         const nav = document.getElementById(id);
         if (!nav) return;
@@ -2750,7 +2793,7 @@
       if (tab === 'debts') renderDebts();
       requestAnimationFrame(() => {
         syncAllNavSliders(false);
-        if (tab === 'home') fluidEngine.resize();
+        if (tab === 'home') { fluidEngine.resize(); if (fluidEngine.wake) fluidEngine.wake(); }
         if (tab === 'goals') renderPortfolioCharts();
       });
     }
@@ -2900,6 +2943,7 @@
       }
 
       function syncBodies(pulseId = null) {
+        wake();
         const weights = computeTargetWeights();
         const existing = new Map(bodies.map(b => [b.id, b]));
         const n = state.pockets.length;
@@ -3011,13 +3055,33 @@
         return ordered;
       }
 
-      function makeOrganicBlobVerts(N = ORB_N) {
+      function makeOrganicBlobVerts(N = ORB_N, phase = 0, wobX = 0, wobY = 0, jiggle = 0) {
         const verts = [];
+        const speed = Math.hypot(wobX, wobY);
+        const moveAngle = speed > 0.05 ? Math.atan2(wobY, wobX) : 0;
+        const stretch = Math.min(18, speed * 0.95);
+        const ripple = Math.min(11, jiggle * 0.85);
         for (let k = 0; k < N; k++) {
           const a = -Math.PI + (k / N) * Math.PI * 2;
-          const rx = 58 + 7 * Math.cos(2 * a - 0.5) + 4 * Math.sin(3 * a + 0.8);
-          const ry = 49 + 6 * Math.sin(2 * a + 0.3) - 3 * Math.cos(3 * a);
-          verts.push({ x: Math.cos(a) * rx, y: Math.sin(a) * ry });
+          // Distinctly asymmetric organic droplet base (no mirrored lobes)
+          const baseR = 54
+            + 6.5 * Math.cos(a - 0.7)
+            + 5.2 * Math.sin(2 * a + 0.45 + phase * 0.35)
+            + 4.4 * Math.cos(3 * a - 1.15 - phase * 0.45)
+            + 2.4 * Math.sin(4 * a + 0.9 + phase * 0.6);
+          // Dynamic swing wobble: elongate along swing axis, squash perpendicular, lag tail slightly
+          const relA = a - moveAngle;
+          const swingDeform = stretch * (0.65 * Math.cos(2 * relA) - 0.38 * Math.cos(relA));
+          // Elastic surface-tension jiggle harmonics when swinging/stopping
+          const surfaceWave = ripple * (
+            0.62 * Math.sin(3 * relA + phase * 2.4)
+            + 0.38 * Math.cos(4 * relA - phase * 1.9)
+          );
+          const r = Math.max(36, baseR + swingDeform + surfaceWave);
+          verts.push({
+            x: Math.cos(a) * r * 1.06 - wobX * 0.22,
+            y: Math.sin(a) * r * 0.96 - wobY * 0.22
+          });
         }
         return verts;
       }
@@ -3097,6 +3161,9 @@
           y: startScreenY,
           targetX: clientX,
           targetY: clientY - (isTouch ? 34 : 10),
+          vx: 0, vy: 0,
+          wobX: 0, wobY: 0, wobVx: 0, wobVy: 0,
+          jiggle: 0, jiggleV: 0, phase: Math.random() * Math.PI * 2,
           liftP: 0,
           half,
           isTouch,
@@ -3110,27 +3177,54 @@
         if (!orbState) return;
         // Smooth peel-off progress (0 -> 1 over ~220ms)
         orbState.liftP = Math.min(1, orbState.liftP + 0.06);
-        // Smoothly follow pointer with slight viscous lag so it feels peeled & lifted!
+        // Smoothly follow pointer with slight viscous lag + track swing velocity & acceleration
         const followRate = 0.17;
+        const prevX = orbState.x, prevY = orbState.y;
+        const prevVx = orbState.vx || 0, prevVy = orbState.vy || 0;
         orbState.x += (orbState.targetX - orbState.x) * followRate;
         orbState.y += (orbState.targetY - orbState.y) * followRate;
+        orbState.vx = orbState.x - prevX;
+        orbState.vy = orbState.y - prevY;
+        const ax = orbState.vx - prevVx;
+        const ay = orbState.vy - prevVy;
+
+        // Spring-damped liquid wobble driven by swing momentum & direction reversals
+        const stiffness = 0.15;
+        const damping = 0.80;
+        orbState.wobVx = (orbState.wobVx + (-orbState.wobX * stiffness) + ax * 1.45 + orbState.vx * 0.12) * damping;
+        orbState.wobVy = (orbState.wobVy + (-orbState.wobY * stiffness) + ay * 1.45 + orbState.vy * 0.12) * damping;
+        orbState.wobX = Math.max(-28, Math.min(28, orbState.wobX + orbState.wobVx));
+        orbState.wobY = Math.max(-28, Math.min(28, orbState.wobY + orbState.wobVy));
+
+        const swingImpulse = Math.hypot(ax, ay) * 0.72 + Math.hypot(orbState.vx, orbState.vy) * 0.14;
+        orbState.jiggleV = (orbState.jiggleV + (-orbState.jiggle * 0.18) + Math.min(6, swingImpulse)) * 0.82;
+        orbState.jiggle = Math.max(0, Math.min(14, orbState.jiggle + orbState.jiggleV));
+        orbState.phase += 0.06 + Math.min(0.14, Math.hypot(orbState.vx, orbState.vy) * 0.006);
+
         teleOrb.style.left = orbState.x.toFixed(1) + 'px';
         teleOrb.style.top = (orbState.y - orbState.liftP * 6).toFixed(1) + 'px';
 
         // Update target shape smoothly depending on whether pointer is over a cell or outside chamber
-        if (orbState.liftP > 0.35) {
+        if (orbState.liftP > 0.20) {
           if (pointerPos.inChamber && hoverTargetId) {
             const tgtB = bodies.find(b => b.id === hoverTargetId);
             if (tgtB && tgtB.lastPoly && tgtB.lastPoly.length >= 3) {
               orbState.targetVerts = resamplePolyCentered(tgtB.lastPoly, 0.80, ORB_N);
             }
           } else if (!pointerPos.inChamber) {
-            orbState.targetVerts = makeOrganicBlobVerts(ORB_N);
+            orbState.targetVerts = makeOrganicBlobVerts(ORB_N, orbState.phase, orbState.wobX, orbState.wobY, orbState.jiggle);
           }
         }
 
-        // Fluid vertex-by-vertex morph!
-        const morphRate = 0.095;
+        if (orbState.labelDiv) {
+          const lx = (!pointerPos.inChamber ? -orbState.wobX * 0.18 : 0);
+          const ly = (!pointerPos.inChamber ? -orbState.wobY * 0.18 : 0);
+          const tilt = (!pointerPos.inChamber ? Math.max(-7.5, Math.min(7.5, orbState.wobX * 0.34)) : 0);
+          orbState.labelDiv.style.transform = `translate(calc(-50% + ${lx.toFixed(1)}px), calc(-50% + ${ly.toFixed(1)}px)) rotate(${tilt.toFixed(1)}deg)`;
+        }
+
+        // Fluid vertex-by-vertex morph (more responsive when wobbling outside chamber)
+        const morphRate = !pointerPos.inChamber ? 0.22 : 0.095;
         let minX = Infinity, maxX = -Infinity;
         for (let i = 0; i < ORB_N; i++) {
           const cv = orbState.currVerts[i];
@@ -3198,6 +3292,7 @@
         }
 
         el.addEventListener('pointerdown', (e) => {
+        wake();
           const actBtn = e.target.closest('[data-action]');
           if (actBtn) return;
           pId = e.pointerId;
@@ -3479,8 +3574,12 @@
                 node.style.top = `${b.labelY.toFixed(1)}px`;
                 node.style.maxWidth = 'none';
                 node.style.padding = '4px 6px';
-                const realW = Math.max(88, node.offsetWidth || 120);
-                const realH = Math.max(76, node.offsetHeight || 104);
+                if (!node._cw || !node._ch) {
+                  node._cw = Math.max(88, node.offsetWidth || 120);
+                  node._ch = Math.max(76, node.offsetHeight || 104);
+                }
+                const realW = node._cw;
+                const realH = node._ch;
                 const scaleW = bestSafeW / realW;
                 const scaleH = bestSafeH / realH;
                 const scaleTxt = Math.max(0.52, Math.min(1, scaleW, scaleH));
@@ -3494,13 +3593,38 @@
             });
 
             svg.innerHTML = `<defs>${defsHtml}</defs>${pathsHtml}`;
+            // Track motion energy so fluidEngine sleeps at 0% CPU when settled!
+            let maxMove = 0;
+            for (let i = 0; i < activeBodies.length; i++) {
+              const bb = activeBodies[i];
+              const m = Math.abs(bb.vx || 0) + Math.abs(bb.vy || 0) + Math.abs(bb.wobble || 0) * 10;
+              if (m > maxMove) maxMove = m;
+            }
+            if (!draggedId && !orbState && maxMove < 0.06) {
+              idleFrames++;
+            } else {
+              idleFrames = 0;
+            }
           }
+        } else {
+          idleFrames = 999;
+        }
+        if (idleFrames > 40 && !draggedId && !orbState) {
+          raf = null;
+          return;
         }
         raf = requestAnimationFrame(step);
       }
 
+      let idleFrames = 0;
+      function wake() {
+        idleFrames = 0;
+        if (!raf) raf = requestAnimationFrame(step);
+      }
+
       function resize() {
         if (!chamber) return;
+        wake();
         const r = chamber.getBoundingClientRect();
         if (r.width > 0 && r.height > 0) {
           W = r.width; H = r.height;
@@ -3572,7 +3696,7 @@
 
       new ResizeObserver(resize).observe(chamber);
       requestAnimationFrame(() => { resize(); step(); });
-      return { syncBodies, resize, animateTransferDrop };
+      return { syncBodies, resize, animateTransferDrop, wake };
     })();
 
     // =========================================================================
@@ -5531,12 +5655,20 @@
     if (_bn) _bn.onclick = () => { state.fontSize = 'normal'; applyFontSizeUI(); };
     if (_bl) _bl.onclick = () => { state.fontSize = 'large'; applyFontSizeUI(); };
     applyFontSizeUI();
+    function syncGmailToggleUI() {
+      const b = document.getElementById('btnToggleGmailBill');
+      if (!b) return;
+      const on = Boolean(state.gmailBillReminder);
+      b.className = `w-10 h-6 rounded-full relative transition ${on ? 'bg-emerald-500' : 'bg-white/15'}`;
+      if (b.firstElementChild) {
+        b.firstElementChild.className = `w-4 h-4 rounded-full bg-white absolute top-1 transition-all ${on ? 'left-5' : 'left-1'}`;
+      }
+    }
+    window.syncGmailToggleUI = syncGmailToggleUI;
+    syncGmailToggleUI();
     document.getElementById('btnToggleGmailBill').onclick = () => {
       state.gmailBillReminder = !state.gmailBillReminder;
-      const b = document.getElementById('btnToggleGmailBill');
-      b.className = `w-10 h-6 rounded-full relative transition ${state.gmailBillReminder ? 'bg-emerald-500' : 'bg-white/15'}`;
-      b.firstElementChild.className = `w-4 h-4 rounded-full bg-white absolute top-1 transition-all ${state.gmailBillReminder ? 'left-5' : 'left-1'}`;
-      showToast(state.gmailBillReminder ? 'เปิดแจ้งเตือนบิลทาง Gmail แล้ว' : 'ปิดแจ้งเตือนบิลทาง Gmail แล้ว');
+      syncGmailToggleUI();
     };
     document.getElementById('btnQuickLog').onclick = () => openQuickTxModal();
     document.getElementById('btnOpenSplit').onclick = openSplitModal;
@@ -5690,9 +5822,32 @@
     // Bind ALL Scrubbable Glass Nav Bars!
     bindGlassScrubBar('mainNavDesktop', (btn) => switchMainTab(btn.dataset.tab));
     bindGlassScrubBar('mainNavMobile',  (btn) => switchMainTab(btn.dataset.tab));
-    bindGlassScrubBar('subGoalNav', (btn) => { state.subGoal = btn.dataset.sub; renderGoalsAndPort(); });
-    bindGlassScrubBar('subBillNav', (btn) => { state.subBill = btn.dataset.sub; renderBillsAndShop(); });
-    bindGlassScrubBar('subDebtNav', (btn) => { state.subDebt = btn.dataset.sub; renderDebts(); });
+    const SUB_ORDERS = {
+      goal: ['goals', 'budgets', 'portfolio'],
+      bill: ['bills', 'shopping', 'history'],
+      debt: ['all', 'owed', 'receivable']
+    };
+    bindGlassScrubBar('subGoalNav', (btn) => {
+      const prev = state.subGoal, next = btn.dataset.sub;
+      const dir = SUB_ORDERS.goal.indexOf(next) < SUB_ORDERS.goal.indexOf(prev) ? 'back' : 'forward';
+      state.subGoal = next;
+      renderGoalsAndPort();
+      if (prev !== next) animatePanelTransition(document.getElementById('subpanel-' + next), dir);
+    });
+    bindGlassScrubBar('subBillNav', (btn) => {
+      const prev = state.subBill, next = btn.dataset.sub;
+      const dir = SUB_ORDERS.bill.indexOf(next) < SUB_ORDERS.bill.indexOf(prev) ? 'back' : 'forward';
+      state.subBill = next;
+      renderBillsAndShop();
+      if (prev !== next) animatePanelTransition(document.getElementById('subpanel-' + next), dir);
+    });
+    bindGlassScrubBar('subDebtNav', (btn) => {
+      const prev = state.subDebt, next = btn.dataset.sub;
+      const dir = SUB_ORDERS.debt.indexOf(next) < SUB_ORDERS.debt.indexOf(prev) ? 'back' : 'forward';
+      state.subDebt = next;
+      renderDebts();
+      if (prev !== next) animatePanelTransition(document.getElementById('debtsList'), dir);
+    });
 
 
     // Safe-to-Spend Modal
@@ -6628,6 +6783,7 @@
         }
       } catch (e) { console.warn('Local restore skipped:', e); }
       if (state.startHidden) state.privacy = true;
+      if (window.syncGmailToggleUI) window.syncGmailToggleUI();
 
       function extractPersistable() {
         const raw = {
@@ -6635,9 +6791,9 @@
           dark: state.dark, pack: state.pack, accent: state.accent,
           primaryColor: state.primaryColor, secondaryColor: state.secondaryColor,
           savedColors: Array.isArray(state.savedColors) ? state.savedColors.slice(0, 16) : [],
-          backdrop: state.backdrop, backdropIntensity: state.backdropIntensity,
+          backdrop: state.backdrop, backdropIntensity: state.backdropIntensity ?? 100,
           auroraGlow: state.auroraGlow !== false,
-          glassBlur: state.glassBlur, glassEffects: state.glassEffects,
+          glassBlur: state.glassBlur ?? 18, glassEffects: state.glassEffects,
           fontSize: state.fontSize, startHidden: state.startHidden, pinCode: state.pinCode,
           pocketView: state.pocketView,
           safeMode: state.safeMode, safeCycle: state.safeCycle, safeDaysLeft: state.safeDaysLeft,
@@ -6673,6 +6829,28 @@
       };
 
       // Real Manual & Auto Google Sheet Sync (Pull / Push)
+      let _syncBannerTimer = null;
+      function showSyncBanner(kind, text) {
+        const el = document.getElementById('kuraSyncBanner');
+        const ic = document.getElementById('kuraSyncIcon');
+        const tx = document.getElementById('kuraSyncText');
+        if (!el || !ic || !tx) return;
+        clearTimeout(_syncBannerTimer);
+        if (kind === 'loading') {
+          ic.innerHTML = '<svg class="w-3.5 h-3.5 kura-spin text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
+        } else if (kind === 'ok') {
+          ic.innerHTML = '<span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>';
+        } else {
+          ic.innerHTML = '<span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-400"></span>';
+        }
+        tx.textContent = text;
+        el.classList.add('show');
+        if (kind !== 'loading') {
+          _syncBannerTimer = setTimeout(() => el.classList.remove('show'), kind === 'ok' ? 2800 : 4200);
+        }
+      }
+      window._kuraShowSyncBanner = showSyncBanner;
+
       window._kuraSyncSheet = async function(mode = 'pull', silent = false) {
         const gasUrl = localStorage.getItem(GAS_URL_KEY) || '';
         const gasPin = localStorage.getItem(GAS_PIN_KEY) || '';
@@ -6681,7 +6859,13 @@
           return;
         }
         const syncBtn = document.getElementById('btnSyncNow');
-        if (syncBtn) syncBtn.disabled = true;
+        const origBtnHtml = syncBtn ? syncBtn.innerHTML : '';
+        if (syncBtn) {
+          syncBtn.disabled = true;
+          syncBtn.innerHTML = '<svg class="w-3 h-3 kura-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><span>' + L('กำลังซิงก์...','Syncing...','同期中...','同步中...') + '</span>';
+        }
+        window._kuraGasSyncUI(mode === 'push' ? L('กำลังส่งข้อมูลขึ้น Google Sheet...','Pushing to Sheet...','送信中...','正在推送...') : L('กำลังดึงข้อมูลจาก Google Sheet...','Pulling from Sheet...','同期中...','正在同步...'), true);
+        showSyncBanner('loading', mode === 'push' ? L('กำลังส่งข้อมูลขึ้น Google Sheet...','Pushing to Google Sheet...','Googleシートへ送信中...','正在推送至 Google 表格...') : L('กำลังซิงก์ข้อมูลจาก Google Sheet...','Syncing from Google Sheet...','Googleシートから同期中...','正在从 Google 表格同步...'));
         try {
           if (mode === 'push') {
             const snap = extractPersistable();
@@ -6697,7 +6881,7 @@
               if (data && data.ok === false) throw new Error(data.error || 'Push failed');
             }
             window._kuraGasSyncUI(L(`ส่งข้อมูลขึ้น Sheet แล้ว · ${nowStr()}`, `Pushed to Sheet · ${nowStr()}`, `送信完了 · ${nowStr()}`, `已推送至表格 · ${nowStr()}`), true);
-            if (!silent) showToast(L('ส่งข้อมูลขึ้น Google Sheet สำเร็จ ✓','Pushed to Google Sheet ✓','Googleシートへ送信しました ✓','已推送至 Google 表格 ✓'));
+            showSyncBanner('ok', L('ส่งข้อมูลขึ้น Google Sheet สำเร็จ ✓','Pushed to Google Sheet ✓','Googleシートへ送信しました ✓','已推送至 Google 表格 ✓'));
           } else {
             let cloud = null;
             if (isGAS) {
@@ -6726,7 +6910,8 @@
               const pCnt = Array.isArray(state.pockets) ? state.pockets.length : 0;
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
-              if (!silent) showToast(L(`ดึงข้อมูลจาก Google Sheet แล้ว ✓ (${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced from Google Sheet ✓ (${pCnt} pockets · ${tCnt} txs)`,`Googleシートと同期しました ✓`,`已从 Google 表格同步 ✓`));
+              if (window.syncGmailToggleUI) window.syncGmailToggleUI();
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (${pCnt} pockets · ${tCnt} txs)`,`同期完了 ✓`,`同步成功 ✓`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -6738,9 +6923,12 @@
           }
         } catch (err) {
           window._kuraGasSyncUI(L('ซิงก์ไม่สำเร็จ · ตรวจ URL หรือ PIN','Sync failed · check URL/PIN','同期失敗 · URL/PIN確認','同步失败 · 请检查 URL/PIN'), false);
-          if (!silent) showToast(L('ซิงก์ไม่สำเร็จ: ','Sync failed: ','同期失敗: ','同步失败: ') + (err.message || ''));
+          showSyncBanner('err', L('ซิงก์ไม่สำเร็จ: ','Sync failed: ','同期失敗: ','同步失败: ') + (err.message || ''));
         } finally {
-          if (syncBtn) syncBtn.disabled = false;
+          if (syncBtn) {
+            syncBtn.disabled = false;
+            if (origBtnHtml) syncBtn.innerHTML = origBtnHtml;
+          }
         }
       };
 
