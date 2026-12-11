@@ -6630,7 +6630,7 @@
       if (state.startHidden) state.privacy = true;
 
       function extractPersistable() {
-        return {
+        const raw = {
           lang: state.lang, era: state.era, timeFmt: state.timeFmt, hideDecimals: state.hideDecimals,
           dark: state.dark, pack: state.pack, accent: state.accent,
           primaryColor: state.primaryColor, secondaryColor: state.secondaryColor,
@@ -6650,6 +6650,7 @@
           bills: state.bills, shopping: state.shopping, purchaseHistory: state.purchaseHistory,
           debts: state.debts
         };
+        return JSON.parse(JSON.stringify(raw));
       }
 
       const nowStr = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -6715,8 +6716,10 @@
               const mergedSnap = extractPersistable();
               try { localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedSnap)); } catch(_) {}
               if (fbDb && fbUser) {
-                fbDb.collection('users').doc(fbUser.uid).collection('kura').doc('v3_state')
-                  .set({ snapshot: mergedSnap, updatedAt: new Date().toISOString() }, { merge: true }).catch(() => {});
+                try {
+                  fbDb.collection('users').doc(fbUser.uid).collection('kura').doc('v3_state')
+                    .set({ snapshot: mergedSnap, updatedAt: new Date().toISOString() }, { merge: true }).catch(() => {});
+                } catch (_) {}
               }
               _origRenderAll();
               _restoring = false;
@@ -6768,9 +6771,11 @@
             }
           }
           if (fbDb && fbUser) {
-            fbDb.collection('users').doc(fbUser.uid).collection('kura').doc('v3_state')
-              .set({ snapshot: snap, updatedAt: new Date().toISOString() }, { merge: true })
-              .catch(() => {});
+            try {
+              fbDb.collection('users').doc(fbUser.uid).collection('kura').doc('v3_state')
+                .set({ snapshot: snap, updatedAt: new Date().toISOString() }, { merge: true })
+                .catch(() => {});
+            } catch (_) {}
           }
         }, 800);
       }
