@@ -3842,6 +3842,7 @@
     // Reusable Search + Pagination helpers for all high-volume lists (Transactions, Shopping, History, DCA, Debts, Bills)
     const _uiPage = { tx: 1, shop: 1, hist: 1, dca: 1, debt: 1, bill: 1 };
     const _uiSearch = { shop: '', hist: '', dca: '', debt: '', bill: '' };
+    function kuraTodayIso() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
     function kuraIsGrandTotalRow(item) {
       const n = String((item && item.name) || '').trim();
       const d = String((item && item.date) || '').trim();
@@ -3992,7 +3993,7 @@
         saveUndoSnapshot();
         const isInc = pr.type === 'income';
         pk.balance += isInc ? pr.amount : -pr.amount;
-        state.txs.unshift({ id:'t'+Date.now(), date:'2026-12-11', title:pr.label, amount:pr.amount, type: isInc ? 'income' : 'expense', pocketId:pk.id });
+        state.txs.unshift({ id:'t'+Date.now(), date:kuraTodayIso(), title:pr.label, amount:pr.amount, type: isInc ? 'income' : 'expense', pocketId:pk.id });
         haptic(10);
         fluidEngine.syncBodies(pk.id);
         renderAll();
@@ -4950,8 +4951,8 @@
         const pk = state.pockets.find(p => p.id === document.getElementById('buyShopPocket').value);
         saveUndoSnapshot();
         if (pk) pk.balance -= s.price;
-        state.purchases.unshift({ id:'ph'+Date.now(), name:s.name, price:s.price, date:'2026-12-11', pocketId:pk?pk.id:'' });
-        state.txs.unshift({ id:'t'+Date.now(), date:'2026-12-11', title:`ซื้อ: ${s.name}`, amount:s.price, type:'expense', pocketId:pk?pk.id:'' });
+        state.purchases.unshift({ id:'ph'+Date.now(), name:s.name, price:s.price, date:kuraTodayIso(), pocketId:pk?pk.id:'' });
+        state.txs.unshift({ id:'t'+Date.now(), date:kuraTodayIso(), title:`ซื้อ: ${s.name}`, amount:s.price, type:'expense', pocketId:pk?pk.id:'' });
         state.shopping = state.shopping.filter(x => x.id !== s.id);
         closeModal();
         fluidEngine.syncBodies(pk ? pk.id : null);
@@ -5120,6 +5121,10 @@
           </select>
           <input id="txAmt" type="number" placeholder="${th?'จำนวนเงิน':'Amount'}" class="w-full p-3 rounded-xl bg-muted-tok txt-ink text-base font-mono border border-tok" />
           <input id="txTitle" type="text" placeholder="${th?'รายละเอียด (เช่น ค่าอาหาร)':'Note (e.g. Lunch)'}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink text-xs border border-tok" />
+          <div>
+            <label class="text-[11px] txt-sub block mb-1">${L('วันที่ทำรายการ','Transaction Date','日付','日期')}</label>
+            <input id="txDate" type="date" value="${kuraTodayIso()}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink text-xs font-mono border border-tok" />
+          </div>
           <button id="btnScanSlipDemo" type="button" class="w-full py-2 rounded-xl border border-dashed border-tok text-xs txt-body hover:txt-ink inline-flex items-center justify-center gap-1.5">
           <i data-lucide="scan-line" class="w-3.5 h-3.5"></i>
           <span>${th ? 'สแกนสลิปอัตโนมัติ (OCR Demo)' : 'Auto Scan Slip (OCR Demo)'}</span>
@@ -5148,7 +5153,8 @@
         const title = document.getElementById('txTitle').value.trim() || (type==='income' ? (th?'รายรับ':'Income') : (th?'รายจ่าย':'Expense'));
         saveUndoSnapshot();
         pk.balance += (type === 'income' ? amt : -amt);
-        state.txs.unshift({ id:'t'+Date.now(), date:'2026-12-11', title, amount:amt, type, pocketId:pid });
+        const txDateVal = (document.getElementById('txDate') && document.getElementById('txDate').value) || kuraTodayIso();
+        state.txs.unshift({ id:'t'+Date.now(), date:txDateVal, title, amount:amt, signedAmount:(type==='income'?amt:-amt), type, pocketId:pid });
         closeModal();
         fluidEngine.syncBodies(pid);
         renderAll();
@@ -5243,6 +5249,10 @@
             <select id="trTo" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink text-xs border border-tok">${state.pockets.map((p,i)=>`<option value="${p.id}" ${i===1?'selected':''}>${p.name} (${fmtMoney(p.balance)})</option>`).join('')}</select>
           </div>
           <input id="trAmt" type="number" placeholder="${th?'จำนวนเงินที่โอน':'Amount'}" class="w-full p-3 rounded-xl bg-muted-tok txt-ink text-base font-mono border border-tok" />
+          <div>
+            <label class="text-[11px] txt-sub block mb-1">${L('วันที่โอน','Transfer Date','振替日','转账日期')}</label>
+            <input id="trDate" type="date" value="${kuraTodayIso()}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink text-xs font-mono border border-tok" />
+          </div>
           <button id="btnDoTransfer" class="w-full py-2.5 rounded-xl btn-accent text-xs font-semibold">${th ? 'ยืนยันโอนเงิน' : 'Confirm Transfer'}</button>
         </div>
       `);
@@ -5255,7 +5265,9 @@
         const pt = state.pockets.find(x => x.id === toId);
         saveUndoSnapshot();
         pf.balance -= amt; pt.balance += amt;
-        state.txs.unshift({ id:'t'+Date.now(), date:'2026-12-11', title:`${pf.name} → ${pt.name}`, amount:amt, type:'income', pocketId:toId });
+        const _td = (document.getElementById('trDate') && document.getElementById('trDate').value) || kuraTodayIso(), _tid = Date.now();
+        state.txs.unshift({ id:'t'+(_tid+1), date:_td, title:`รับโอนจาก ${pf.name} → ${pt.name}`, amount:amt, signedAmount:amt, type:'transfer', pocketId:toId });
+        state.txs.unshift({ id:'t'+_tid, date:_td, title:`โอนไป ${pt.name} (${pf.name} → ${pt.name})`, amount:amt, signedAmount:-amt, type:'transfer', pocketId:fromId });
         closeModal();
         fluidEngine.animateTransferDrop(fromId, toId);
         renderAll();
@@ -5511,7 +5523,7 @@
         saveUndoSnapshot();
         d.paid = Math.min(d.total, d.paid + amt);
         if (pk) pk.balance += (d.type === 'owed' ? -amt : amt);
-        state.txs.unshift({ id:'t'+Date.now(), date:'2026-12-11', title:d.title, amount:amt, type:d.type==='owed'?'expense':'income', pocketId:pid });
+        state.txs.unshift({ id:'t'+Date.now(), date:kuraTodayIso(), title:d.title, amount:amt, type:d.type==='owed'?'expense':'income', pocketId:pid });
         closeModal();
         fluidEngine.syncBodies(pid);
         renderAll();
@@ -5894,6 +5906,10 @@
           <input id="etxTitle" value="${tx.title}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
           <input id="etxAmt" type="number" value="${tx.amount}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
           <select id="etxPk" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok">${state.pockets.map(p=>`<option value="${p.id}" ${p.id===tx.pocketId?'selected':''}>${p.name}</option>`).join('')}</select>
+          <div>
+            <label class="text-[11px] txt-sub block mb-1">${L('วันที่ทำรายการ','Transaction Date','日付','日期')}</label>
+            <input id="etxDate" type="date" value="${String(tx.date || kuraTodayIso()).slice(0,10)}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
+          </div>
           <button id="btnSaveEtx" class="w-full py-2.5 rounded-xl btn-accent font-semibold">${th?'บันทึกการแก้ไข':'Save Changes'}</button>
         </div>
       `);
@@ -5906,6 +5922,8 @@
         const newSigned = (typeof tx.signedAmount === 'number' && !isNaN(tx.signedAmount)) ? (tx.signedAmount >= 0 ? Math.abs(newAmt) : -Math.abs(newAmt)) : (tx.type==='income' ? Math.abs(newAmt) : -Math.abs(newAmt));
         if (oldPk) oldPk.balance -= oldSigned;
         tx.title = document.getElementById('etxTitle').value.trim() || tx.title;
+        const newDateVal = document.getElementById('etxDate') && document.getElementById('etxDate').value;
+        if (newDateVal) tx.date = newDateVal;
         tx.amount = Math.abs(newAmt);
         tx.signedAmount = newSigned;
         if (newPkId !== tx.pocketId) delete tx.sheetPocket;
@@ -5923,7 +5941,7 @@
         <div class="space-y-3 text-xs">
           <div class="grid grid-cols-2 gap-2">
             <div><label class="txt-sub block mb-1">${L('ชื่อสินทรัพย์ / หุ้น','Ticker / Asset','銘柄','标的')}</label><input id="edTicker" value="${d.ticker}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/></div>
-            <div><label class="txt-sub block mb-1">${L('วันที่ซื้อ','Purchase Date','購入日','购买日期')}</label><input id="edDate" type="date" value="${d.date || '2026-12-11'}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/></div>
+            <div><label class="txt-sub block mb-1">${L('วันที่ซื้อ','Purchase Date','購入日','购买日期')}</label><input id="edDate" type="date" value="${d.date || kuraTodayIso()}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/></div>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div><label class="txt-sub block mb-1">${L('ต้นทุน','Cost','取得額','成本')}</label><input id="edCost" type="number" value="${d.cost}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/></div>
@@ -5970,7 +5988,7 @@
         b.paid = true; b.pocketId = pid;
         const pk = state.pockets.find(p => p.id === pid);
         if (pk) pk.balance -= b.amount;
-        state.txs.unshift({ id:'t'+Date.now(), date:'2026-12-11', title:b.name, amount:b.amount, type:'expense', pocketId:pid });
+        state.txs.unshift({ id:'t'+Date.now(), date:kuraTodayIso(), title:b.name, amount:b.amount, type:'expense', pocketId:pid });
         closeModal(); renderAll();
         showToast(th ? `จ่ายบิล "${b.name}" เรียบร้อย` : `Paid "${b.name}"`, true);
       };
@@ -6080,7 +6098,7 @@
           const ticker = document.getElementById('dTicker').value.trim().toUpperCase() || 'VOO';
           const cost = parseFloat(document.getElementById('dCost').value) || 1000;
           const value = parseFloat(document.getElementById('dVal').value) || cost;
-          state.dcas.push({ id:'d'+Date.now(), ticker, date:'2026-12-11', cost, value, note:'DCA' });
+          state.dcas.push({ id:'d'+Date.now(), ticker, date:kuraTodayIso(), cost, value, note:'DCA' });
           closeModal(); renderAll();
         };
       }
@@ -6606,7 +6624,7 @@
 
     function openEditPhModal(phid = null) {
       const existing = phid ? (state.purchaseHistory || []).find(x => x.id === phid) : null;
-      const ph = existing || { name:'', price:0, date:'2026-12-11', pocketId: state.pockets[0]?.id || '' };
+      const ph = existing || { name:'', price:0, date:kuraTodayIso(), pocketId: state.pockets[0]?.id || '' };
       openModal(`
         <div class="flex items-center justify-between"><h3 class="text-sm font-bold txt-ink">${existing ? L('แก้ไขประวัติการซื้อ','Edit Purchase History','購入履歴を編集','编辑购买记录') : L('เพิ่มประวัติการซื้อ','Add Purchase History','購入履歴を追加','添加购买记录')}</h3><button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button></div>
         <div class="space-y-3 text-xs">
@@ -6625,7 +6643,7 @@
         const name = document.getElementById('ephName').value.trim();
         const price = Math.max(0, parseFloat(document.getElementById('ephPrice').value) || 0);
         if (!name) return;
-        const date = document.getElementById('ephDate').value || '2026-12-11';
+        const date = document.getElementById('ephDate').value || kuraTodayIso();
         const pocketId = document.getElementById('ephPocket').value;
         if (existing) {
           existing.name = name; existing.price = price; existing.date = date; existing.pocketId = pocketId;
