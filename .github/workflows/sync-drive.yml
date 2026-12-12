@@ -64,7 +64,7 @@ jobs:
 
           python3 - << 'EOF'
 
-          import io, json, os, zipfile
+          import io, json, os, re, zipfile
 
           from google.oauth2 import service_account
 
@@ -122,7 +122,19 @@ jobs:
 
           latest = files[0]
 
-          print("Downloading:", latest["name"], "| modified:", latest["modifiedTime"])
+          zip_name = latest["name"]
+
+          print("Downloading:", zip_name, "| modified:", latest["modifiedTime"])
+
+
+
+          m = re.match(r"^kura-github-(.+)\.zip$", zip_name)
+
+          ver = m.group(1) if m else "latest"
+
+          if ver != "latest" and not ver.startswith("v"):
+
+              ver = "v" + ver
 
 
 
@@ -140,6 +152,14 @@ jobs:
 
 
 
+          zip_path = os.path.join("/tmp", zip_name)
+
+          with open(zip_path, "wb") as out_f:
+
+              out_f.write(buf.getvalue())
+
+
+
           buf.seek(0)
 
           with zipfile.ZipFile(buf) as zf:
@@ -147,6 +167,18 @@ jobs:
               zf.extractall(".")
 
               print("Extracted files:", zf.namelist())
+
+
+
+          with open(os.environ["GITHUB_ENV"], "a") as env_f:
+
+              env_f.write(f"KURA_VERSION={ver}\n")
+
+              env_f.write(f"KURA_ZIP_NAME={zip_name}\n")
+
+              env_f.write(f"KURA_ZIP_PATH={zip_path}\n")
+
+          print("Detected release version:", ver)
 
           EOF
 
@@ -172,7 +204,7 @@ jobs:
 
           else
 
-            git commit -m "${COMMIT_MSG:-Auto-deploy Kura from Google Drive}"
+            git commit -m "${COMMIT_MSG:-Auto-deploy Kura from Google Drive} (${KURA_VERSION})"
 
             git push
 
@@ -256,7 +288,7 @@ jobs:
 
             clasp push --force
 
-            clasp deploy -i "$GAS_DEPLOYMENT_ID" -d "${COMMIT_MSG:-Auto-deploy Kura from Google Drive}"
+            clasp deploy -i "$GAS_DEPLOYMENT_ID" -d "${COMMIT_MSG:-Auto-deploy Kura from Google Drive} (${KURA_VERSION})"
 
             echo "Apps Script deployed to existing deployment ID!"
 
@@ -267,4 +299,62 @@ jobs:
           cd ..
 
           rm -rf gas_sync ~/.clasprc.json
+
+
+
+      - name: Create or update GitHub Release
+
+        env:
+
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+          COMMIT_MSG: ${{ github.event.inputs.commit_msg }}
+
+        run: |
+
+          git config user.name "kura-bot"
+
+          git config user.email "kura-bot@users.noreply.github.com"
+
+
+
+          UPDATED_AT="$(TZ='Asia/Bangkok' date '+%Y-%m-%d %H:%M ICT')"
+
+          NOTES="Auto-deployed **Kura ${KURA_VERSION}** from Google Drive (\`${KURA_ZIP_NAME}\`)."$'\n\n'"- Message: ${COMMIT_MSG:-Auto-deploy Kura from Google Drive}"$'\n'"- Updated: ${UPDATED_AT}"
+
+
+
+          if gh release view "$KURA_VERSION" >/dev/null 2>&1; then
+
+            echo "Release ${KURA_VERSION} already exists — updating tag, notes, and zip asset..."
+
+            git tag -f "$KURA_VERSION"
+
+            git push origin "$KURA_VERSION" --force
+
+            gh release edit "$KURA_VERSION" \
+
+              --title "Kura ${KURA_VERSION}" \
+
+              --notes "$NOTES" \
+
+              --latest
+
+            gh release upload "$KURA_VERSION" "$KURA_ZIP_PATH" --clobber
+
+          else
+
+            echo "Creating new GitHub Release ${KURA_VERSION}..."
+
+            gh release create "$KURA_VERSION" "$KURA_ZIP_PATH" \
+
+              --target main \
+
+              --title "Kura ${KURA_VERSION}" \
+
+              --notes "$NOTES" \
+
+              --latest
+
+          fi
 
