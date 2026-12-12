@@ -1,0 +1,85 @@
+name: Sync Kura from Google Drive
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_msg:
+        description: "Commit message (optional)"
+        required: false
+        default: "chore: sync latest Kura build from Google Drive"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download & extract latest kura-github-*.zip from Drive
+        env:
+          GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
+        run: |
+          pip install -q google-api-python-client google-auth
+          python3 - << 'EOF'
+          import io, json, os, zipfile
+          from google.oauth2 import service_account
+          from googleapiclient.discovery import build
+          from googleapiclient.http import MediaIoBaseDownload
+
+          creds = service_account.Credentials.from_service_account_info(
+              json.loads(os.environ["GDRIVE_SA_JSON"]),
+              scopes=["https://www.googleapis.com/auth/drive.readonly"],
+          )
+          drive = build("drive", "v3", credentials=creds)
+
+          res = drive.files().list(
+              q="name contains 'kura-github-' and name contains '.zip' and not name contains 'prev' and trashed = false",
+              orderBy="modifiedTime desc",
+              pageSize=10,
+              fields="files(id, name, modifiedTime)",
+          ).execute()
+
+          candidates = [
+              f for f in res.get("files", [])
+              if f["name"].startswith("kura-github-") and f["name"].endswith(".zip")
+          ]
+          if not candidates:
+              raise SystemExit("No kura-github-*.zip found in shared Drive folder")
+
+          latest = candidates[0]
+          print("Downloading:", latest["name"], "| modified:", latest["modifiedTime"])
+
+          buf = io.BytesIO()
+          req = drive.files().get_media(fileId=latest["id"])
+          dl = MediaIoBaseDownload(buf, req)
+          done = False
+          while not done:
+              _, done = dl.next_chunk()
+
+          buf.seek(0)
+          with zipfile.ZipFile(buf) as zf:
+              zf.extractall(".")
+              print("Extracted files:", zf.namelist())
+          EOF
+
+      - name: Commit & push to GitHub Pages
+        env:
+          COMMIT_MSG: ${{ github.event.inputs.commit_msg }}
+        run: |
+          git config user.name "kura-bot"
+          git config user.email "kura-bot@users.noreply.github.com"
+          git add index.html sw.js manifest.json favicon.png apple-touch-icon.png icon-192.png icon-512.png Code.gs
+          if git diff --cached --quiet; then
+            echo "No changes to deploy."
+          else
+            git commit -m "${COMMIT_MSG}"
+            git push
+          fi
