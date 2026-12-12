@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.1.0 — Personal Finance</title>
+  <title>Kura v3.2.0 — Personal Finance</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%23111319%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2214.5%22%20fill%3D%22%234FD1C5%22%2F%3E%3Cpath%20d%3D%22M35%2053C35%2048.03%2039.03%2044%2044%2044H48.2C47.4%2046.1%2047%2048.3%2047%2050.5H44C42.34%2050.5%2041%2051.84%2041%2053.5C41%2055.16%2042.34%2056.5%2044%2056.5H83C84.66%2056.5%2086%2055.16%2086%2053.5C86%2051.84%2084.66%2050.5%2083%2050.5H81C81%2048.3%2080.6%2046.1%2079.8%2044H84C88.97%2044%2093%2048.03%2093%2053V58.5H35V53Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Cpath%20d%3D%22M35%2054.5C35%2057.81%2037.69%2060.5%2041%2060.5H86C90.42%2060.5%2094%2064.08%2094%2068.5V70H81C74.92%2070%2070%2074.92%2070%2081C70%2087.08%2074.92%2092%2081%2092H94V94C94%2098.42%2090.42%20102%2086%20102H43C38.58%20102%2035%2098.42%2035%2094V54.5Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2273.5%22%20width%3D%2223%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Ccircle%20cx%3D%2281.5%22%20cy%3D%2281%22%20r%3D%223.4%22%20fill%3D%22%23111319%22%2F%3E%3C%2Fsvg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1594,22 +1594,22 @@
       <div id="subpanel-portfolio" class="hidden space-y-4">
         <div class="grid grid-cols-3 gap-3">
           <div class="k-card p-4">
-            <div class="text-[11px] txt-sub" data-i18n="port_cost">เงินต้นสะสม</div>
+            <div class="text-[11px] txt-sub" data-i18n="port_cost">ยอดลงทุนสะสม</div>
             <div id="portCost" class="text-lg font-bold font-mono txt-ink mt-1">0</div>
           </div>
           <div class="k-card p-4">
-            <div class="text-[11px] txt-sub" data-i18n="port_val">มูลค่าปัจจุบัน</div>
+            <div class="text-[11px] txt-sub" data-i18n="port_val">จำนวนไม้ DCA</div>
             <div id="portVal" class="text-lg font-bold font-mono txt-ink mt-1">0</div>
           </div>
           <div class="k-card p-4">
-            <div class="text-[11px] txt-sub" data-i18n="port_pl">กำไร / ขาดทุน</div>
+            <div class="text-[11px] txt-sub" data-i18n="port_pl">สินทรัพย์ในพอร์ต</div>
             <div id="portPL" class="text-lg font-bold font-mono text-emerald-500 mt-1">+0</div>
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="k-card p-5 md:col-span-2 space-y-3">
             <div class="flex items-center justify-between">
-              <div class="text-xs font-semibold txt-ink" data-i18n="port_chart_title">กราฟเงินต้น vs มูลค่าพอร์ต</div>
+              <div class="text-xs font-semibold txt-ink" data-i18n="port_chart_title">ยอดลงทุนสะสม (DCA)</div>
               <div class="flex gap-1" id="portRangeBtns">
                 <button class="px-2 py-0.5 rounded-full text-[11px] bg-muted-tok txt-ink font-medium" data-range="3M">3M</button>
                 <button class="px-2 py-0.5 rounded-full text-[11px] txt-sub" data-range="1Y">1Y</button>
@@ -1680,7 +1680,6 @@
           <button class="nav-item active px-2.5 py-1.5 text-xs" data-sub="all" data-i18n="debt_all">ทั้งหมด</button>
           <button class="nav-item px-2.5 py-1.5 text-xs" data-sub="owed" data-i18n="debt_owed_tab">ติดหนี้</button>
           <button class="nav-item px-2.5 py-1.5 text-xs" data-sub="installment">ผ่อนชำระ</button>
-          <button class="nav-item px-2.5 py-1.5 text-xs" data-sub="holding">เงินพัก</button>
           <button class="nav-item px-2.5 py-1.5 text-xs" data-sub="receivable" data-i18n="debt_recv_tab">รอรับคืน</button>
           
         </nav>
@@ -1904,14 +1903,6 @@
               <span class="text-sm font-semibold txt-ink">English (US)</span>
               <span id="chkEn" class="text-emerald-500 font-bold hidden">✓</span>
             </button>
-            <button id="btnLangJa" class="k-card w-full p-4 flex items-center justify-between text-left">
-              <span class="text-sm font-semibold txt-ink">日本語 (Japanese)</span>
-              <span id="chkJa" class="text-emerald-500 font-bold hidden">✓</span>
-            </button>
-            <button id="btnLangZh" class="k-card w-full p-4 flex items-center justify-between text-left">
-              <span class="text-sm font-semibold txt-ink">简体中文 (Chinese)</span>
-              <span id="chkZh" class="text-emerald-500 font-bold hidden">✓</span>
-            </button>
           </div>
           <div class="k-card divide-y divide-[var(--border)]">
             <div class="p-4 flex items-center justify-between">
@@ -2053,7 +2044,6 @@
     ];
     const DEBT_CATS = [
       { id:'installment', th:'ผ่อนชำระ/งวด', en:'Installment', ja:'分割払い', zh:'分期付款' },
-      { id:'holding',     th:'เงินพักรอจ่าย', en:'Held for Bill', ja:'支払待機金', zh:'待付预留' },
       { id:'credit',      th:'บัตรเครดิต',   en:'Credit Card', ja:'クレジットカード', zh:'信用卡' },
       { id:'advance',     th:'สำรองจ่าย/หารบิล', en:'Shared / Advance', ja:'立替・割り勘', zh:'代付/AA制' },
       { id:'personal',    th:'ยืม-คืนส่วนตัว', en:'Personal', ja:'個人の貸し借り', zh:'个人借还' },
@@ -4015,6 +4005,7 @@
       // Global Eye icon
       const eyeBtn = document.getElementById('btnGlobalEye');
       eyeBtn.innerHTML = `<i data-lucide="${state.privacy ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+      refreshIcons(eyeBtn);
 
       // Minimalist Customizable Quick Presets (no loud emojis!)
       const pBar = document.getElementById('quickPresetsBar');
@@ -4557,7 +4548,18 @@
       // Purchase History (Filter out Grand Total + Search + Pagination + Add/Edit/Delete)
       const histWrap = document.getElementById('subpanel-history');
       const hq = (_uiSearch.hist || '').trim().toLowerCase();
-      const cleanHist = (state.purchaseHistory || []).filter(ph => ph && !kuraIsGrandTotalRow(ph));
+      const cleanHist = (state.purchaseHistory || [])
+        .map((ph, idx) => ({ ph, idx }))
+        .filter(({ ph }) => ph && !kuraIsGrandTotalRow(ph))
+        .sort((a, b) => {
+          const da = String(a.ph.date || '').trim();
+          const db = String(b.ph.date || '').trim();
+          if (da && db && da !== db) return db.localeCompare(da);
+          if (da && !db) return -1;
+          if (!da && db) return 1;
+          return b.idx - a.idx;
+        })
+        .map(({ ph }) => ph);
       const filteredHist = cleanHist.filter(ph => {
         if (!hq) return true;
         return `${ph.name || ''} ${ph.date || ''} ${ph.note || ''}`.toLowerCase().includes(hq);
@@ -4875,7 +4877,7 @@
       });
 
       // Donut Chart by Pocket
-      const filtered = mTxs.filter(x => state.sumMode === 'income' ? x.type === 'income' : x.type === 'expense');
+      const filtered = mTxs.filter(x => state.sumMode === 'income' ? x.type === 'income' : (state.sumMode === 'transfer' ? x.type === 'transfer' : x.type === 'expense'));
       const byPk = {};
       filtered.forEach(x => { byPk[x.pocketId] = (byPk[x.pocketId] || 0) + x.amount; });
       const entries = Object.entries(byPk).sort((a,b) => b[1] - a[1]);
@@ -6049,7 +6051,7 @@
     const SUB_ORDERS = {
       goal: ['goals', 'budgets', 'portfolio'],
       bill: ['bills', 'shopping', 'history'],
-      debt: ['all', 'owed', 'installment', 'holding', 'receivable']
+      debt: ['all', 'owed', 'installment', 'receivable']
     };
     bindGlassScrubBar('subGoalNav', (btn) => {
       const prev = state.subGoal, next = btn.dataset.sub;
@@ -9018,7 +9020,7 @@
               <select id="dbType" class="p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok">
                 <option value="owed" ${d.type==='owed'?'selected':''}>${L('หนี้ที่เราติด','I Owe','借入','我欠别人')}</option>
                 <option value="installment" ${d.type==='installment'?'selected':''}>${L('ผ่อนชำระ (งวด)','Installment','分割払い','分期付款')}</option>
-                <option value="holding" ${d.type==='holding'?'selected':''}>${L('เงินพักรอจ่าย (Dime!)','Held for Bill','支払待機金','待付预留')}</option>
+                <option value="holding" ${d.type==='holding'?'selected':''}>${L('รอคนอื่นคืน','Held for Bill','支払待機金','待付预留')}</option>
                 <option value="receivable" ${d.type==='receivable'?'selected':''}>${L('รอคนอื่นคืน','Owed to Me','貸出','别人欠我')}</option>
               </select>
               <select id="dbCat" class="p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok">
@@ -9204,15 +9206,15 @@
           </svg>`
         },
         {
-          title: '5. หนี้สิน, ผ่อนชำระ & เงินพักรอจ่าย',
-          desc: 'แยกชัดเจน 4 หมวด: ติดหนี้ · ผ่อนชำระ (กด "จ่ายงวดนี้" ตัดกระเป๋าและขยับงวดอัตโนมัติ) · เงินพักรอจ่าย (SPayLater Dime!) · รอรับคืน',
+          title: '5. หนี้สิน, ผ่อนชำระ & รอรับคืน',
+          desc: 'แยกชัดเจน 3 หมวดสากล: หนี้ที่เราติด · ผ่อนชำระ (ติดตามงวด X/Y และกด "จ่ายงวดนี้" ได้ทันที) · รอคนอื่นคืน',
           svg: `<svg viewBox="0 0 280 120" class="w-full h-32 rounded-xl bg-black/30">
             <rect x="18" y="16" width="116" height="40" rx="10" fill="#2A1219" stroke="#F43F5E"/>
             <text x="76" y="40" text-anchor="middle" fill="#FDA4AF" font-size="10" font-weight="bold">ติดหนี้ (หักสุทธิ)</text>
             <rect x="146" y="16" width="116" height="40" rx="10" fill="#1E1433" stroke="#8B5CF6"/>
             <text x="204" y="40" text-anchor="middle" fill="#C4B5FD" font-size="10" font-weight="bold">ผ่อนชำระ 2/10 งวด</text>
             <rect x="18" y="66" width="116" height="40" rx="10" fill="#0C2438" stroke="#38BDF8"/>
-            <text x="76" y="90" text-anchor="middle" fill="#7DD3FC" font-size="10" font-weight="bold">เงินพักรอจ่าย (Dime!)</text>
+            <text x="76" y="90" text-anchor="middle" fill="#7DD3FC" font-size="10" font-weight="bold">รอคนอื่นคืน</text>
             <rect x="146" y="66" width="116" height="40" rx="10" fill="#062E22" stroke="#10B981"/>
             <text x="204" y="90" text-anchor="middle" fill="#6EE7B7" font-size="10" font-weight="bold">รอรับคืน (+)</text>
           </svg>`
@@ -9308,6 +9310,876 @@
       // Re-wire Safe-to-Spend button to v3.1.0 openSafeSettingsModal
       const bSafe310 = document.getElementById('btnSafeModal');
       if (bSafe310) bSafe310.onclick = () => openSafeSettingsModal();
+    })();
+
+  
+    // =========================================================================
+    // KURA v3.2.0 UPGRADES (2-Lang TH/EN, Pocket Roles, Clean 3-Cat Debts,
+    // Portfolio Option C DCA-Only, Clear MoM Toggle & Bar Chart Labels)
+    // =========================================================================
+    (function initKuraV320() {
+      // -----------------------------------------------------------------------
+      // 1. STRICT 2-LANGUAGE MODE (TH / EN ONLY)
+      // -----------------------------------------------------------------------
+      const _normalizeLang = () => {
+        if (state.lang !== 'th' && state.lang !== 'en') state.lang = 'en';
+      };
+      _normalizeLang();
+
+      const _origL = window.L;
+      window.L = function(th, en) {
+        return state.lang === 'en' ? (en !== undefined ? en : th) : th;
+      };
+
+      const _v320ApplyLang = applyLanguage;
+      applyLanguage = function() {
+        _normalizeLang();
+        _v320ApplyLang();
+        const locSum = document.getElementById('localeSubSummary');
+        if (locSum) {
+          locSum.textContent = `${state.lang === 'en' ? 'English' : 'ไทย'} · ${state.era === 'BE' ? L('พ.ศ.','B.E.') : L('ค.ศ.','A.D.')} · ${state.timeFmt === '24' ? L('24 ชม.','24h') : L('12 ชม.','12h')}`;
+        }
+        // Keep Portfolio Option C labels localized cleanly in TH/EN
+        const setTxt = (sel, th, en) => { const el = document.querySelector(sel); if (el) el.textContent = L(th, en); };
+        setTxt('[data-i18n="port_cost"]', 'ยอดลงทุนสะสม', 'Total Invested');
+        setTxt('[data-i18n="port_val"]', 'จำนวนไม้ DCA', 'DCA Entries');
+        setTxt('[data-i18n="port_pl"]', 'สินทรัพย์ในพอร์ต', 'Assets Held');
+        setTxt('[data-i18n="port_chart_title"]', 'ยอดลงทุนสะสม (DCA)', 'Cumulative DCA Invested');
+        // Ensure header eye icon is always rendered
+        const eb = document.getElementById('btnGlobalEye');
+        if (eb) {
+          eb.innerHTML = `<i data-lucide="${state.privacy ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+          refreshIcons(eb);
+        }
+      };
+
+      // -----------------------------------------------------------------------
+      // 2. REMOVE HOLDING / DIME! HARDCODING -> CLEAN 3-CATEGORY DEBTS
+      // -----------------------------------------------------------------------
+      function migrateHoldingDebts_() {
+        if (!Array.isArray(state.debts)) return;
+        state.debts.forEach((d) => {
+          if (!d) return;
+          if (d.type === 'holding' || d.category === 'holding' || d.sheetType === 'เงินพักรอจ่าย') {
+            d.type = 'installment';
+            d.category = 'installment';
+            d.sheetType = 'ผ่อนชำระ';
+            d.includeInNet = true;
+            if (!d.instTotal) d.instTotal = 1;
+            if (!d.instMonthly) d.instMonthly = Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0));
+          }
+        });
+        if (state.subDebt === 'holding') state.subDebt = 'installment';
+      }
+      migrateHoldingDebts_();
+
+      const _v310RenderDebts = renderDebts;
+      renderDebts = function() {
+        migrateHoldingDebts_();
+        _v310RenderDebts();
+        const holdBanner = document.getElementById('debtHoldingBanner');
+        if (holdBanner) { holdBanner.classList.add('hidden'); holdBanner.innerHTML = ''; }
+      };
+
+      const _v310RenderHome = renderHome;
+      renderHome = function() {
+        migrateHoldingDebts_();
+        _v310RenderHome();
+        const eb = document.getElementById('btnGlobalEye');
+        if (eb) {
+          eb.innerHTML = `<i data-lucide="${state.privacy ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+          refreshIcons(eb);
+        }
+      };
+
+      // Clean universal Debt Add/Edit Modal (3 types: owed, installment, receivable)
+      openDebtModal = function(editId = null) {
+        migrateHoldingDebts_();
+        const isEdit = Boolean(editId);
+        const d = isEdit ? (state.debts.find(x => x.id === editId) || {}) : {
+          title: '', type: state.subDebt === 'receivable' ? 'receivable' : (state.subDebt === 'installment' ? 'installment' : 'owed'),
+          category: 'personal', party: '', total: '', paid: 0, dueDate: '', noDue: true, includeInNet: true,
+          note: '', instTotal: 6, instPaid: 0, instMonthly: ''
+        };
+        const curType = d.type === 'holding' ? 'installment' : (d.type || 'owed');
+        const rem = Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0));
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold txt-ink">${isEdit ? L('แก้ไขรายการหนี้ / ผ่อนชำระ','Edit Debt / Installment') : L('เพิ่มหนี้สิน / ผ่อนชำระ','Add Debt / Installment')}</h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="txt-sub block mb-1">${L('ประเภท','Type')}</label>
+              <select id="dbType" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok">
+                <option value="owed" ${curType==='owed'?'selected':''}>${L('หนี้ที่เราติด','I Owe')}</option>
+                <option value="installment" ${curType==='installment'?'selected':''}>${L('ผ่อนชำระ (รายงวด)','Installment')}</option>
+                <option value="receivable" ${curType==='receivable'?'selected':''}>${L('รอคนอื่นคืน','Owed to Me')}</option>
+              </select>
+            </div>
+            <div>
+              <label class="txt-sub block mb-1">${L('ชื่อรายการ','Title')}</label>
+              <input id="dbTitle" value="${escAttr(d.title||'')}" placeholder="${escAttr(L('เช่น ผ่อนอุปกรณ์ / ค้างจ่ายเพื่อน','e.g. Controller installment / Friend loan'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="txt-sub block mb-1">${L('คู่กรณี / ช่องทาง','Counterparty / Channel')}</label>
+                <input id="dbParty" value="${escAttr(d.party||'')}" placeholder="${escAttr(L('เช่น ชื่อคน / บัตร / แอป','e.g. Name / Card / App'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+              </div>
+              <div>
+                <label class="txt-sub block mb-1">${L('หมวดหมู่','Category')}</label>
+                <select id="dbCat" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok">
+                  <option value="personal" ${d.category==='personal'?'selected':''}>${L('ส่วนตัว / คนรู้จัก','Personal')}</option>
+                  <option value="installment" ${d.category==='installment'?'selected':''}>${L('ผ่อนชำระ','Installment')}</option>
+                  <option value="credit" ${d.category==='credit'?'selected':''}>${L('บัตรเครดิต / BNPL','Credit / BNPL')}</option>
+                  <option value="split" ${d.category==='split'?'selected':''}>${L('หารบิล / สำรองจ่าย','Split Bill')}</option>
+                  <option value="other" ${d.category==='other'?'selected':''}>${L('อื่น ๆ','Other')}</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="txt-sub block mb-1">${L('ยอดคงเหลือ / ยอดรวม','Total / Remaining')}</label>
+                <input id="dbTotal" type="number" step="0.01" value="${d.total||''}" placeholder="0.00" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+              <div>
+                <label class="txt-sub block mb-1">${L('จ่ายแล้ว','Paid So Far')}</label>
+                <input id="dbPaid" type="number" step="0.01" value="${d.paid||0}" placeholder="0.00" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+            </div>
+            <div id="dbInstBox" class="${curType==='installment'?'':'hidden'} p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 space-y-2">
+              <div class="text-[11px] font-semibold text-amber-400">${L('รายละเอียดงวดผ่อนชำระ','Installment Schedule')}</div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="txt-sub block mb-1 text-[10px]">${L('งวดที่จ่ายแล้ว','Paid')}</label>
+                  <input id="dbInstPaid" type="number" min="0" value="${d.instPaid||0}" class="w-full p-2 rounded-lg bg-muted-tok txt-ink font-mono border border-tok" />
+                </div>
+                <div>
+                  <label class="txt-sub block mb-1 text-[10px]">${L('จำนวนงวดทั้งหมด','Total')}</label>
+                  <input id="dbInstTotal" type="number" min="1" value="${d.instTotal||6}" class="w-full p-2 rounded-lg bg-muted-tok txt-ink font-mono border border-tok" />
+                </div>
+                <div>
+                  <label class="txt-sub block mb-1 text-[10px]">${L('ยอดต่องวด','Per Month')}</label>
+                  <input id="dbInstMonthly" type="number" step="0.01" value="${d.instMonthly||''}" placeholder="${rem>0?Math.round(rem/(d.instTotal||1)):''}" class="w-full p-2 rounded-lg bg-muted-tok txt-ink font-mono border border-tok" />
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 items-end">
+              <div>
+                <label class="txt-sub block mb-1">${L('วันครบกำหนด','Due Date')}</label>
+                <input id="dbDue" type="date" value="${d.noDue ? '' : (d.dueDate||'')}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-muted-tok border border-tok cursor-pointer">
+                <input id="dbNoDue" type="checkbox" ${d.noDue?'checked':''} class="rounded" />
+                <span class="txt-ink">${L('ไม่มีกำหนดวัน','No due date')}</span>
+              </label>
+            </div>
+            <div>
+              <label class="txt-sub block mb-1">${L('โน้ตเพิ่มเติม','Note')}</label>
+              <input id="dbNote" value="${escAttr(d.note||'')}" placeholder="${escAttr(L('เลขบัญชี / รายละเอียด','Account / details'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input id="dbNet" type="checkbox" ${d.includeInNet!==false?'checked':''} class="rounded" />
+              <span class="txt-sub">${L('นำยอดนี้ไปคำนวณในสุทธิหลังหักหนี้','Include in Net Balance after Debt')}</span>
+            </label>
+            <div class="flex gap-2 pt-1">
+              <button id="btnSaveDebt32" type="button" class="flex-1 py-2.5 rounded-xl btn-accent font-semibold">${L('บันทึก','Save')}</button>
+              ${isEdit ? `<button id="btnDelDebt32" type="button" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 font-semibold">${L('ลบ','Delete')}</button>` : ''}
+            </div>
+          </div>
+        `);
+        const tpEl = document.getElementById('dbType');
+        tpEl.onchange = () => {
+          const v = tpEl.value;
+          document.getElementById('dbInstBox').classList.toggle('hidden', v !== 'installment');
+          if (v === 'installment') document.getElementById('dbCat').value = 'installment';
+        };
+        document.getElementById('btnSaveDebt32').onclick = () => {
+          const title = (document.getElementById('dbTitle').value || '').trim();
+          const total = parseFloat(document.getElementById('dbTotal').value) || 0;
+          if (!title || total <= 0) return showToast(L('กรุณากรอกชื่อรายการและยอดเงิน','Please enter title & amount'));
+          const tp = tpEl.value;
+          const paid = parseFloat(document.getElementById('dbPaid').value) || 0;
+          const noDue = document.getElementById('dbNoDue').checked;
+          const dueDate = noDue ? '' : (document.getElementById('dbDue').value || '');
+          const instPaid = parseInt(document.getElementById('dbInstPaid').value, 10) || 0;
+          const instTotal = Math.max(1, parseInt(document.getElementById('dbInstTotal').value, 10) || 1);
+          const instMonthly = parseFloat(document.getElementById('dbInstMonthly').value) || Math.round((total / instTotal) * 100) / 100;
+          let note = (document.getElementById('dbNote').value || '').trim();
+          if (tp === 'installment' && !note.includes('งวด')) {
+            note = `งวด ${instPaid}/${instTotal} · งวดละ ${instMonthly}` + (note ? ' · ' + note : '');
+          }
+          const sType = tp === 'installment' ? 'ผ่อนชำระ' : (tp === 'receivable' ? 'คนอื่นติดเรา' : 'หนี้ที่เราค้าง');
+          const obj = {
+            id: isEdit ? d.id : ('db' + Date.now()),
+            title, type: tp, sheetType: sType,
+            category: tp === 'installment' ? 'installment' : document.getElementById('dbCat').value,
+            party: (document.getElementById('dbParty').value || '').trim(),
+            total, paid, dueDate, noDue,
+            includeInNet: document.getElementById('dbNet').checked,
+            note,
+            instPaid: tp === 'installment' ? instPaid : 0,
+            instTotal: tp === 'installment' ? instTotal : 0,
+            instMonthly: tp === 'installment' ? instMonthly : 0
+          };
+          saveUndoSnapshot();
+          if (isEdit) {
+            const idx = state.debts.findIndex(x => x.id === d.id);
+            if (idx >= 0) state.debts[idx] = obj;
+          } else {
+            state.debts.unshift(obj);
+          }
+          closeModal(); renderAll();
+          showToast(L('บันทึกรายการเรียบร้อย','Saved'));
+        };
+        const delBtn = document.getElementById('btnDelDebt32');
+        if (delBtn) delBtn.onclick = () => {
+          confirmDelete(d.title, () => {
+            saveUndoSnapshot();
+            state.debts = state.debts.filter(x => x.id !== d.id);
+            closeModal(); renderAll();
+          });
+        };
+      };
+
+      // Clean universal Shopping Plan "ซื้อแล้ว" modal (no hardcoded Dime!/SPayLater)
+      openBuyShoppingModal = function(sid) {
+        const item = state.shopping.find(x => x.id === sid);
+        if (!item) return;
+        const pkOpts = state.pockets.map(p => `<option value="${p.id}">${escHtml(p.name)} (${fmtMoney(p.balance)})</option>`).join('');
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold txt-ink">${L('ยืนยันการซื้อสินค้า','Confirm Purchase')}</h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="p-3 rounded-xl bg-muted-tok border border-tok">
+              <div class="font-semibold txt-ink">${escHtml(item.name)}</div>
+              <div class="text-[11px] txt-sub mt-0.5">${L('ราคาตั้งต้น','Planned price')}: ${fmtMoney(item.price || 0)}</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="txt-sub block mb-1">${L('ราคาที่จ่ายจริง','Actual Price')}</label>
+                <input id="buyActualPrice" type="number" step="0.01" value="${item.price || 0}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+              <div>
+                <label class="txt-sub block mb-1">${L('วันที่ซื้อ','Purchase Date')}</label>
+                <input id="buyActualDate" type="date" value="${kuraTodayIso()}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input id="buyAddHist" type="checkbox" checked class="rounded" />
+              <span class="txt-ink">${L('ย้ายเข้าประวัติการซื้อ (History)','Move to Purchase History')}</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input id="buyDeductPk" type="checkbox" checked class="rounded" />
+              <span class="txt-ink">${L('หักเงินจากกระเป๋าและลงรายจ่าย','Deduct from pocket & log expense')}</span>
+            </label>
+            <div id="buyPkWrap">
+              <label class="txt-sub block mb-1">${L('เลือกกระเป๋าที่จ่าย','Pocket')}</label>
+              <select id="buyPocketSel" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok">${pkOpts}</select>
+            </div>
+            <button id="btnConfirmBuy32" type="button" class="w-full py-2.5 rounded-xl btn-accent font-semibold">${L('ยืนยันซื้อแล้ว','Confirm Purchase')}</button>
+          </div>
+        `);
+        const dd = document.getElementById('buyDeductPk');
+        dd.onchange = () => document.getElementById('buyPkWrap').classList.toggle('hidden', !dd.checked);
+        document.getElementById('btnConfirmBuy32').onclick = () => {
+          const actualPrice = parseFloat(document.getElementById('buyActualPrice').value) || 0;
+          const actualDate = document.getElementById('buyActualDate').value || kuraTodayIso();
+          const addHist = document.getElementById('buyAddHist').checked;
+          const deduct = document.getElementById('buyDeductPk').checked;
+          const pid = document.getElementById('buyPocketSel').value;
+          saveUndoSnapshot();
+          if (addHist) {
+            state.purchaseHistory.unshift({
+              id: 'ph' + Date.now(), name: item.name, price: actualPrice,
+              date: actualDate, pocketId: deduct ? pid : '',
+              note: item.note || L('จ่ายครบแล้ว รับของแล้ว','Paid')
+            });
+          }
+          if (deduct && pid) {
+            const pk = state.pockets.find(p => p.id === pid);
+            if (pk) {
+              pk.balance = Math.round(((Number(pk.balance) || 0) - actualPrice) * 100) / 100;
+              state.txs.unshift({
+                id: 'tx' + Date.now(), date: actualDate, title: item.name,
+                amount: actualPrice, type: 'expense', pocketId: pk.id,
+                note: L('จากแผนช้อปปิ้ง','From Shopping Plan')
+              });
+            }
+          }
+          state.shopping = state.shopping.filter(x => x.id !== item.id);
+          closeModal(); renderAll();
+          showToast(L('บันทึกการซื้อเรียบร้อย','Purchase recorded'));
+        };
+      };
+
+      // -----------------------------------------------------------------------
+      // 3. POCKET ROLE (NORMAL / SAVINGS GOAL / SPENDING BUDGET) IN POCKET MODAL
+      // -----------------------------------------------------------------------
+      const _v310OpenPkModal = openPocketSettingsModal;
+      openPocketSettingsModal = function(pid = null, fromActionMenu = false) {
+        _v310OpenPkModal(pid, fromActionMenu);
+        const existing = pid ? state.pockets.find(p => p.id === pid) : null;
+        const role = (existing && existing.role) || 'normal';
+        const goalTarget = (existing && existing.goalTarget) || '';
+        const goalDate = (existing && existing.goalDate) || '';
+        const budgetLimit = (existing && existing.budgetLimit) || '';
+
+        const saveBtn = document.getElementById('btnSavePk') || document.querySelector('#modalPanel button.btn-accent');
+        if (!saveBtn) return;
+
+        const roleBox = document.createElement('div');
+        roleBox.className = 'p-3 rounded-xl bg-muted-tok border border-tok space-y-2.5 text-xs';
+        roleBox.innerHTML = `
+          <div class="font-semibold txt-ink">${L('บทบาทกระเป๋า (ซิงก์อัตโนมัติ)','Pocket Role (Auto-Sync)')}</div>
+          <div class="grid grid-cols-3 gap-1.5" id="pkRoleBtns">
+            <button type="button" data-pk-role="normal" class="py-1.5 rounded-lg text-[11px] font-medium transition ${role==='normal'?'btn-accent':'bg-[var(--card-bg)] txt-sub'}">${L('ทั่วไป','Standard')}</button>
+            <button type="button" data-pk-role="goal" class="py-1.5 rounded-lg text-[11px] font-medium transition ${role==='goal'?'btn-accent':'bg-[var(--card-bg)] txt-sub'}">${L('เป้าหมายออม','Goal')}</button>
+            <button type="button" data-pk-role="budget" class="py-1.5 rounded-lg text-[11px] font-medium transition ${role==='budget'?'btn-accent':'bg-[var(--card-bg)] txt-sub'}">${L('งบคุมรายจ่าย','Budget')}</button>
+          </div>
+          <div id="pkRoleGoalFields" class="${role==='goal'?'':'hidden'} grid grid-cols-2 gap-2">
+            <div>
+              <label class="txt-sub block mb-1 text-[10px]">${L('ยอดเป้าหมาย','Target Amount')}</label>
+              <input id="pkGoalTarget" type="number" step="0.01" value="${goalTarget}" placeholder="10000" class="w-full p-2 rounded-lg bg-[var(--card-bg)] txt-ink font-mono border border-tok" />
+            </div>
+            <div>
+              <label class="txt-sub block mb-1 text-[10px]">${L('วันเป้าหมาย (ไม่บังคับ)','Target Date (Optional)')}</label>
+              <input id="pkGoalDate" type="date" value="${goalDate}" class="w-full p-2 rounded-lg bg-[var(--card-bg)] txt-ink font-mono border border-tok" />
+            </div>
+          </div>
+          <div id="pkRoleBudgetFields" class="${role==='budget'?'':'hidden'}">
+            <label class="txt-sub block mb-1 text-[10px]">${L('วงเงินใช้จ่ายต่อเดือน','Monthly Spending Limit')}</label>
+            <input id="pkBudgetLimit" type="number" step="0.01" value="${budgetLimit}" placeholder="3000" class="w-full p-2 rounded-lg bg-[var(--card-bg)] txt-ink font-mono border border-tok" />
+          </div>
+        `;
+        saveBtn.parentNode.insertBefore(roleBox, saveBtn);
+
+        let selectedRole = role;
+        const updateRoleUI = () => {
+          roleBox.querySelectorAll('[data-pk-role]').forEach((b) => {
+            const act = b.dataset.pkRole === selectedRole;
+            b.className = `py-1.5 rounded-lg text-[11px] font-medium transition ${act ? 'btn-accent' : 'bg-[var(--card-bg)] txt-sub'}`;
+          });
+          document.getElementById('pkRoleGoalFields').classList.toggle('hidden', selectedRole !== 'goal');
+          document.getElementById('pkRoleBudgetFields').classList.toggle('hidden', selectedRole !== 'budget');
+        };
+        roleBox.querySelectorAll('[data-pk-role]').forEach((b) => {
+          b.onclick = () => { selectedRole = b.dataset.pkRole; updateRoleUI(); };
+        });
+
+        // Wrap existing save handler to also persist role fields onto the pocket
+        const prevSave = saveBtn.onclick;
+        saveBtn.onclick = function(ev) {
+          const gTarget = parseFloat(document.getElementById('pkGoalTarget')?.value) || 0;
+          const gDate = (document.getElementById('pkGoalDate')?.value || '').trim();
+          const bLimit = parseFloat(document.getElementById('pkBudgetLimit')?.value) || 0;
+          const prevCount = state.pockets.length;
+          if (typeof prevSave === 'function') prevSave.call(this, ev);
+          const targetPk = pid
+            ? state.pockets.find(p => p.id === pid)
+            : (state.pockets.length > prevCount ? state.pockets[state.pockets.length - 1] : null);
+          if (targetPk) {
+            targetPk.role = selectedRole;
+            targetPk.goalTarget = selectedRole === 'goal' ? gTarget : 0;
+            targetPk.goalDate = selectedRole === 'goal' ? gDate : '';
+            targetPk.budgetLimit = selectedRole === 'budget' ? bLimit : 0;
+            renderAll();
+          }
+        };
+      };
+
+      // -----------------------------------------------------------------------
+      // 4. AUTO-SYNCED GOALS & BUDGETS + PORTFOLIO OPTION C (DCA INVESTED ONLY)
+      // -----------------------------------------------------------------------
+      const _v310RenderBudgets = renderBudgets;
+      renderBudgets = function() {
+        _v310RenderBudgets();
+        const wrap = document.getElementById('budgetsList');
+        if (!wrap) return;
+        const ymPrefix = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, '0')}`;
+        const budgetPockets = (state.pockets || []).filter(p => p.role === 'budget' && (Number(p.budgetLimit) || 0) > 0);
+        if (!budgetPockets.length) return;
+
+        const cardsHtml = budgetPockets.map((p) => {
+          const limit = Number(p.budgetLimit) || 1;
+          const spent = (state.txs || [])
+            .filter(t => t.type === 'expense' && t.pocketId === p.id && String(t.date || '').startsWith(ymPrefix))
+            .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+          const pct = Math.min(100, Math.round((spent / limit) * 100));
+          const over = spent > limit;
+          const rem = limit - spent;
+          return `
+            <div class="k-card p-4 space-y-2 cursor-pointer hover:brightness-105 transition" data-edit-role-pk="${p.id}">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${p.color || '#38BDF8'}"></span>
+                  <span class="text-sm font-semibold txt-ink truncate">${escHtml(p.name)}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] bg-sky-500/15 text-sky-400 shrink-0">${L('จากกระเป๋า','Pocket')}</span>
+                </div>
+                <span class="text-xs font-mono ${over ? 'text-rose-400 font-semibold' : 'txt-sub'}">${fmtMoney(spent)} / ${fmtMoney(limit)} (${pct}%)</span>
+              </div>
+              <div class="h-2 rounded-full bg-muted-tok overflow-hidden">
+                <div class="h-full rounded-full transition-all" style="width:${pct}%;background:${over ? '#F43F5E' : (p.color || '#38BDF8')}"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] txt-sub">
+                <span>${over ? L('เกินงบไป','Over by') + ' ' + fmtMoney(Math.abs(rem)) : L('เหลืองบอีก','Remaining') + ' ' + fmtMoney(rem)}</span>
+                <span>${L('คงเหลือในกระเป๋า','Pocket balance')}: ${fmtMoney(p.balance)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Prepend pocket-backed budgets cleanly
+        if (wrap.innerHTML.includes(L('ยังไม่มีงบคุมรายจ่าย','No budgets'))) {
+          wrap.innerHTML = cardsHtml;
+        } else {
+          wrap.innerHTML = cardsHtml + wrap.innerHTML;
+        }
+        wrap.querySelectorAll('[data-edit-role-pk]').forEach((el) => {
+          el.onclick = () => openPocketSettingsModal(el.dataset.editRolePk);
+        });
+      };
+
+      // Portfolio Option C: Clean DCA Cumulative Invested Only
+      let _portRange32 = 'ALL';
+      function renderPortfolioOptionC_() {
+        const dcas = (state.dcas || []).slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+        const totalCost = dcas.reduce((s, d) => s + (Number(d.cost) || 0), 0);
+        const byTicker = {};
+        dcas.forEach((d) => {
+          const tk = String(d.ticker || 'OTHER').trim().toUpperCase();
+          byTicker[tk] = (byTicker[tk] || 0) + (Number(d.cost) || 0);
+        });
+        const tickers = Object.entries(byTicker).sort((a, b) => b[1] - a[1]);
+
+        const cEl = document.getElementById('portCost');
+        const vEl = document.getElementById('portVal');
+        const plEl = document.getElementById('portPL');
+        if (cEl) cEl.textContent = fmtMoney(totalCost);
+        if (vEl) vEl.textContent = `${dcas.length} ${L('ไม้','buys')}`;
+        if (plEl) {
+          plEl.textContent = `${tickers.length} ${L('สินทรัพย์','assets')}`;
+          plEl.className = 'text-lg font-bold font-mono txt-ink mt-1';
+        }
+
+        // Range buttons
+        const rangeWrap = document.getElementById('portRangeBtns');
+        if (rangeWrap) {
+          rangeWrap.querySelectorAll('[data-range]').forEach((btn) => {
+            const act = btn.dataset.range === _portRange32;
+            btn.className = `px-2.5 py-0.5 rounded-full text-[11px] font-medium transition ${act ? 'btn-accent' : 'txt-sub hover:txt-ink'}`;
+            btn.onclick = () => { _portRange32 = btn.dataset.range; renderPortfolioOptionC_(); };
+          });
+        }
+
+        // Filter DCA points by range
+        const now = new Date();
+        const cutoff = new Date(now);
+        if (_portRange32 === '3M') cutoff.setMonth(cutoff.getMonth() - 3);
+        else if (_portRange32 === '1Y') cutoff.setFullYear(cutoff.getFullYear() - 1);
+        const cutoffIso = _portRange32 === 'ALL' ? '' : cutoff.toISOString().slice(0, 10);
+
+        // Build cumulative series
+        let running = 0;
+        const allPts = [];
+        dcas.forEach((d) => {
+          running = Math.round((running + (Number(d.cost) || 0)) * 100) / 100;
+          const dt = String(d.date || kuraTodayIso());
+          if (allPts.length && allPts[allPts.length - 1].date === dt) {
+            allPts[allPts.length - 1].val = running;
+            allPts[allPts.length - 1].note += `, ${d.ticker}`;
+          } else {
+            allPts.push({ date: dt, val: running, note: `${d.ticker} (+${fmtMoney(d.cost || 0)})` });
+          }
+        });
+        const visPts = cutoffIso ? allPts.filter(p => p.date >= cutoffIso) : allPts;
+        const chartEl = document.getElementById('portLineChart');
+        if (chartEl) {
+          if (!visPts.length) {
+            chartEl.innerHTML = `<div class="h-40 flex items-center justify-center text-xs txt-sub">${L('ยังไม่มีรายการลงทุนในช่วงเวลานี้','No DCA entries in this range')}</div>`;
+          } else {
+            const pts = [{ date: L('เริ่มต้น','Start'), val: 0, note: L('เริ่มต้น','Start') }, ...visPts];
+            const W = 420, H = 165, padL = 44, padR = 18, padT = 22, padB = 26;
+            const maxV = Math.max(100, ...pts.map(p => p.val)) * 1.15;
+            const xOf = (i) => padL + (pts.length <= 1 ? (W - padL - padR) / 2 : (i / (pts.length - 1)) * (W - padL - padR));
+            const yOf = (v) => padT + (1 - v / maxV) * (H - padT - padB);
+            const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(' ');
+            const areaD = `${pathD} L${xOf(pts.length - 1).toFixed(1)},${(H - padB).toFixed(1)} L${xOf(0).toFixed(1)},${(H - padB).toFixed(1)} Z`;
+            const singleHint = dcas.length <= 1
+              ? `<div class="text-[10px] txt-sub text-right">${L('มีข้อมูล 1 ไม้ (สเกลเวลาจะต่างกันเมื่อมีรายการข้ามเดือน)','1 entry so far (range filters separate once entries span months)')}</div>`
+              : '';
+            chartEl.innerHTML = `
+              <div class="flex items-center justify-between text-[11px] mb-1">
+                <span class="txt-sub"><span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1.5"></span>${L('ยอดเงินลงทุนสะสม','Cumulative Invested')}: <strong class="font-mono txt-ink">${fmtMoney(totalCost)}</strong></span>
+                ${singleHint}
+              </div>
+              <svg viewBox="0 0 ${W} ${H}" class="w-full h-44 overflow-visible">
+                <defs>
+                  <linearGradient id="dcaAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10B981" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#10B981" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                ${[0, 0.5, 1].map((f) => {
+                  const y = yOf(maxV * f);
+                  const lbl = Math.round(maxV * f).toLocaleString();
+                  return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3"/>
+                    <text x="${padL-6}" y="${(y+3).toFixed(1)}" text-anchor="end" fill="var(--txt-sub)" font-size="9">${lbl}</text>`;
+                }).join('')}
+                <path d="${areaD}" fill="url(#dcaAreaGrad)" />
+                <path d="${pathD}" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                ${pts.map((p, i) => {
+                  const cx = xOf(i), cy = yOf(p.val);
+                  const shortDt = p.date.length >= 10 ? p.date.slice(5) : p.date;
+                  return `<g>
+                    <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4" fill="#10B981" stroke="var(--card-bg)" stroke-width="1.5">
+                      <title>${escHtml(p.date)}: ${fmtMoney(p.val)} (${escHtml(p.note)})</title>
+                    </circle>
+                    ${i > 0 ? `<text x="${cx.toFixed(1)}" y="${(cy-8).toFixed(1)}" text-anchor="middle" fill="var(--txt-ink)" font-size="9" font-weight="600">${fmtMoney(p.val)}</text>` : ''}
+                    <text x="${cx.toFixed(1)}" y="${(H-6).toFixed(1)}" text-anchor="middle" fill="var(--txt-sub)" font-size="9">${escHtml(shortDt)}</text>
+                  </g>`;
+                }).join('')}
+              </svg>
+            `;
+          }
+        }
+
+        // Asset Allocation Donut strictly by cost
+        const donutEl = document.getElementById('portDonutChart');
+        if (donutEl) {
+          const palette = ['#10B981', '#38BDF8', '#A78BFA', '#F59E0B', '#F43F5E', '#14B8A6'];
+          if (!tickers.length || totalCost <= 0) {
+            donutEl.innerHTML = `<div class="h-40 flex items-center justify-center text-xs txt-sub">${L('ยังไม่มีสินทรัพย์','No assets yet')}</div>`;
+          } else {
+            const R = 54, C = 2 * Math.PI * R;
+            let off = 0;
+            const segs = tickers.map(([tk, amt], i) => {
+              const frac = amt / totalCost;
+              const len = frac * C;
+              const col = palette[i % palette.length];
+              const s = `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 70 70)"/>`;
+              off += len;
+              return s;
+            }).join('');
+            const leg = tickers.map(([tk, amt], i) => {
+              const pct = Math.round((amt / totalCost) * 100);
+              return `<div class="flex items-center gap-1.5 text-[11px]"><span class="w-2 h-2 rounded-full" style="background:${palette[i%palette.length]}"></span><span class="txt-ink font-medium">${escHtml(tk)}</span><span class="txt-sub">${pct}%</span></div>`;
+            }).join('');
+            donutEl.innerHTML = `
+              <div class="flex flex-col items-center justify-center gap-3 py-2">
+                <svg viewBox="0 0 140 140" class="w-32 h-32">${segs}</svg>
+                <div class="flex flex-wrap justify-center gap-x-3 gap-y-1">${leg}</div>
+              </div>
+            `;
+          }
+        }
+
+        // Clean DCA list (newest first, no market value / P&L column)
+        const dcaListEl = document.getElementById('dcaList');
+        if (dcaListEl) {
+          const rev = dcas.slice().reverse();
+          dcaListEl.innerHTML = rev.length ? rev.map((d) => `
+            <div class="k-card px-4 py-3 flex items-center justify-between gap-2 cursor-pointer hover:brightness-105 transition" data-row-dca="${d.id}">
+              <div class="min-w-0">
+                <div class="text-sm font-semibold txt-ink">${escHtml(d.ticker || 'Asset')}</div>
+                <div class="text-[11px] txt-sub">${escHtml(d.date || '')}${d.note ? ' · ' + escHtml(d.note) : ''}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-sm font-mono font-bold text-emerald-400">${fmtMoney(d.cost || 0)}</span>
+                <button type="button" data-edit-dca="${d.id}" class="p-1.5 rounded-lg txt-sub hover:txt-ink"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button type="button" data-del-dca="${d.id}" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/10"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+          `).join('') : `<div class="text-center py-6 text-xs txt-sub">${L('ยังไม่มีบันทึก DCA','No DCA entries yet')}</div>`;
+          refreshIcons(dcaListEl);
+        }
+      }
+
+      // Clean Option C DCA Add/Edit modal (no currentValue input!)
+      openEditDcaModal = function(did = null) {
+        const isEdit = Boolean(did);
+        const d = isEdit ? (state.dcas.find(x => x.id === did) || {}) : { ticker: '', date: kuraTodayIso(), cost: '', note: '' };
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold txt-ink">${isEdit ? L('แก้ไขบันทึก DCA','Edit DCA Entry') : L('เพิ่มบันทึกการลงทุน (DCA)','Add DCA Entry')}</h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="txt-sub block mb-1">${L('ชื่อสินทรัพย์ / หุ้น','Ticker / Asset')}</label>
+                <input id="edTicker32" value="${escAttr(d.ticker||'')}" placeholder="VOO / BTC / Gold" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+              </div>
+              <div>
+                <label class="txt-sub block mb-1">${L('วันที่ซื้อ','Purchase Date')}</label>
+                <input id="edDate32" type="date" value="${d.date || kuraTodayIso()}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+            </div>
+            <div>
+              <label class="txt-sub block mb-1">${L('ยอดเงินที่ลงทุน','Invested Amount')}</label>
+              <input id="edCost32" type="number" step="0.01" value="${d.cost || ''}" placeholder="500.00" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+            </div>
+            <div>
+              <label class="txt-sub block mb-1">${L('โน้ต (ไม่บังคับ)','Note (Optional)')}</label>
+              <input id="edNote32" value="${escAttr(d.note||'')}" placeholder="${escAttr(L('เช่น ซื้อรายเดือน','e.g. Monthly DCA'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button id="btnSaveDca32" type="button" class="flex-1 py-2.5 rounded-xl btn-accent font-semibold">${L('บันทึก','Save')}</button>
+              ${isEdit ? `<button id="btnDelDca32" type="button" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 font-semibold">${L('ลบ','Delete')}</button>` : ''}
+            </div>
+          </div>
+        `);
+        document.getElementById('btnSaveDca32').onclick = () => {
+          const ticker = (document.getElementById('edTicker32').value || '').trim().toUpperCase();
+          const cost = parseFloat(document.getElementById('edCost32').value) || 0;
+          if (!ticker || cost <= 0) return showToast(L('กรุณากรอกสินทรัพย์และยอดลงทุน','Enter asset & invested amount'));
+          const entry = {
+            id: isEdit ? d.id : ('dca' + Date.now()),
+            ticker,
+            date: document.getElementById('edDate32').value || kuraTodayIso(),
+            cost,
+            currentVal: cost,
+            note: (document.getElementById('edNote32').value || '').trim()
+          };
+          saveUndoSnapshot();
+          if (isEdit) {
+            const idx = state.dcas.findIndex(x => x.id === d.id);
+            if (idx >= 0) state.dcas[idx] = entry;
+          } else {
+            state.dcas.push(entry);
+          }
+          closeModal(); renderAll();
+          showToast(L('บันทึกการลงทุนเรียบร้อย','DCA entry saved'));
+        };
+        const delB = document.getElementById('btnDelDca32');
+        if (delB) delB.onclick = () => {
+          confirmDelete(d.ticker, () => {
+            saveUndoSnapshot();
+            state.dcas = state.dcas.filter(x => x.id !== d.id);
+            closeModal(); renderAll();
+          });
+        };
+      };
+
+      // Wire Goals auto-linking + Pocket-role Goals + Portfolio Option C
+      const _v310RenderGoals = renderGoalsAndPort;
+      renderGoalsAndPort = function() {
+        // Smart-link standalone goals to matching pocket by name if current===0 and unlinked
+        (state.goals || []).forEach((g) => {
+          if (!g.linkedPocketId && !(Number(g.current) > 0)) {
+            const gName = String(g.name || '').trim().toLowerCase();
+            const match = (state.pockets || []).find(p => {
+              const pName = String(p.name || '').trim().toLowerCase();
+              return pName === gName || (pName.length >= 4 && gName.includes(pName)) || (gName.length >= 4 && pName.includes(gName));
+            });
+            if (match) g.linkedPocketId = match.id;
+          }
+        });
+        _v310RenderGoals();
+
+        // Prepend pockets that have role === 'goal'
+        const gWrap = document.getElementById('goalsGrid');
+        const goalPockets = (state.pockets || []).filter(p => p.role === 'goal' && (Number(p.goalTarget) || 0) > 0);
+        if (gWrap && goalPockets.length) {
+          const pkCards = goalPockets.map((p) => {
+            const cur = Math.max(0, Number(p.balance) || 0);
+            const tgt = Number(p.goalTarget) || 1;
+            const pct = Math.min(100, Math.round((cur / tgt) * 100));
+            return `
+              <div class="k-card p-4 space-y-2 cursor-pointer hover:brightness-105 transition" data-edit-goal-pk="${p.id}">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${p.color || '#10B981'}"></span>
+                    <span class="text-sm font-semibold txt-ink truncate">${escHtml(p.name)}</span>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/15 text-emerald-400 shrink-0">${L('จากกระเป๋า','Pocket')}</span>
+                  </div>
+                  <span class="text-xs txt-sub">${p.goalDate ? escHtml(p.goalDate) : ''}</span>
+                </div>
+                <div class="flex items-baseline justify-between">
+                  <span class="text-base font-bold font-mono txt-ink">${fmtMoney(cur)}</span>
+                  <span class="text-xs font-mono txt-sub">/ ${fmtMoney(tgt)} (${pct}%)</span>
+                </div>
+                <div class="h-2 rounded-full bg-muted-tok overflow-hidden">
+                  <div class="h-full rounded-full transition-all" style="width:${pct}%;background:${p.color || '#10B981'}"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          gWrap.innerHTML = pkCards + gWrap.innerHTML;
+          gWrap.querySelectorAll('[data-edit-goal-pk]').forEach((el) => {
+            el.onclick = () => openPocketSettingsModal(el.dataset.editGoalPk);
+          });
+        }
+        renderPortfolioOptionC_();
+      };
+
+      // -----------------------------------------------------------------------
+      // 5. SUMMARY TAB: CLEAR MoM TOGGLE + READABLE TOP 3 + BAR CHART VALUES
+      // -----------------------------------------------------------------------
+      let _momMode32 = 'sameDay'; // 'sameDay' | 'fullMonth'
+      const _v310RenderSummary = renderSummaryTab;
+      renderSummaryTab = function() {
+        _v310RenderSummary();
+
+        // 5a. Enhance Trend Card: clear toggle (Same-Day vs Full-Month) + readable Top 3
+        const trendMeta = document.getElementById('sumTrendSub');
+        const top3Box = document.getElementById('sumMomTopDelta');
+        const catSel = document.getElementById('sumTrendCatSelect');
+        const selCat = catSel ? catSel.value : 'all';
+
+        const ymCur = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, '0')}`;
+        const prevD = new Date(state.viewYear, state.viewMonth - 1, 1);
+        const ymPrev = `${prevD.getFullYear()}-${String(prevD.getMonth() + 1).padStart(2, '0')}`;
+        const now = new Date();
+        const isCurM = (state.viewYear === now.getFullYear() && state.viewMonth === now.getMonth());
+        const dayCap = (_momMode32 === 'sameDay' && isCurM) ? now.getDate() : 31;
+
+        const matchCat = (t) => selCat === 'all' || t.pocketId === selCat;
+        const curTxs = (state.txs || []).filter(t => t.type === 'expense' && String(t.date||'').startsWith(ymCur) && matchCat(t) && parseInt(String(t.date).slice(8,10),10) <= dayCap);
+        const prevTxs = (state.txs || []).filter(t => t.type === 'expense' && String(t.date||'').startsWith(ymPrev) && matchCat(t) && parseInt(String(t.date).slice(8,10),10) <= dayCap);
+        const curSum = curTxs.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        const prevSum = prevTxs.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        const diff = curSum - prevSum;
+        const pct = prevSum > 0 ? Math.round((Math.abs(diff) / prevSum) * 100) : 0;
+
+        if (trendMeta) {
+          const thM = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+          const enM = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+          const curLbl = state.lang === 'en' ? enM[state.viewMonth] : thM[state.viewMonth];
+          const prevLbl = state.lang === 'en' ? enM[prevD.getMonth()] : thM[prevD.getMonth()];
+          const rangeTag = (_momMode32 === 'sameDay' && isCurM)
+            ? L(`วันที่ 1–${dayCap}`, `Days 1–${dayCap}`)
+            : L('ทั้งเดือน', 'Full Month');
+          const dirTxt = diff <= 0
+            ? `<span class="text-emerald-400">${L('จ่ายน้อยลง','Down')} ${fmtMoney(Math.abs(diff))} (${pct}%)</span>`
+            : `<span class="text-rose-400">${L('จ่ายเพิ่มขึ้น','Up')} ${fmtMoney(Math.abs(diff))} (${pct}%)</span>`;
+
+          trendMeta.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-1">
+              <div class="text-xs txt-sub">
+                ${curLbl}: <strong class="txt-ink font-mono">${fmtMoney(curSum)}</strong>
+                ${L('เทียบ','vs')} ${prevLbl}: <strong class="txt-ink font-mono">${fmtMoney(prevSum)}</strong>
+                (${rangeTag}) · ${dirTxt}
+              </div>
+              ${isCurM ? `
+                <div class="inline-flex rounded-full bg-muted-tok p-0.5 text-[10px] border border-tok">
+                  <button type="button" data-mom-mode="sameDay" class="px-2 py-0.5 rounded-full transition ${_momMode32==='sameDay'?'btn-accent font-semibold':'txt-sub'}">${L(`วันที่ 1–${now.getDate()}`,`Days 1–${now.getDate()}`)}</button>
+                  <button type="button" data-mom-mode="fullMonth" class="px-2 py-0.5 rounded-full transition ${_momMode32==='fullMonth'?'btn-accent font-semibold':'txt-sub'}">${L('เต็มเดือน','Full Month')}</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+          trendMeta.querySelectorAll('[data-mom-mode]').forEach((b) => {
+            b.onclick = () => { _momMode32 = b.dataset.momMode; renderSummaryTab(); };
+          });
+        }
+
+        if (top3Box) {
+          const curByPk = {}, prevByPk = {};
+          curTxs.forEach(t => { curByPk[t.pocketId] = (curByPk[t.pocketId] || 0) + (Number(t.amount) || 0); });
+          prevTxs.forEach(t => { prevByPk[t.pocketId] = (prevByPk[t.pocketId] || 0) + (Number(t.amount) || 0); });
+          const allPids = Array.from(new Set([...Object.keys(curByPk), ...Object.keys(prevByPk)]));
+          const diffs = allPids.map((pid) => {
+            const pk = state.pockets.find(p => p.id === pid) || { name: L('อื่น ๆ','Other'), color: '#94A3B8' };
+            const c = curByPk[pid] || 0, pr = prevByPk[pid] || 0;
+            return { name: pk.name, color: pk.color || '#94A3B8', cur: c, prev: pr, delta: c - pr };
+          }).filter(x => Math.abs(x.delta) >= 1).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta)).slice(0, 3);
+
+          if (diffs.length) {
+            top3Box.innerHTML = `
+              <div class="text-[11px] txt-sub mb-2">${L('3 กระเป๋าที่ยอดใช้จ่ายเปลี่ยนจากเดือนก่อนมากสุด','Top 3 Pockets Changed vs Last Month')}</div>
+              <div class="space-y-1.5">
+                ${diffs.map((x) => {
+                  const isDown = x.delta < 0;
+                  const lbl = isDown ? L('จ่ายน้อยลง','Less') : L('จ่ายเพิ่มขึ้น','More');
+                  return `
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-2 h-2 rounded-full shrink-0" style="background:${x.color}"></span>
+                        <span class="txt-ink font-medium truncate">${escHtml(x.name)}</span>
+                        <span class="text-[10px] txt-sub font-mono hidden sm:inline">(${fmtMoney(x.prev)} → ${fmtMoney(x.cur)})</span>
+                      </div>
+                      <span class="font-mono font-semibold shrink-0 ${isDown ? 'text-emerald-400' : 'text-rose-400'}">${lbl} ${fmtMoney(Math.abs(x.delta))}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          }
+        }
+
+        // 5b. Add numeric value labels directly above Monthly Bar Chart bars (#sumBarChart)
+        const barEl = document.getElementById('sumHistoryBarChart');
+        if (barEl) {
+          const thM = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+          const enM = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+          const months = [];
+          for (let k = 5; k >= 0; k--) {
+            const d = new Date(state.viewYear, state.viewMonth - k, 1);
+            const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+            const incM = (state.txs || []).filter(t => t.type === 'income' && String(t.date||'').startsWith(ym)).reduce((s,t) => s + (Number(t.amount)||0), 0);
+            const expM = (state.txs || []).filter(t => t.type === 'expense' && String(t.date||'').startsWith(ym)).reduce((s,t) => s + (Number(t.amount)||0), 0);
+            const yrShort = state.era === 'BE' ? String(d.getFullYear() + 543).slice(-2) : String(d.getFullYear()).slice(-2);
+            months.push({
+              label: (state.lang === 'en' ? enM[d.getMonth()] : thM[d.getMonth()]) + ' ' + yrShort,
+              inc: incM, exp: expM
+            });
+          }
+          const maxB = Math.max(100, ...months.flatMap(m => [m.inc, m.exp])) * 1.18;
+          const fmtCompact = (v) => {
+            if (v <= 0) return '0';
+            if (v >= 10000) return (v / 1000).toFixed(1) + 'k';
+            return Math.round(v).toLocaleString();
+          };
+          const W = 440, H = 180, padL = 12, padR = 12, padT = 22, padB = 28;
+          const groupW = (W - padL - padR) / months.length;
+          const barW = Math.min(20, groupW * 0.32);
+          const plotH = H - padT - padB;
+          barEl.innerHTML = `
+            <div class="flex items-center justify-end gap-4 text-[11px] txt-sub mb-1">
+              <span><span class="inline-block w-2 h-2 rounded-sm bg-emerald-400 mr-1"></span>${L('รายรับ','Income')}</span>
+              <span><span class="inline-block w-2 h-2 rounded-sm bg-rose-400 mr-1"></span>${L('รายจ่าย','Expense')}</span>
+            </div>
+            <svg viewBox="0 0 ${W} ${H}" class="w-full h-48 overflow-visible">
+              ${months.map((m, i) => {
+                const cx = padL + i * groupW + groupW / 2;
+                const hInc = Math.max(2, (m.inc / maxB) * plotH);
+                const hExp = Math.max(2, (m.exp / maxB) * plotH);
+                const yInc = padT + plotH - hInc;
+                const yExp = padT + plotH - hExp;
+                const xInc = cx - barW - 2;
+                const xExp = cx + 2;
+                return `
+                  <g>
+                    <rect x="${xInc.toFixed(1)}" y="${yInc.toFixed(1)}" width="${barW.toFixed(1)}" height="${hInc.toFixed(1)}" rx="4" fill="#10B981">
+                      <title>${escHtml(m.label)} ${L('รายรับ','Income')}: ${fmtMoney(m.inc)}</title>
+                    </rect>
+                    <text x="${(xInc + barW/2).toFixed(1)}" y="${(yInc - 5).toFixed(1)}" text-anchor="middle" fill="#34D399" font-size="8.5" font-weight="600">${fmtCompact(m.inc)}</text>
+                    <rect x="${xExp.toFixed(1)}" y="${yExp.toFixed(1)}" width="${barW.toFixed(1)}" height="${hExp.toFixed(1)}" rx="4" fill="#F43F5E">
+                      <title>${escHtml(m.label)} ${L('รายจ่าย','Expense')}: ${fmtMoney(m.exp)}</title>
+                    </rect>
+                    <text x="${(xExp + barW/2).toFixed(1)}" y="${(yExp - 5).toFixed(1)}" text-anchor="middle" fill="#FB7185" font-size="8.5" font-weight="600">${fmtCompact(m.exp)}</text>
+                    <text x="${cx.toFixed(1)}" y="${(H - 8).toFixed(1)}" text-anchor="middle" fill="var(--txt-sub)" font-size="9.5">${escHtml(m.label)}</text>
+                  </g>
+                `;
+              }).join('')}
+            </svg>
+          `;
+        }
+      };
+
+      // Wire Add DCA button to our clean Option C modal
+      window.openDcaModal = () => openEditDcaModal(null);
+      const addGoalDcaBtn = document.getElementById('btnAddGoalOrDca');
+      if (addGoalDcaBtn) {
+        const _prevAddGD = addGoalDcaBtn.onclick;
+        addGoalDcaBtn.onclick = () => { if (state.subGoal === 'portfolio') openEditDcaModal(null); else if (typeof _prevAddGD === 'function') _prevAddGD(); else openGoalModal(null); };
+      }
+
+      // Initial refresh
+      if (typeof renderAll === 'function') renderAll();
     })();
 
   </script>
