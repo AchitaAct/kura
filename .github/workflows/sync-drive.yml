@@ -218,7 +218,7 @@ jobs:
 
         with:
 
-          node-version: '20'
+          node-version: '22'
 
 
 
@@ -320,7 +320,19 @@ jobs:
 
           UPDATED_AT="$(TZ='Asia/Bangkok' date '+%Y-%m-%d %H:%M ICT')"
 
-          NOTES="Auto-deployed **Kura ${KURA_VERSION}** from Google Drive (\`${KURA_ZIP_NAME}\`)."$'\n\n'"- Message: ${COMMIT_MSG:-Auto-deploy Kura from Google Drive}"$'\n'"- Updated: ${UPDATED_AT}"
+          MSG="${COMMIT_MSG:-Auto-deploy Kura from Google Drive}"
+
+          cat <<EOF > /tmp/release_notes.md
+
+          Auto-deployed **Kura ${KURA_VERSION}** from Google Drive (\`${KURA_ZIP_NAME}\`).
+
+
+
+          - Message: ${MSG}
+
+          - Updated: ${UPDATED_AT}
+
+          EOF
 
 
 
@@ -332,13 +344,7 @@ jobs:
 
             git push origin "$KURA_VERSION" --force
 
-            gh release edit "$KURA_VERSION" \
-
-              --title "Kura ${KURA_VERSION}" \
-
-              --notes "$NOTES" \
-
-              --latest
+            gh release edit "$KURA_VERSION" --title "Kura ${KURA_VERSION}" --notes-file /tmp/release_notes.md --latest
 
             gh release upload "$KURA_VERSION" "$KURA_ZIP_PATH" --clobber
 
@@ -346,15 +352,7 @@ jobs:
 
             echo "Creating new GitHub Release ${KURA_VERSION}..."
 
-            gh release create "$KURA_VERSION" "$KURA_ZIP_PATH" \
-
-              --target main \
-
-              --title "Kura ${KURA_VERSION}" \
-
-              --notes "$NOTES" \
-
-              --latest
+            gh release create "$KURA_VERSION" "$KURA_ZIP_PATH" --target main --title "Kura ${KURA_VERSION}" --notes-file /tmp/release_notes.md --latest
 
           fi
 
