@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.8.0 — Personal Finance</title>
+  <title>Kura v3.8.1 — Personal Finance</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%23111319%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2214.5%22%20fill%3D%22%234FD1C5%22%2F%3E%3Cpath%20d%3D%22M35%2053C35%2048.03%2039.03%2044%2044%2044H48.2C47.4%2046.1%2047%2048.3%2047%2050.5H44C42.34%2050.5%2041%2051.84%2041%2053.5C41%2055.16%2042.34%2056.5%2044%2056.5H83C84.66%2056.5%2086%2055.16%2086%2053.5C86%2051.84%2084.66%2050.5%2083%2050.5H81C81%2048.3%2080.6%2046.1%2079.8%2044H84C88.97%2044%2093%2048.03%2093%2053V58.5H35V53Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Cpath%20d%3D%22M35%2054.5C35%2057.81%2037.69%2060.5%2041%2060.5H86C90.42%2060.5%2094%2064.08%2094%2068.5V70H81C74.92%2070%2070%2074.92%2070%2081C70%2087.08%2074.92%2092%2081%2092H94V94C94%2098.42%2090.42%20102%2086%20102H43C38.58%20102%2035%2098.42%2035%2094V54.5Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2273.5%22%20width%3D%2223%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Ccircle%20cx%3D%2281.5%22%20cy%3D%2281%22%20r%3D%223.4%22%20fill%3D%22%23111319%22%2F%3E%3C%2Fsvg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -828,7 +828,7 @@
       box-shadow: inset 0 1px 0.5px rgba(255,255,255,0.22), 0 1px 4px rgba(0,0,0,0.12);
       transform-origin: center;
       will-change: transform, width;
-      transition: background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, top 0.24s cubic-bezier(0.22,1,0.36,1), bottom 0.24s cubic-bezier(0.22,1,0.36,1);
+      transition: background 0.34s ease, border-color 0.30s ease, box-shadow 0.30s ease, top 0.38s cubic-bezier(0.22,1,0.36,1), bottom 0.38s cubic-bezier(0.22,1,0.36,1);
       overflow: hidden;
     }
     .glass-pill-slider::after {
@@ -884,7 +884,9 @@
       pointer-events: none;
       opacity: 0;
       will-change: transform, opacity;
-      transition: opacity 0.10s ease;
+      transition: opacity 0.14s ease;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
     }
     .glass-pill-slider .lens-mag-item {
       position: absolute;
@@ -909,50 +911,50 @@
     html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider .lens-mag-track {
       opacity: 1;
     }
-    /* Tap glide: pure crystal glass lens (matching image_2828cc.png & iOS 26 video — zero neon, zero fog) */
+    /* Tap glide: razor-sharp crystal water droplet (zero haze, crisp 1px specular rim) */
     html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider {
       top: -2px;
       bottom: -2px;
       z-index: 6;
       background: transparent;
-      border: 1.15px solid rgba(255,255,255,0.52);
-      backdrop-filter: contrast(1.05) brightness(1.04) saturate(1.18);
-      -webkit-backdrop-filter: contrast(1.05) brightness(1.04) saturate(1.18);
+      border: 1px solid rgba(255,255,255,0.74);
+      backdrop-filter: contrast(1.12) brightness(1.05) saturate(1.12);
+      -webkit-backdrop-filter: contrast(1.12) brightness(1.05) saturate(1.12);
       box-shadow:
-        inset 0 1.5px 1.5px rgba(255,255,255,0.88),
-        inset 0 -1.5px 1.5px rgba(255,255,255,0.42),
-        inset 1.5px 0 2px rgba(255,255,255,0.28),
-        inset -1.5px 0 2px rgba(255,255,255,0.28),
-        0 8px 22px rgba(0,0,0,0.26);
+        inset 0 1px 0.5px rgba(255,255,255,0.96),
+        inset 0 -1px 0.5px rgba(255,255,255,0.54),
+        inset 1px 0 0.5px rgba(255,255,255,0.36),
+        inset -1px 0 0.5px rgba(255,255,255,0.36),
+        0 8px 20px rgba(0,0,0,0.28);
     }
-    /* Press & hold / scrub: tall plump crystal droplet bulging smoothly outside the bar */
+    /* Press & hold / scrub: razor-sharp ultra-clear crystal lens bulging outside bar */
     html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider {
       top: -7px;
       bottom: -7px;
       z-index: 6;
       background: transparent;
-      border: 1.3px solid rgba(255,255,255,0.68);
-      backdrop-filter: contrast(1.07) brightness(1.06) saturate(1.24);
-      -webkit-backdrop-filter: contrast(1.07) brightness(1.06) saturate(1.24);
+      border: 1px solid rgba(255,255,255,0.88);
+      backdrop-filter: contrast(1.15) brightness(1.07) saturate(1.16);
+      -webkit-backdrop-filter: contrast(1.15) brightness(1.07) saturate(1.16);
       box-shadow:
-        inset 0 2px 2px rgba(255,255,255,0.95),
-        inset 0 -1.8px 2px rgba(255,255,255,0.52),
-        inset 2px 0 2.5px rgba(255,255,255,0.34),
-        inset -2px 0 2.5px rgba(255,255,255,0.34),
-        0 14px 32px rgba(0,0,0,0.34);
+        inset 0 1.25px 0.5px rgba(255,255,255,1.0),
+        inset 0 -1.25px 0.5px rgba(255,255,255,0.68),
+        inset 1.25px 0 0.5px rgba(255,255,255,0.46),
+        inset -1.25px 0 0.5px rgba(255,255,255,0.46),
+        0 14px 30px rgba(0,0,0,0.36);
     }
     html:not(.dark):not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider,
     html:not(.dark):not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider {
       background: transparent;
-      border: 1.35px solid rgba(255,255,255,0.96);
-      backdrop-filter: contrast(1.05) brightness(1.03) saturate(1.18);
-      -webkit-backdrop-filter: contrast(1.05) brightness(1.03) saturate(1.18);
+      border: 1px solid rgba(255,255,255,0.98);
+      backdrop-filter: contrast(1.12) brightness(1.03) saturate(1.12);
+      -webkit-backdrop-filter: contrast(1.12) brightness(1.03) saturate(1.12);
       box-shadow:
-        inset 0 2px 2px rgba(255,255,255,0.98),
-        inset 0 -1.5px 2px rgba(15,23,42,0.12),
-        inset 2px 0 2.5px rgba(255,255,255,0.75),
-        inset -2px 0 2.5px rgba(255,255,255,0.75),
-        0 12px 26px rgba(15,23,42,0.16);
+        inset 0 1.25px 0.5px rgba(255,255,255,1.0),
+        inset 0 -1px 0.5px rgba(15,23,42,0.18),
+        inset 1px 0 0.5px rgba(255,255,255,0.85),
+        inset -1px 0 0.5px rgba(255,255,255,0.85),
+        0 10px 24px rgba(15,23,42,0.18);
     }
     /* System-wide Goal Reached celebration styling */
     .k-goal-reached {
@@ -1904,7 +1906,7 @@
               <span class="font-semibold txt-ink">Kura</span>
               <span class="txt-sub">Personal Finance PWA</span>
             </div>
-            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.8.0</span>
+            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.8.1</span>
           </div>
         </div>
 
@@ -2748,8 +2750,8 @@
         const h = Math.max(24, cachedH || 36);
         const spd = Math.abs(velocity || 0);
         // iOS 26 velocity-driven jelly stretch/squish (sleek & elongated while gliding fast, plump when stopping)
-        const sx = (scrubbingMode || tapGlide) ? (1 + Math.min(0.18, spd * 0.011)) : 1;
-        const sy = (scrubbingMode || tapGlide) ? Math.max(0.84, 1 - Math.min(0.15, spd * 0.009)) : 1;
+        const sx = (scrubbingMode || tapGlide) ? (1 + Math.min(0.20, spd * 0.018)) : 1;
+        const sy = (scrubbingMode || tapGlide) ? Math.max(0.83, 1 - Math.min(0.16, spd * 0.013)) : 1;
         slider.style.transform = `translate3d(${minX.toFixed(2)}px, 0, 0) scaleX(${sx.toFixed(3)}) scaleY(${sy.toFixed(3)})`;
         if (Math.abs(w - lastRenderW) > 0.25 || Math.abs(h - lastRenderH) > 0.25) {
           lastRenderW = w; lastRenderH = h;
@@ -2795,25 +2797,25 @@
       function startAnim() {
         if (rafId) return;
         const step = () => {
-          // Real iOS 26 Damped Spring Physics for Droplet (snappy response + organic settle)
+          // Slow, viscous iOS 26 Damped Spring Physics (deliberately slowed ~3.5x so liquid glide & morph are clearly visible)
           const targetCx = (rawTargetL + rawTargetR) / 2;
           const targetW = Math.max(24, rawTargetR - rawTargetL);
-          const kPos = dragging ? 0.28 : 0.24;
-          const dPos = dragging ? 0.68 : 0.70;
+          const kPos = dragging ? 0.085 : 0.068;
+          const dPos = dragging ? 0.78 : 0.80;
           velCx = (velCx + (targetCx - springCx) * kPos) * dPos;
           springCx += velCx;
 
-          const kW = 0.24, dW = 0.70;
+          const kW = 0.075, dW = 0.80;
           velW = (velW + (targetW - springW) * kW) * dW;
           springW += velW;
 
-          // Whole Nav Bar spring scale (expands ~3.2% when holding/scrubbing) & rubber-band horizontal shift
+          // Whole Nav Bar slow smooth spring scale (1.032x) & rubber-band horizontal shift (±6px)
           const targetBarScale = scrubbingMode ? 1.032 : (tapGlide ? 1.012 : 1.0);
-          barScaleVel = (barScaleVel + (targetBarScale - barScale) * 0.24) * 0.70;
+          barScaleVel = (barScaleVel + (targetBarScale - barScale) * 0.09) * 0.80;
           barScale += barScaleVel;
 
           const tShift = scrubbingMode ? targetBarShiftX : 0;
-          barShiftVel = (barShiftVel + (tShift - barShiftX) * 0.22) * 0.72;
+          barShiftVel = (barShiftVel + (tShift - barShiftX) * 0.085) * 0.80;
           barShiftX += barShiftVel;
 
           const minX = springCx - springW / 2;
