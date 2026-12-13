@@ -1,5 +1,5 @@
 // Kura v3.2.0 Optimized Service Worker
-const CACHE_NAME = 'kura-v3.2.0-cache';
+const CACHE_NAME = 'kura-v3.2.3-cache';
 const CDN_CACHE = 'kura-cdn-v1';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon.png', './apple-touch-icon.png'];
 const CDN_HOSTS = ['cdn.tailwindcss.com', 'unpkg.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];

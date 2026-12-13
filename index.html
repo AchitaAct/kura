@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.2.0 — Personal Finance</title>
+  <title>Kura v3.2.3 — Personal Finance</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%23111319%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2214.5%22%20fill%3D%22%234FD1C5%22%2F%3E%3Cpath%20d%3D%22M35%2053C35%2048.03%2039.03%2044%2044%2044H48.2C47.4%2046.1%2047%2048.3%2047%2050.5H44C42.34%2050.5%2041%2051.84%2041%2053.5C41%2055.16%2042.34%2056.5%2044%2056.5H83C84.66%2056.5%2086%2055.16%2086%2053.5C86%2051.84%2084.66%2050.5%2083%2050.5H81C81%2048.3%2080.6%2046.1%2079.8%2044H84C88.97%2044%2093%2048.03%2093%2053V58.5H35V53Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Cpath%20d%3D%22M35%2054.5C35%2057.81%2037.69%2060.5%2041%2060.5H86C90.42%2060.5%2094%2064.08%2094%2068.5V70H81C74.92%2070%2070%2074.92%2070%2081C70%2087.08%2074.92%2092%2081%2092H94V94C94%2098.42%2090.42%20102%2086%20102H43C38.58%20102%2035%2098.42%2035%2094V54.5Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2273.5%22%20width%3D%2223%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Ccircle%20cx%3D%2281.5%22%20cy%3D%2281%22%20r%3D%223.4%22%20fill%3D%22%23111319%22%2F%3E%3C%2Fsvg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1685,10 +1685,6 @@
         </nav>
         <div id="debtCatFilters" class="flex flex-wrap gap-1.5"></div>
       </div>
-
-      <!-- Dime! SPayLater Holding Readiness Banner -->
-      <div id="debtHoldingBanner" class="hidden k-card p-3.5 border border-sky-500/30 bg-sky-500/10 text-xs"></div>
-
       <!-- Localized KPI Cards -->
       <div class="grid grid-cols-3 gap-3">
         <div class="k-card p-4">
@@ -4617,7 +4613,7 @@
       const usedCats = DEBT_CATS.filter(c => counts[c.id] > 0);
       if (state.debtCatFilter !== 'all' && !counts[state.debtCatFilter]) state.debtCatFilter = 'all';
       cf.innerHTML = `
-        <select id="debtCatSelect" class="lg-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--surface)] txt-ink cursor-pointer">
+        <select id="debtCatSelect" class="lg-pill appearance-none pl-3.5 pr-8 py-1.5 rounded-full text-xs font-medium bg-[var(--surface)] txt-ink cursor-pointer leading-tight">
           <option value="all" ${state.debtCatFilter==='all'?'selected':''}>${state.lang==='th'?'ทุกหมวด':'All Categories'} (${modeList.length})</option>
           ${usedCats.map(c => `<option value="${c.id}" ${state.debtCatFilter===c.id?'selected':''}>${state.lang==='th'?c.th:c.en} (${counts[c.id]})</option>`).join('')}
         </select>`;
@@ -4876,8 +4872,14 @@
         b.className = `py-1.5 rounded-full font-medium transition ${act ? 'btn-accent' : 'txt-sub hover:txt-ink'}`;
       });
 
-      // Donut Chart by Pocket
-      const filtered = mTxs.filter(x => state.sumMode === 'income' ? x.type === 'income' : (state.sumMode === 'transfer' ? x.type === 'transfer' : x.type === 'expense'));
+      // Donut Chart by Pocket (for transfer, count incoming side once to avoid double-counting)
+      const _allTransfers = mTxs.filter(x => x.type === 'transfer');
+      const _posTransfers = _allTransfers.filter(x => typeof x.signedAmount === 'number' ? x.signedAmount > 0 : !String(x.title || '').startsWith('โอนไป'));
+      const filtered = state.sumMode === 'income'
+        ? mTxs.filter(x => x.type === 'income')
+        : (state.sumMode === 'transfer'
+            ? (_posTransfers.length ? _posTransfers : _allTransfers)
+            : mTxs.filter(x => x.type === 'expense'));
       const byPk = {};
       filtered.forEach(x => { byPk[x.pocketId] = (byPk[x.pocketId] || 0) + x.amount; });
       const entries = Object.entries(byPk).sort((a,b) => b[1] - a[1]);
@@ -7810,7 +7812,7 @@
         // Fix Home Debts Drawer to show 4 clear types (owed / receivable / holding / installment) & exclude holding from net debt
         const activeDebts = (state.debts || []).filter(d => (Number(d.paid) || 0) < (Number(d.total) || 0));
         const netHomeDebt = activeDebts.reduce((s, d) => {
-          const isHold = d.type === 'holding' || d.category === 'holding';
+          const isHold = false;
           if (isHold) return s;
           const rem = Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0));
           return s + (d.type === 'receivable' ? rem : -rem);
@@ -7823,7 +7825,7 @@
         const rDrawer = document.getElementById('reimburseDrawer');
         if (rDrawer && activeDebts.length) {
           rDrawer.innerHTML = activeDebts.map(d => {
-            const isHold = d.type === 'holding' || d.category === 'holding';
+            const isHold = false;
             const isInst = d.type === 'installment' || d.category === 'installment';
             const isRecv = d.type === 'receivable';
             const rem = Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0));
@@ -8888,7 +8890,7 @@
       // 11. Debts Tab: 4 Categories (Owed / Receivable / Holding / Installment) + Pay Installment + Dime! Readiness
       // -----------------------------------------------------------------------
       renderDebts = function() {
-        const isHold = (d) => d.type === 'holding' || d.category === 'holding';
+        const isHold = () => false;
         const isInst = (d) => d.type === 'installment' || d.category === 'installment';
         const owed = (state.debts || []).filter(d => d.type === 'owed' && !isHold(d) && !isInst(d)).reduce((s, d) => s + Math.max(0, d.total - d.paid), 0);
         const instRem = (state.debts || []).filter(d => isInst(d)).reduce((s, d) => s + Math.max(0, d.total - d.paid), 0);
@@ -8936,10 +8938,13 @@
         const usedCats = DEBT_CATS.filter(c => counts[c.id] > 0);
         if (state.debtCatFilter !== 'all' && !counts[state.debtCatFilter]) state.debtCatFilter = 'all';
         cf.innerHTML = `
-          <select id="debtCatSelect" class="lg-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--surface)] txt-ink cursor-pointer">
-            <option value="all" ${state.debtCatFilter==='all'?'selected':''}>${L('ทุกหมวด','All Categories','全カテゴリ','全部分类')} (${modeList.length})</option>
-            ${usedCats.map(c => `<option value="${c.id}" ${state.debtCatFilter===c.id?'selected':''}>${state.lang==='th'?c.th:c.en} (${counts[c.id]})</option>`).join('')}
-          </select>`;
+          <div class="relative inline-flex items-center">
+            <select id="debtCatSelect" class="lg-pill appearance-none pl-3.5 pr-8 py-1.5 rounded-full text-xs font-medium bg-[var(--surface)] txt-ink cursor-pointer leading-tight">
+              <option value="all" ${state.debtCatFilter==='all'?'selected':''}>${L('ทุกหมวด','All Categories')} (${modeList.length})</option>
+              ${usedCats.map(c => `<option value="${c.id}" ${state.debtCatFilter===c.id?'selected':''}>${state.lang==='th'?c.th:c.en} (${counts[c.id]})</option>`).join('')}
+            </select>
+            <svg class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 txt-sub" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </div>`;
         document.getElementById('debtCatSelect').onchange = (e) => { state.debtCatFilter = e.target.value; renderDebts(); };
 
         const dq = (_uiSearch.debt || '').trim().toLowerCase();
@@ -9317,6 +9322,11 @@
     // KURA v3.2.0 UPGRADES (2-Lang TH/EN, Pocket Roles, Clean 3-Cat Debts,
     // Portfolio Option C DCA-Only, Clear MoM Toggle & Bar Chart Labels)
     // =========================================================================
+    window.escHtml = window.escHtml || function(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    };
     (function initKuraV320() {
       // -----------------------------------------------------------------------
       // 1. STRICT 2-LANGUAGE MODE (TH / EN ONLY)
@@ -10175,10 +10185,428 @@
       const addGoalDcaBtn = document.getElementById('btnAddGoalOrDca');
       if (addGoalDcaBtn) {
         const _prevAddGD = addGoalDcaBtn.onclick;
-        addGoalDcaBtn.onclick = () => { if (state.subGoal === 'portfolio') openEditDcaModal(null); else if (typeof _prevAddGD === 'function') _prevAddGD(); else openGoalModal(null); };
+        addGoalDcaBtn.onclick = () => { if (state.subGoal === 'portfolio') openEditDcaModal(null); else if (typeof _prevAddGD === 'function') _prevAddGD(); else openEditGoalModal(null); };
       }
 
       // Initial refresh
+      if (typeof renderAll === 'function') renderAll();
+    })();
+
+
+    // =========================================================================
+    // KURA v3.2.1 HOTFIXES:
+    // 1. Goal Edit Modal live-sync "ออมแล้ว" with linked pocket (no stale 0)
+    // 2. Budget Add/Edit Modal supports linking to a Pocket + live monthly spend
+    // 3. Summary "ย้ายเงิน" clear subtitle (no double-count)
+    // =========================================================================
+    (function initKuraV321() {
+      // -----------------------------------------------------------------------
+      // 1. Fix Edit Goal Modal: sync "ออมแล้ว" (#egCur) with linked pocket
+      // -----------------------------------------------------------------------
+      const _v320OpenEditGoal = openEditGoalModal;
+      openEditGoalModal = function(gid) {
+        _v320OpenEditGoal(gid);
+        const sel = document.getElementById('egLinkPk');
+        const curIn = document.getElementById('egCur');
+        const saveBtn = document.getElementById('egSave');
+        if (!sel || !curIn) return;
+        const curLbl = curIn.previousElementSibling;
+
+        const syncGoalCurField = () => {
+          const pid = sel.value;
+          const pk = pid ? (state.pockets || []).find(p => p.id === pid) : null;
+          if (pk) {
+            const liveBal = Math.max(0, Number(pk.balance) || 0);
+            curIn.value = Math.round(liveBal * 100) / 100;
+            curIn.disabled = true;
+            curIn.classList.add('opacity-60', 'cursor-not-allowed');
+            if (curLbl) curLbl.textContent = L('ออมแล้ว (ดึงยอดสดจากกระเป๋า)', 'Saved (Live Pocket)');
+          } else {
+            curIn.disabled = false;
+            curIn.classList.remove('opacity-60', 'cursor-not-allowed');
+            if (curLbl) curLbl.textContent = L('ออมแล้ว', 'Saved So Far');
+          }
+        };
+        syncGoalCurField();
+        sel.onchange = syncGoalCurField;
+
+        if (saveBtn) {
+          const prevSave = saveBtn.onclick;
+          saveBtn.onclick = function(ev) {
+            const pid = sel.value;
+            const pk = pid ? (state.pockets || []).find(p => p.id === pid) : null;
+            if (pk) curIn.value = Math.round(Math.max(0, Number(pk.balance) || 0) * 100) / 100;
+            if (typeof prevSave === 'function') prevSave.call(this, ev);
+          };
+        }
+      };
+
+      // -----------------------------------------------------------------------
+      // 2. Budgets: Link to Pocket in both "+ เพิ่มงบ" & Edit Budget Modal
+      // -----------------------------------------------------------------------
+      function getPocketMonthlyExpense_(pid) {
+        if (!pid) return 0;
+        const ymPrefix = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, '0')}`;
+        return (state.txs || [])
+          .filter(t => t.type === 'expense' && t.pocketId === pid && String(t.date || '').startsWith(ymPrefix))
+          .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      }
+
+      openEditBudgetModal = function(bgid = null) {
+        const isEdit = Boolean(bgid);
+        const bg = isEdit ? (state.budgets || []).find(x => x.id === bgid) : null;
+        if (isEdit && !bg) return;
+        const item = bg || { id: null, name: '', limit: '', spent: 0, color: COLORS[0], linkedPocketId: '' };
+        let chosenColor = item.color || COLORS[0];
+
+        openModal(`
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold txt-ink">${isEdit ? L('แก้ไขงบคุมรายจ่าย','Edit Monthly Budget') : L('เพิ่มงบคุมรายจ่าย','New Monthly Budget')}</h3>
+            <button type="button" onclick="closeModal()" class="txt-sub hover:txt-ink"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="txt-sub block mb-1">${L('ผูกกับกระเป๋า (ดึงยอดใช้จ่ายเดือนนี้อัตโนมัติ)','Link to Pocket (Auto-track monthly spend)')}</label>
+              <select id="ebgLinkPk" class="w-full px-3.5 py-2.5 rounded-xl bg-muted-tok border border-tok txt-ink">
+                <option value="">${L('ไม่ผูก (กรอกยอดใช้เอง)','None (Manual)')}</option>
+                ${(state.pockets || []).map(p => `<option value="${p.id}" ${item.linkedPocketId===p.id?'selected':''}>${escAttr(DN(p.name, p.customName))} (${L('คงเหลือ','Bal')} ${fmtMoney(p.balance)})</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="txt-sub block mb-1">${L('ชื่อหมวดงบ','Budget Category')}</label>
+              <input id="ebgName" value="${escAttr(item.name || '')}" placeholder="${escAttr(L('เช่น ค่าอาหาร & เครื่องดื่ม','e.g. Food & Drinks'))}" class="w-full px-3.5 py-2.5 rounded-xl bg-muted-tok border border-tok txt-ink">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="txt-sub block mb-1">${L('วงเงินงบต่อเดือน','Monthly Limit')}</label>
+                <input id="ebgLimit" type="number" step="any" value="${item.limit || ''}" placeholder="3000" class="w-full px-3.5 py-2.5 rounded-xl bg-muted-tok border border-tok font-mono txt-ink">
+              </div>
+              <div>
+                <label id="ebgSpentLbl" class="txt-sub block mb-1">${L('ใช้ไปแล้ว','Spent So Far')}</label>
+                <input id="ebgSpent" type="number" step="any" value="${Number(item.spent) || 0}" class="w-full px-3.5 py-2.5 rounded-xl bg-muted-tok border border-tok font-mono txt-ink">
+              </div>
+            </div>
+            <div>
+              <label class="txt-sub block mb-1">${L('สีแถบงบ','Color')}</label>
+              <div class="flex flex-wrap gap-2">${COLORS.map(c => `<button type="button" data-ebg-col="${c}" class="w-7 h-7 rounded-full border-2 ${c===chosenColor?'border-white scale-110':'border-transparent'}" style="background:${c}"></button>`).join('')}</div>
+            </div>
+            <button type="button" id="ebgSave" class="w-full btn-accent py-2.5 rounded-xl font-semibold">${isEdit ? L('บันทึกการแก้ไข','Save Changes') : L('บันทึกงบประมาณ','Save Budget')}</button>
+          </div>
+        `);
+
+        const pkSel = document.getElementById('ebgLinkPk');
+        const nameIn = document.getElementById('ebgName');
+        const spentIn = document.getElementById('ebgSpent');
+        const spentLbl = document.getElementById('ebgSpentLbl');
+
+        const syncBudgetLinkUI = (autoFillName) => {
+          const pid = pkSel.value;
+          const pk = pid ? (state.pockets || []).find(p => p.id === pid) : null;
+          if (pk) {
+            const liveSpent = Math.round(getPocketMonthlyExpense_(pk.id) * 100) / 100;
+            spentIn.value = liveSpent;
+            spentIn.disabled = true;
+            spentIn.classList.add('opacity-60', 'cursor-not-allowed');
+            if (spentLbl) spentLbl.textContent = L('ใช้ไปเดือนนี้ (ดึงจากกระเป๋า)', 'Spent This Month (Auto)');
+            if (autoFillName && !nameIn.value.trim()) nameIn.value = DN(pk.name, pk.customName);
+            if (pk.color) {
+              chosenColor = pk.color;
+              document.querySelectorAll('[data-ebg-col]').forEach(x => {
+                x.className = `w-7 h-7 rounded-full border-2 ${x.dataset.ebgCol===chosenColor?'border-white scale-110':'border-transparent'}`;
+              });
+            }
+          } else {
+            spentIn.disabled = false;
+            spentIn.classList.remove('opacity-60', 'cursor-not-allowed');
+            if (spentLbl) spentLbl.textContent = L('ใช้ไปแล้ว', 'Spent So Far');
+          }
+        };
+        syncBudgetLinkUI(false);
+        pkSel.onchange = () => syncBudgetLinkUI(true);
+
+        document.querySelectorAll('[data-ebg-col]').forEach(btn => btn.onclick = () => {
+          chosenColor = btn.dataset.ebgCol;
+          document.querySelectorAll('[data-ebg-col]').forEach(x => {
+            x.className = `w-7 h-7 rounded-full border-2 ${x.dataset.ebgCol===chosenColor?'border-white scale-110':'border-transparent'}`;
+          });
+        });
+
+        document.getElementById('ebgSave').onclick = () => {
+          const name = nameIn.value.trim();
+          const limit = parseFloat(document.getElementById('ebgLimit').value) || 0;
+          const linkedPocketId = pkSel.value || '';
+          const spent = linkedPocketId
+            ? Math.round(getPocketMonthlyExpense_(linkedPocketId) * 100) / 100
+            : Math.max(0, parseFloat(spentIn.value) || 0);
+          if (!name || limit <= 0) return showToast(L('กรุณากรอกชื่อหมวดและวงเงินงบ', 'Enter category and limit'));
+          saveUndoSnapshot();
+          if (isEdit) {
+            bg.name = name; bg.limit = limit; bg.spent = spent; bg.color = chosenColor; bg.linkedPocketId = linkedPocketId;
+          } else {
+            if (!Array.isArray(state.budgets)) state.budgets = [];
+            state.budgets.push({ id: 'bg' + Date.now(), name, limit, spent, color: chosenColor, linkedPocketId });
+          }
+          closeModal(); renderAll();
+          showToast(L('บันทึกงบคุมรายจ่ายแล้ว', 'Budget saved'));
+        };
+      };
+
+      const btnAddBg = document.getElementById('btnAddBudget');
+      if (btnAddBg) btnAddBg.onclick = () => openEditBudgetModal(null);
+
+      // Enhanced renderBudgets: live pocket-linked budgets + pocket-role budgets (no duplicates)
+      renderBudgets = function() {
+        const wrap = document.getElementById('budgetsList');
+        if (!wrap) return;
+        const linkedPids = new Set();
+
+        const manualAndLinkedHtml = (state.budgets || []).map((bg) => {
+          const linkedPk = bg.linkedPocketId ? (state.pockets || []).find(p => p.id === bg.linkedPocketId) : null;
+          if (linkedPk) linkedPids.add(linkedPk.id);
+          const limit = Math.max(1, Number(bg.limit) || 1);
+          const spent = linkedPk ? getPocketMonthlyExpense_(linkedPk.id) : Math.max(0, Number(bg.spent) || 0);
+          const pct = Math.min(100, Math.round((spent / limit) * 100));
+          const over = spent > limit;
+          const rem = limit - spent;
+          const barColor = over ? '#F43F5E' : (bg.color || (linkedPk && linkedPk.color) || '#38BDF8');
+
+          return `
+            <div class="p-3.5 rounded-2xl bg-muted-tok space-y-2 cursor-pointer hover:brightness-105 transition" data-row-budget="${bg.id}">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="min-w-0 flex items-center gap-1.5 flex-wrap">
+                  <span class="font-semibold txt-ink truncate">${escHtml(DN(bg.name))}</span>
+                  ${linkedPk ? `<span class="px-2 py-0.5 rounded-full text-[10px] bg-sky-500/15 text-sky-400 inline-flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full" style="background:${linkedPk.color || '#38BDF8'}"></span>${L('ผูกกระเป๋า:','Pocket:')}${escHtml(DN(linkedPk.name, linkedPk.customName))}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" class="txt-sub hover:txt-ink p-1 cursor-pointer" data-edit-budget="${bg.id}" title="${L('แก้ไขงบ','Edit budget')}"><i data-lucide="pencil" class="w-3.5 h-3.5 pointer-events-none"></i></button>
+                  <button type="button" class="text-rose-400 hover:opacity-80 p-1 cursor-pointer" data-del-budget="${bg.id}" title="${L('ลบงบ','Delete budget')}"><i data-lucide="trash-2" class="w-3.5 h-3.5 pointer-events-none"></i></button>
+                </div>
+              </div>
+              <div class="h-2 rounded-full bg-black/20 overflow-hidden"><div class="h-full rounded-full transition-all" style="width:${pct}%;background:${barColor}"></div></div>
+              <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] txt-sub font-mono">
+                <span class="${over ? 'text-rose-400 font-semibold' : ''}">${L('ใช้ไปแล้ว','Spent')} ${fmtMoney(spent)} / ${fmtMoney(limit)} (${pct}%) · ${over ? L('เกินงบ','Over') + ' ' + fmtMoney(Math.abs(rem)) : L('เหลืองบ','Left') + ' ' + fmtMoney(rem)}</span>
+                ${linkedPk ? `<span>${L('คงเหลือในกระเป๋า','Pocket bal')}: ${fmtMoney(linkedPk.balance)}</span>` : ''}
+              </div>
+            </div>`;
+        }).join('');
+
+        // Pocket-role budgets not already in state.budgets
+        const roleBudgetPks = (state.pockets || []).filter(p => p.role === 'budget' && (Number(p.budgetLimit) || 0) > 0 && !linkedPids.has(p.id));
+        const roleCardsHtml = roleBudgetPks.map((p) => {
+          const limit = Number(p.budgetLimit) || 1;
+          const spent = getPocketMonthlyExpense_(p.id);
+          const pct = Math.min(100, Math.round((spent / limit) * 100));
+          const over = spent > limit;
+          const rem = limit - spent;
+          return `
+            <div class="p-3.5 rounded-2xl bg-muted-tok space-y-2 cursor-pointer hover:brightness-105 transition" data-edit-role-pk="${p.id}">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${p.color || '#38BDF8'}"></span>
+                  <span class="font-semibold txt-ink truncate">${escHtml(DN(p.name, p.customName))}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] bg-sky-500/15 text-sky-400 shrink-0">${L('จากบทบาทกระเป๋า','Pocket Role')}</span>
+                </div>
+                <span class="font-mono ${over ? 'text-rose-400 font-semibold' : 'txt-sub'}">${fmtMoney(spent)} / ${fmtMoney(limit)} (${pct}%)</span>
+              </div>
+              <div class="h-2 rounded-full bg-black/20 overflow-hidden"><div class="h-full rounded-full transition-all" style="width:${pct}%;background:${over ? '#F43F5E' : (p.color || '#38BDF8')}"></div></div>
+              <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] txt-sub font-mono">
+                <span class="${over ? 'text-rose-400 font-semibold' : ''}">${over ? L('เกินงบไป','Over by') + ' ' + fmtMoney(Math.abs(rem)) : L('เหลืองบอีก','Left') + ' ' + fmtMoney(rem)}</span>
+                <span>${L('คงเหลือในกระเป๋า','Pocket bal')}: ${fmtMoney(p.balance)}</span>
+              </div>
+            </div>`;
+        }).join('');
+
+        const combined = roleCardsHtml + manualAndLinkedHtml;
+        wrap.innerHTML = combined || `<div class="text-center py-6 text-xs txt-sub">${L('ยังไม่มีงบคุมรายจ่าย · กด "+ เพิ่มงบ" หรือกำหนดในตั้งค่ากระเป๋าได้','No budgets yet · tap "+ Add Budget" or set in Pocket Settings')}</div>`;
+
+        wrap.onclick = (e) => {
+          const del = e.target.closest ? e.target.closest('[data-del-budget]') : null;
+          if (del) {
+            const bg = (state.budgets || []).find(x => x.id === del.dataset.delBudget);
+            if (bg) confirmDelete(bg.name, () => { state.budgets = state.budgets.filter(x => x.id !== bg.id); renderAll(); });
+            return;
+          }
+          const ed = e.target.closest ? e.target.closest('[data-edit-budget]') : null;
+          if (ed) return openEditBudgetModal(ed.dataset.editBudget);
+          const row = e.target.closest ? e.target.closest('[data-row-budget]') : null;
+          if (row) return openEditBudgetModal(row.dataset.rowBudget);
+          const rpk = e.target.closest ? e.target.closest('[data-edit-role-pk]') : null;
+          if (rpk) return openPocketSettingsModal(rpk.dataset.editRolePk);
+        };
+        refreshIcons(wrap);
+      };
+
+      // -----------------------------------------------------------------------
+      // 3. Add clear helper caption under Donut when viewing "ย้ายเงิน"
+      // -----------------------------------------------------------------------
+      const _v320RenderSum = renderSummaryTab;
+      renderSummaryTab = function() {
+        _v320RenderSum();
+        if (state.sumMode === 'transfer') {
+          const wrap = document.getElementById('sumDonutWrap');
+          if (wrap && !wrap.querySelector('.kura-tr-note')) {
+            const note = document.createElement('div');
+            note.className = 'kura-tr-note text-[11px] txt-sub text-center mt-2';
+            note.textContent = L('วัดจากยอดโอนเข้าแต่ละกระเป๋าในเดือนนี้ (นับครั้งเดียว ไม่นับซ้ำขาออก)', 'Measured by transfers received per pocket this month (counted once)');
+            wrap.appendChild(note);
+          }
+        }
+      };
+
+      if (typeof renderAll === 'function') renderAll();
+    })();
+
+
+    // =========================================================================
+    // KURA v3.2.3 HOTFIXES:
+    // 1. Cleaner, labeled, non-confusing Add/Edit Debt Modal (3 clear types, no redundant dropdown)
+    // 2. Hard-strip any legacy holding category on every render
+    // =========================================================================
+    (function initKuraV323() {
+      openDebtModal = function(editId = null) {
+        const isEdit = Boolean(editId);
+        const d = isEdit ? ((state.debts || []).find(x => x.id === editId) || {}) : {
+          title: '',
+          type: state.subDebt === 'receivable' ? 'receivable' : (state.subDebt === 'installment' ? 'installment' : 'owed'),
+          category: 'personal', party: '', total: '', paid: 0, dueDate: '', noDue: true, includeInNet: true,
+          note: '', instTotal: 1, instPaid: 0, instMonthly: ''
+        };
+        let selType = (d.type === 'holding' || d.category === 'holding') ? 'installment' : (d.type || 'owed');
+        const rem = Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0));
+
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold txt-ink">${isEdit ? L('แก้ไขรายการหนี้ / ผ่อนชำระ','Edit Debt / Installment') : L('เพิ่มหนี้สิน / ผ่อนชำระ','Add Debt / Installment')}</h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="txt-sub block mb-1.5">${L('ประเภท','Type')}</label>
+              <div class="grid grid-cols-3 gap-1.5" id="dbTypePills">
+                <button type="button" data-db-tp="owed" class="py-2 rounded-xl text-xs font-medium transition ${selType==='owed'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">${L('หนี้ที่เราติด','I Owe')}</button>
+                <button type="button" data-db-tp="installment" class="py-2 rounded-xl text-xs font-medium transition ${selType==='installment'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">${L('ผ่อนชำระ','Installment')}</button>
+                <button type="button" data-db-tp="receivable" class="py-2 rounded-xl text-xs font-medium transition ${selType==='receivable'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">${L('รอคนอื่นคืน','Owed to Me')}</button>
+              </div>
+            </div>
+            <div>
+              <label class="txt-sub block mb-1">${L('ชื่อรายการ','Title')}</label>
+              <input id="dbTitle" value="${escAttr(d.title||'')}" placeholder="${escAttr(L('เช่น SPayLater ผ่อน 1 เดือน / ค้างจ่ายพี่สาว','e.g. SPayLater 1-mo / Loan from friend'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+            </div>
+            <div>
+              <label class="txt-sub block mb-1">${L('คู่กรณี / ช่องทาง','Counterparty / Channel')}</label>
+              <input id="dbParty" value="${escAttr(d.party||'')}" placeholder="${escAttr(L('เช่น SPayLater / บัตรเครดิต / ชื่อคน','e.g. SPayLater / Credit Card / Name'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="txt-sub block mb-1">${L('ยอดคงเหลือ / ยอดเต็ม','Total Amount')}</label>
+                <input id="dbTotal" type="number" step="0.01" value="${d.total||''}" placeholder="0.00" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+              <div>
+                <label class="txt-sub block mb-1">${L('จ่าย/รับคืนแล้ว','Paid So Far')}</label>
+                <input id="dbPaid" type="number" step="0.01" value="${d.paid||0}" placeholder="0.00" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+            </div>
+            <div id="dbInstBox" class="${selType==='installment'?'':'hidden'} p-3 rounded-xl bg-violet-500/10 border border-violet-500/25 space-y-2">
+              <div class="text-[11px] font-semibold text-violet-300">${L('รายละเอียดงวดผ่อนชำระ','Installment Schedule')}</div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="txt-sub block mb-1 text-[10px]">${L('จ่ายแล้ว (งวด)','Paid #')}</label>
+                  <input id="dbInstPaid" type="number" min="0" value="${d.instPaid||0}" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                </div>
+                <div>
+                  <label class="txt-sub block mb-1 text-[10px]">${L('ทั้งหมด (งวด)','Total #')}</label>
+                  <input id="dbInstTotal" type="number" min="1" value="${d.instTotal||1}" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                </div>
+                <div>
+                  <label class="txt-sub block mb-1 text-[10px]">${L('ค่างวด/เดือน','Per Mo')}</label>
+                  <input id="dbInstMonthly" type="number" step="0.01" value="${d.instMonthly||''}" placeholder="${rem>0?Math.round(rem/(d.instTotal||1)):''}" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                </div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-muted-tok space-y-2">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="dbNoDue" type="checkbox" ${d.noDue?'checked':''} class="rounded" />
+                <span class="txt-ink font-medium">${L('ไม่มีกำหนดวันคืน','No Due Date')}</span>
+              </label>
+              <input id="dbDue" type="date" value="${d.noDue ? '' : (d.dueDate||'')}" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok ${d.noDue?'opacity-40 pointer-events-none':''}" />
+            </div>
+            <div>
+              <label class="txt-sub block mb-1">${L('หมายเหตุ','Note')}</label>
+              <input id="dbNote" value="${escAttr(d.note||'')}" placeholder="${escAttr(L('รายละเอียดเพิ่มเติม / รอบบิล','Details / due note'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer px-1">
+              <input id="dbNet" type="checkbox" ${d.includeInNet!==false?'checked':''} class="rounded" />
+              <span class="txt-sub">${L('นับรวมในยอดสุทธิหน้าแรก','Include in Home Net Balance')}</span>
+            </label>
+            <div class="flex gap-2 pt-1">
+              <button id="btnSaveDebt323" type="button" class="flex-1 py-2.5 rounded-xl btn-accent font-semibold">${L('บันทึกรายการ','Save')}</button>
+              ${isEdit ? `<button id="btnDelDebt323" type="button" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 font-semibold">${L('ลบ','Delete')}</button>` : ''}
+            </div>
+          </div>
+        `);
+
+        const syncTypeUI = () => {
+          document.querySelectorAll('#dbTypePills [data-db-tp]').forEach((b) => {
+            const act = b.dataset.dbTp === selType;
+            b.className = `py-2 rounded-xl text-xs font-medium transition ${act ? 'btn-accent' : 'bg-muted-tok txt-sub border border-tok'}`;
+          });
+          document.getElementById('dbInstBox').classList.toggle('hidden', selType !== 'installment');
+        };
+        document.querySelectorAll('#dbTypePills [data-db-tp]').forEach((b) => {
+          b.onclick = () => { selType = b.dataset.dbTp; syncTypeUI(); };
+        });
+        document.getElementById('dbNoDue').onchange = (e) => {
+          document.getElementById('dbDue').classList.toggle('opacity-40', e.target.checked);
+          document.getElementById('dbDue').classList.toggle('pointer-events-none', e.target.checked);
+        };
+
+        document.getElementById('btnSaveDebt323').onclick = () => {
+          const title = (document.getElementById('dbTitle').value || '').trim();
+          const total = parseFloat(document.getElementById('dbTotal').value) || 0;
+          if (!title || total <= 0) return showToast(L('กรุณากรอกชื่อรายการและยอดเงิน','Please enter title & amount'));
+          const paid = Math.max(0, Math.min(total, parseFloat(document.getElementById('dbPaid').value) || 0));
+          const noDue = document.getElementById('dbNoDue').checked;
+          const dueDate = noDue ? '' : (document.getElementById('dbDue').value || '');
+          const instPaid = parseInt(document.getElementById('dbInstPaid').value, 10) || 0;
+          const instTotal = Math.max(1, parseInt(document.getElementById('dbInstTotal').value, 10) || 1);
+          const instMonthly = parseFloat(document.getElementById('dbInstMonthly').value) || Math.round((total / instTotal) * 100) / 100;
+          let note = (document.getElementById('dbNote').value || '').trim();
+          if (selType === 'installment' && !note.includes('งวด')) {
+            note = `งวด ${instPaid}/${instTotal} · งวดละ ${instMonthly}` + (note ? ' · ' + note : '');
+          }
+          const sType = selType === 'installment' ? 'ผ่อนชำระ' : (selType === 'receivable' ? 'คนอื่นติดเรา' : 'หนี้ที่เราค้าง');
+          const obj = {
+            id: isEdit ? d.id : ('db' + Date.now()),
+            title, type: selType, sheetType: sType,
+            category: selType === 'installment' ? 'installment' : 'personal',
+            party: (document.getElementById('dbParty').value || '').trim(),
+            total, paid, dueDate, noDue,
+            includeInNet: document.getElementById('dbNet').checked,
+            note,
+            instPaid: selType === 'installment' ? instPaid : 0,
+            instTotal: selType === 'installment' ? instTotal : 0,
+            instMonthly: selType === 'installment' ? instMonthly : 0
+          };
+          saveUndoSnapshot();
+          if (isEdit) {
+            const idx = state.debts.findIndex(x => x.id === d.id);
+            if (idx >= 0) state.debts[idx] = obj;
+          } else {
+            state.debts.unshift(obj);
+          }
+          closeModal(); renderAll();
+          showToast(L('บันทึกรายการเรียบร้อย','Saved'));
+        };
+        const delBtn = document.getElementById('btnDelDebt323');
+        if (delBtn) delBtn.onclick = () => {
+          confirmDelete(d.title, () => {
+            saveUndoSnapshot();
+            state.debts = state.debts.filter(x => x.id !== d.id);
+            closeModal(); renderAll();
+          });
+        };
+      };
+
       if (typeof renderAll === 'function') renderAll();
     })();
 
