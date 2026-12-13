@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.3.1 — Personal Finance</title>
+  <title>Kura v3.4.0 — Personal Finance</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%23111319%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2214.5%22%20fill%3D%22%234FD1C5%22%2F%3E%3Cpath%20d%3D%22M35%2053C35%2048.03%2039.03%2044%2044%2044H48.2C47.4%2046.1%2047%2048.3%2047%2050.5H44C42.34%2050.5%2041%2051.84%2041%2053.5C41%2055.16%2042.34%2056.5%2044%2056.5H83C84.66%2056.5%2086%2055.16%2086%2053.5C86%2051.84%2084.66%2050.5%2083%2050.5H81C81%2048.3%2080.6%2046.1%2079.8%2044H84C88.97%2044%2093%2048.03%2093%2053V58.5H35V53Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Cpath%20d%3D%22M35%2054.5C35%2057.81%2037.69%2060.5%2041%2060.5H86C90.42%2060.5%2094%2064.08%2094%2068.5V70H81C74.92%2070%2070%2074.92%2070%2081C70%2087.08%2074.92%2092%2081%2092H94V94C94%2098.42%2090.42%20102%2086%20102H43C38.58%20102%2035%2098.42%2035%2094V54.5Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2273.5%22%20width%3D%2223%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Ccircle%20cx%3D%2281.5%22%20cy%3D%2281%22%20r%3D%223.4%22%20fill%3D%22%23111319%22%2F%3E%3C%2Fsvg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1149,7 +1149,11 @@
         transition-duration: 0.01ms !important;
       }
     }
-</style>
+
+    /* v3.4.0: Clickable-anywhere date inputs */
+    input[type="date"] { cursor: pointer; position: relative; }
+    input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.75; }
+  </style>
   <meta name="theme-color" content="#090C12" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -1712,7 +1716,7 @@
         <!-- Main Settings Menu -->
         <div id="settingsMain" class="settings-page settings-main space-y-3">
           <!-- v2.0.1 Cloud Sync, Font Size & Gmail Reminder Quick Card -->
-          <div class="k-card p-4 space-y-3 cursor-pointer hover:brightness-105 transition" data-row-debt="${d.id}">
+          <div class="k-card p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="text-xs font-semibold txt-ink" data-i18n="set_conn_title">การเชื่อมต่อ &amp; การแสดงผล</div>
               <span id="cloudSyncBadge" class="px-2.5 py-0.5 rounded-full text-[10px] bg-amber-500/15 text-amber-400 font-medium">รอเชื่อมต่อ Sheet</span>
@@ -1781,6 +1785,13 @@
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 txt-sub"></i>
             </button>
+          </div>          </div>
+          <div id="kuraVersionCard" class="k-card px-4 py-3 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold txt-ink">Kura</span>
+              <span class="txt-sub">Personal Finance PWA</span>
+            </div>
+            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.4.0</span>
           </div>
         </div>
 
@@ -7277,12 +7288,13 @@
         }, 800);
       }
 
+      window.persistAll = persistAll;
       const _origRenderAll = renderAll;
-      renderAll = function() { _origRenderAll(); persistAll(); };
+      renderAll = function() { _origRenderAll(); if (typeof window.persistAll === 'function') window.persistAll(); };
       const _origApplyTheme = applyTheme;
-      applyTheme = function() { _origApplyTheme(); persistAll(); };
+      applyTheme = function() { _origApplyTheme(); if (typeof window.persistAll === 'function') window.persistAll(); };
       const _origApplyLanguage = applyLanguage;
-      applyLanguage = function() { _origApplyLanguage(); persistAll(); };
+      applyLanguage = function() { _origApplyLanguage(); if (typeof window.persistAll === 'function') window.persistAll(); };
 
       // 2. Email & Password Link Modal (Real linkWithCredential — NEVER triggers Google!)
       function openEmailLinkModal() {
@@ -9353,15 +9365,15 @@
       }
 
       // Hook persistAll to update Sync Status Dot + Auto-Backup Snapshot
-      const _prevPersistAll = persistAll;
-      persistAll = function() {
+      const _prevPersistAll = window.persistAll;
+      window.persistAll = function() {
         try {
           if (state.pockets && state.pockets.length) {
             localStorage.setItem('kura_autobackup_v310', JSON.stringify({ savedAt: new Date().toISOString(), pockets: state.pockets, debts: state.debts }));
           }
         } catch (_) {}
         window._kuraSetSyncDot('syncing', 'กำลังบันทึกลง Sheet...');
-        _prevPersistAll();
+        if (typeof _prevPersistAll === 'function') _prevPersistAll();
         setTimeout(() => window._kuraSetSyncDot('ok', 'ซิงก์ล่าสุดแล้ว'), 1500);
       };
 
@@ -10665,7 +10677,7 @@
 
 
     // =========================================================================
-    // Kura v3.3.1: Debt UX Overhaul
+    // Kura v3.4.0: Debt UX Overhaul
     // 1. Full multi-line notes on cards & textarea in modal
     // 2. Editable due date (hide when noDue checked, show & prefill when unchecked)
     // 3. Clear high-contrast labels on every field in Add/Edit Debt modal
@@ -11142,7 +11154,7 @@
 
 
     // =========================================================================
-    // Kura v3.3.1:
+    // Kura v3.4.0:
     // 1. Smart Debt Due Dates (1 inst -> exact date, >1 inst -> monthly day 1-31) + Home Calendar dots
     // 2. Debt Action Modal on card tap (Green: จ่าย/รับคืน | Red: เพิ่มยอดหนี้ | Edit Details button)
     // 3. Unified "แผนกระเป๋า & งบ" (Goals + Budgets merged, switchable mode, auto-create Home pocket)
@@ -12122,6 +12134,356 @@
               </div>`;
           }).join('') : `<div class="p-8 text-center text-xs txt-sub">${L('ไม่มีบิลในรอบนี้','No bills in this filter')}</div>`;
           refreshIcons(billsWrap);
+        }
+      };
+
+      if (typeof renderAll === 'function') renderAll();
+    })();
+
+    // =========================================================================
+    // KURA v3.4.0 — DEBT PAYMENT HISTORY, CLICKABLE-ANYWHERE DATE PICKER,
+    // RUNTIME STABILITY & SETTINGS VERSION BADGE
+    // =========================================================================
+    (function initKuraV340() {
+      // 1. Global delegated click handler: clicking anywhere on input[type="date"] opens calendar picker
+      document.addEventListener('click', (e) => {
+        const el = e.target && e.target.closest ? e.target.closest('input[type="date"]') : null;
+        if (el && !el.disabled && !el.readOnly && typeof el.showPicker === 'function') {
+          try { el.showPicker(); } catch (_) {}
+        }
+      });
+
+      const isDebtSettled340_ = (d) => Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0)) <= 0.005;
+
+      // 2. Enhanced openDebtActionModal with Payment History logging + viewing + deleting log entries
+      window.openDebtActionModal = function(did) {
+        const d = (state.debts || []).find(x => x.id === did);
+        if (!d) return;
+        if (!Array.isArray(d.history)) d.history = [];
+        const isInst = d.type === 'installment' || d.category === 'installment';
+        const isRecv = d.type === 'receivable';
+        const tot = Number(d.total) || 0;
+        const paid = Number(d.paid) || 0;
+        const rem = Math.max(0, tot - paid);
+        const defaultPay = isInst ? Math.min(rem, Number(d.instMonthly) || rem) : rem;
+        let mode = 'repay';
+
+        const repayLabel = isInst ? L('จ่ายงวด / คืนหนี้','Pay Installment / Repay') : (isRecv ? L('รับโอนคืน','Receive Repayment') : L('จ่ายคืนหนี้','Repay Debt'));
+        const addLabel = isRecv ? L('ให้ยืมเพิ่ม','Lend More') : L('เพิ่มยอดหนี้','Add to Debt');
+
+        const renderHistoryHtml = () => {
+          const hist = Array.isArray(d.history) ? d.history : [];
+          if (!hist.length) {
+            return `<div class="text-[11px] txt-sub text-center py-3 rounded-xl bg-muted-tok/50 border border-tok/40">${L('ยังไม่มีประวัติการจ่าย/เพิ่มยอด','No payment history yet')}</div>`;
+          }
+          return `<div class="space-y-1.5 max-h-44 overflow-y-auto pr-0.5">` + hist.map((h, idx) => {
+            const isAdd = h.mode === 'add';
+            const badgeCls = isAdd ? 'bg-rose-500/15 text-rose-400' : 'bg-emerald-500/15 text-emerald-400';
+            const badgeTxt = isAdd ? (isRecv ? L('ให้ยืมเพิ่ม','Lent More') : L('เพิ่มยอด','Added')) : (isRecv ? L('รับคืน','Received') : L('จ่ายคืน','Paid'));
+            const sign = isAdd ? '+' : '-';
+            const amtCls = isAdd ? 'text-rose-400' : 'text-emerald-400';
+            const pkTxt = h.affectPocket && h.pocketName ? escHtml(h.pocketName) : L('ไม่ตัดบัญชี','No pocket');
+            return `
+              <div class="p-2.5 rounded-xl bg-muted-tok/70 border border-tok/50 flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${badgeCls}">${badgeTxt}</span>
+                    <span class="text-[10px] font-mono txt-sub">${escHtml(h.date || '')}</span>
+                    <span class="text-[10px] txt-sub">· ${pkTxt}</span>
+                  </div>
+                  ${h.note ? `<div class="text-[11px] txt-body mt-1 break-words">${escHtml(h.note)}</div>` : ''}
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-xs font-bold font-mono ${amtCls}">${sign}${fmtMoney(h.amount)}</span>
+                  <button type="button" data-del-dhist="${idx}" title="${escAttr(L('ลบประวัติบรรทัดนี้','Delete log entry'))}" class="p-1 txt-sub hover:text-rose-400 transition">
+                    <i data-lucide="x" class="w-3 h-3 pointer-events-none"></i>
+                  </button>
+                </div>
+              </div>`;
+          }).join('') + `</div>`;
+        };
+
+        openModal(`
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-bold txt-ink truncate">${escHtml(d.title || '')}</h3>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="btnDaOpenEdit" class="lg-pill px-2.5 py-1 rounded-full text-[11px] font-medium txt-body inline-flex items-center gap-1">
+                <i data-lucide="pencil" class="w-3 h-3"></i>${L('แก้ไขละเอียด','Edit Details')}
+              </button>
+              <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="p-3 rounded-xl ${isInst ? 'bg-violet-500/10 border border-violet-500/20' : 'bg-muted-tok border border-tok/50'} flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] txt-sub">${isInst ? `${L('ผ่อนชำระ งวด','Installment')} ${d.instPaid||0}/${d.instTotal||'?'}` : (isRecv ? L('รอคนอื่นคืน','Owed to Me') : L('หนี้ที่เราติด','I Owe'))}${d.party ? ` · ${escHtml(d.party)}` : ''}</div>
+                <div class="text-[11px] txt-sub mt-0.5">${L('จ่ายแล้ว','Paid')} <span class="font-mono txt-body">${fmtMoney(paid)}</span> / <span class="font-mono txt-body">${fmtMoney(tot)}</span></div>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] txt-sub">${L('คงเหลือ','Remaining')}</div>
+                <div class="text-base font-bold font-mono ${isInst ? 'text-violet-400' : (isRecv ? 'text-emerald-400' : 'text-rose-400')}">${fmtMoney(rem)}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2" id="daModeToggle">
+              <button type="button" data-da-mode="repay" class="py-2.5 rounded-xl text-xs font-semibold transition bg-emerald-500 text-white shadow-sm">${repayLabel}</button>
+              <button type="button" data-da-mode="add" class="py-2.5 rounded-xl text-xs font-semibold transition bg-muted-tok txt-sub border border-tok">${addLabel}</button>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="daAmt" class="text-[11px] font-medium txt-body" id="daAmtLabel">${L('จำนวนเงินที่จ่ายคืน','Repayment Amount')}</label>
+                <button type="button" id="btnDaFillRem" class="${defaultPay < rem - 0.01 ? '' : 'hidden'} text-[11px] font-medium text-emerald-400 hover:underline">${L('ใส่เต็มยอดคงเหลือ','Full remaining')}</button>
+              </div>
+              <input id="daAmt" type="number" step="0.01" value="${defaultPay > 0 ? defaultPay : ''}" placeholder="0.00" class="w-full p-3 rounded-xl bg-muted-tok txt-ink text-base font-mono border border-tok" />
+            </div>
+
+            <div class="p-3 rounded-xl bg-muted-tok border border-tok/60 space-y-2.5">
+              <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                <input id="daAffectPocket" type="checkbox" checked class="rounded w-4 h-4 mt-0.5 accent-emerald-500" />
+                <div>
+                  <div class="txt-ink font-medium" id="daAffectLabel">${isRecv ? L('รับเงินเข้ากระเป๋าและลงธุรกรรมด้วย','Credit pocket & log transaction') : L('ตัดเงินจากกระเป๋าและลงธุรกรรมด้วย','Deduct from pocket & log transaction')}</div>
+                  <div class="text-[10px] txt-sub mt-0.5">${L('หากไม่ติ๊ก จะอัปเดตเฉพาะยอดหนี้โดยไม่กระทบยอดเงินในกระเป๋า','If unchecked, only updates debt without changing pockets')}</div>
+                </div>
+              </label>
+              <div id="daPocketWrap">
+                <label for="daPocket" class="text-[11px] font-medium txt-body block mb-1">${L('เลือกกระเป๋า','Select Pocket')}</label>
+                <select id="daPocket" class="w-full p-2.5 rounded-xl bg-[var(--surface)] txt-ink border border-tok">
+                  ${(state.pockets || []).map(p => `<option value="${p.id}">${escHtml(DN(p.name, p.customName))} (${fmtMoney(p.balance)})</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="daNote" class="text-[11px] font-medium txt-body block mb-1">${L('บันทึกเพิ่มเติม (ถ้ามี)','Note (optional)')}</label>
+              <input id="daNote" placeholder="${escAttr(L('เช่น โอนผ่าน KPlus / ซื้อเพิ่ม...','e.g. Bank transfer / extra item...'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+            </div>
+
+            <button type="button" id="btnDaConfirm" class="w-full py-2.5 rounded-xl font-semibold text-white bg-emerald-500 hover:brightness-110 transition">${isRecv ? L('ยืนยันรับคืน','Confirm Receipt') : L('ยืนยันจ่ายคืน','Confirm Repayment')}</button>
+
+            <div class="pt-2 border-t border-tok space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold txt-body inline-flex items-center gap-1.5">
+                  <i data-lucide="history" class="w-3.5 h-3.5"></i>${L('ประวัติการจ่าย / เพิ่มยอด','Payment History')}
+                </span>
+                <span class="text-[10px] txt-sub font-mono" id="daHistCount">${d.history.length} ${L('รายการ','items')}</span>
+              </div>
+              <div id="daHistList">${renderHistoryHtml()}</div>
+            </div>
+          </div>
+        `);
+        refreshIcons(document.getElementById('modalPanel'));
+
+        const btnEdit = document.getElementById('btnDaOpenEdit');
+        if (btnEdit) btnEdit.onclick = () => openDebtModal(d.id);
+
+        const amtEl = document.getElementById('daAmt');
+        const fillBtn = document.getElementById('btnDaFillRem');
+        if (fillBtn && amtEl) fillBtn.onclick = () => { amtEl.value = rem; };
+
+        const affectCb = document.getElementById('daAffectPocket');
+        const pkWrap = document.getElementById('daPocketWrap');
+        if (affectCb && pkWrap) {
+          affectCb.onchange = () => pkWrap.classList.toggle('hidden', !affectCb.checked);
+        }
+
+        const histListEl = document.getElementById('daHistList');
+        if (histListEl) {
+          histListEl.onclick = (ev) => {
+            const delBtn = ev.target.closest('[data-del-dhist]');
+            if (!delBtn) return;
+            const idx = parseInt(delBtn.dataset.delDhist, 10);
+            if (!isNaN(idx) && d.history[idx]) {
+              saveUndoSnapshot();
+              d.history.splice(idx, 1);
+              histListEl.innerHTML = renderHistoryHtml();
+              const cnt = document.getElementById('daHistCount');
+              if (cnt) cnt.textContent = `${d.history.length} ${L('รายการ','items')}`;
+              refreshIcons(histListEl);
+              renderAll();
+              showToast(L('ลบประวัติบรรทัดนี้แล้ว','Deleted history entry'), true);
+            }
+          };
+        }
+
+        const updateModeUI = () => {
+          const repayBtn = document.querySelector('#daModeToggle [data-da-mode="repay"]');
+          const addBtn = document.querySelector('#daModeToggle [data-da-mode="add"]');
+          const amtLbl = document.getElementById('daAmtLabel');
+          const affLbl = document.getElementById('daAffectLabel');
+          const cfmBtn = document.getElementById('btnDaConfirm');
+          if (mode === 'repay') {
+            if (repayBtn) repayBtn.className = 'py-2.5 rounded-xl text-xs font-semibold transition bg-emerald-500 text-white shadow-sm';
+            if (addBtn) addBtn.className = 'py-2.5 rounded-xl text-xs font-semibold transition bg-muted-tok txt-sub border border-tok';
+            if (amtLbl) amtLbl.textContent = isRecv ? L('จำนวนเงินที่รับคืน','Amount Received') : L('จำนวนเงินที่จ่ายคืน','Repayment Amount');
+            if (affLbl) affLbl.textContent = isRecv ? L('รับเงินเข้ากระเป๋าและลงธุรกรรมด้วย','Credit pocket & log transaction') : L('ตัดเงินจากกระเป๋าและลงธุรกรรมด้วย','Deduct from pocket & log transaction');
+            if (cfmBtn) { cfmBtn.textContent = isRecv ? L('ยืนยันรับคืน','Confirm Receipt') : L('ยืนยันจ่ายคืน','Confirm Repayment'); cfmBtn.className = 'w-full py-2.5 rounded-xl font-semibold text-white bg-emerald-500 hover:brightness-110 transition'; }
+            if (fillBtn) fillBtn.classList.toggle('hidden', !(defaultPay < rem - 0.01));
+            if (amtEl && !amtEl.value) amtEl.value = defaultPay > 0 ? defaultPay : '';
+          } else {
+            if (repayBtn) repayBtn.className = 'py-2.5 rounded-xl text-xs font-semibold transition bg-muted-tok txt-sub border border-tok';
+            if (addBtn) addBtn.className = 'py-2.5 rounded-xl text-xs font-semibold transition bg-rose-500 text-white shadow-sm';
+            if (amtLbl) amtLbl.textContent = isRecv ? L('จำนวนเงินที่ให้ยืมเพิ่ม','Additional Loan Amount') : L('จำนวนยอดหนี้ที่เพิ่มขึ้น','Additional Debt Amount');
+            if (affLbl) affLbl.textContent = isRecv ? L('ตัดเงินจากกระเป๋าที่ให้ยืมและลงธุรกรรมด้วย','Deduct from pocket & log transaction') : L('เพิ่มเงินเข้ากระเป๋า (ถ้าได้รับเป็นเงินสด/โอน)','Credit pocket & log transaction (if cash received)');
+            if (cfmBtn) { cfmBtn.textContent = isRecv ? L('ยืนยันให้ยืมเพิ่ม','Confirm Extra Loan') : L('ยืนยันเพิ่มยอดหนี้','Confirm Add Debt'); cfmBtn.className = 'w-full py-2.5 rounded-xl font-semibold text-white bg-rose-500 hover:brightness-110 transition'; }
+            if (fillBtn) fillBtn.classList.add('hidden');
+            if (amtEl) amtEl.value = '';
+          }
+        };
+
+        document.querySelectorAll('#daModeToggle [data-da-mode]').forEach(btn => {
+          btn.onclick = () => { mode = btn.dataset.daMode; updateModeUI(); };
+        });
+
+        document.getElementById('btnDaConfirm').onclick = () => {
+          const amt = parseFloat(amtEl.value);
+          if (!amt || amt <= 0) return showToast(L('กรุณากรอกจำนวนเงินที่ถูกต้อง','Please enter a valid amount'));
+          const affectPocket = Boolean(affectCb && affectCb.checked);
+          const pid = document.getElementById('daPocket') ? document.getElementById('daPocket').value : '';
+          const pk = affectPocket ? (state.pockets || []).find(x => x.id === pid) : null;
+          const extraNote = (document.getElementById('daNote') ? document.getElementById('daNote').value : '').trim();
+
+          saveUndoSnapshot();
+          const today = kuraTodayIso();
+          d.updated = today;
+          if (!Array.isArray(d.history)) d.history = [];
+          d.history.unshift({
+            id: 'dh' + Date.now(),
+            date: today,
+            mode: mode,
+            amount: Math.round(amt * 100) / 100,
+            affectPocket: affectPocket && Boolean(pk),
+            pocketName: pk ? DN(pk.name, pk.customName) : '',
+            note: extraNote
+          });
+
+          if (mode === 'repay') {
+            d.paid = Math.min(Number(d.total) || amt, Math.round(((Number(d.paid) || 0) + amt) * 100) / 100);
+            if (isInst) d.instPaid = Math.min(d.instTotal || 999, (Number(d.instPaid) || 0) + 1);
+            const nowSettled = isDebtSettled340_(d);
+            if (nowSettled) {
+              d.settledDate = today;
+              if (isInst && d.instTotal) d.instPaid = d.instTotal;
+            }
+            if (affectPocket && pk) {
+              pk.balance = Math.round((pk.balance + (isRecv ? amt : -amt)) * 100) / 100;
+              state.txs.unshift({
+                id: 't' + Date.now(), date: today,
+                title: (isInst ? `จ่ายงวด ${d.instPaid}/${d.instTotal||'?'} ` : (isRecv ? 'รับคืน ' : 'จ่ายคืน ')) + d.title,
+                amount: amt, type: isRecv ? 'income' : 'expense', pocketId: pid, note: extraNote
+              });
+            }
+            closeModal();
+            if (affectPocket && pk && typeof fluidEngine !== 'undefined' && fluidEngine.syncBodies) fluidEngine.syncBodies(pid);
+            renderAll();
+            const suf = affectPocket ? '' : L(' (ไม่ตัดบัญชี)', ' (no pocket change)');
+            showToast(nowSettled ? L(`เคลียร์ "${d.title}" ครบแล้ว ย้ายไปแท็บ "คืนครบแล้ว"${suf}`, `Settled "${d.title}" — moved to Settled${suf}`) : L(`อัปเดตยอด "${d.title}" เรียบร้อย${suf}`, `Updated "${d.title}"${suf}`), true);
+          } else {
+            d.total = Math.round(((Number(d.total) || 0) + amt) * 100) / 100;
+            d.settledDate = '';
+            if (extraNote) d.note = d.note ? `${d.note} · +${amt} (${extraNote})` : `+${amt} (${extraNote})`;
+            if (affectPocket && pk) {
+              const delta = isRecv ? -amt : amt;
+              pk.balance = Math.round((pk.balance + delta) * 100) / 100;
+              state.txs.unshift({
+                id: 't' + Date.now(), date: today,
+                title: (isRecv ? 'ให้ยืมเพิ่ม ' : 'เพิ่มยอดหนี้ ') + d.title,
+                amount: amt, type: delta >= 0 ? 'income' : 'expense', pocketId: pid, note: extraNote
+              });
+            }
+            closeModal();
+            if (affectPocket && pk && typeof fluidEngine !== 'undefined' && fluidEngine.syncBodies) fluidEngine.syncBodies(pid);
+            renderAll();
+            showToast(L(`เพิ่มยอด "${d.title}" +${fmtMoney(amt)} เรียบร้อย`, `Added +${fmtMoney(amt)} to "${d.title}"`), true);
+          }
+        };
+      };
+      openSettleDebtModal = window.openDebtActionModal;
+
+      // 3. Global Debt Payment History Modal (across all debts)
+      window.openAllDebtHistoryModal = function() {
+        const rows = [];
+        (state.debts || []).forEach(d => {
+          (Array.isArray(d.history) ? d.history : []).forEach(h => {
+            rows.push({
+              debtId: d.id,
+              debtTitle: d.title || '',
+              debtType: d.type || 'owed',
+              ...h
+            });
+          });
+        });
+        rows.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.id || '').localeCompare(String(a.id || '')));
+
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold txt-ink inline-flex items-center gap-1.5">
+              <i data-lucide="history" class="w-4 h-4"></i>${L('ประวัติการจ่ายหนี้ทั้งหมด','All Debt Payment History')}
+            </h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-2 max-h-[60vh] overflow-y-auto pr-0.5 text-xs">
+            ${rows.length ? rows.map(r => {
+              const isAdd = r.mode === 'add';
+              const isRecv = r.debtType === 'receivable';
+              const badgeCls = isAdd ? 'bg-rose-500/15 text-rose-400' : 'bg-emerald-500/15 text-emerald-400';
+              const badgeTxt = isAdd ? (isRecv ? L('ให้ยืมเพิ่ม','Lent More') : L('เพิ่มยอด','Added')) : (isRecv ? L('รับคืน','Received') : L('จ่ายคืน','Paid'));
+              const amtCls = isAdd ? 'text-rose-400' : 'text-emerald-400';
+              const sign = isAdd ? '+' : '-';
+              const pkTxt = r.affectPocket && r.pocketName ? escHtml(r.pocketName) : L('ไม่ตัดบัญชี','No pocket');
+              return `
+                <div class="p-3 rounded-xl bg-muted-tok border border-tok/60 flex items-start justify-between gap-2 cursor-pointer hover:brightness-105 transition" data-open-debt-hist="${escAttr(r.debtId)}">
+                  <div class="min-w-0 flex-1">
+                    <div class="font-semibold txt-ink truncate">${escHtml(r.debtTitle)}</div>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                      <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${badgeCls}">${badgeTxt}</span>
+                      <span class="text-[10px] font-mono txt-sub">${escHtml(r.date || '')}</span>
+                      <span class="text-[10px] txt-sub">· ${pkTxt}</span>
+                    </div>
+                    ${r.note ? `<div class="text-[11px] txt-body mt-1 break-words">${escHtml(r.note)}</div>` : ''}
+                  </div>
+                  <div class="text-xs font-bold font-mono shrink-0 ${amtCls}">${sign}${fmtMoney(r.amount)}</div>
+                </div>`;
+            }).join('') : `<div class="p-8 text-center txt-sub">${L('ยังไม่มีประวัติการจ่ายหนี้ — เมื่อกดจ่ายคืนหรือเพิ่มยอด ประวัติจะถูกบันทึกที่นี่อัตโนมัติ','No debt payment history yet — repayments and additions will appear here automatically.')}</div>`}
+          </div>
+        `);
+        refreshIcons(document.getElementById('modalPanel'));
+        document.querySelectorAll('[data-open-debt-hist]').forEach(el => {
+          el.onclick = () => openDebtActionModal(el.dataset.openDebtHist);
+        });
+      };
+
+      // 4. Inject "ประวัติจ่าย" button next to debtSearch + show history count badge on debt cards
+      const _v330RenderDebts = renderDebts;
+      renderDebts = function() {
+        _v330RenderDebts();
+        const dlEl0 = document.getElementById('debtList');
+        const searchRow = dlEl0 ? dlEl0.firstElementChild : null;
+        if (searchRow && !document.getElementById('btnDebtHistoryAll')) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = 'btnDebtHistoryAll';
+          btn.className = 'lg-pill px-3 py-1.5 rounded-full text-xs font-medium txt-body inline-flex items-center gap-1.5 shrink-0 hover:txt-ink transition';
+          btn.innerHTML = `<i data-lucide="history" class="w-3.5 h-3.5"></i><span>${L('ประวัติจ่าย','History')}</span>`;
+          btn.onclick = () => openAllDebtHistoryModal();
+          searchRow.appendChild(btn);
+          refreshIcons(searchRow);
+        }
+        const dlEl = document.getElementById('debtList');
+        if (dlEl) {
+          const debts = Array.isArray(state.debts) ? state.debts : [];
+          dlEl.querySelectorAll('[data-card-debt-id]').forEach(card => {
+            const d = debts.find(x => x.id === card.dataset.cardDebtId);
+            if (!d || !Array.isArray(d.history) || !d.history.length) return;
+            const badgeRow = card.querySelector('.flex.items-center.gap-1\\.5.flex-wrap');
+            if (badgeRow && !badgeRow.querySelector('[data-dhist-pill]')) {
+              const pill = document.createElement('span');
+              pill.dataset.dhistPill = '1';
+              pill.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-white/10 txt-body';
+              pill.textContent = `${L('ประวัติ','Log')} ${d.history.length}`;
+              badgeRow.appendChild(pill);
+            }
+          });
         }
       };
 
