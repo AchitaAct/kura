@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.2.4 — Personal Finance</title>
+  <title>Kura v3.3.0 — Personal Finance</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%23111319%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2214.5%22%20fill%3D%22%234FD1C5%22%2F%3E%3Cpath%20d%3D%22M35%2053C35%2048.03%2039.03%2044%2044%2044H48.2C47.4%2046.1%2047%2048.3%2047%2050.5H44C42.34%2050.5%2041%2051.84%2041%2053.5C41%2055.16%2042.34%2056.5%2044%2056.5H83C84.66%2056.5%2086%2055.16%2086%2053.5C86%2051.84%2084.66%2050.5%2083%2050.5H81C81%2048.3%2080.6%2046.1%2079.8%2044H84C88.97%2044%2093%2048.03%2093%2053V58.5H35V53Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Cpath%20d%3D%22M35%2054.5C35%2057.81%2037.69%2060.5%2041%2060.5H86C90.42%2060.5%2094%2064.08%2094%2068.5V70H81C74.92%2070%2070%2074.92%2070%2081C70%2087.08%2074.92%2092%2081%2092H94V94C94%2098.42%2090.42%20102%2086%20102H43C38.58%20102%2035%2098.42%2035%2094V54.5Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2273.5%22%20width%3D%2223%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Ccircle%20cx%3D%2281.5%22%20cy%3D%2281%22%20r%3D%223.4%22%20fill%3D%22%23111319%22%2F%3E%3C%2Fsvg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1565,7 +1565,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <nav id="subGoalNav" class="glass-nav">
           <div class="glass-pill-slider"></div>
-          <button class="nav-item active px-4 py-1.5 text-xs" data-sub="goals" data-i18n="sub_goals">เป้าหมาย</button>
+          <button class="nav-item active px-4 py-1.5 text-xs" data-sub="goals" id="subGoalPlansBtn">แผนกระเป๋า &amp; งบ</button>
           <button class="nav-item px-4 py-1.5 text-xs" data-sub="portfolio" data-i18n="sub_portfolio">พอร์ตลงทุน</button>
         </nav>
         <button id="btnAddGoalOrDca" class="tap btn-accent px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
@@ -1651,6 +1651,7 @@
             <button class="px-2.5 py-1 rounded-full border border-tok" data-bill-cycle="all" data-i18n="filter_all">ทั้งหมด</button>
             <button class="px-2.5 py-1 rounded-full border border-tok" data-bill-cycle="monthly" data-i18n="filter_monthly">รายเดือน</button>
             <button class="px-2.5 py-1 rounded-full border border-tok" data-bill-cycle="yearly" data-i18n="filter_yearly">รายปี</button>
+            <button class="px-2.5 py-1 rounded-full border border-tok" data-bill-cycle="other">รอบอื่นๆ</button>
             <button id="btnResetBillsMonth" class="px-2.5 py-1 rounded-full border border-rose-500/40 text-rose-400 hover:bg-rose-500/10" data-i18n="btn_reset_bills">รีเซ็ตบิลต้นเดือน</button>
           </div>
         </div>
@@ -4070,7 +4071,7 @@
       };
 
       const activeDebts = state.debts.filter(d => d.paid < d.total);
-      const netHomeDebt = activeDebts.reduce((s, d) => s + (d.type === 'owed' ? -(d.total - d.paid) : (d.total - d.paid)), 0);
+      const netHomeDebt = activeDebts.reduce((s, d) => s + (d.type === 'receivable' ? (d.total - d.paid) : -(d.total - d.paid)), 0);
       const rSumEl = document.getElementById('reimburseSum');
       if (rSumEl) {
         rSumEl.textContent = (netHomeDebt >= 0 ? '+' : '') + fmtMoney(netHomeDebt);
@@ -4078,7 +4079,7 @@
       }
       document.getElementById('reimburseDrawer').innerHTML = activeDebts.length
         ? activeDebts.map(d => {
-            const isOwed = d.type === 'owed';
+            const isOwed = d.type !== 'receivable';
             const rem = Math.max(0, d.total - d.paid);
             return `
             <div class="py-2 px-1.5 -mx-1.5 rounded-xl flex items-center justify-between gap-2 hover:bg-white/[0.04] transition cursor-pointer" data-row-home-debt="${d.id}">
@@ -4159,14 +4160,31 @@
             billDayMap[bd].push(b);
           }
         });
+        const debtDueByIso = {};
+        const debtDueByDay = {};
+        (state.debts || []).forEach(db => {
+          const rem = Math.max(0, (Number(db.total) || 0) - (Number(db.paid) || 0));
+          if (rem <= 0.005 || db.noDue) return;
+          const isMultiInst = (db.type === 'installment' || db.category === 'installment') && (Number(db.instTotal) || 0) > 1;
+          if (isMultiInst && db.dueDay >= 1 && db.dueDay <= 31) {
+            const dd = Math.min(daysInMonth, Number(db.dueDay));
+            if (!debtDueByDay[dd]) debtDueByDay[dd] = [];
+            debtDueByDay[dd].push(db);
+          } else if (db.dueDate) {
+            const ds = String(db.dueDate).slice(0, 10);
+            if (!debtDueByIso[ds]) debtDueByIso[ds] = [];
+            debtDueByIso[ds].push(db);
+          }
+        });
         for (let d = 1; d <= daysInMonth; d++) {
           const iso = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
           const info = dayMap[d];
           const hasBills = Boolean(billDayMap[d] && billDayMap[d].length);
+          const hasDebts = Boolean((debtDueByIso[iso] && debtDueByIso[iso].length) || (debtDueByDay[d] && debtDueByDay[d].length));
           const sel = state.txSelectedDate === iso;
           cells += `
             <button data-cal-date="${iso}" class="p-1.5 rounded-xl text-center transition border ${sel ? 'border-sky-400 bg-sky-500/15' : 'border-transparent hover:bg-white/5'}">
-              <div class="text-xs font-mono txt-ink flex items-center justify-center gap-1">${d}${hasBills ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block" title="${L('มีบิลตัดรอบ','Bill due','固定費支払日','账单到期日')}"></span>` : ''}</div>
+              <div class="text-xs font-mono txt-ink flex items-center justify-center gap-0.5">${d}${hasBills ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block" title="${L('มีบิลตัดรอบ','Bill due')}"></span>` : ''}${hasDebts ? `<span class="w-1.5 h-1.5 rounded-full bg-violet-400 inline-block" title="${L('มีหนี้/งวดครบกำหนด','Debt/Installment due')}"></span>` : ''}</div>
               <div class="text-[9px] font-mono leading-tight mt-0.5 min-h-[14px]">
                 ${info && info.inc ? `<div class="text-emerald-400">+${Math.round(info.inc)}</div>` : ''}
                 ${info && info.exp ? `<div class="text-rose-400">-${Math.round(info.exp)}</div>` : ''}
@@ -4177,24 +4195,50 @@
         if (state.txSelectedDate) {
           const selDay = parseInt(state.txSelectedDate.slice(8, 10), 10);
           const dBills = billDayMap[selDay] || [];
+          const dDebts = [...(debtDueByIso[state.txSelectedDate] || []), ...(debtDueByDay[selDay] || [])];
           if (dBills.length) {
-            selBillsHtml = `
+            selBillsHtml += `
               <div class="mt-3 pt-3 border-t border-tok space-y-1.5">
                 <div class="text-[11px] font-semibold text-amber-400 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>${L('บิลที่ตัดรอบวันนี้','Bills due on this day','この日の固定費','当日到期账单')}
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>${L('บิลที่ตัดรอบวันนี้','Bills due on this day')}
                 </div>
                 ${dBills.map(b => `
                   <div class="flex items-center justify-between gap-2 text-xs py-1">
-                    <span class="txt-ink truncate">${b.name} <span class="txt-sub">(${b.paid ? L('ชำระแล้ว','Paid','支払済','已付') : L('รอชำระ','Unpaid','未払い','待付')})</span></span>
+                    <span class="txt-ink truncate">${escHtml(b.name)} <span class="txt-sub">(${b.paid ? L('ชำระแล้ว','Paid') : L('รอชำระ','Unpaid')})</span></span>
                     <div class="flex items-center gap-1.5 shrink-0">
                       <span class="font-mono txt-ink">${fmtMoney(b.amount)}</span>
-                      <button type="button" class="p-1 txt-sub hover:txt-ink" data-cal-edit-bill="${b.id}" title="${L('แก้ไขบิล','Edit bill','編集','编辑')}"><i data-lucide="pencil" class="w-3.5 h-3.5 pointer-events-none"></i></button>
+                      <button type="button" class="p-1 txt-sub hover:txt-ink" data-cal-edit-bill="${b.id}" title="${L('แก้ไขบิล','Edit bill')}"><i data-lucide="pencil" class="w-3.5 h-3.5 pointer-events-none"></i></button>
                     </div>
                   </div>`).join('')}
               </div>`;
           }
+          if (dDebts.length) {
+            selBillsHtml += `
+              <div class="mt-3 pt-3 border-t border-tok space-y-1.5">
+                <div class="text-[11px] font-semibold text-violet-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-violet-400"></span>${L('หนี้ / ค่างวดที่ครบกำหนดวันนี้','Debts & Installments due today')}
+                </div>
+                ${dDebts.map(db => {
+                  const isInst = db.type === 'installment' || db.category === 'installment';
+                  const rem = Math.max(0, (Number(db.total)||0) - (Number(db.paid)||0));
+                  const payAmt = isInst && db.instMonthly ? Math.min(rem, Number(db.instMonthly)) : rem;
+                  return `
+                  <div class="flex items-center justify-between gap-2 text-xs py-1">
+                    <span class="txt-ink truncate">${escHtml(db.title)} <span class="txt-sub">(${isInst ? L(`งวด ${(db.instPaid||0)+1}/${db.instTotal||'?'}`, `Inst ${(db.instPaid||0)+1}/${db.instTotal||'?'}`) : (db.type==='receivable'?L('รอรับคืน','Receivable'):L('หนี้ติดค้าง','Owed'))})</span></span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <span class="font-mono txt-ink">${fmtMoney(payAmt)}</span>
+                      <button type="button" class="px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 text-[10px] font-semibold" data-cal-act-debt="${db.id}">${L('จัดการ','Manage')}</button>
+                    </div>
+                  </div>`;
+                }).join('')}
+              </div>`;
+          }
         }
         calWrap.innerHTML = `<div class="grid grid-cols-7 gap-1">${cells}</div>${selBillsHtml}`;
+        calWrap.querySelectorAll('[data-cal-act-debt]').forEach(btn => btn.onclick = () => {
+          if (typeof openDebtActionModal === 'function') openDebtActionModal(btn.dataset.calActDebt);
+          else openSettleDebtModal(btn.dataset.calActDebt);
+        });
         calWrap.querySelectorAll('[data-cal-date]').forEach(btn => btn.onclick = () => {
           state.txSelectedDate = state.txSelectedDate === btn.dataset.calDate ? null : btn.dataset.calDate;
           renderHome();
@@ -7516,7 +7560,15 @@
       // 7. Register Service Worker (HTTPS / localhost only)
       if ('serviceWorker' in navigator && !isGAS && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js').then((reg) => {
+            try { reg.update(); } catch (_) {}
+          }).catch(() => {});
+        });
+        let _swReloaded = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (_swReloaded) return;
+          _swReloaded = true;
+          window.location.reload();
         });
       }
 
@@ -10459,7 +10511,7 @@
 
 
     // =========================================================================
-    // KURA v3.2.4 HOTFIXES:
+    // KURA v3.3.0 HOTFIXES:
     // 1. Cleaner, labeled, non-confusing Add/Edit Debt Modal (3 clear types, no redundant dropdown)
     // 2. Hard-strip any legacy holding category on every render
     // =========================================================================
@@ -10613,7 +10665,7 @@
 
 
     // =========================================================================
-    // Kura v3.2.4: Debt UX Overhaul
+    // Kura v3.3.0: Debt UX Overhaul
     // 1. Full multi-line notes on cards & textarea in modal
     // 2. Editable due date (hide when noDue checked, show & prefill when unchecked)
     // 3. Clear high-contrast labels on every field in Add/Edit Debt modal
@@ -11083,6 +11135,994 @@
             showToast(L(`อัปเดตยอด "${d.title}" เรียบร้อย${suffix}`, `Updated "${d.title}"${suffix}`), true);
           }
         };
+      };
+
+      if (typeof renderAll === 'function') renderAll();
+    })();
+
+
+    // =========================================================================
+    // Kura v3.3.0:
+    // 1. Smart Debt Due Dates (1 inst -> exact date, >1 inst -> monthly day 1-31) + Home Calendar dots
+    // 2. Debt Action Modal on card tap (Green: จ่าย/รับคืน | Red: เพิ่มยอดหนี้ | Edit Details button)
+    // 3. Unified "แผนกระเป๋า & งบ" (Goals + Budgets merged, switchable mode, auto-create Home pocket)
+    // 4. Flexible Bill Cycles (weekly, monthly, quarterly, semiannual, yearly, custom N months)
+    // 5. Full cleanup of any legacy 'เงินพักรอจ่าย' badges
+    // =========================================================================
+    (function initKuraV330() {
+      state.planFilter = state.planFilter || 'all';
+
+      const isDebtSettled330_ = (d) => Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0)) <= 0.005;
+
+      const getPocketMonthlyExpense330_ = (pid) => {
+        const ymPrefix = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, '0')}`;
+        return (state.txs || [])
+          .filter(t => t.type === 'expense' && t.pocketId === pid && String(t.date || '').startsWith(ymPrefix))
+          .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      };
+
+      // --- A. DEBT ACTION MODAL (Green: Repay / Red: Add Debt / Edit Details) ---
+      window.openDebtActionModal = function(did) {
+        const d = (state.debts || []).find(x => x.id === did);
+        if (!d) return;
+        const isInst = d.type === 'installment' || d.category === 'installment';
+        const isRecv = d.type === 'receivable';
+        const tot = Number(d.total) || 0;
+        const paid = Number(d.paid) || 0;
+        const rem = Math.max(0, tot - paid);
+        const defaultPay = isInst ? Math.min(rem, Number(d.instMonthly) || rem) : rem;
+        let mode = 'repay'; // 'repay' (green) | 'add' (red)
+
+        const repayLabel = isInst ? L('จ่ายงวด / คืนหนี้','Pay Installment / Repay') : (isRecv ? L('รับโอนคืน','Receive Repayment') : L('จ่ายคืนหนี้','Repay Debt'));
+        const addLabel = isRecv ? L('ให้ยืมเพิ่ม','Lend More') : L('เพิ่มยอดหนี้','Add to Debt');
+
+        openModal(`
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-bold txt-ink truncate">${escHtml(d.title || '')}</h3>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="btnDaOpenEdit" class="lg-pill px-2.5 py-1 rounded-full text-[11px] font-medium txt-body inline-flex items-center gap-1">
+                <i data-lucide="pencil" class="w-3 h-3"></i>${L('แก้ไขละเอียด','Edit Details')}
+              </button>
+              <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="p-3 rounded-xl ${isInst ? 'bg-violet-500/10 border border-violet-500/20' : 'bg-muted-tok border border-tok/50'} flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] txt-sub">${isInst ? `${L('ผ่อนชำระ งวด','Installment')} ${d.instPaid||0}/${d.instTotal||'?'}` : (isRecv ? L('รอคนอื่นคืน','Owed to Me') : L('หนี้ที่เราติด','I Owe'))}${d.party ? ` · ${escHtml(d.party)}` : ''}</div>
+                <div class="text-[11px] txt-sub mt-0.5">${L('จ่ายแล้ว','Paid')} <span class="font-mono txt-body">${fmtMoney(paid)}</span> / <span class="font-mono txt-body">${fmtMoney(tot)}</span></div>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] txt-sub">${L('คงเหลือ','Remaining')}</div>
+                <div class="text-base font-bold font-mono ${isInst ? 'text-violet-400' : (isRecv ? 'text-emerald-400' : 'text-rose-400')}">${fmtMoney(rem)}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2" id="daModeToggle">
+              <button type="button" data-da-mode="repay" class="py-2.5 rounded-xl text-xs font-semibold transition bg-emerald-500 text-white shadow-sm">${repayLabel}</button>
+              <button type="button" data-da-mode="add" class="py-2.5 rounded-xl text-xs font-semibold transition bg-muted-tok txt-sub border border-tok">${addLabel}</button>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="daAmt" class="text-[11px] font-medium txt-body" id="daAmtLabel">${L('จำนวนเงินที่จ่ายคืน','Repayment Amount')}</label>
+                <button type="button" id="btnDaFillRem" class="${defaultPay < rem - 0.01 ? '' : 'hidden'} text-[11px] font-medium text-emerald-400 hover:underline">${L('ใส่เต็มยอดคงเหลือ','Full remaining')}</button>
+              </div>
+              <input id="daAmt" type="number" step="0.01" value="${defaultPay > 0 ? defaultPay : ''}" placeholder="0.00" class="w-full p-3 rounded-xl bg-muted-tok txt-ink text-base font-mono border border-tok" />
+            </div>
+
+            <div class="p-3 rounded-xl bg-muted-tok border border-tok/60 space-y-2.5">
+              <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                <input id="daAffectPocket" type="checkbox" checked class="rounded w-4 h-4 mt-0.5 accent-emerald-500" />
+                <div>
+                  <div class="txt-ink font-medium" id="daAffectLabel">${isRecv ? L('รับเงินเข้ากระเป๋าและลงธุรกรรมด้วย','Credit pocket & log transaction') : L('ตัดเงินจากกระเป๋าและลงธุรกรรมด้วย','Deduct from pocket & log transaction')}</div>
+                  <div class="text-[10px] txt-sub mt-0.5">${L('หากไม่ติ๊ก จะอัปเดตเฉพาะยอดหนี้โดยไม่กระทบยอดเงินในกระเป๋า','If unchecked, only updates debt without changing pockets')}</div>
+                </div>
+              </label>
+              <div id="daPocketWrap">
+                <label for="daPocket" class="text-[11px] font-medium txt-body block mb-1">${L('เลือกกระเป๋า','Select Pocket')}</label>
+                <select id="daPocket" class="w-full p-2.5 rounded-xl bg-[var(--surface)] txt-ink border border-tok">
+                  ${(state.pockets || []).map(p => `<option value="${p.id}">${escHtml(DN(p.name, p.customName))} (${fmtMoney(p.balance)})</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="daNote" class="text-[11px] font-medium txt-body block mb-1">${L('บันทึกเพิ่มเติม (ถ้ามี)','Note (optional)')}</label>
+              <input id="daNote" placeholder="${escAttr(L('เช่น โอนผ่าน KPlus / ซื้อเพิ่ม...','e.g. Bank transfer / extra item...'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+            </div>
+
+            <button type="button" id="btnDaConfirm" class="w-full py-2.5 rounded-xl font-semibold text-white bg-emerald-500 hover:brightness-110 transition">${L('ยืนยันจ่ายคืน','Confirm Repayment')}</button>
+          </div>
+        `);
+
+        const btnEdit = document.getElementById('btnDaOpenEdit');
+        if (btnEdit) btnEdit.onclick = () => openDebtModal(d.id);
+
+        const amtEl = document.getElementById('daAmt');
+        const fillBtn = document.getElementById('btnDaFillRem');
+        if (fillBtn && amtEl) fillBtn.onclick = () => { amtEl.value = rem; };
+
+        const affectCb = document.getElementById('daAffectPocket');
+        const pkWrap = document.getElementById('daPocketWrap');
+        if (affectCb && pkWrap) {
+          affectCb.onchange = () => pkWrap.classList.toggle('hidden', !affectCb.checked);
+        }
+
+        const updateModeUI = () => {
+          const repayBtn = document.querySelector('#daModeToggle [data-da-mode="repay"]');
+          const addBtn = document.querySelector('#daModeToggle [data-da-mode="add"]');
+          const amtLbl = document.getElementById('daAmtLabel');
+          const affLbl = document.getElementById('daAffectLabel');
+          const cfmBtn = document.getElementById('btnDaConfirm');
+          if (mode === 'repay') {
+            if (repayBtn) repayBtn.className = 'py-2.5 rounded-xl text-xs font-semibold transition bg-emerald-500 text-white shadow-sm';
+            if (addBtn) addBtn.className = 'py-2.5 rounded-xl text-xs font-semibold transition bg-muted-tok txt-sub border border-tok';
+            if (amtLbl) amtLbl.textContent = isRecv ? L('จำนวนเงินที่รับคืน','Amount Received') : L('จำนวนเงินที่จ่ายคืน','Repayment Amount');
+            if (affLbl) affLbl.textContent = isRecv ? L('รับเงินเข้ากระเป๋าและลงธุรกรรมด้วย','Credit pocket & log transaction') : L('ตัดเงินจากกระเป๋าและลงธุรกรรมด้วย','Deduct from pocket & log transaction');
+            if (cfmBtn) { cfmBtn.textContent = isRecv ? L('ยืนยันรับคืน','Confirm Receipt') : L('ยืนยันจ่ายคืน','Confirm Repayment'); cfmBtn.className = 'w-full py-2.5 rounded-xl font-semibold text-white bg-emerald-500 hover:brightness-110 transition'; }
+            if (fillBtn) fillBtn.classList.toggle('hidden', !(defaultPay < rem - 0.01));
+            if (amtEl && !amtEl.value) amtEl.value = defaultPay > 0 ? defaultPay : '';
+          } else {
+            if (repayBtn) repayBtn.className = 'py-2.5 rounded-xl text-xs font-semibold transition bg-muted-tok txt-sub border border-tok';
+            if (addBtn) addBtn.className = 'py-2.5 rounded-xl text-xs font-semibold transition bg-rose-500 text-white shadow-sm';
+            if (amtLbl) amtLbl.textContent = isRecv ? L('จำนวนเงินที่ให้ยืมเพิ่ม','Additional Loan Amount') : L('จำนวนยอดหนี้ที่เพิ่มขึ้น','Additional Debt Amount');
+            if (affLbl) affLbl.textContent = isRecv ? L('ตัดเงินจากกระเป๋าที่ให้ยืมและลงธุรกรรมด้วย','Deduct from pocket & log transaction') : L('เพิ่มเงินเข้ากระเป๋า (ถ้าได้รับเป็นเงินสด/โอน)','Credit pocket & log transaction (if cash received)');
+            if (cfmBtn) { cfmBtn.textContent = isRecv ? L('ยืนยันให้ยืมเพิ่ม','Confirm Extra Loan') : L('ยืนยันเพิ่มยอดหนี้','Confirm Add Debt'); cfmBtn.className = 'w-full py-2.5 rounded-xl font-semibold text-white bg-rose-500 hover:brightness-110 transition'; }
+            if (fillBtn) fillBtn.classList.add('hidden');
+            if (amtEl) amtEl.value = '';
+          }
+        };
+
+        document.querySelectorAll('#daModeToggle [data-da-mode]').forEach(btn => {
+          btn.onclick = () => { mode = btn.dataset.daMode; updateModeUI(); };
+        });
+
+        document.getElementById('btnDaConfirm').onclick = () => {
+          const amt = parseFloat(amtEl.value);
+          if (!amt || amt <= 0) return showToast(L('กรุณากรอกจำนวนเงินที่ถูกต้อง','Please enter a valid amount'));
+          const affectPocket = Boolean(affectCb && affectCb.checked);
+          const pid = document.getElementById('daPocket') ? document.getElementById('daPocket').value : '';
+          const pk = affectPocket ? (state.pockets || []).find(x => x.id === pid) : null;
+          const extraNote = (document.getElementById('daNote') ? document.getElementById('daNote').value : '').trim();
+
+          saveUndoSnapshot();
+          d.updated = kuraTodayIso();
+
+          if (mode === 'repay') {
+            d.paid = Math.min(Number(d.total) || amt, Math.round(((Number(d.paid) || 0) + amt) * 100) / 100);
+            if (isInst) d.instPaid = Math.min(d.instTotal || 999, (Number(d.instPaid) || 0) + 1);
+            const nowSettled = isDebtSettled330_(d);
+            if (nowSettled) {
+              d.settledDate = kuraTodayIso();
+              if (isInst && d.instTotal) d.instPaid = d.instTotal;
+            }
+            if (affectPocket && pk) {
+              pk.balance = Math.round((pk.balance + (isRecv ? amt : -amt)) * 100) / 100;
+              state.txs.unshift({
+                id: 't' + Date.now(), date: kuraTodayIso(),
+                title: (isInst ? `จ่ายงวด ${d.instPaid}/${d.instTotal||'?'} ` : (isRecv ? 'รับคืน ' : 'จ่ายคืน ')) + d.title,
+                amount: amt, type: isRecv ? 'income' : 'expense', pocketId: pid, note: extraNote
+              });
+            }
+            closeModal();
+            if (affectPocket && pk && typeof fluidEngine !== 'undefined' && fluidEngine.syncBodies) fluidEngine.syncBodies(pid);
+            renderAll();
+            const suf = affectPocket ? '' : L(' (ไม่ตัดบัญชี)', ' (no pocket change)');
+            showToast(nowSettled ? L(`เคลียร์ "${d.title}" ครบแล้ว ย้ายไปแท็บ "คืนครบแล้ว"${suf}`, `Settled "${d.title}" — moved to Settled${suf}`) : L(`อัปเดตยอด "${d.title}" เรียบร้อย${suf}`, `Updated "${d.title}"${suf}`), true);
+          } else {
+            // Add to debt
+            d.total = Math.round(((Number(d.total) || 0) + amt) * 100) / 100;
+            d.settledDate = '';
+            if (extraNote) d.note = d.note ? `${d.note} · +${amt} (${extraNote})` : `+${amt} (${extraNote})`;
+            if (affectPocket && pk) {
+              const delta = isRecv ? -amt : amt;
+              pk.balance = Math.round((pk.balance + delta) * 100) / 100;
+              state.txs.unshift({
+                id: 't' + Date.now(), date: kuraTodayIso(),
+                title: (isRecv ? 'ให้ยืมเพิ่ม ' : 'เพิ่มยอดหนี้ ') + d.title,
+                amount: amt, type: delta >= 0 ? 'income' : 'expense', pocketId: pid, note: extraNote
+              });
+            }
+            closeModal();
+            if (affectPocket && pk && typeof fluidEngine !== 'undefined' && fluidEngine.syncBodies) fluidEngine.syncBodies(pid);
+            renderAll();
+            showToast(L(`เพิ่มยอด "${d.title}" +${fmtMoney(amt)} เรียบร้อย`, `Added +${fmtMoney(amt)} to "${d.title}"`), true);
+          }
+        };
+      };
+
+      // Route old openSettleDebtModal directly to openDebtActionModal
+      openSettleDebtModal = window.openDebtActionModal;
+
+      // --- B. ENHANCED openDebtModal (1 inst -> exact date, >1 inst -> monthly dueDay 1-31) ---
+      openDebtModal = function(editId = null) {
+        if (typeof migrateHoldingDebts_ === 'function') migrateHoldingDebts_();
+        const isEdit = Boolean(editId);
+        const d = isEdit ? ((state.debts || []).find(x => x.id === editId) || {}) : {
+          title: '',
+          type: state.subDebt === 'receivable' ? 'receivable' : (state.subDebt === 'installment' ? 'installment' : 'owed'),
+          category: 'personal', party: '', total: '', paid: 0, dueDate: '', dueDay: 10, noDue: true, includeInNet: true,
+          note: '', instTotal: 1, instPaid: 0, instMonthly: ''
+        };
+        let selType = (d.type === 'holding' || d.category === 'holding') ? 'installment' : (d.type || 'owed');
+        const rem = Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0));
+        const hasDue = !d.noDue && Boolean(d.dueDate || d.dueDay);
+        const isMultiInstInit = selType === 'installment' && (Number(d.instTotal) || 1) > 1;
+
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold txt-ink">${isEdit ? L('แก้ไขรายละเอียดหนี้ / ผ่อนชำระ','Edit Debt / Installment') : L('เพิ่มหนี้สิน / ผ่อนชำระ','Add Debt / Installment')}</h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="text-[11px] font-medium txt-body block mb-1.5">${L('ประเภท','Type')}</label>
+              <div class="grid grid-cols-3 gap-1.5" id="dbTypePills">
+                <button type="button" data-db-tp="owed" class="py-2 rounded-xl text-xs font-medium transition ${selType==='owed'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">${L('หนี้ที่เราติด','I Owe')}</button>
+                <button type="button" data-db-tp="installment" class="py-2 rounded-xl text-xs font-medium transition ${selType==='installment'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">${L('ผ่อนชำระ','Installment')}</button>
+                <button type="button" data-db-tp="receivable" class="py-2 rounded-xl text-xs font-medium transition ${selType==='receivable'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">${L('รอคนอื่นคืน','Owed to Me')}</button>
+              </div>
+            </div>
+            <div>
+              <label for="dbTitle" class="text-[11px] font-medium txt-body block mb-1">${L('ชื่อรายการ / เจ้าหนี้-ลูกหนี้','Title / Counterparty')}</label>
+              <input id="dbTitle" value="${escAttr(d.title||'')}" placeholder="${escAttr(L('เช่น SPayLater ผ่อน 1 เดือน / TrueMoney / ชื่อเพื่อน','e.g. SPayLater / Friend loan'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+            </div>
+            <div>
+              <label for="dbParty" class="text-[11px] font-medium txt-body block mb-1">${L('ช่องทาง / ชื่อบัญชี','Account / Channel')}</label>
+              <input id="dbParty" value="${escAttr(d.party||'')}" placeholder="${escAttr(L('เช่น SPayLater / Dime! / TrueMoney','e.g. SPayLater / Bank / Wallet'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="dbTotal" class="text-[11px] font-medium txt-body block mb-1">${L('ยอดเต็ม','Total Amount')}</label>
+                <input id="dbTotal" type="number" step="0.01" value="${d.total!==undefined && d.total!=='' ? d.total : ''}" placeholder="0.00" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+              <div>
+                <label for="dbPaid" class="text-[11px] font-medium txt-body block mb-1">${L('จ่าย/รับคืนแล้ว','Paid So Far')}</label>
+                <input id="dbPaid" type="number" step="0.01" value="${d.paid||0}" placeholder="0.00" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+            </div>
+            <div id="dbInstBox" class="${selType==='installment'?'':'hidden'} p-3 rounded-xl bg-violet-500/10 border border-violet-500/25 space-y-2">
+              <div class="text-[11px] font-semibold text-violet-300">${L('รายละเอียดงวดผ่อนชำระ','Installment Schedule')}</div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label for="dbInstPaid" class="txt-body block mb-1 text-[10px]">${L('จ่ายแล้ว (งวด)','Paid #')}</label>
+                  <input id="dbInstPaid" type="number" min="0" value="${d.instPaid||0}" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                </div>
+                <div>
+                  <label for="dbInstTotal" class="txt-body block mb-1 text-[10px]">${L('ทั้งหมด (งวด)','Total #')}</label>
+                  <input id="dbInstTotal" type="number" min="1" value="${d.instTotal||1}" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                </div>
+                <div>
+                  <label for="dbInstMonthly" class="txt-body block mb-1 text-[10px]">${L('ค่างวด/เดือน','Per Mo')}</label>
+                  <input id="dbInstMonthly" type="number" step="0.01" value="${d.instMonthly||''}" placeholder="${rem>0?Math.round(rem/(d.instTotal||1)):''}" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                </div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-muted-tok border border-tok/60 space-y-2">
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input id="dbNoDue" type="checkbox" ${!hasDue?'checked':''} class="rounded w-4 h-4 accent-emerald-500" />
+                <span class="txt-ink font-medium">${L('ไม่มีกำหนดวันคืน','No Due Date')}</span>
+              </label>
+              <div id="dbDueWrap" class="${!hasDue?'hidden':''} pt-1 space-y-1.5">
+                <div id="dbDueExactWrap" class="${isMultiInstInit?'hidden':''}">
+                  <label for="dbDue" class="text-[11px] font-medium txt-body block mb-1">${L('วันครบกำหนดคืน (แสดงบนปฏิทินด้วย)','Due Date (shows on Calendar)')}</label>
+                  <input id="dbDue" type="date" value="${escAttr(d.dueDate || kuraTodayIso())}" class="w-full p-2.5 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                </div>
+                <div id="dbDueDayWrap" class="${isMultiInstInit?'':'hidden'}">
+                  <label for="dbDueDay" class="text-[11px] font-medium txt-body block mb-1">${L('จ่ายทุกวันที่เท่าไหร่ของเดือน (1–31 · แสดงบนปฏิทินทุกเดือน)','Monthly Due Day (1–31 · repeats on Calendar)')}</label>
+                  <input id="dbDueDay" type="number" min="1" max="31" value="${d.dueDay || 10}" placeholder="10" class="w-full p-2.5 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                </div>
+              </div>
+            </div>
+            <div>
+              <label for="dbNote" class="text-[11px] font-medium txt-body block mb-1">${L('หมายเหตุ / รายละเอียด','Details / Note')}</label>
+              <textarea id="dbNote" rows="3" placeholder="${escAttr(L('รายละเอียดเพิ่มเติม / รอบบิล / แจกแจงยอด','Full details / billing cycle / breakdown'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok leading-relaxed resize-y">${escHtml(d.note||'')}</textarea>
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input id="dbNet" type="checkbox" ${d.includeInNet!==false?'checked':''} class="rounded w-4 h-4 accent-emerald-500" />
+              <span class="txt-body">${L('นับรวมในยอดสุทธิหน้าแรก','Include in Home Net Balance')}</span>
+            </label>
+            <div class="flex gap-2 pt-1">
+              ${isEdit ? `<button type="button" id="btnDelDebt330" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 font-semibold">${L('ลบ','Delete')}</button>` : ''}
+              <button type="button" id="btnSaveDebt330" class="flex-1 py-2.5 rounded-xl btn-accent font-semibold">${L('บันทึกรายการ','Save')}</button>
+            </div>
+          </div>
+        `);
+
+        const syncDueMode = () => {
+          const noDue = Boolean(document.getElementById('dbNoDue').checked);
+          const dueWrap = document.getElementById('dbDueWrap');
+          const exactWrap = document.getElementById('dbDueExactWrap');
+          const dayWrap = document.getElementById('dbDueDayWrap');
+          const instTot = parseInt(document.getElementById('dbInstTotal').value, 10) || 1;
+          const isMulti = selType === 'installment' && instTot > 1;
+          if (dueWrap) dueWrap.classList.toggle('hidden', noDue);
+          if (exactWrap) exactWrap.classList.toggle('hidden', isMulti);
+          if (dayWrap) dayWrap.classList.toggle('hidden', !isMulti);
+          if (!noDue && !isMulti) {
+            const de = document.getElementById('dbDue');
+            if (de && !de.value) de.value = kuraTodayIso();
+          }
+        };
+
+        const pills = document.querySelectorAll('#dbTypePills [data-db-tp]');
+        const instBox = document.getElementById('dbInstBox');
+        pills.forEach(btn => {
+          btn.onclick = () => {
+            selType = btn.dataset.dbTp;
+            pills.forEach(b => {
+              b.className = `py-2 rounded-xl text-xs font-medium transition ${b.dataset.dbTp===selType?'btn-accent':'bg-muted-tok txt-sub border border-tok'}`;
+            });
+            if (instBox) instBox.classList.toggle('hidden', selType !== 'installment');
+            syncDueMode();
+          };
+        });
+
+        const noDueCb = document.getElementById('dbNoDue');
+        const instTotEl = document.getElementById('dbInstTotal');
+        if (noDueCb) noDueCb.onchange = syncDueMode;
+        if (instTotEl) instTotEl.oninput = syncDueMode;
+
+        document.getElementById('btnSaveDebt330').onclick = () => {
+          const title = (document.getElementById('dbTitle').value || '').trim();
+          const total = parseFloat(document.getElementById('dbTotal').value);
+          if (!title || isNaN(total) || total < 0) return showToast(L('กรุณากรอกชื่อรายการและยอดเงิน','Please enter title and amount'));
+          const paid = Math.max(0, parseFloat(document.getElementById('dbPaid').value) || 0);
+          const noDue = Boolean(document.getElementById('dbNoDue').checked);
+          const instPaid = parseInt(document.getElementById('dbInstPaid').value, 10) || 0;
+          const instTotal = Math.max(1, parseInt(document.getElementById('dbInstTotal').value, 10) || 1);
+          const instMonthly = parseFloat(document.getElementById('dbInstMonthly').value) || Math.round((total / instTotal) * 100) / 100;
+          const isMulti = selType === 'installment' && instTotal > 1;
+          const dueDate = (!noDue && !isMulti) ? (document.getElementById('dbDue').value || '') : '';
+          const dueDay = (!noDue && isMulti) ? Math.min(31, Math.max(1, parseInt(document.getElementById('dbDueDay').value, 10) || 10)) : 0;
+          let note = (document.getElementById('dbNote').value || '').trim();
+          if (selType === 'installment' && !note.includes('งวด')) {
+            note = `งวด ${instPaid}/${instTotal} · งวดละ ${instMonthly}` + (note ? ' · ' + note : '');
+          }
+          const sType = selType === 'installment' ? 'ผ่อนชำระ' : (selType === 'receivable' ? 'คนอื่นติดเรา' : 'หนี้ที่เราค้าง');
+          const settledNow = Math.max(0, total - paid) <= 0.005;
+          const obj = {
+            id: isEdit ? d.id : ('db' + Date.now()),
+            title, type: selType, sheetType: sType,
+            category: selType === 'installment' ? 'installment' : 'personal',
+            party: (document.getElementById('dbParty').value || '').trim(),
+            total, paid, dueDate, dueDay, noDue,
+            updated: kuraTodayIso(),
+            settledDate: settledNow ? (d.settledDate || kuraTodayIso()) : '',
+            includeInNet: Boolean(document.getElementById('dbNet').checked),
+            note,
+            instPaid: selType === 'installment' ? instPaid : 0,
+            instTotal: selType === 'installment' ? instTotal : 0,
+            instMonthly: selType === 'installment' ? instMonthly : 0
+          };
+          saveUndoSnapshot();
+          if (isEdit) {
+            const idx = state.debts.findIndex(x => x.id === d.id);
+            if (idx >= 0) state.debts[idx] = obj;
+          } else {
+            state.debts.unshift(obj);
+          }
+          closeModal(); renderAll();
+          showToast(settledNow ? L('บันทึกแล้ว — ย้ายไปแท็บ "คืนครบแล้ว"', 'Saved — moved to Settled') : L('บันทึกรายการเรียบร้อย','Saved'));
+        };
+
+        const delBtn = document.getElementById('btnDelDebt330');
+        if (delBtn) delBtn.onclick = () => {
+          confirmDelete(d.title, () => {
+            saveUndoSnapshot();
+            state.debts = state.debts.filter(x => x.id !== d.id);
+            closeModal(); renderAll();
+          });
+        };
+      };
+
+      // --- C. ENHANCED renderDebts (card tap opens Debt Action Modal, shows recurring dueDay, moves settled to tab) ---
+      const _v324RenderDebts = renderDebts;
+      renderDebts = function() {
+        _v324RenderDebts();
+        const dlEl = document.getElementById('debtList');
+        if (!dlEl) return;
+
+        // Patch due labels for multi-installment dueDay & make clicking card open Debt Action Modal
+        const debts = Array.isArray(state.debts) ? state.debts : [];
+        dlEl.querySelectorAll('.k-card').forEach(card => {
+          const actBtn = card.querySelector('[data-settle-debt], [data-reopen-debt]');
+          const edBtn = card.querySelector('[data-edit-debt]');
+          const did = edBtn ? edBtn.dataset.editDebt : (actBtn ? (actBtn.dataset.settleDebt || actBtn.dataset.reopenDebt) : '');
+          if (!did) return;
+          const d = debts.find(x => x.id === did);
+          if (!d) return;
+          card.dataset.cardDebtId = did;
+          card.classList.add('cursor-pointer', 'hover:border-white/15', 'transition');
+          // Show recurring monthly dueDay cleanly
+          if (!isDebtSettled330_(d) && !d.noDue && (d.type === 'installment' || d.category === 'installment') && (Number(d.instTotal)||0) > 1 && d.dueDay) {
+            const subLines = card.querySelectorAll('.text-\\[11px\\].txt-sub');
+            if (subLines.length) {
+              const lastSub = subLines[subLines.length - 1];
+              if (lastSub.textContent.includes('ไม่มีกำหนด') || lastSub.textContent.includes('No due')) {
+                lastSub.textContent = L(`จ่ายทุกวันที่ ${d.dueDay} ของเดือน`, `Due day ${d.dueDay} every month`);
+                lastSub.classList.add('text-violet-300');
+              }
+            }
+          }
+        });
+
+        const prevClick = dlEl.onclick;
+        dlEl.onclick = (e) => {
+          if (e.target.closest('[data-settle-debt]') || e.target.closest('[data-reopen-debt]') || e.target.closest('[data-edit-debt]') || e.target.closest('[data-del-debt]') || e.target.closest('button') || e.target.closest('input')) {
+            if (prevClick) return prevClick(e);
+            return;
+          }
+          const card = e.target.closest('[data-card-debt-id]');
+          if (card) {
+            openDebtActionModal(card.dataset.cardDebtId);
+          }
+        };
+      };
+
+      // --- D. UNIFIED "แผนกระเป๋า & งบ" (Merging Goals + Budgets + Auto-Create Pocket) ---
+      window.openPlanModal = function(modeInit = 'goal', editId = null) {
+        let mode = modeInit; // 'goal' | 'budget'
+        let item = null;
+        if (editId) {
+          if (mode === 'goal') item = (state.goals || []).find(g => g.id === editId);
+          else item = (state.budgets || []).find(b => b.id === editId);
+        }
+        const isEdit = Boolean(item);
+        const initName = item ? item.name : '';
+        const initLinked = item ? (item.linkedPocketId || '') : '';
+        const initColor = (item && item.color) || COLORS[0];
+        const initTarget = item ? (mode === 'goal' ? (item.target || '') : (item.limit || '')) : '';
+        const initCurrent = item ? (mode === 'goal' ? (item.current || 0) : (item.spent || 0)) : 0;
+        const initDate = (item && item.targetDate) || '';
+        const initSyncYearly = Boolean(item && item.syncYearlyBills);
+        const initBudgetMode = (item && item.displayMode) || 'spent'; // 'spent' | 'remaining'
+        let chosenColor = initColor;
+
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold txt-ink">${isEdit ? L('แก้ไขแผนกระเป๋า / งบ','Edit Plan / Budget') : L('สร้างแผนกระเป๋า / งบใหม่','New Plan / Budget')}</h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="text-[11px] font-medium txt-body block mb-1.5">${L('โหมดการทำงาน','Mode')}</label>
+              <div class="grid grid-cols-2 gap-1.5" id="pmModePills">
+                <button type="button" data-pm-mode="goal" class="py-2 rounded-xl text-xs font-semibold transition ${mode==='goal'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">🎯 ${L('เป้าหมายออมเงิน','Savings Goal')}</button>
+                <button type="button" data-pm-mode="budget" class="py-2 rounded-xl text-xs font-semibold transition ${mode==='budget'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">🛡️ ${L('คุมงบรายจ่าย','Spending Budget')}</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="pmName" class="text-[11px] font-medium txt-body block mb-1">${L('ชื่อแผน / ชื่อกระเป๋า','Plan / Pocket Name')}</label>
+              <input id="pmName" value="${escAttr(initName)}" placeholder="${escAttr(L('เช่น เงินเก็บเที่ยวญี่ปุ่น / งบค่าอาหาร','e.g. Japan Trip / Food Budget'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+            </div>
+
+            <div>
+              <label for="pmPocket" class="text-[11px] font-medium txt-body block mb-1">${L('เชื่อมกับกระเป๋าบนหน้าแรก','Link to Home Pocket')}</label>
+              <select id="pmPocket" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok">
+                <option value="">${L('— ไม่ผูกกระเป๋า (กรอกยอดเอง) —','— Manual (no pocket link) —')}</option>
+                <option value="__CREATE_NEW__">${L('+ สร้างกระเป๋าใหม่บนหน้าแรกอัตโนมัติ','+ Create new pocket on Home automatically')}</option>
+                ${(state.pockets || []).map(p => `<option value="${p.id}" ${initLinked===p.id?'selected':''}>${escHtml(DN(p.name, p.customName))} (${fmtMoney(p.balance)})</option>`).join('')}
+              </select>
+            </div>
+
+            <div id="pmNewPocketBox" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 space-y-2">
+              <div class="text-[11px] font-semibold text-emerald-400">${L('ตั้งค่ากระเป๋าใหม่บนหน้าแรก','New Home Pocket Setup')}</div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="pmInitFrom" class="txt-body block mb-1 text-[10px]">${L('โอนตั้งต้นจากกระเป๋าหลัก (ถ้ามี)','Transfer initial from (optional)')}</label>
+                  <select id="pmInitFrom" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink border border-tok">
+                    <option value="">${L('เริ่มที่ 0.00','Start at 0.00')}</option>
+                    ${(state.pockets || []).map(p => `<option value="${p.id}">${escHtml(DN(p.name, p.customName))} (${fmtMoney(p.balance)})</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label for="pmInitAmt" class="txt-body block mb-1 text-[10px]">${L('ยอดโอนตั้งต้น','Initial Amount')}</label>
+                  <input id="pmInitAmt" type="number" step="0.01" placeholder="0.00" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="pmTarget" id="pmTargetLbl" class="text-[11px] font-medium txt-body block mb-1">${mode==='goal'?L('ยอดเป้าหมาย','Target Amount'):L('วงเงินงบต่อเดือน','Monthly Limit')}</label>
+                <input id="pmTarget" type="number" step="0.01" value="${initTarget}" placeholder="0.00" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+              <div>
+                <label for="pmCurrent" id="pmCurrentLbl" class="text-[11px] font-medium txt-body block mb-1">${mode==='goal'?L('ออมแล้ว','Saved So Far'):L('ใช้ไปแล้วเดือนนี้','Spent This Month')}</label>
+                <input id="pmCurrent" type="number" step="0.01" value="${initCurrent}" placeholder="0.00" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+            </div>
+
+            <div id="pmGoalOnly" class="${mode==='goal'?'':'hidden'} space-y-2.5">
+              <div>
+                <label for="pmDate" class="text-[11px] font-medium txt-body block mb-1">${L('วันที่อยากถึงเป้า (คำนวณยอดออม/วัน)','Target Date (for daily ETA)')}</label>
+                <input id="pmDate" type="date" value="${escAttr(initDate)}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input id="pmSyncYearly" type="checkbox" ${initSyncYearly?'checked':''} class="rounded w-4 h-4 accent-emerald-500" />
+                <span class="txt-body">${L('ดึงยอดรวม "บิลรายปี" มาเป็นเป้าหมายอัตโนมัติ','Auto-sync target from Yearly Bills')}</span>
+              </label>
+            </div>
+
+            <div id="pmBudgetOnly" class="${mode==='budget'?'':'hidden'} space-y-1.5">
+              <label class="text-[11px] font-medium txt-body block">${L('โหมดแสดงผลบนการ์ดคุมงบ','Budget Display Mode')}</label>
+              <div class="grid grid-cols-2 gap-1.5" id="pmBudgetModePills">
+                <button type="button" data-bm="spent" class="py-2 rounded-xl text-xs font-medium transition ${initBudgetMode==='spent'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">${L('เน้นยอดที่ใช้ไป','Focus on Spent')}</button>
+                <button type="button" data-bm="remaining" class="py-2 rounded-xl text-xs font-medium transition ${initBudgetMode==='remaining'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">${L('เน้นยอดคงเหลือ','Focus on Remaining')}</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="text-[11px] font-medium txt-body block mb-1.5">${L('สีแถบความคืบหน้า','Accent Color')}</label>
+              <div class="flex flex-wrap gap-2" id="pmColors">
+                ${COLORS.map(c => `<button type="button" data-pm-col="${c}" class="w-6 h-6 rounded-full border-2 ${chosenColor===c?'border-white scale-110':'border-transparent'}" style="background:${c}"></button>`).join('')}
+              </div>
+            </div>
+
+            <div class="flex gap-2 pt-1">
+              ${isEdit ? `<button type="button" id="btnDelPlan330" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 font-semibold">${L('ลบ','Delete')}</button>` : ''}
+              <button type="button" id="btnSavePlan330" class="flex-1 py-2.5 rounded-xl btn-accent font-semibold">${L('บันทึกแผน','Save Plan')}</button>
+            </div>
+          </div>
+        `);
+
+        let budgetDisplayMode = initBudgetMode;
+        const pkSel = document.getElementById('pmPocket');
+        const newPkBox = document.getElementById('pmNewPocketBox');
+        const curEl = document.getElementById('pmCurrent');
+
+        const syncLinkedPreview = () => {
+          const val = pkSel ? pkSel.value : '';
+          if (newPkBox) newPkBox.classList.toggle('hidden', val !== '__CREATE_NEW__');
+          if (val && val !== '__CREATE_NEW__') {
+            const pk = (state.pockets || []).find(p => p.id === val);
+            if (pk && curEl) {
+              curEl.value = mode === 'goal' ? (Number(pk.balance) || 0) : getPocketMonthlyExpense330_(pk.id);
+              curEl.readOnly = true;
+              curEl.classList.add('opacity-70');
+            }
+          } else if (curEl) {
+            curEl.readOnly = false;
+            curEl.classList.remove('opacity-70');
+          }
+        };
+        if (pkSel) pkSel.onchange = syncLinkedPreview;
+        syncLinkedPreview();
+
+        document.querySelectorAll('#pmModePills [data-pm-mode]').forEach(btn => {
+          btn.onclick = () => {
+            mode = btn.dataset.pmMode;
+            document.querySelectorAll('#pmModePills [data-pm-mode]').forEach(b => {
+              b.className = `py-2 rounded-xl text-xs font-semibold transition ${b.dataset.pmMode===mode?'btn-accent':'bg-muted-tok txt-sub border border-tok'}`;
+            });
+            document.getElementById('pmGoalOnly').classList.toggle('hidden', mode !== 'goal');
+            document.getElementById('pmBudgetOnly').classList.toggle('hidden', mode !== 'budget');
+            document.getElementById('pmTargetLbl').textContent = mode === 'goal' ? L('ยอดเป้าหมาย','Target Amount') : L('วงเงินงบต่อเดือน','Monthly Limit');
+            document.getElementById('pmCurrentLbl').textContent = mode === 'goal' ? L('ออมแล้ว','Saved So Far') : L('ใช้ไปแล้วเดือนนี้','Spent This Month');
+            syncLinkedPreview();
+          };
+        });
+
+        document.querySelectorAll('#pmBudgetModePills [data-bm]').forEach(btn => {
+          btn.onclick = () => {
+            budgetDisplayMode = btn.dataset.bm;
+            document.querySelectorAll('#pmBudgetModePills [data-bm]').forEach(b => {
+              b.className = `py-2 rounded-xl text-xs font-medium transition ${b.dataset.bm===budgetDisplayMode?'btn-accent':'bg-muted-tok txt-sub border border-tok'}`;
+            });
+          };
+        });
+
+        document.querySelectorAll('#pmColors [data-pm-col]').forEach(btn => {
+          btn.onclick = () => {
+            chosenColor = btn.dataset.pmCol;
+            document.querySelectorAll('#pmColors [data-pm-col]').forEach(b => {
+              b.className = `w-6 h-6 rounded-full border-2 ${b.dataset.pmCol===chosenColor?'border-white scale-110':'border-transparent'}`;
+            });
+          };
+        });
+
+        document.getElementById('btnSavePlan330').onclick = () => {
+          const name = (document.getElementById('pmName').value || '').trim();
+          const target = Math.max(1, parseFloat(document.getElementById('pmTarget').value) || 0);
+          if (!name) return showToast(L('กรุณากรอกชื่อแผน','Please enter a plan name'));
+          saveUndoSnapshot();
+
+          let linkedPid = pkSel ? pkSel.value : '';
+          if (linkedPid === '__CREATE_NEW__') {
+            const newId = 'p' + Date.now();
+            const fromPid = document.getElementById('pmInitFrom') ? document.getElementById('pmInitFrom').value : '';
+            const initAmt = Math.max(0, parseFloat(document.getElementById('pmInitAmt').value) || 0);
+            const newPk = {
+              id: newId, name, customName: true, balance: 0,
+              color: chosenColor, icon: mode === 'goal' ? 'piggy-bank' : 'shield',
+              hidden: false, role: mode,
+              goalTarget: mode === 'goal' ? target : 0,
+              goalDate: mode === 'goal' ? (document.getElementById('pmDate').value || '') : '',
+              budgetLimit: mode === 'budget' ? target : 0
+            };
+            if (fromPid && initAmt > 0) {
+              const srcPk = (state.pockets || []).find(p => p.id === fromPid);
+              if (srcPk) {
+                srcPk.balance = Math.round((srcPk.balance - initAmt) * 100) / 100;
+                newPk.balance = initAmt;
+                const today = kuraTodayIso();
+                state.txs.unshift({ id: 't' + (Date.now() + 1), date: today, title: `โอนตั้งต้น → ${name}`, amount: initAmt, type: 'transfer', pocketId: newId });
+                state.txs.unshift({ id: 't' + Date.now(), date: today, title: `โอนตั้งต้น → ${name}`, amount: initAmt, type: 'transfer', pocketId: fromPid, signedAmount: -initAmt });
+              }
+            }
+            state.pockets.push(newPk);
+            linkedPid = newId;
+          } else if (linkedPid) {
+            const pk = (state.pockets || []).find(p => p.id === linkedPid);
+            if (pk) {
+              pk.role = mode;
+              if (mode === 'goal') { pk.goalTarget = target; pk.goalDate = document.getElementById('pmDate').value || ''; }
+              else { pk.budgetLimit = target; }
+            }
+          }
+
+          // If editing and user switched mode (goal <-> budget), remove from old array
+          if (isEdit && modeInit !== mode) {
+            if (modeInit === 'goal') state.goals = (state.goals || []).filter(g => g.id !== editId);
+            else state.budgets = (state.budgets || []).filter(b => b.id !== editId);
+          }
+
+          if (mode === 'goal') {
+            const gObj = {
+              id: (isEdit && modeInit === 'goal') ? editId : ('g' + Date.now()),
+              name, target,
+              current: Math.max(0, parseFloat(curEl.value) || 0),
+              targetDate: document.getElementById('pmDate').value || '',
+              syncYearlyBills: Boolean(document.getElementById('pmSyncYearly').checked),
+              linkedPocketId: linkedPid,
+              color: chosenColor
+            };
+            if (isEdit && modeInit === 'goal') {
+              const idx = state.goals.findIndex(g => g.id === editId);
+              if (idx >= 0) state.goals[idx] = gObj;
+            } else {
+              state.goals.push(gObj);
+            }
+          } else {
+            const bObj = {
+              id: (isEdit && modeInit === 'budget') ? editId : ('bg' + Date.now()),
+              name, limit: target,
+              spent: Math.max(0, parseFloat(curEl.value) || 0),
+              displayMode: budgetDisplayMode,
+              linkedPocketId: linkedPid,
+              color: chosenColor
+            };
+            if (isEdit && modeInit === 'budget') {
+              const idx = state.budgets.findIndex(b => b.id === editId);
+              if (idx >= 0) state.budgets[idx] = bObj;
+            } else {
+              state.budgets.push(bObj);
+            }
+          }
+
+          closeModal();
+          if (typeof fluidEngine !== 'undefined' && fluidEngine.rebuild) fluidEngine.rebuild();
+          renderAll();
+          showToast(L('บันทึกแผนเรียบร้อย','Plan saved'));
+        };
+
+        const delBtn = document.getElementById('btnDelPlan330');
+        if (delBtn) delBtn.onclick = () => {
+          confirmDelete(initName, () => {
+            saveUndoSnapshot();
+            if (modeInit === 'goal') state.goals = (state.goals || []).filter(g => g.id !== editId);
+            else state.budgets = (state.budgets || []).filter(b => b.id !== editId);
+            closeModal(); renderAll();
+          });
+        };
+      };
+
+      // Wire old edit/add entrypoints to unified openPlanModal
+      openEditGoalModal = (id) => openPlanModal('goal', id || null);
+      openEditBudgetModal = (id) => openPlanModal('budget', id || null);
+
+      const _origAddGoalBtn = document.getElementById('btnAddGoalOrDca');
+      if (_origAddGoalBtn) {
+        const _prevOnClick = _origAddGoalBtn.onclick;
+        _origAddGoalBtn.onclick = () => {
+          if (state.subGoal === 'goals') return openPlanModal(state.planFilter === 'budget' ? 'budget' : 'goal', null);
+          if (_prevOnClick) _prevOnClick();
+        };
+      }
+
+      // Unified renderGoalsAndPort for "แผนกระเป๋า & งบ"
+      const _prevRenderGoalsAndPort = renderGoalsAndPort;
+      renderGoalsAndPort = function() {
+        _prevRenderGoalsAndPort();
+        const subBtn = document.getElementById('subGoalPlansBtn');
+        if (subBtn) subBtn.textContent = L('แผนกระเป๋า & งบ', 'Plans & Budgets');
+        const lblAdd = document.getElementById('lblAddGoalOrDca');
+        if (lblAdd && state.subGoal === 'goals') lblAdd.textContent = L('เพิ่มแผน / งบ', 'Add Plan / Budget');
+
+        // Hide the old separate budgets card so everything lives cleanly in the unified grid
+        const oldBudgetsList = document.getElementById('budgetsList');
+        if (oldBudgetsList && oldBudgetsList.closest('.k-card')) {
+          oldBudgetsList.closest('.k-card').classList.add('hidden');
+        }
+
+        const grid = document.getElementById('goalsGrid');
+        const sumEl = document.getElementById('goalsTotalSummary');
+        if (!grid) return;
+
+        // Build unified list of Goals + Budgets (including pocket-role auto-cards)
+        const linkedGoalPids = new Set();
+        const linkedBudgetPids = new Set();
+        const yearlyTotal = (state.bills || []).filter(b => b.cycle === 'yearly').reduce((s, b) => s + (Number(b.amount) || 0), 0);
+
+        const cards = [];
+
+        (state.goals || []).forEach(g => {
+          const pk = g.linkedPocketId ? (state.pockets || []).find(p => p.id === g.linkedPocketId) : null;
+          if (pk) linkedGoalPids.add(pk.id);
+          const cur = pk ? Math.max(0, Number(pk.balance) || 0) : Math.max(0, Number(g.current) || 0);
+          const tgt = Math.max(1, g.syncYearlyBills && yearlyTotal > 0 ? yearlyTotal : (Number(g.target) || 1));
+          cards.push({ kind: 'goal', id: g.id, name: DN(g.name), current: cur, target: tgt, targetDate: g.targetDate || '', color: g.color || (pk && pk.color) || '#10B981', pocketName: pk ? DN(pk.name, pk.customName) : '', isAutoPocket: false });
+        });
+
+        (state.pockets || []).filter(p => p.role === 'goal' && (Number(p.goalTarget) || 0) > 0 && !linkedGoalPids.has(p.id)).forEach(p => {
+          cards.push({ kind: 'goal', id: 'pk_' + p.id, pocketId: p.id, name: DN(p.name, p.customName), current: Math.max(0, Number(p.balance) || 0), target: Number(p.goalTarget), targetDate: p.goalDate || '', color: p.color || '#10B981', pocketName: DN(p.name, p.customName), isAutoPocket: true });
+        });
+
+        (state.budgets || []).forEach(b => {
+          const pk = b.linkedPocketId ? (state.pockets || []).find(p => p.id === b.linkedPocketId) : null;
+          if (pk) linkedBudgetPids.add(pk.id);
+          const spent = pk ? getPocketMonthlyExpense330_(pk.id) : Math.max(0, Number(b.spent) || 0);
+          const lim = Math.max(1, Number(b.limit) || 1);
+          cards.push({ kind: 'budget', id: b.id, name: DN(b.name), spent, limit: lim, displayMode: b.displayMode || 'spent', color: b.color || (pk && pk.color) || '#38BDF8', pocketName: pk ? DN(pk.name, pk.customName) : '', isAutoPocket: false });
+        });
+
+        (state.pockets || []).filter(p => p.role === 'budget' && (Number(p.budgetLimit) || 0) > 0 && !linkedBudgetPids.has(p.id)).forEach(p => {
+          cards.push({ kind: 'budget', id: 'pk_' + p.id, pocketId: p.id, name: DN(p.name, p.customName), spent: getPocketMonthlyExpense330_(p.id), limit: Number(p.budgetLimit), displayMode: 'spent', color: p.color || '#38BDF8', pocketName: DN(p.name, p.customName), isAutoPocket: true });
+        });
+
+        const goalSum = cards.filter(c => c.kind === 'goal').reduce((s, c) => s + c.current, 0);
+        const budgetSpent = cards.filter(c => c.kind === 'budget').reduce((s, c) => s + c.spent, 0);
+        const budgetLimit = cards.filter(c => c.kind === 'budget').reduce((s, c) => s + c.limit, 0);
+
+        if (sumEl && sumEl.parentElement) {
+          sumEl.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 w-full">
+              <div class="flex items-center gap-1.5" id="planFilterBar">
+                <button type="button" data-pf="all" class="px-2.5 py-1 rounded-full text-xs font-medium transition ${state.planFilter==='all'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">${L('ทั้งหมด','All')} (${cards.length})</button>
+                <button type="button" data-pf="goal" class="px-2.5 py-1 rounded-full text-xs font-medium transition ${state.planFilter==='goal'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">🎯 ${L('เป้าหมายออม','Goals')}</button>
+                <button type="button" data-pf="budget" class="px-2.5 py-1 rounded-full text-xs font-medium transition ${state.planFilter==='budget'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">🛡️ ${L('คุมงบ','Budgets')}</button>
+              </div>
+              <div class="text-[11px] txt-sub font-mono">
+                ${L('ออมรวม','Saved')} <span class="txt-ink font-semibold">${fmtMoney(goalSum)}</span> · ${L('งบใช้ไป','Budget')} <span class="txt-ink font-semibold">${fmtMoney(budgetSpent)}</span> / ${fmtMoney(budgetLimit)}
+              </div>
+            </div>`;
+          sumEl.querySelectorAll('[data-pf]').forEach(btn => {
+            btn.onclick = () => { state.planFilter = btn.dataset.pf; renderGoalsAndPort(); };
+          });
+        }
+
+        const shown = cards.filter(c => state.planFilter === 'all' || c.kind === state.planFilter);
+        grid.innerHTML = shown.length ? shown.map(c => {
+          if (c.kind === 'goal') {
+            const pct = Math.min(100, Math.round((c.current / Math.max(1, c.target)) * 100));
+            const rem = Math.max(0, c.target - c.current);
+            let etaTxt = '';
+            if (c.targetDate && rem > 0) {
+              const days = Math.max(1, Math.ceil((new Date(c.targetDate) - new Date()) / 86400000));
+              etaTxt = ` · ${L('ออมวันละ','Need')} ${fmtMoney(rem / days)}/${L('วัน','day')}`;
+            }
+            return `
+              <div class="k-card p-5 space-y-3 cursor-pointer hover:brightness-105 transition" data-plan-card="goal" data-plan-id="${c.id}" data-plan-pk="${c.pocketId||''}">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 mb-1">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400">🎯 ${L('เป้าหมายออม','Goal')}</span>
+                      ${c.pocketName ? `<span class="text-[10px] txt-sub truncate">🔗 ${escHtml(c.pocketName)}</span>` : ''}
+                    </div>
+                    <div class="text-sm font-semibold txt-ink truncate">${escHtml(c.name)}</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-base font-bold font-mono txt-ink">${pct}%</div>
+                  </div>
+                </div>
+                <div class="h-2 rounded-full bg-muted-tok overflow-hidden"><div class="h-full rounded-full transition-all" style="width:${pct}%;background:${c.color}"></div></div>
+                <div class="flex items-center justify-between text-[11px] txt-sub font-mono">
+                  <span>${fmtMoney(c.current)} / ${fmtMoney(c.target)}</span>
+                  <span>${rem <= 0 ? L('ถึงเป้าแล้ว ✓','Reached ✓') : `${L('ขาดอีก','Left')} ${fmtMoney(rem)}${etaTxt}`}</span>
+                </div>
+              </div>`;
+          } else {
+            const pct = Math.min(100, Math.round((c.spent / Math.max(1, c.limit)) * 100));
+            const over = c.spent > c.limit;
+            const rem = c.limit - c.spent;
+            const barCol = over ? '#F43F5E' : c.color;
+            const focusRem = c.displayMode === 'remaining';
+            return `
+              <div class="k-card p-5 space-y-3 cursor-pointer hover:brightness-105 transition" data-plan-card="budget" data-plan-id="${c.id}" data-plan-pk="${c.pocketId||''}">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 mb-1">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 text-sky-400">🛡️ ${L('คุมงบ','Budget')}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] bg-muted-tok txt-sub">${focusRem ? L('โหมด: คงเหลือ','Mode: Left') : L('โหมด: ใช้ไป','Mode: Spent')}</span>
+                      ${c.pocketName ? `<span class="text-[10px] txt-sub truncate">🔗 ${escHtml(c.pocketName)}</span>` : ''}
+                    </div>
+                    <div class="text-sm font-semibold txt-ink truncate">${escHtml(c.name)}</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-base font-bold font-mono ${over ? 'text-rose-400' : 'txt-ink'}">${focusRem ? fmtMoney(rem) : `${pct}%`}</div>
+                  </div>
+                </div>
+                <div class="h-2 rounded-full bg-muted-tok overflow-hidden"><div class="h-full rounded-full transition-all" style="width:${pct}%;background:${barCol}"></div></div>
+                <div class="flex items-center justify-between text-[11px] txt-sub font-mono">
+                  <span>${L('ใช้ไป','Spent')} ${fmtMoney(c.spent)} / ${fmtMoney(c.limit)}</span>
+                  <span class="${over ? 'text-rose-400 font-semibold' : ''}">${over ? `${L('เกินงบ','Over')} ${fmtMoney(Math.abs(rem))}` : `${L('เหลือ','Left')} ${fmtMoney(rem)}`}</span>
+                </div>
+              </div>`;
+          }
+        }).join('') : `<div class="sm:col-span-2 k-card p-8 text-center text-xs txt-sub">${L('ยังไม่มีแผนในหมวดนี้ — กด "+ เพิ่มแผน / งบ" ด้านบนได้เลย','No plans yet — click "+ Add Plan / Budget" above')}</div>`;
+
+        grid.onclick = (e) => {
+          const card = e.target.closest('[data-plan-card]');
+          if (!card) return;
+          const kind = card.dataset.planCard;
+          const id = card.dataset.planId;
+          const pkId = card.dataset.planPk;
+          if (pkId) {
+            if (typeof openPocketSettingsModal === 'function') openPocketSettingsModal(pkId);
+            return;
+          }
+          openPlanModal(kind, id);
+        };
+      };
+
+      // --- E. FLEXIBLE BILL CYCLES (weekly, monthly, quarterly, semiannual, yearly, custom N months) ---
+      const BILL_CYCLE_META = {
+        weekly:     { th: 'รายสัปดาห์', en: 'Weekly',     cls: 'bg-teal-500/15 text-teal-400',   toMo: (a) => a * 4.333 },
+        monthly:    { th: 'รายเดือน',   en: 'Monthly',    cls: 'bg-sky-500/15 text-sky-400',     toMo: (a) => a },
+        quarterly:  { th: 'ทุก 3 เดือน', en: 'Quarterly', cls: 'bg-amber-500/15 text-amber-400', toMo: (a) => a / 3 },
+        semiannual: { th: 'ทุก 6 เดือน', en: '6-Month',   cls: 'bg-indigo-500/15 text-indigo-400', toMo: (a) => a / 6 },
+        yearly:     { th: 'รายปี',      en: 'Yearly',     cls: 'bg-violet-500/15 text-violet-400', toMo: (a) => a / 12 },
+        custom:     { th: 'กำหนดเอง',   en: 'Custom',     cls: 'bg-pink-500/15 text-pink-400',   toMo: (a, b) => a / Math.max(1, Number(b.cycleMonths) || 1) }
+      };
+
+      const billCycleLabel_ = (b) => {
+        const c = b.cycle || 'monthly';
+        if (c === 'custom') {
+          const n = Math.max(1, Number(b.cycleMonths) || 2);
+          return L(`ทุก ${n} เดือน`, `Every ${n} mo`);
+        }
+        const m = BILL_CYCLE_META[c] || BILL_CYCLE_META.monthly;
+        return state.lang === 'th' ? m.th : m.en;
+      };
+
+      openEditBillModal = function(bid = null) {
+        const isEdit = Boolean(bid);
+        const b = isEdit ? (state.bills || []).find(x => x.id === bid) : { name: '', amount: '', day: 1, cycle: 'monthly', cycleMonths: 2, paid: false };
+        if (isEdit && !b) return;
+        const curDay = b.day || (b.due ? parseInt(String(b.due).slice(-2), 10) : 1) || 1;
+        const curCycle = b.cycle || 'monthly';
+
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold txt-ink">${isEdit ? L('แก้ไขบิล / สมาชิก','Edit Bill / Subscription') : L('เพิ่มบิล / สมาชิกใหม่','Add Bill / Subscription')}</h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label for="ebName" class="text-[11px] font-medium txt-body block mb-1">${L('ชื่อบิล / บริการ','Bill / Service Name')}</label>
+              <input id="ebName" value="${escAttr(b.name||'')}" placeholder="${escAttr(L('เช่น Netflix / ค่าเน็ต / iCloud','e.g. Netflix / Internet / iCloud'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="ebAmt" class="text-[11px] font-medium txt-body block mb-1">${L('ยอดเงินต่อรอบ','Amount per Cycle')}</label>
+                <input id="ebAmt" type="number" step="0.01" value="${b.amount||''}" placeholder="0.00" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
+              </div>
+              <div>
+                <label for="ebDay" class="text-[11px] font-medium txt-body block mb-1">${L('วันตัดรอบ (1–31)','Due Day (1–31)')}</label>
+                <input id="ebDay" type="number" min="1" max="31" value="${curDay}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
+              </div>
+            </div>
+            <div>
+              <label for="ebCycle" class="text-[11px] font-medium txt-body block mb-1">${L('รอบการตัดบิล','Billing Cycle')}</label>
+              <select id="ebCycle" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok">
+                <option value="weekly" ${curCycle==='weekly'?'selected':''}>${L('รายสัปดาห์ (ทุก 7 วัน)','Weekly')}</option>
+                <option value="monthly" ${curCycle==='monthly'?'selected':''}>${L('รายเดือน (ทุกเดือน)','Monthly')}</option>
+                <option value="quarterly" ${curCycle==='quarterly'?'selected':''}>${L('รายไตรมาส (ทุก 3 เดือน)','Quarterly (3 mo)')}</option>
+                <option value="semiannual" ${curCycle==='semiannual'?'selected':''}>${L('ทุก 6 เดือน','Semi-Annual (6 mo)')}</option>
+                <option value="yearly" ${curCycle==='yearly'?'selected':''}>${L('รายปี (ทุก 12 เดือน)','Yearly')}</option>
+                <option value="custom" ${curCycle==='custom'?'selected':''}>${L('กำหนดเอง (ทุก N เดือน)','Custom (every N months)')}</option>
+              </select>
+            </div>
+            <div id="ebCustomWrap" class="${curCycle==='custom'?'':'hidden'}">
+              <label for="ebCycleMonths" class="text-[11px] font-medium txt-body block mb-1">${L('จำนวนเดือนต่อรอบ (N เดือน)','Months per Cycle')}</label>
+              <input id="ebCycleMonths" type="number" min="1" max="60" value="${b.cycleMonths||2}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
+            </div>
+            <button type="button" id="btnSaveEb330" class="w-full py-2.5 rounded-xl btn-accent font-semibold">${L('บันทึกบิล','Save Bill')}</button>
+          </div>
+        `);
+
+        const cycSel = document.getElementById('ebCycle');
+        const cusWrap = document.getElementById('ebCustomWrap');
+        if (cycSel && cusWrap) cycSel.onchange = () => cusWrap.classList.toggle('hidden', cycSel.value !== 'custom');
+
+        document.getElementById('btnSaveEb330').onclick = () => {
+          const name = (document.getElementById('ebName').value || '').trim();
+          const amount = parseFloat(document.getElementById('ebAmt').value);
+          const day = Math.min(31, Math.max(1, parseInt(document.getElementById('ebDay').value, 10) || 1));
+          const cycle = document.getElementById('ebCycle').value || 'monthly';
+          const cycleMonths = Math.max(1, parseInt(document.getElementById('ebCycleMonths').value, 10) || 2);
+          if (!name || isNaN(amount) || amount < 0) return showToast(L('กรุณากรอกชื่อและยอดเงิน','Please enter name and amount'));
+          saveUndoSnapshot();
+          if (isEdit) {
+            b.name = name; b.amount = amount; b.day = day; b.cycle = cycle; b.cycleMonths = cycleMonths;
+          } else {
+            state.bills.push({ id: 'b' + Date.now(), name, amount, day, cycle, cycleMonths, paid: false });
+          }
+          closeModal(); renderAll();
+          showToast(L('บันทึกบิลเรียบร้อย','Bill saved'));
+        };
+      };
+
+      // Wire "+ เพิ่มบิล" button to our enhanced modal
+      const _btnAddBill = document.getElementById('btnAddBillOrShop');
+      if (_btnAddBill) {
+        const _prevBillClick = _btnAddBill.onclick;
+        _btnAddBill.onclick = () => {
+          if ((state.subBill || 'bills') === 'bills') return openEditBillModal(null);
+          if (_prevBillClick) _prevBillClick();
+        };
+      }
+
+      const _prevRenderBills330 = renderBillsAndShop;
+      renderBillsAndShop = function() {
+        _prevRenderBills330();
+        const bills = state.bills || [];
+        const paidCnt = bills.filter(b => b.paid).length;
+        const monthlyEq = bills.reduce((s, b) => {
+          const m = BILL_CYCLE_META[b.cycle || 'monthly'] || BILL_CYCLE_META.monthly;
+          return s + m.toMo(Number(b.amount) || 0, b);
+        }, 0);
+        const sumLine = document.getElementById('billsSummaryLine');
+        if (sumLine) {
+          sumLine.innerHTML = `${L('จ่ายแล้ว','Paid')} ${paidCnt}/${bills.length} · ${L('เฉลี่ยรวม','Monthly avg')} <span class="text-sky-400 font-mono font-semibold">${fmtMoney(monthlyEq)}/${L('ด.','mo')}</span>`;
+        }
+        const shownBills = bills.filter(b => {
+          const c = b.cycle || 'monthly';
+          if (state.billCycleFilter === 'all') return true;
+          if (state.billCycleFilter === 'other') return c !== 'monthly' && c !== 'yearly';
+          return c === state.billCycleFilter;
+        });
+        const billsWrap = document.getElementById('billsListWrap');
+        if (billsWrap) {
+          billsWrap.innerHTML = shownBills.length ? shownBills.map(b => {
+            const c = b.cycle || 'monthly';
+            const meta = BILL_CYCLE_META[c] || BILL_CYCLE_META.monthly;
+            const moEq = meta.toMo(Number(b.amount) || 0, b);
+            const dayStr = String(b.day || 1).padStart(2, '0');
+            return `
+              <div class="p-3.5 flex items-center justify-between gap-2 hover:bg-white/[0.03] transition cursor-pointer" data-row-bill="${b.id}">
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${meta.cls}">${billCycleLabel_(b)}</span>
+                    <span class="text-xs font-semibold txt-ink truncate">${escHtml(b.name)}</span>
+                  </div>
+                  <div class="text-[10px] txt-sub mt-0.5">
+                    ${c==='weekly' ? L('ตัดทุกสัปดาห์','Every week') : `${L('ตัดทุกวันที่','Due day')} ${dayStr}`} · ${b.paid ? L('ชำระแล้ว','Paid') : L('รอชำระ','Unpaid')}${c!=='monthly' ? ` · ${L('เฉลี่ย','avg')} ${fmtMoney(moEq)}/${L('ด.','mo')}` : ''}
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-xs font-bold font-mono txt-ink">${fmtMoney(b.amount)}</span>
+                  <button type="button" data-toggle-bill="${b.id}" class="w-9 h-5 rounded-full transition relative ${b.paid?'bg-emerald-500':'bg-white/15'}"><span class="w-3.5 h-3.5 rounded-full bg-white absolute top-0.5 transition ${b.paid?'right-0.5':'left-0.5'}"></span></button>
+                  <button type="button" data-edit-bill="${b.id}" class="p-1 txt-sub hover:txt-ink"><i data-lucide="pencil" class="w-3.5 h-3.5 pointer-events-none"></i></button>
+                  <button type="button" data-del-bill="${b.id}" class="p-1 text-rose-400 hover:text-rose-300"><i data-lucide="trash-2" class="w-3.5 h-3.5 pointer-events-none"></i></button>
+                </div>
+              </div>`;
+          }).join('') : `<div class="p-8 text-center text-xs txt-sub">${L('ไม่มีบิลในรอบนี้','No bills in this filter')}</div>`;
+          refreshIcons(billsWrap);
+        }
       };
 
       if (typeof renderAll === 'function') renderAll();
