@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.8.2 — Personal Finance</title>
+  <title>Kura v3.9.0 — Personal Finance</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%23111319%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2214.5%22%20fill%3D%22%234FD1C5%22%2F%3E%3Cpath%20d%3D%22M35%2053C35%2048.03%2039.03%2044%2044%2044H48.2C47.4%2046.1%2047%2048.3%2047%2050.5H44C42.34%2050.5%2041%2051.84%2041%2053.5C41%2055.16%2042.34%2056.5%2044%2056.5H83C84.66%2056.5%2086%2055.16%2086%2053.5C86%2051.84%2084.66%2050.5%2083%2050.5H81C81%2048.3%2080.6%2046.1%2079.8%2044H84C88.97%2044%2093%2048.03%2093%2053V58.5H35V53Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Cpath%20d%3D%22M35%2054.5C35%2057.81%2037.69%2060.5%2041%2060.5H86C90.42%2060.5%2094%2064.08%2094%2068.5V70H81C74.92%2070%2070%2074.92%2070%2081C70%2087.08%2074.92%2092%2081%2092H94V94C94%2098.42%2090.42%20102%2086%20102H43C38.58%20102%2035%2098.42%2035%2094V54.5Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2273.5%22%20width%3D%2223%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Ccircle%20cx%3D%2281.5%22%20cy%3D%2281%22%20r%3D%223.4%22%20fill%3D%22%23111319%22%2F%3E%3C%2Fsvg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -874,8 +874,69 @@
     html:not(.dark) .glass-pill-slider {
       box-shadow: inset 0 1px 2px rgba(15,23,42,0.10), 0 1px 2px rgba(255,255,255,0.45);
     }
+    /* v3.9.0 Smooth crystal glass bars + razor-thin center-faded white top & bottom specular hairlines */
+    html:not([data-glass="off"]) .header-bar-surface,
+    html:not([data-glass="off"]) .glass-nav {
+      border: 1px solid rgba(255, 255, 255, 0.055) !important;
+      backdrop-filter: blur(18px) saturate(185%) contrast(1.04) brightness(1.04) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(185%) contrast(1.04) brightness(1.04) !important;
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.44) !important;
+    }
+    html:not(.dark):not([data-glass="off"]) .header-bar-surface,
+    html:not(.dark):not([data-glass="off"]) .glass-nav {
+      border: 1px solid rgba(15, 23, 42, 0.06) !important;
+      box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.14) !important;
+    }
+    html:not([data-glass="off"]) .header-bar-surface::before,
+    html:not([data-glass="off"]) .header-bar-surface::after,
+    html:not([data-glass="off"]) .glass-nav::before,
+    html:not([data-glass="off"]) .glass-nav::after {
+      content: '';
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      height: 1px;
+      pointer-events: none;
+      z-index: 2;
+      border-radius: 999px;
+    }
+    html:not([data-glass="off"]) .header-bar-surface::before,
+    html:not([data-glass="off"]) .glass-nav::before {
+      top: 0;
+      background: linear-gradient(90deg, transparent 2%, rgba(255,255,255,0.14) 22%, rgba(255,255,255,0.44) 50%, rgba(255,255,255,0.14) 78%, transparent 98%);
+    }
+    html:not([data-glass="off"]) .header-bar-surface::after,
+    html:not([data-glass="off"]) .glass-nav::after {
+      bottom: 0;
+      background: linear-gradient(90deg, transparent 4%, rgba(255,255,255,0.10) 24%, rgba(255,255,255,0.34) 50%, rgba(255,255,255,0.10) 76%, transparent 96%);
+    }
+    /* Droplet center-bright -> edge-faded white top & bottom hairlines */
+    .glass-pill-slider::before,
     .glass-pill-slider::after {
-      display: none !important;
+      content: '';
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      height: 1px;
+      pointer-events: none;
+      z-index: 8;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+    .glass-pill-slider::before {
+      top: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.22) 22%, rgba(255,255,255,0.68) 50%, rgba(255,255,255,0.22) 78%, transparent 100%);
+    }
+    .glass-pill-slider::after {
+      bottom: 0;
+      background: linear-gradient(90deg, transparent 2%, rgba(255,255,255,0.16) 24%, rgba(255,255,255,0.52) 50%, rgba(255,255,255,0.16) 76%, transparent 98%);
+    }
+    html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider::before,
+    html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider::after,
+    html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider::before,
+    html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider::after {
+      opacity: 1;
     }
     .glass-pill-slider .lens-optic-stage {
       position: absolute;
@@ -922,39 +983,27 @@
     html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider .lens-mag-track {
       opacity: 1;
     }
-    /* Tap glide: razor-sharp crystal water droplet (zero haze, crisp 1px specular rim) */
+    /* Tap glide: ultra-clean crystal droplet (zero milky edge haze, faded top/bottom specular lines) */
     html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider {
       top: -2px;
       bottom: -2px;
       z-index: 6;
       background: transparent;
-      border: 1px solid rgba(255,255,255,0.74);
-      backdrop-filter: contrast(1.12) brightness(1.05) saturate(1.12);
-      -webkit-backdrop-filter: contrast(1.12) brightness(1.05) saturate(1.12);
-      box-shadow:
-        inset 0 1px 0.5px rgba(255,255,255,0.96),
-        inset 0 -1px 0.5px rgba(255,255,255,0.54),
-        inset 1px 0 0.5px rgba(255,255,255,0.36),
-        inset -1px 0 0.5px rgba(255,255,255,0.36),
-        0 8px 20px rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: contrast(1.12) brightness(1.05) saturate(1.14);
+      -webkit-backdrop-filter: contrast(1.12) brightness(1.05) saturate(1.14);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.26);
     }
-    /* Press & hold / scrub: ultra-clear convex optical glass lens (crystal center + curved glass bevel like image_34e38a.webp) */
+    /* Press & hold / scrub: ultra-clear convex optical glass lens (smooth surface, zero haze, center-faded top/bottom lines) */
     html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider {
       top: -7px;
       bottom: -7px;
       z-index: 6;
       background: transparent;
-      border: 1px solid rgba(255,255,255,0.82);
-      backdrop-filter: contrast(1.14) brightness(1.05) saturate(1.18);
-      -webkit-backdrop-filter: contrast(1.14) brightness(1.05) saturate(1.18);
-      box-shadow:
-        inset 0 1.5px 1px rgba(255,255,255,0.96),
-        inset 0 -1.5px 1.5px rgba(255,255,255,0.52),
-        inset 1.5px 0 1px rgba(255,255,255,0.44),
-        inset -1.5px 0 1px rgba(255,255,255,0.44),
-        inset 0 -2px 4px rgba(192,132,252,0.16),
-        inset 2px 1px 4px rgba(125,211,252,0.14),
-        0 12px 28px rgba(0,0,0,0.32);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: contrast(1.15) brightness(1.05) saturate(1.20);
+      -webkit-backdrop-filter: contrast(1.15) brightness(1.05) saturate(1.20);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.30);
     }
     html:not(.dark):not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider,
     html:not(.dark):not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider {
@@ -1127,7 +1176,7 @@
 
     /* Splash & Toast */
     #splashScreen {
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #splashScreen.splash-hide {
       opacity: 0;
@@ -1291,7 +1340,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 </head>
 <body>
-  <!-- Kura v3.8.2 Optical Convex Glass Lens SVG Displacement Filter -->
+  <!-- Kura v3.9.0 Optical Convex Glass Lens SVG Displacement Filter -->
   <svg aria-hidden="true" width="0" height="0" style="position:fixed;left:-9999px;top:-9999px;pointer-events:none">
     <defs>
       <filter id="kuraConvexLens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -1923,13 +1972,13 @@
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 txt-sub"></i>
             </button>
-          </div>          </div>
+          </div>
           <div id="kuraVersionCard" class="k-card mt-4 px-4 py-3 flex items-center justify-between text-xs">
             <div class="flex items-center gap-2">
               <span class="font-semibold txt-ink">Kura</span>
               <span class="txt-sub">Personal Finance PWA</span>
             </div>
-            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.8.2</span>
+            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.9.0</span>
           </div>
         </div>
 
@@ -2667,6 +2716,8 @@
       let smoothTargetL = 0, smoothTargetR = 60;
       let springCx = 30, springW = 60, velCx = 0, velW = 0;
       let barScale = 1, barScaleVel = 0, barShiftX = 0, barShiftVel = 0, targetBarShiftX = 0;
+      let stretchVal = 0, stretchVel = 0;
+      let wallSquish = 0, wallSquishVel = 0, wallSide = 0, wallPush = 0;
       let dragging = false, scrubbingMode = false, tapGlide = false, holdTimer = null;
       let pointerId = null, startX = 0, didDrag = false;
       let lastHoverIdx = -1, rafId = null, lastNavW = 0;
@@ -2774,11 +2825,31 @@
       function renderLens(minX, maxX, velocity) {
         const w = Math.max(24, maxX - minX);
         const h = Math.max(24, cachedH || 36);
-        const spd = Math.abs(velocity || 0);
-        // iOS 26 velocity-driven jelly stretch/squish (sleek & elongated while gliding fast, plump when stopping)
-        const sx = (scrubbingMode || tapGlide) ? (1 + Math.min(0.11, spd * 0.009)) : 1;
-        const sy = (scrubbingMode || tapGlide) ? Math.max(0.91, 1 - Math.min(0.09, spd * 0.007)) : 1;
-        slider.style.transform = `translate3d(${minX.toFixed(2)}px, 0, 0) scaleX(${sx.toFixed(3)}) scaleY(${sy.toFixed(3)})`;
+        const navW = (cachedNavRect && cachedNavRect.width > 0) ? cachedNavRect.width : (nav.offsetWidth || 300);
+        const wallMinL = 3;
+        const wallMaxR = Math.max(30, navW - 3);
+        let drawX = minX;
+        let sx = 1, sy = 1;
+        let originX = '50%';
+        // v3.9.0 Strict volume-conserving liquid (sx * sy === 1):
+        // - Wall collision: colliding edge sticks to wall (0% or 100% origin) while opposite edge compresses inward from inertia
+        // - Free glide: stretches horizontally while compressing top/bottom inversely, then softly rebounds
+        if (wallSide !== 0 && wallSquish > 0.002) {
+          if (wallSide < 0) {
+            drawX = Math.max(wallMinL, minX);
+            originX = '0%';
+          } else {
+            drawX = Math.min(wallMaxR - w, minX);
+            originX = '100%';
+          }
+          sx = Math.max(0.84, 1 - wallSquish);
+          sy = 1 / sx; // exact constant volume
+        } else if ((scrubbingMode || tapGlide) && Math.abs(stretchVal) > 0.001) {
+          sx = Math.max(0.88, Math.min(1.18, 1 + stretchVal));
+          sy = 1 / sx; // exact constant volume (sx * sy === 1)
+        }
+        slider.style.transformOrigin = `${originX} 50%`;
+        slider.style.transform = `translate3d(${drawX.toFixed(2)}px, 0, 0) scaleX(${sx.toFixed(4)}) scaleY(${sy.toFixed(4)})`;
         if (Math.abs(w - lastRenderW) > 0.25 || Math.abs(h - lastRenderH) > 0.25) {
           lastRenderW = w; lastRenderH = h;
           slider.style.width = `${w.toFixed(2)}px`;
@@ -2844,8 +2915,48 @@
           barShiftVel = (barShiftVel + (tShift - barShiftX) * 0.11) * 0.56;
           barShiftX += barShiftVel;
 
-          const minX = springCx - springW / 2;
-          const maxX = springCx + springW / 2;
+          const navW = (cachedNavRect && cachedNavRect.width > 0) ? cachedNavRect.width : (nav.offsetWidth || 300);
+          const wallMinL = 3;
+          const wallMaxR = Math.max(30, navW - 3);
+          let minX = springCx - springW / 2;
+          let maxX = springCx + springW / 2;
+
+          // Wall-collision detection at left & right nav ends
+          let targetWallSquish = 0;
+          if (minX <= wallMinL + 0.5 && (velCx < -0.25 || wallPush < -0.01)) {
+            wallSide = -1;
+            const impact = Math.min(0.14, Math.abs(velCx) * 0.016 + Math.abs(Math.min(0, wallPush)) * 0.14);
+            targetWallSquish = impact;
+            if (minX < wallMinL) {
+              minX = wallMinL;
+              maxX = minX + springW;
+              springCx = minX + springW / 2;
+              velCx *= 0.25;
+            }
+          } else if (maxX >= wallMaxR - 0.5 && (velCx > 0.25 || wallPush > 0.01)) {
+            wallSide = 1;
+            const impact = Math.min(0.14, Math.abs(velCx) * 0.016 + Math.max(0, wallPush) * 0.14);
+            targetWallSquish = impact;
+            if (maxX > wallMaxR) {
+              maxX = wallMaxR;
+              minX = maxX - springW;
+              springCx = minX + springW / 2;
+              velCx *= 0.25;
+            }
+          }
+          // Ultra-soft spring settle for wall squish & horizontal volume-conserving stretch
+          wallSquishVel = (wallSquishVel + (targetWallSquish - wallSquish) * 0.12) * 0.66;
+          wallSquish = Math.max(0, Math.min(0.15, wallSquish + wallSquishVel));
+          if (wallSquish < 0.002 && Math.abs(wallSquishVel) < 0.002 && targetWallSquish === 0) {
+            wallSquish = 0; wallSquishVel = 0; wallSide = 0;
+          }
+
+          const targetStretch = (scrubbingMode || tapGlide) && targetWallSquish === 0
+            ? Math.min(0.16, Math.abs(velCx) * 0.013)
+            : 0;
+          stretchVel = (stretchVel + (targetStretch - stretchVal) * 0.09) * 0.68;
+          stretchVal = Math.max(-0.04, Math.min(0.17, stretchVal + stretchVel));
+
           leadL = trailL = minX;
           leadR = trailR = maxX;
           renderLens(minX, maxX, velCx);
@@ -2853,6 +2964,8 @@
           const done = !dragging
             && Math.abs(targetCx - springCx) < 0.35 && Math.abs(velCx) < 0.25
             && Math.abs(targetW - springW) < 0.35 && Math.abs(velW) < 0.25
+            && Math.abs(stretchVal) < 0.002 && Math.abs(stretchVel) < 0.002
+            && Math.abs(wallSquish) < 0.002 && Math.abs(wallSquishVel) < 0.002
             && Math.abs(1 - barScale) < 0.001 && Math.abs(barScaleVel) < 0.001
             && Math.abs(barShiftX) < 0.08 && Math.abs(barShiftVel) < 0.08;
 
@@ -2861,6 +2974,8 @@
           } else {
             springCx = targetCx; springW = targetW;
             velCx = 0; velW = 0;
+            stretchVal = 0; stretchVel = 0;
+            wallSquish = 0; wallSquishVel = 0; wallSide = 0; wallPush = 0;
             barScale = 1; barScaleVel = 0; barShiftX = 0; barShiftVel = 0; targetBarShiftX = 0;
             leadL = trailL = rawTargetL;
             leadR = trailR = rawTargetR;
@@ -2887,7 +3002,16 @@
       function updateFromClientX(clientX, isClickDown = false) {
         const nr = cachedNavRect || nav.getBoundingClientRect();
         const list = cachedItems.length ? cachedItems : items();
-        const relX = Math.max(4, Math.min(nr.width - 4, clientX - nr.left));
+        const rawRelX = clientX - nr.left;
+        const relX = Math.max(4, Math.min(nr.width - 4, rawRelX));
+        const halfEdge = Math.max(24, (cachedMetrics[0] ? cachedMetrics[0].w : 56) / 2);
+        if (scrubbingMode && rawRelX < halfEdge) {
+          wallPush = -Math.min(1, (halfEdge - rawRelX) / Math.max(20, halfEdge));
+        } else if (scrubbingMode && rawRelX > nr.width - halfEdge) {
+          wallPush = Math.min(1, (rawRelX - (nr.width - halfEdge)) / Math.max(20, halfEdge));
+        } else {
+          wallPush = 0;
+        }
         let nearestIdx = 0, bestDist = Infinity;
         for (let idx = 0; idx < list.length; idx++) {
           const m = cachedMetrics[idx] || measureItem(list[idx]);
@@ -5946,7 +6070,7 @@
       if (!sp) return;
       sp.classList.remove('splash-hide');
       sp.style.display = 'flex';
-      setTimeout(() => { sp.classList.add('splash-hide'); setTimeout(() => sp.style.display='none', 680); }, 950);
+      setTimeout(() => { sp.classList.add('splash-hide'); setTimeout(() => sp.style.display='none', 750); }, 1045);
     }
     document.getElementById('splashScreen').onclick = () => {
       const sp = document.getElementById('splashScreen');
@@ -7421,6 +7545,38 @@
               _restoring = true;
               if (cloud.backdrop === 'aurora') cloud.backdrop = 'stardust';
               const prevBills380 = Array.isArray(state.bills) ? state.bills : [];
+              if ((!Array.isArray(cloud.bills) || cloud.bills.length === 0) && !isGAS && gasUrl) {
+                try {
+                  const sepD = gasUrl.includes('?') ? '&' : '?';
+                  const dResp = await fetch(`${gasUrl}${sepD}api=1&pin=${encodeURIComponent(gasPin)}`);
+                  const dJson = await dResp.json().catch(() => null);
+                  const dSubs = (dJson && dJson.data && Array.isArray(dJson.data.subscriptions)) ? dJson.data.subscriptions : [];
+                  if (dSubs.length > 0) {
+                    const defPid = (Array.isArray(cloud.pockets) && cloud.pockets[0]) ? cloud.pockets[0].id : 'p1';
+                    cloud.bills = dSubs.map((rs, si) => {
+                      const mDay = String(rs.dueText || '').match(/(\d{1,2})/);
+                      const tStr = String(rs.type || '').trim();
+                      const cyc = (tStr === 'รายสัปดาห์' || tStr === 'weekly') ? 'weekly'
+                        : ((tStr === 'รายปี' || tStr === 'yearly') ? 'yearly'
+                        : (tStr.includes('3 เดือน') || tStr === 'quarterly' ? 'quarterly'
+                        : (tStr.includes('6 เดือน') || tStr === 'semiannual' ? 'semiannual' : 'monthly')));
+                      return {
+                        id: 'b' + (si + 1),
+                        name: String(rs.name || ('Bill ' + (si + 1))),
+                        amount: Math.round((Number(rs.price) || 0) * 100) / 100,
+                        day: mDay ? Math.min(31, Math.max(1, parseInt(mDay[1], 10))) : 1,
+                        dueText: String(rs.dueText || ''),
+                        cycle: cyc,
+                        cycleMonths: 1,
+                        pocketId: defPid,
+                        paid: Boolean(rs.paid),
+                        detail: String(rs.detail || ''),
+                        statusNote: String(rs.status || '')
+                      };
+                    });
+                  }
+                } catch (_) {}
+              }
               const cloudBillsEmpty = !Array.isArray(cloud.bills) || cloud.bills.length === 0;
               const cloudNoRoles = Array.isArray(cloud.pockets) && cloud.pockets.length > 0 && !cloud.pockets.some(p => p.role === 'goal' || p.role === 'budget');
               window._kuraOldGasWarning = Boolean(cloudBillsEmpty && cloudNoRoles);
@@ -7441,7 +7597,7 @@
                 } catch (_) {}
                 saveToUserCloudDoc(fbPayload);
               }
-              _origRenderAll();
+              renderAll();
               _restoring = false;
               const pCnt = Array.isArray(state.pockets) ? state.pockets.length : 0;
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
@@ -7777,7 +7933,7 @@
                 if (cloudSnap.backdrop === 'aurora') cloudSnap.backdrop = 'stardust';
                 Object.assign(state, cloudSnap);
                 try { localStorage.setItem(STORAGE_KEY, JSON.stringify(extractPersistable())); } catch (_) {}
-                _origRenderAll();
+                renderAll();
                 _tabDirty.home = _tabDirty.summary = _tabDirty.goals = _tabDirty.bills = _tabDirty.debts = _tabDirty.settings = false;
                 _restoring = false;
               }
@@ -8122,7 +8278,7 @@
             const isRecv = d.type === 'receivable';
             const rem = Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0));
             const badgeCls = isHold ? 'bg-sky-500/15 text-sky-400' : (isInst ? 'bg-violet-500/15 text-violet-400' : (isRecv ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'));
-            const badgeTxt = isHold ? L('เงินพัก','Held','待機金','预留') : (isInst ? L(`ผ่อน ${d.instPaid||0}/${d.instTotal||'?'}`,`Inst ${d.instPaid||0}/${d.instTotal||'?'}`,'分割','分期') : (isRecv ? L('รอรับคืน','Receivable','貸出','待收') : L('ติดหนี้','Owed','借入','欠款')));
+            const badgeTxt = isHold ? L('เงินพัก','Held','待機金','预留') : (isInst ? (Number(d.instTotal)>0 ? L(`ผ่อน ${d.instPaid||0}/${d.instTotal}`,`Inst ${d.instPaid||0}/${d.instTotal}`,'分割','分期') : L('ผ่อนชำระ','Installment','分割','分期')) : (isRecv ? L('รอรับคืน','Receivable','貸出','待收') : L('ติดหนี้','Owed','借入','欠款')));
             const amtCls = isHold ? 'text-sky-400' : (isInst ? 'text-violet-400' : (isRecv ? 'text-emerald-400' : 'text-rose-400'));
             const sign = isHold ? '' : (isRecv ? '+' : '-');
             const actTxt = isInst ? L('จ่ายงวด','Pay Inst','支払','还一期') : (isRecv ? L('รับคืน','Receive','回収','收款') : L('จ่ายคืน','Repay','返済','还款'));
@@ -9254,7 +9410,7 @@
           const pct = Math.min(100, Math.round(((Number(d.paid) || 0) / Math.max(1, Number(d.total) || 1)) * 100));
           const hold = isHold(d), inst = isInst(d), recvD = d.type === 'receivable';
           const badgeCls = hold ? 'bg-sky-500/15 text-sky-400' : (inst ? 'bg-violet-500/15 text-violet-400' : (recvD ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'));
-          const badgeTxt = hold ? L('เงินพักรอจ่าย','Held for Bill','待機金','待付预留') : (inst ? L(`ผ่อนชำระ ${d.instPaid||0}/${d.instTotal||'?'} งวด`,`Installment ${d.instPaid||0}/${d.instTotal||'?'}`,'分割払い','分期付款') : (recvD ? L('รอคนอื่นคืน','Receivable','貸出','待收') : L('หนี้ที่เราติด','Owed','借入','欠款')));
+          const badgeTxt = hold ? L('เงินพักรอจ่าย','Held for Bill','待機金','待付预留') : (inst ? (Number(d.instTotal)>0 ? L(`ผ่อนชำระ ${d.instPaid||0}/${d.instTotal} งวด`,`Installment ${d.instPaid||0}/${d.instTotal}`,'分割払い','分期付款') : L('ผ่อนชำระ','Installment','分割払い','分期付款')) : (recvD ? L('รอคนอื่นคืน','Receivable','貸出','待收') : L('หนี้ที่เราติด','Owed','借入','欠款')));
           const barCls = hold ? 'bg-sky-400' : (inst ? 'bg-violet-400' : (recvD ? 'bg-emerald-400' : 'bg-rose-400'));
           const amtCls = hold ? 'text-sky-400' : (inst ? 'text-violet-400' : (recvD ? 'text-emerald-500' : 'text-rose-500'));
           const dueLabel = d.noDue || !d.dueDate ? L('ไม่มีกำหนด','No due date','期限なし','无期限') : `${L('ครบกำหนด','Due','期限','到期')} ${fmtDate(d.dueDate)}`;
@@ -11014,7 +11170,7 @@
             : (inst ? 'bg-violet-500/15 text-violet-400' : (recvD ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'));
           const badgeTxt = settled
             ? L('✓ คืนครบแล้ว','✓ Settled')
-            : (inst ? L(`ผ่อนชำระ ${d.instPaid||0}/${d.instTotal||'?'} งวด`,`Installment ${d.instPaid||0}/${d.instTotal||'?'}`) : (recvD ? L('รอคนอื่นคืน','Owed to Me') : L('หนี้ที่เราติด','I Owe')));
+            : (inst ? (Number(d.instTotal)>0 ? L(`ผ่อนชำระ ${d.instPaid||0}/${d.instTotal} งวด`,`Installment ${d.instPaid||0}/${d.instTotal}`) : L('ผ่อนชำระ','Installment')) : (recvD ? L('รอคนอื่นคืน','Owed to Me') : L('หนี้ที่เราติด','I Owe')));
           const barCls = settled ? 'bg-emerald-400' : (inst ? 'bg-violet-400' : (recvD ? 'bg-emerald-400' : 'bg-rose-400'));
           const amtCls = settled ? 'text-emerald-400' : (inst ? 'text-violet-400' : (recvD ? 'text-emerald-500' : 'text-rose-500'));
 
@@ -11432,7 +11588,7 @@
           <div class="space-y-3 text-xs">
             <div class="p-3 rounded-xl ${isInst ? 'bg-violet-500/10 border border-violet-500/20' : 'bg-muted-tok border border-tok/50'} flex items-center justify-between gap-2">
               <div>
-                <div class="text-[11px] txt-sub">${isInst ? `${L('ผ่อนชำระ งวด','Installment')} ${d.instPaid||0}/${d.instTotal||'?'}` : (isRecv ? L('รอคนอื่นคืน','Owed to Me') : L('หนี้ที่เราติด','I Owe'))}${d.party ? ` · ${escHtml(d.party)}` : ''}</div>
+                <div class="text-[11px] txt-sub">${isInst ? (Number(d.instTotal)>0 ? `${L('ผ่อนชำระ งวด','Installment')} ${d.instPaid||0}/${d.instTotal}` : L('ผ่อนชำระ','Installment')) : (isRecv ? L('รอคนอื่นคืน','Owed to Me') : L('หนี้ที่เราติด','I Owe'))}${d.party ? ` · ${escHtml(d.party)}` : ''}</div>
                 <div class="text-[11px] txt-sub mt-0.5">${L('จ่ายแล้ว','Paid')} <span class="font-mono txt-body">${fmtMoney(paid)}</span> / <span class="font-mono txt-body">${fmtMoney(tot)}</span></div>
               </div>
               <div class="text-right">
@@ -12447,7 +12603,7 @@
           <div class="space-y-3 text-xs">
             <div class="p-3 rounded-xl ${isInst ? 'bg-violet-500/10 border border-violet-500/20' : 'bg-muted-tok border border-tok/50'} flex items-center justify-between gap-2">
               <div>
-                <div class="text-[11px] txt-sub">${isInst ? `${L('ผ่อนชำระ งวด','Installment')} ${d.instPaid||0}/${d.instTotal||'?'}` : (isRecv ? L('รอคนอื่นคืน','Owed to Me') : L('หนี้ที่เราติด','I Owe'))}${d.party ? ` · ${escHtml(d.party)}` : ''}</div>
+                <div class="text-[11px] txt-sub">${isInst ? (Number(d.instTotal)>0 ? `${L('ผ่อนชำระ งวด','Installment')} ${d.instPaid||0}/${d.instTotal}` : L('ผ่อนชำระ','Installment')) : (isRecv ? L('รอคนอื่นคืน','Owed to Me') : L('หนี้ที่เราติด','I Owe'))}${d.party ? ` · ${escHtml(d.party)}` : ''}</div>
                 <div class="text-[11px] txt-sub mt-0.5">${L('จ่ายแล้ว','Paid')} <span class="font-mono txt-body">${fmtMoney(paid)}</span> / <span class="font-mono txt-body">${fmtMoney(tot)}</span></div>
               </div>
               <div class="text-right">
@@ -14529,6 +14685,23 @@
             d.type = 'installment';
             d.category = 'installment';
             d.sheetType = 'ผ่อนชำระ';
+            const src = `${d.note || ''} ${d.title || ''}`;
+            const mFrac = src.match(/(?:งวด|inst(?:allment)?)\s*(\d+)\s*\/\s*(\d+)/i);
+            if (mFrac) {
+              if (!(Number(d.instPaid) > 0)) d.instPaid = parseInt(mFrac[1], 10) || 0;
+              if (!(Number(d.instTotal) > 0)) d.instTotal = parseInt(mFrac[2], 10) || 0;
+            } else if (!(Number(d.instTotal) > 0)) {
+              const mTot = src.match(/ผ่อน\s*(\d+)\s*งวด/i);
+              if (mTot) d.instTotal = parseInt(mTot[1], 10) || 0;
+            }
+            const mRem = src.match(/เหลือ\s*(\d+)\s*งวด/i);
+            if (mRem && Number(d.instTotal) > 0 && !(Number(d.instPaid) > 0)) {
+              d.instPaid = Math.max(0, Number(d.instTotal) - (parseInt(mRem[1], 10) || 0));
+            }
+            if (!(Number(d.instMonthly) > 0)) {
+              const mMo = src.match(/งวดละ\s*([\d,]+(?:\.\d+)?)/i);
+              if (mMo) d.instMonthly = parseFloat(String(mMo[1]).replace(/,/g, '')) || 0;
+            }
           }
         });
       }
@@ -14583,6 +14756,14 @@
       const _v370RenderAll = renderAll;
       renderAll = function() {
         normalizeDebts380_();
+        const hasGasConfigured = Boolean((localStorage.getItem('kura_gas_url_v3') || '').trim());
+        const billsEmptyNow = !Array.isArray(state.bills) || state.bills.length === 0;
+        const noRolesNow = Array.isArray(state.pockets) && state.pockets.length > 0 && !state.pockets.some(p => p.role === 'goal' || p.role === 'budget');
+        if (hasGasConfigured && billsEmptyNow && noRolesNow) {
+          window._kuraOldGasWarning = true;
+        } else if (!billsEmptyNow || !noRolesNow) {
+          window._kuraOldGasWarning = false;
+        }
         _v370RenderAll();
         injectOldGasBanner380_('subpanel-goals');
         injectOldGasBanner380_('subpanel-bills');
