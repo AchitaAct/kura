@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.5.0 — Personal Finance</title>
+  <title>Kura v3.6.0 — Personal Finance</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%23111319%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2214.5%22%20fill%3D%22%234FD1C5%22%2F%3E%3Cpath%20d%3D%22M35%2053C35%2048.03%2039.03%2044%2044%2044H48.2C47.4%2046.1%2047%2048.3%2047%2050.5H44C42.34%2050.5%2041%2051.84%2041%2053.5C41%2055.16%2042.34%2056.5%2044%2056.5H83C84.66%2056.5%2086%2055.16%2086%2053.5C86%2051.84%2084.66%2050.5%2083%2050.5H81C81%2048.3%2080.6%2046.1%2079.8%2044H84C88.97%2044%2093%2048.03%2093%2053V58.5H35V53Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Cpath%20d%3D%22M35%2054.5C35%2057.81%2037.69%2060.5%2041%2060.5H86C90.42%2060.5%2094%2064.08%2094%2068.5V70H81C74.92%2070%2070%2074.92%2070%2081C70%2087.08%2074.92%2092%2081%2092H94V94C94%2098.42%2090.42%20102%2086%20102H43C38.58%20102%2035%2098.42%2035%2094V54.5Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2273.5%22%20width%3D%2223%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Ccircle%20cx%3D%2281.5%22%20cy%3D%2281%22%20r%3D%223.4%22%20fill%3D%22%23111319%22%2F%3E%3C%2Fsvg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -842,27 +842,62 @@
     .glass-pill-slider .lens-svg {
       display: none !important;
     }
-    /* iOS 26 Liquid Glass Tap & Scrubbing state: luminous frosted specular pill, zero ugly overflow */
-    html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider,
+    /* iOS 26 Crystal Water Droplet: ultra-clear transparent glass + prismatic edge refraction + real optical text zoom */
+    .glass-nav .nav-item {
+      transition: transform 0.22s cubic-bezier(0.22,1,0.36,1), color 0.18s ease, text-shadow 0.22s ease;
+      transform-origin: center center;
+    }
+    html:not([data-glass="off"]) .glass-nav.tapping .nav-item.active,
+    html:not([data-glass="off"]) .glass-nav.scrubbing .nav-item.active {
+      transform: scale(1.13);
+      text-shadow: 0 0 10px rgba(255,255,255,0.24);
+      position: relative;
+      z-index: 3;
+    }
+    html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider {
+      top: 0px;
+      bottom: 0px;
+      z-index: 4;
+      background: radial-gradient(ellipse 92% 68% at var(--glare-x, 50%) 20%, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.02) 56%, rgba(255,255,255,0.09) 100%);
+      border: 1px solid rgba(255,255,255,0.52);
+      backdrop-filter: blur(0.4px) contrast(1.10) brightness(1.12) saturate(1.45);
+      -webkit-backdrop-filter: blur(0.4px) contrast(1.10) brightness(1.12) saturate(1.45);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255,255,255,0.85),
+        inset 0 -1.5px 2px rgba(255,255,255,0.30),
+        inset 2px 0 4px rgba(125,211,252,0.36),
+        inset -2px 0 4px rgba(244,114,182,0.28),
+        0 6px 18px rgba(0,0,0,0.26);
+    }
     html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider {
-      top: 2px;
-      bottom: 2px;
-      z-index: 2;
-      background: linear-gradient(180deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.11) 52%, rgba(255,255,255,0.16) 100%);
-      border: 1px solid rgba(255,255,255,0.44);
-      backdrop-filter: blur(14px) saturate(185%);
-      -webkit-backdrop-filter: blur(14px) saturate(185%);
-      box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.62), inset 0 -1px 1px rgba(255,255,255,0.18), 0 4px 16px rgba(0,0,0,0.26);
+      top: -3px;
+      bottom: -3px;
+      z-index: 4;
+      background: radial-gradient(ellipse 92% 72% at var(--glare-x, 50%) 18%, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.015) 54%, rgba(255,255,255,0.11) 100%);
+      border: 1.25px solid rgba(255,255,255,0.68);
+      backdrop-filter: blur(0.3px) contrast(1.12) brightness(1.15) saturate(1.55);
+      -webkit-backdrop-filter: blur(0.3px) contrast(1.12) brightness(1.15) saturate(1.55);
+      box-shadow:
+        inset 0 2px 2.5px rgba(255,255,255,0.92),
+        inset 0 -2px 2.5px rgba(255,255,255,0.38),
+        inset 3px 0 5px rgba(125,211,252,0.48),
+        inset -3px 0 5px rgba(244,114,182,0.38),
+        0 10px 26px rgba(0,0,0,0.34);
     }
     html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider::after,
     html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider::after {
-      opacity: 1;
+      opacity: 0.9;
     }
     html:not(.dark):not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider,
     html:not(.dark):not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider {
-      background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.62) 55%, rgba(255,255,255,0.74) 100%);
-      border: 1px solid rgba(255,255,255,0.92);
-      box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -1px 1px rgba(15,23,42,0.06), 0 4px 14px rgba(15,23,42,0.12);
+      background: radial-gradient(ellipse 92% 70% at var(--glare-x, 50%) 20%, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.08) 56%, rgba(255,255,255,0.28) 100%);
+      border: 1.25px solid rgba(255,255,255,0.95);
+      box-shadow:
+        inset 0 2px 2px rgba(255,255,255,0.98),
+        inset 0 -1.5px 2px rgba(14,165,233,0.18),
+        inset 2.5px 0 4px rgba(56,189,248,0.34),
+        inset -2.5px 0 4px rgba(244,114,182,0.24),
+        0 8px 20px rgba(15,23,42,0.14);
     }
     /* Hero Balance Card 3D interactive tilt & pointer specular glare */
     #totalBalanceCard {
@@ -1793,7 +1828,7 @@
               <span class="font-semibold txt-ink">Kura</span>
               <span class="txt-sub">Personal Finance PWA</span>
             </div>
-            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.5.0</span>
+            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.6.0</span>
           </div>
         </div>
 
@@ -2618,7 +2653,11 @@
       }
 
       function syncToActive(instant = false) {
-        const active = nav.querySelector('.nav-item.active') || items()[0];
+        let active = nav.querySelector('.nav-item.active');
+        if (!active) {
+          active = items()[0];
+          if (active) active.classList.add('active');
+        }
         if (!active || nav.offsetParent === null) return;
         refreshNavMetrics();
         const m = measureItem(active);
@@ -5404,7 +5443,7 @@
               <input id="spIncome" type="number" value="15000" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink text-sm font-mono border border-tok" placeholder="15000" />
             </div>
             <div>
-              <label class="text-[11px] txt-sub block mb-1">${L('จำนวนวัน','Days','日数','天数')}</label>
+              <label class="text-[11px] txt-sub block mb-1">${L('จำนวนวัน (ใช้คูณโหมด ×วัน)','Days (for ×Day rules)','日数','天数')}</label>
               <input id="spDays" type="number" value="${state.splitDays}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink text-sm font-mono border border-tok" placeholder="30" />
             </div>
           </div>
@@ -5419,7 +5458,7 @@
               <i data-lucide="plus" class="w-3 h-3"></i>${L('เพิ่มกฎ','Add Rule','追加','添加规则')}
             </button>
           </div>
-          <div id="spPreviewRows" class="space-y-2 text-xs max-h-56 overflow-y-auto pr-0.5"></div>
+          <div id="spPreviewRows" class="space-y-2 text-xs max-h-[46vh] overflow-y-auto pr-1"></div>
           <div class="p-3 rounded-xl bg-muted-tok space-y-1.5">
             <div class="text-[11px] txt-sub">${L('ส่วนที่เหลือเทเข้ากระเป๋า','Route remainder to','残額の振込先ポケット','剩余资金转入钱包')}</div>
             <select id="spRemPocket" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink text-xs border border-tok">
@@ -5517,8 +5556,10 @@
         const usedIds = new Set(state.splitRules.map(r => r.pocketId));
         const nextPk = state.pockets.find(p => !usedIds.has(p.id)) || state.pockets[0];
         if (!nextPk) return;
-        state.splitRules.push({ pocketId: nextPk.id, mode: '%', val: 10 });
+        state.splitRules.unshift({ pocketId: nextPk.id, mode: '%', val: 10 });
         renderSplitRows();
+        const wrapTop = document.getElementById('spPreviewRows');
+        if (wrapTop) wrapTop.scrollTop = 0;
       };
       document.querySelectorAll('[data-spc]').forEach(b => b.onclick = () => {
         state.splitCycle = b.dataset.spc;
@@ -8165,8 +8206,9 @@
           renderRows();
         });
         document.getElementById('btnAddSplitRule').onclick = () => {
-          state.splitRules.push({ pocketId: state.pockets[0]?.id, mode: '%', val: 10 });
+          state.splitRules.unshift({ pocketId: state.pockets[0]?.id, mode: '%', val: 10 });
           renderRows();
+          const sw = document.getElementById('spPreviewRows'); if (sw) sw.scrollTop = 0;
         };
         document.getElementById('btnSaveSplitPreset').onclick = () => {
           const nm = prompt(L('ตั้งชื่อสูตรแบ่งเงิน (เช่น งบสัปดาห์ 2,500)','Preset name (e.g. Weekly 2,500)','プリセット名','预设名称'));
@@ -10693,7 +10735,7 @@
 
 
     // =========================================================================
-    // Kura v3.5.0: Debt UX Overhaul
+    // Kura v3.6.0: Debt UX Overhaul
     // 1. Full multi-line notes on cards & textarea in modal
     // 2. Editable due date (hide when noDue checked, show & prefill when unchecked)
     // 3. Clear high-contrast labels on every field in Add/Edit Debt modal
@@ -11168,7 +11210,7 @@
 
 
     // =========================================================================
-    // Kura v3.5.0:
+    // Kura v3.6.0:
     // 1. Smart Debt Due Dates (1 inst -> exact date, >1 inst -> monthly day 1-31) + Home Calendar dots
     // 2. Debt Action Modal on card tap (Green: จ่าย/รับคืน | Red: เพิ่มยอดหนี้ | Edit Details button)
     // 3. Unified "แผนกระเป๋า & งบ" (Goals + Budgets merged, switchable mode, auto-create Home pocket)
@@ -12507,7 +12549,7 @@
   
 
     // =========================================================================
-    // KURA v3.5.0 — SHEET-FIRST 1-TO-1 PLANS & BUDGETS, FULL COLOR PICKER,
+    // KURA v3.6.0 — SHEET-FIRST 1-TO-1 PLANS & BUDGETS, FULL COLOR PICKER,
     // SAFE-TO-SPEND HIGHLIGHTED CHECKBOXES & DYNAMIC PAYDAY/DAYS
     // =========================================================================
     (function initKuraV341() {
@@ -13033,7 +13075,7 @@
 
 
     // =========================================================================
-    // KURA v3.5.0 — FLEXIBLE BUDGET CYCLES, PLACEHOLDER 0, SMART/UNEQUAL
+    // KURA v3.6.0 — FLEXIBLE BUDGET CYCLES, PLACEHOLDER 0, SMART/UNEQUAL
     // INSTALLMENTS & FULL SHEET<->APP FIELD PARITY (BILLS, SHOPPING, HISTORY)
     // =========================================================================
     (function initKuraV350() {
@@ -13734,6 +13776,391 @@
             if (subLine) subLine.appendChild(badge);
           });
         }
+      };
+
+      if (typeof renderAll === 'function') renderAll();
+    })();
+
+
+    // =========================================================================
+    // KURA v3.6.0 — STRUCTURED PURCHASE STATUS TOGGLES, EDITABLE QUICK CHIPS,
+    // LARGER SPLIT MODAL, PRIORITY QUICK-PICKS & DROPLET DEFAULT TAB 0 SYNC
+    // =========================================================================
+    (function initKuraV360() {
+      // 1. Ensure all glass-nav bars snap to index 0 / active cleanly after fonts & layout settle
+      const syncAllNavs360 = () => {
+        Object.keys(scrubControllers || {}).forEach(k => {
+          try { scrubControllers[k].sync(true); } catch(_) {}
+        });
+      };
+      requestAnimationFrame(() => requestAnimationFrame(syncAllNavs360));
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncAllNavs360).catch(() => {});
+      }
+
+      // 2. Make Split Income Modal noticeably wider & more spacious (restore on closeModal)
+      const _v350OpenSplitModal = openSplitModal;
+      const _v350CloseModal = closeModal;
+      closeModal = function() {
+        const panel = document.getElementById('modalPanel');
+        if (panel) {
+          panel.classList.remove('max-w-2xl');
+          panel.classList.add('max-w-lg');
+        }
+        return _v350CloseModal();
+      };
+      openSplitModal = function() {
+        _v350OpenSplitModal();
+        const panel = document.getElementById('modalPanel');
+        if (panel) {
+          panel.classList.remove('max-w-lg');
+          panel.classList.add('max-w-2xl');
+        }
+      };
+
+      // 3. Purchase History: Paid / Unpaid (+ Method) & Received / Waiting / Digital toggles
+      const parsePhStatus360_ = (noteStr) => {
+        const s = String(noteStr || '').trim();
+        let paidStatus = 'paid';
+        let unpaidMethod = 'SPayLater';
+        let deliveryStatus = 'received';
+
+        if (/ยังไม่ครบ|ค้างจ่าย|ผ่อนอยู่|มัดจำ|รอจ่าย|ค้างชำระ/i.test(s)) {
+          paidStatus = 'unpaid';
+          if (/spay|spaylater/i.test(s)) unpaidMethod = 'SPayLater';
+          else if (/บัตรเครดิต|0%/i.test(s)) unpaidMethod = 'ผ่อนบัตรเครดิต 0%';
+          else if (/มัดจำ|พรีออเดอร์|pre-?order/i.test(s)) unpaidMethod = 'มัดจำ / พรีออเดอร์';
+          else if (/cod|ปลายทาง/i.test(s)) unpaidMethod = 'เก็บเงินปลายทาง (COD)';
+          else unpaidMethod = 'อื่นๆ';
+        }
+        if (/รอรับของ|ยังไม่รับ|กำลังส่ง|พรีออเดอร์/i.test(s)) {
+          deliveryStatus = 'waiting';
+        } else if (/ดิจิทัล|บริการ|steam|digital/i.test(s) && !/รับของแล้ว/i.test(s)) {
+          deliveryStatus = 'digital';
+        }
+        return { paidStatus, unpaidMethod, deliveryStatus };
+      };
+
+      const composePhNote360_ = (paidStatus, unpaidMethod, unpaidCustom, deliveryStatus, extraNote) => {
+        const payPart = paidStatus === 'paid'
+          ? L('จ่ายครบแล้ว', 'Paid')
+          : `${L('ยังไม่ครบ', 'Unpaid')} (${unpaidMethod === 'อื่นๆ' ? (unpaidCustom || L('ผ่อน/ค้างจ่าย', 'Installment')) : unpaidMethod})`;
+        const delPart = deliveryStatus === 'received'
+          ? L('รับของแล้ว', 'Received')
+          : (deliveryStatus === 'waiting' ? L('รอรับของ', 'Waiting delivery') : L('ดิจิทัล/บริการ', 'Digital'));
+        const base = `${payPart} · ${delPart}`;
+        const cleanExtra = String(extraNote || '')
+          .replace(/^(จ่ายครบแล้ว|ยังไม่ครบ\s*\([^)]*\)|จ่ายครบ)\s*([·\-/|]\s*)?/i, '')
+          .replace(/^(รับของแล้ว|รอรับของ|ดิจิทัล\/บริการ)\s*([·\-/|]\s*)?/i, '')
+          .trim();
+        return cleanExtra ? `${base} · ${cleanExtra}` : base;
+      };
+
+      openEditPhModal = function(phid = null) {
+        const existing = phid ? (state.purchaseHistory || []).find(x => x.id === phid) : null;
+        const ph = existing || { name: '', price: 0, sellPrice: 0, date: kuraTodayIso(), note: '', pocketId: state.pockets[0]?.id || '' };
+        const parsed = parsePhStatus360_(ph.note);
+        let paidStatus = ph.paidStatus || parsed.paidStatus;
+        let unpaidMethod = ph.unpaidMethod || parsed.unpaidMethod;
+        let deliveryStatus = ph.deliveryStatus || parsed.deliveryStatus;
+
+        const methods = ['SPayLater', 'ผ่อนบัตรเครดิต 0%', 'มัดจำ / พรีออเดอร์', 'เก็บเงินปลายทาง (COD)', 'อื่นๆ'];
+        const isKnownMethod = methods.includes(unpaidMethod);
+        const selMethod = isKnownMethod ? unpaidMethod : 'อื่นๆ';
+        const customMethodVal = isKnownMethod ? '' : unpaidMethod;
+
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold txt-ink">${existing ? L('แก้ไขประวัติการซื้อ','Edit Purchase History') : L('เพิ่มประวัติการซื้อ','Add Purchase History')}</h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label for="ephName" class="text-[11px] font-medium txt-body block mb-1">${L('รายการสินค้า','Item Name')}</label>
+              <input id="ephName" value="${escAttr(ph.name || '')}" placeholder="${escAttr(L('ชื่อรายการที่ซื้อ','Purchased item'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="ephPrice" class="text-[11px] font-medium txt-body block mb-1">${L('ราคาซื้อ (THB)','Buy Price')}</label>
+                <input id="ephPrice" type="number" step="0.01" min="0" value="${Number(ph.price) > 0 ? ph.price : ''}" placeholder="0" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
+              </div>
+              <div>
+                <label for="ephSellPrice" class="text-[11px] font-medium txt-body block mb-1">${L('ราคาขาย (ถ้าขายต่อ)','Sell Price (if sold)')}</label>
+                <input id="ephSellPrice" type="number" step="0.01" min="0" value="${Number(ph.sellPrice) > 0 ? ph.sellPrice : ''}" placeholder="0" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="ephDate" class="text-[11px] font-medium txt-body block mb-1">${L('วันที่ซื้อ','Purchase Date')}</label>
+                <input id="ephDate" type="date" value="${escAttr(ph.date || kuraTodayIso())}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
+              </div>
+              <div>
+                <label for="ephPocket" class="text-[11px] font-medium txt-body block mb-1">${L('กระเป๋าที่จ่าย (ในแอป)','Pocket (App)')}</label>
+                <select id="ephPocket" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok">
+                  ${(state.pockets || []).map(p => `<option value="${p.id}" ${ph.pocketId===p.id?'selected':''}>${escHtml(DN(p.name, p.customName))}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-muted-tok/70 border border-tok/70 space-y-2.5">
+              <div>
+                <div class="text-[11px] font-medium txt-body mb-1.5">${L('สถานะการจ่ายเงิน','Payment Status')}</div>
+                <div class="grid grid-cols-2 gap-1.5" id="ephPayBtns">
+                  <button type="button" data-ph-pay="paid" class="py-2 rounded-xl text-xs font-semibold transition ${paidStatus==='paid'?'bg-emerald-500 text-white':'bg-[var(--surface)] txt-sub border border-tok'}">✓ ${L('จ่ายครบแล้ว','Paid in Full')}</button>
+                  <button type="button" data-ph-pay="unpaid" class="py-2 rounded-xl text-xs font-semibold transition ${paidStatus==='unpaid'?'bg-amber-500 text-white':'bg-[var(--surface)] txt-sub border border-tok'}">⏳ ${L('จ่ายยังไม่ครบ','Not Fully Paid')}</button>
+                </div>
+              </div>
+              <div id="ephUnpaidWrap" class="${paidStatus==='unpaid'?'':'hidden'} space-y-1.5">
+                <label for="ephUnpaidMethod" class="text-[10px] txt-sub block">${L('รูปแบบการจ่ายที่ค้าง / ผ่อน','Payment Type / Plan')}</label>
+                <select id="ephUnpaidMethod" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink border border-tok">
+                  ${methods.map(m => `<option value="${escAttr(m)}" ${selMethod===m?'selected':''}>${escHtml(m)}</option>`).join('')}
+                </select>
+                <input id="ephUnpaidCustom" value="${escAttr(customMethodVal)}" placeholder="${escAttr(L('ระบุรายละเอียด เช่น ผ่อน 3 งวด / มัดจำ 500','e.g. 3 installments / 500 deposit'))}" class="${selMethod==='อื่นๆ'?'':'hidden'} w-full p-2 rounded-lg bg-[var(--surface)] txt-ink border border-tok"/>
+              </div>
+              <div>
+                <div class="text-[11px] font-medium txt-body mb-1.5">${L('สถานะการรับของ','Delivery Status')}</div>
+                <div class="grid grid-cols-3 gap-1.5" id="ephDelBtns">
+                  <button type="button" data-ph-del="received" class="py-1.5 rounded-xl text-[11px] font-semibold transition ${deliveryStatus==='received'?'bg-emerald-500 text-white':'bg-[var(--surface)] txt-sub border border-tok'}">📦 ${L('รับของแล้ว','Received')}</button>
+                  <button type="button" data-ph-del="waiting" class="py-1.5 rounded-xl text-[11px] font-semibold transition ${deliveryStatus==='waiting'?'bg-sky-500 text-white':'bg-[var(--surface)] txt-sub border border-tok'}">🚚 ${L('รอรับของ','Waiting')}</button>
+                  <button type="button" data-ph-del="digital" class="py-1.5 rounded-xl text-[11px] font-semibold transition ${deliveryStatus==='digital'?'bg-violet-500 text-white':'bg-[var(--surface)] txt-sub border border-tok'}">⚡ ${L('ดิจิทัล','Digital')}</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="ephNote" class="text-[11px] font-medium txt-body block mb-1">${L('หมายเหตุเพิ่มเติม (ซิงก์คอลัมน์ E ใน Sheet)','Additional Note (Sheet Col E)')}</label>
+              <textarea id="ephNote" rows="2" placeholder="${escAttr(L('รายละเอียดเพิ่มเติม เช่น ร้านค้า / โปรโมชัน','Optional details / store / promo'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok resize-y">${escHtml(ph.note || '')}</textarea>
+            </div>
+            <button type="button" id="btnSaveEph360" class="w-full py-2.5 rounded-xl btn-accent font-semibold">${L('บันทึกประวัติการซื้อ','Save Purchase')}</button>
+          </div>
+        `);
+
+        const methodSel = document.getElementById('ephUnpaidMethod');
+        const customIn = document.getElementById('ephUnpaidCustom');
+        const unpaidWrap = document.getElementById('ephUnpaidWrap');
+
+        const syncPayUI = () => {
+          document.querySelectorAll('#ephPayBtns [data-ph-pay]').forEach(b => {
+            const on = b.dataset.phPay === paidStatus;
+            b.className = `py-2 rounded-xl text-xs font-semibold transition ${on ? (paidStatus==='paid'?'bg-emerald-500 text-white':'bg-amber-500 text-white') : 'bg-[var(--surface)] txt-sub border border-tok'}`;
+          });
+          if (unpaidWrap) unpaidWrap.classList.toggle('hidden', paidStatus !== 'unpaid');
+        };
+        const syncDelUI = () => {
+          document.querySelectorAll('#ephDelBtns [data-ph-del]').forEach(b => {
+            const on = b.dataset.phDel === deliveryStatus;
+            const col = deliveryStatus === 'received' ? 'bg-emerald-500 text-white' : (deliveryStatus === 'waiting' ? 'bg-sky-500 text-white' : 'bg-violet-500 text-white');
+            b.className = `py-1.5 rounded-xl text-[11px] font-semibold transition ${on ? col : 'bg-[var(--surface)] txt-sub border border-tok'}`;
+          });
+        };
+        document.querySelectorAll('#ephPayBtns [data-ph-pay]').forEach(b => {
+          b.onclick = () => { paidStatus = b.dataset.phPay; syncPayUI(); };
+        });
+        document.querySelectorAll('#ephDelBtns [data-ph-del]').forEach(b => {
+          b.onclick = () => { deliveryStatus = b.dataset.phDel; syncDelUI(); };
+        });
+        if (methodSel && customIn) {
+          methodSel.onchange = () => customIn.classList.toggle('hidden', methodSel.value !== 'อื่นๆ');
+        }
+
+        document.getElementById('btnSaveEph360').onclick = () => {
+          const name = (document.getElementById('ephName').value || '').trim();
+          if (!name) return showToast(L('กรุณากรอกชื่อรายการ','Please enter item name'));
+          const price = Math.max(0, parseFloat(document.getElementById('ephPrice').value) || 0);
+          const sellPrice = Math.max(0, parseFloat(document.getElementById('ephSellPrice').value) || 0);
+          const date = document.getElementById('ephDate').value || kuraTodayIso();
+          const pocketId = document.getElementById('ephPocket').value;
+          const mVal = methodSel ? methodSel.value : 'SPayLater';
+          const cVal = customIn ? customIn.value.trim() : '';
+          const finalMethod = mVal === 'อื่นๆ' ? (cVal || 'อื่นๆ') : mVal;
+          const rawNote = (document.getElementById('ephNote').value || '').trim();
+          const finalNote = composePhNote360_(paidStatus, mVal, cVal, deliveryStatus, rawNote);
+          saveUndoSnapshot();
+          if (existing) {
+            existing.name = name; existing.price = price; existing.sellPrice = sellPrice;
+            existing.date = date; existing.pocketId = pocketId;
+            existing.paidStatus = paidStatus; existing.unpaidMethod = finalMethod; existing.deliveryStatus = deliveryStatus;
+            existing.note = finalNote;
+          } else {
+            if (!Array.isArray(state.purchaseHistory)) state.purchaseHistory = [];
+            state.purchaseHistory.unshift({
+              id: 'ph' + Date.now(), name, price, sellPrice, date, pocketId,
+              paidStatus, unpaidMethod: finalMethod, deliveryStatus, note: finalNote
+            });
+          }
+          closeModal(); renderAll();
+          showToast(existing ? L('อัปเดตประวัติการซื้อแล้ว','Purchase updated') : L('เพิ่มประวัติการซื้อแล้ว','Purchase added'));
+        };
+      };
+
+      // 4. Shopping Plan: Add universal priority quick-pick chips in openEditShopModal
+      const _v350OpenEditShopModal = openEditShopModal;
+      openEditShopModal = function(sid = null) {
+        _v350OpenEditShopModal(sid);
+        const prioEl = document.getElementById('esPriority');
+        if (!prioEl || !prioEl.parentNode) return;
+        const quickPrios = [L('จำเป็นมาก','Must-have'), L('อยากได้','Want'), L('รอได้ / ช่วง Sale','Nice-to-have')];
+        const bar = document.createElement('div');
+        bar.className = 'flex flex-wrap gap-1 pt-1';
+        bar.innerHTML = quickPrios.map(p => `<button type="button" data-qprio="${escAttr(p)}" class="px-2 py-0.5 rounded-full bg-muted-tok border border-tok text-[10px] txt-sub hover:txt-ink transition">${escHtml(p)}</button>`).join('');
+        prioEl.parentNode.appendChild(bar);
+        bar.querySelectorAll('[data-qprio]').forEach(btn => {
+          btn.onclick = () => { prioEl.value = btn.dataset.qprio; };
+        });
+      };
+
+      // 5. Mark bill dueText as explicitly edited when user edits day/due in openEditBillModal
+      const _v350OpenEditBillModal = openEditBillModal;
+      openEditBillModal = function(bid = null) {
+        _v350OpenEditBillModal(bid);
+        const isEdit = Boolean(bid);
+        const b = isEdit ? (state.bills || []).find(x => x.id === bid) : null;
+        const dayEl = document.getElementById('ebDay');
+        const origDay = dayEl ? dayEl.value : '';
+        const saveBtn = document.getElementById('btnSaveEb330');
+        if (!saveBtn) return;
+        const prevSave = saveBtn.onclick;
+        saveBtn.onclick = function(ev) {
+          const newDay = dayEl ? dayEl.value : '';
+          const dayChanged = isEdit && newDay !== origDay;
+          if (typeof prevSave === 'function') prevSave.call(this, ev);
+          if (dayChanged && b) {
+            b._dueEdited = true;
+            b.dueText = b.cycle === 'weekly' ? 'ทุกสัปดาห์' : (`วันที่ ${b.day}`);
+          }
+        };
+      };
+
+      // 6. Editable Quick Entry Chips inside openQuickTxModal (state.quickChips)
+      const DEFAULT_QUICK_CHIPS_360 = [
+        { id: 'qc1', lbl: 'ข้าว', type: 'expense', pocketName: 'Food', amount: '' },
+        { id: 'qc2', lbl: 'ค่ารถ', type: 'expense', pocketName: 'ค่ารถ', amount: '' },
+        { id: 'qc3', lbl: 'กาแฟ/ขนม', type: 'expense', pocketName: 'freedom', amount: '' },
+        { id: 'qc4', lbl: 'ช้อปปิ้ง', type: 'expense', pocketName: 'shopping budget', amount: '' },
+        { id: 'qc5', lbl: 'แม่โอนมา', type: 'income', pocketName: 'freedom', amount: '' }
+      ];
+      function getQuickChips360_() {
+        if (!Array.isArray(state.quickChips) || !state.quickChips.length) {
+          state.quickChips = DEFAULT_QUICK_CHIPS_360.map(x => Object.assign({}, x));
+        }
+        return state.quickChips;
+      }
+
+      window.openQuickChipsEditorModal = function(returnPocketId, returnFromActionMenu) {
+        const chips = getQuickChips360_();
+        const renderChipRows = () => chips.map((c, idx) => `
+          <div class="p-2.5 rounded-xl bg-muted-tok border border-tok/70 space-y-2" data-qce-row="${idx}">
+            <div class="flex items-center gap-1.5">
+              <input data-qce-lbl="${idx}" value="${escAttr(c.lbl || '')}" placeholder="${escAttr(L('ชื่อปุ่ม เช่น กาแฟ','Chip label'))}" class="flex-1 min-w-0 p-1.5 rounded-lg bg-[var(--surface)] txt-ink text-xs border border-tok" />
+              <select data-qce-type="${idx}" class="p-1.5 rounded-lg bg-[var(--surface)] txt-ink text-xs border border-tok">
+                <option value="expense" ${c.type!=='income'?'selected':''}>${L('รายจ่าย','Expense')}</option>
+                <option value="income" ${c.type==='income'?'selected':''}>${L('รายรับ','Income')}</option>
+              </select>
+              <button type="button" data-qce-del="${idx}" class="p-1.5 txt-sub hover:text-rose-400 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5 pointer-events-none"></i></button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <select data-qce-pk="${idx}" class="p-1.5 rounded-lg bg-[var(--surface)] txt-ink text-xs border border-tok">
+                ${(state.pockets || []).map(p => {
+                  const sel = (c.pocketId && c.pocketId === p.id) || (!c.pocketId && c.pocketName && p.name.toLowerCase().includes(c.pocketName.toLowerCase()));
+                  return `<option value="${p.id}" ${sel?'selected':''}>${escHtml(DN(p.name, p.customName))}</option>`;
+                }).join('')}
+              </select>
+              <input data-qce-amt="${idx}" type="number" step="any" min="0" value="${c.amount || ''}" placeholder="${escAttr(L('ยอดตั้งต้น (ไม่บังคับ)','Default amt (opt)'))}" class="p-1.5 rounded-lg bg-[var(--surface)] txt-ink text-xs font-mono border border-tok" />
+            </div>
+          </div>
+        `).join('');
+
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <button type="button" id="btnQceBack" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+              <h3 class="text-sm font-bold txt-ink">${L('แก้ไขเมนูด่วน (Quick Chips)','Edit Quick Chips')}</h3>
+            </div>
+            <button type="button" id="btnQceAdd" class="px-2.5 py-1 rounded-full lg-pill text-[11px] font-medium txt-ink inline-flex items-center gap-1"><i data-lucide="plus" class="w-3 h-3"></i>${L('เพิ่มปุ่ม','Add')}</button>
+          </div>
+          <div id="qceList" class="space-y-2 max-h-[52vh] overflow-y-auto pr-0.5">${renderChipRows()}</div>
+          <button type="button" id="btnQceSave" class="w-full mt-3 py-2.5 rounded-xl btn-accent text-xs font-semibold">${L('บันทึกเมนูด่วน','Save Quick Chips')}</button>
+        `);
+
+        const bindList = () => {
+          document.querySelectorAll('[data-qce-del]').forEach(btn => {
+            btn.onclick = () => {
+              const i = parseInt(btn.dataset.qceDel, 10);
+              chips.splice(i, 1);
+              document.getElementById('qceList').innerHTML = renderChipRows();
+              refreshIcons(document.getElementById('modalPanel'));
+              bindList();
+            };
+          });
+        };
+        bindList();
+
+        document.getElementById('btnQceAdd').onclick = () => {
+          chips.unshift({ id: 'qc' + Date.now(), lbl: '', type: 'expense', pocketId: state.pockets[0]?.id || '', amount: '' });
+          const listEl = document.getElementById('qceList');
+          listEl.innerHTML = renderChipRows();
+          listEl.scrollTop = 0;
+          refreshIcons(document.getElementById('modalPanel'));
+          bindList();
+        };
+
+        document.getElementById('btnQceBack').onclick = () => openQuickTxModal(returnPocketId, returnFromActionMenu);
+
+        document.getElementById('btnQceSave').onclick = () => {
+          const rows = document.querySelectorAll('#qceList [data-qce-row]');
+          const next = [];
+          rows.forEach((row, i) => {
+            const lbl = (row.querySelector(`[data-qce-lbl="${i}"]`)?.value || '').trim();
+            if (!lbl) return;
+            const type = row.querySelector(`[data-qce-type="${i}"]`)?.value || 'expense';
+            const pocketId = row.querySelector(`[data-qce-pk="${i}"]`)?.value || '';
+            const pk = (state.pockets || []).find(p => p.id === pocketId);
+            const amtRaw = row.querySelector(`[data-qce-amt="${i}"]`)?.value || '';
+            const amount = amtRaw !== '' && Number(amtRaw) > 0 ? Number(amtRaw) : '';
+            next.push({ id: 'qc' + (Date.now() + i), lbl, type, pocketId, pocketName: pk ? pk.name : '', amount });
+          });
+          state.quickChips = next.length ? next : DEFAULT_QUICK_CHIPS_360.map(x => Object.assign({}, x));
+          if (typeof persistAll === 'function') persistAll();
+          showToast(L('บันทึกเมนูด่วนแล้ว','Quick chips saved'));
+          openQuickTxModal(returnPocketId, returnFromActionMenu);
+        };
+      };
+
+      const _v350OpenQuickTxModal = openQuickTxModal;
+      openQuickTxModal = function(pocketId = state.pockets[0]?.id, fromActionMenu = false) {
+        _v350OpenQuickTxModal(pocketId, fromActionMenu);
+        const chipsWrap = document.getElementById('qTxChips');
+        if (!chipsWrap) return;
+        const chips = getQuickChips360_();
+        chipsWrap.innerHTML = chips.map((c, i) =>
+          `<button type="button" data-qchip360="${i}" class="px-2.5 py-1 rounded-full lg-pill text-[11px] txt-body hover:txt-ink transition">${escHtml(c.lbl)}${c.amount ? ` · ${c.amount}` : ''}</button>`
+        ).join('') + `<button type="button" id="btnEditQuickChips360" class="px-2.5 py-1 rounded-full border border-dashed border-tok text-[11px] txt-sub hover:txt-ink inline-flex items-center gap-1 transition"><i data-lucide="pencil" class="w-3 h-3"></i>${L('แก้ไข','Edit')}</button>`;
+        refreshIcons(chipsWrap);
+
+        chipsWrap.querySelectorAll('[data-qchip360]').forEach(btn => {
+          btn.onclick = () => {
+            const c = chips[parseInt(btn.dataset.qchip360, 10)];
+            if (!c) return;
+            const expBtn = document.getElementById('txTypeExp');
+            const incBtn = document.getElementById('txTypeInc');
+            if (c.type === 'income' && incBtn) incBtn.click();
+            else if (expBtn) expBtn.click();
+            const titleEl = document.getElementById('txTitle');
+            const amtEl = document.getElementById('txAmt');
+            const pkEl = document.getElementById('txPocket');
+            if (titleEl) titleEl.value = c.lbl;
+            if (amtEl && c.amount) amtEl.value = c.amount;
+            if (pkEl) {
+              const matchPk = (c.pocketId && state.pockets.find(p => p.id === c.pocketId))
+                || (c.pocketName && state.pockets.find(p => p.name.toLowerCase().includes(c.pocketName.toLowerCase())));
+              if (matchPk) pkEl.value = matchPk.id;
+            }
+            if (amtEl) amtEl.focus();
+          };
+        });
+
+        const editBtn = document.getElementById('btnEditQuickChips360');
+        if (editBtn) editBtn.onclick = () => openQuickChipsEditorModal(pocketId, fromActionMenu);
       };
 
       if (typeof renderAll === 'function') renderAll();
