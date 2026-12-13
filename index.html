@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.11.0 — Personal Finance</title>
+  <title>Kura v3.12.0 — Personal Finance</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%23111319%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2214.5%22%20fill%3D%22%234FD1C5%22%2F%3E%3Cpath%20d%3D%22M35%2053C35%2048.03%2039.03%2044%2044%2044H48.2C47.4%2046.1%2047%2048.3%2047%2050.5H44C42.34%2050.5%2041%2051.84%2041%2053.5C41%2055.16%2042.34%2056.5%2044%2056.5H83C84.66%2056.5%2086%2055.16%2086%2053.5C86%2051.84%2084.66%2050.5%2083%2050.5H81C81%2048.3%2080.6%2046.1%2079.8%2044H84C88.97%2044%2093%2048.03%2093%2053V58.5H35V53Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Cpath%20d%3D%22M35%2054.5C35%2057.81%2037.69%2060.5%2041%2060.5H86C90.42%2060.5%2094%2064.08%2094%2068.5V70H81C74.92%2070%2070%2074.92%2070%2081C70%2087.08%2074.92%2092%2081%2092H94V94C94%2098.42%2090.42%20102%2086%20102H43C38.58%20102%2035%2098.42%2035%2094V54.5Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2273.5%22%20width%3D%2223%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Ccircle%20cx%3D%2281.5%22%20cy%3D%2281%22%20r%3D%223.4%22%20fill%3D%22%23111319%22%2F%3E%3C%2Fsvg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -874,18 +874,18 @@
     html:not(.dark) .glass-pill-slider {
       box-shadow: inset 0 1px 2px rgba(15,23,42,0.10), 0 1px 2px rgba(255,255,255,0.45);
     }
-    /* v3.11.0 Deeper richer crystal glass bars + razor-thin center-faded white top & bottom specular hairlines */
+    /* v3.12.0 Luminous ~40% brighter translucent Liquid Glass bars + sharp white top/bottom hairlines */
     html.dark:not([data-glass="off"]) .header-bar-surface,
     html.dark:not([data-glass="off"]) .glass-nav:not(#mainNavDesktop) {
-      background: rgba(14, 18, 28, 0.78) !important;
-      border: 1px solid rgba(255, 255, 255, 0.075) !important;
-      backdrop-filter: blur(22px) saturate(190%) contrast(1.06) brightness(0.96) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(190%) contrast(1.06) brightness(0.96) !important;
-      box-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.62) !important;
+      background: rgba(74, 84, 108, 0.34) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      backdrop-filter: blur(20px) saturate(195%) contrast(1.04) brightness(1.18) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(195%) contrast(1.04) brightness(1.18) !important;
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.44) !important;
     }
     html.dark {
-      --pill-rest-bg: rgba(5, 8, 15, 0.84);
-      --pill-rest-border: rgba(255, 255, 255, 0.17);
+      --pill-rest-bg: rgba(15, 19, 31, 0.54);
+      --pill-rest-border: rgba(255, 255, 255, 0.18);
     }
     html:not(.dark):not([data-glass="off"]) .header-bar-surface,
     html:not(.dark):not([data-glass="off"]) .glass-nav:not(#mainNavDesktop) {
@@ -895,7 +895,7 @@
       -webkit-backdrop-filter: blur(20px) saturate(185%) contrast(1.04) !important;
       box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.16) !important;
     }
-    /* v3.11.0 Frameless desktop nav inside single outer header bar + spacious resting pill almost flush with outer bar */
+    /* v3.12.0 Frameless desktop nav inside single outer header bar + spacious resting pill almost flush with outer bar */
     #mainNavDesktop {
       display: grid !important;
       grid-template-columns: repeat(6, 78px) !important;
@@ -939,45 +939,28 @@
       line-height: 1.15 !important;
       border-radius: 999px;
     }
-    /* v3.11.0 Filled active icon/item inside frame vs muted outline outside frame */
-    .glass-nav .nav-item:not(.active),
-    .glass-pill-slider .lens-mag-item:not(.active) {
-      opacity: 0.62 !important;
-      font-weight: 500 !important;
-    }
-    .glass-nav .nav-item:not(.active) svg,
-    .glass-pill-slider .lens-mag-item:not(.active) svg {
-      fill: none !important;
-      stroke-width: 1.75;
-    }
-    .glass-nav .nav-item.active,
-    .glass-pill-slider .lens-mag-item.active {
-      opacity: 1 !important;
-      font-weight: 700 !important;
+    /* v3.12.0 Steady normal white always (zero flash/glow), solid borderless filled icon inside frame/droplet vs outline outside */
+    .glass-nav .nav-item,
+    .glass-pill-slider .lens-mag-item {
       color: var(--ink) !important;
+      opacity: 1 !important;
+      font-weight: 600 !important;
+      text-shadow: none !important;
     }
-    html.dark .glass-nav .nav-item.active,
-    html.dark .glass-pill-slider .lens-mag-item.active {
-      color: #FFFFFF !important;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.22);
+    .glass-nav .nav-item svg,
+    .glass-pill-slider .lens-mag-item svg {
+      filter: none !important;
     }
-    .glass-nav .nav-item.active svg,
-    .glass-pill-slider .lens-mag-item.active svg {
-      stroke-width: 2.25;
-      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.26));
-    }
-    .glass-nav .nav-item.active svg path,
-    .glass-nav .nav-item.active svg rect,
-    .glass-nav .nav-item.active svg circle,
-    .glass-nav .nav-item.active svg polygon,
-    .glass-pill-slider .lens-mag-item.active svg path,
-    .glass-pill-slider .lens-mag-item.active svg rect,
-    .glass-pill-slider .lens-mag-item.active svg circle,
-    .glass-pill-slider .lens-mag-item.active svg polygon {
-      fill: currentColor;
-      fill-opacity: 0.36;
-    }
-    /* v3.11.0 Grid pocket cards: menu-style crystal glass + center-bright top/bottom specular hairlines */
+    /* Outside frame: show outline icon, hide solid filled icon */
+    .glass-nav .nav-item .nav-ico-outline { display: block; }
+    .glass-nav .nav-item .nav-ico-filled { display: none; }
+    /* Resting active tab inside dark pill: show solid borderless filled icon (unless droplet is actively raised/scrubbing) */
+    .glass-nav:not(.scrubbing):not(.tapping) .nav-item.active .nav-ico-outline { display: none; }
+    .glass-nav:not(.scrubbing):not(.tapping) .nav-item.active .nav-ico-filled { display: block; }
+    /* Inside raised droplet aperture: EVERY item slice entering the droplet immediately renders solid borderless filled! */
+    .glass-pill-slider .lens-mag-item .nav-ico-outline { display: none !important; }
+    .glass-pill-slider .lens-mag-item .nav-ico-filled { display: block !important; }
+    /* v3.12.0 Grid pocket cards: menu-style crystal glass + center-bright top/bottom specular hairlines */
     html:not([data-glass="off"]) [data-grid-pid] {
       position: relative;
       overflow: hidden;
@@ -1068,6 +1051,7 @@
       overflow: hidden;
       pointer-events: none;
     }
+    html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider .lens-optic-stage,
     html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider .lens-optic-stage {
       filter: url(#kuraConvexLens);
       -webkit-filter: url(#kuraConvexLens);
@@ -1106,27 +1090,27 @@
     html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider .lens-mag-track {
       opacity: 1;
     }
-    /* Tap glide: ultra-clean crystal droplet (subtle chromatic rim + faded top/bottom specular lines) */
+    /* Tap glide: ultra-clean clear crystal droplet (chromatic aberration strictly on objects entering 25% rim) */
     html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider {
       top: -2px;
       bottom: -2px;
       z-index: 6;
       background: transparent;
-      border: 1px solid rgba(255,255,255,0.14);
-      backdrop-filter: contrast(1.12) brightness(1.05) saturate(1.16);
-      -webkit-backdrop-filter: contrast(1.12) brightness(1.05) saturate(1.16);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.26), inset 1.5px 0 3px -1px rgba(56,189,248,0.24), inset -1.5px 0 3px -1px rgba(244,63,94,0.22);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: contrast(1.12) brightness(1.05) saturate(1.14);
+      -webkit-backdrop-filter: contrast(1.12) brightness(1.05) saturate(1.14);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.24);
     }
-    /* Press & hold / scrub: ultra-clear convex optical glass lens with visible chromatic aberration rim */
+    /* Press & hold / scrub: ultra-clear convex optical glass lens (pure object chromatic fringing on outer 25% rim) */
     html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider {
       top: -7px;
       bottom: -7px;
       z-index: 6;
       background: transparent;
-      border: 1px solid rgba(255,255,255,0.18);
-      backdrop-filter: contrast(1.15) brightness(1.05) saturate(1.22);
-      -webkit-backdrop-filter: contrast(1.15) brightness(1.05) saturate(1.22);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.32), inset 2.5px 0 5px -1px rgba(56,189,248,0.36), inset -2.5px 0 5px -1px rgba(244,63,94,0.34);
+      border: 1px solid rgba(255,255,255,0.20);
+      backdrop-filter: contrast(1.14) brightness(1.05) saturate(1.18);
+      -webkit-backdrop-filter: contrast(1.14) brightness(1.05) saturate(1.18);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.28);
     }
     html:not(.dark):not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider,
     html:not(.dark):not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider {
@@ -1463,7 +1447,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 </head>
 <body>
-  <!-- Kura v3.11.0 Optical Convex Glass Lens SVG Displacement Filter -->
+  <!-- Kura v3.12.0 Optical Convex Glass Lens SVG Displacement Filter -->
   <svg aria-hidden="true" width="0" height="0" style="position:fixed;left:-9999px;top:-9999px;pointer-events:none">
     <defs>
       <filter id="kuraConvexLens" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
@@ -1472,9 +1456,9 @@
         <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chR"/>
         <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chG"/>
         <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chB"/>
-        <feDisplacementMap in="chR" in2="rimMap" scale="19.5" xChannelSelector="R" yChannelSelector="G" result="dispR"/>
-        <feDisplacementMap in="chG" in2="rimMap" scale="10.5" xChannelSelector="R" yChannelSelector="G" result="dispG"/>
-        <feDisplacementMap in="chB" in2="rimMap" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="dispB"/>
+        <feDisplacementMap in="chR" in2="rimMap" scale="22.0" xChannelSelector="R" yChannelSelector="G" result="dispR"/>
+        <feDisplacementMap in="chG" in2="rimMap" scale="11.0" xChannelSelector="R" yChannelSelector="G" result="dispG"/>
+        <feDisplacementMap in="chB" in2="rimMap" scale="0.5" xChannelSelector="R" yChannelSelector="G" result="dispB"/>
         <feBlend in="dispR" in2="dispG" mode="screen" result="dispRG"/>
         <feBlend in="dispRG" in2="dispB" mode="screen"/>
       </filter>
@@ -1586,12 +1570,36 @@
         <div id="desktopNavWrap" class="hidden items-center justify-center">
           <nav id="mainNavDesktop" class="glass-nav">
             <div class="glass-pill-slider"></div>
-            <button class="nav-item active" data-tab="home"><i data-lucide="home"></i><span data-i18n="nav_home_short">หน้าแรก</span></button>
-            <button class="nav-item" data-tab="summary"><i data-lucide="pie-chart"></i><span data-i18n="nav_summary_short">สรุป</span></button>
-            <button class="nav-item" data-tab="goals"><i data-lucide="target"></i><span data-i18n="nav_goals_short">เป้าหมาย</span></button>
-            <button class="nav-item" data-tab="bills"><i data-lucide="receipt"></i><span data-i18n="nav_bills_short">บิล &amp; ช้อป</span></button>
-            <button class="nav-item" data-tab="debts"><i data-lucide="credit-card"></i><span data-i18n="nav_debts_short">หนี้สิน</span></button>
-            <button class="nav-item" data-tab="settings"><i data-lucide="settings"></i><span data-i18n="nav_settings_short">ตั้งค่า</span></button>
+            <button class="nav-item active" data-tab="home">
+              <svg class="nav-ico nav-ico-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 20v-9.5z"/><path d="M9.5 21.5V13.5h5v8"/></svg>
+              <svg class="nav-ico nav-ico-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.14 2.46a1.35 1.35 0 0 1 1.72 0l8.4 7a1.35 1.35 0 0 1 .49 1.04V19.6A2.4 2.4 0 0 1 19.35 22h-4.1a.75.75 0 0 1-.75-.75v-5.75a1.5 1.5 0 0 0-1.5-1.5h-2a1.5 1.5 0 0 0-1.5 1.5v5.75a.75.75 0 0 1-.75.75h-4.1A2.4 2.4 0 0 1 2.25 19.6V10.5c0-.4.18-.78.49-1.04l8.4-7z"/></svg>
+              <span data-i18n="nav_home_short">หน้าแรก</span>
+            </button>
+            <button class="nav-item" data-tab="summary">
+              <svg class="nav-ico nav-ico-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 14.9A9.5 9.5 0 1 1 9.1 2.8"/><path d="M22 11.5A9.5 9.5 0 0 0 12.5 2v9.5H22z"/></svg>
+              <svg class="nav-ico nav-ico-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M11 2.2a.8.8 0 0 0-.86.12A9.8 9.8 0 1 0 21.68 13.86a.8.8 0 0 0-.78-.86H11V2.2z"/><path d="M13.5 2.05a.75.75 0 0 0-.75.75v8.45h8.45a.75.75 0 0 0 .75-.75A9.2 9.2 0 0 0 13.5 2.05z"/></svg>
+              <span data-i18n="nav_summary_short">สรุป</span>
+            </button>
+            <button class="nav-item" data-tab="goals">
+              <svg class="nav-ico nav-ico-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="5.4"/><circle cx="12" cy="12" r="1.8"/></svg>
+              <svg class="nav-ico nav-ico-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.6a6.4 6.4 0 1 0 0 12.8 6.4 6.4 0 0 0 0-12.8z"/><circle cx="12" cy="12" r="3.4"/></svg>
+              <span data-i18n="nav_goals_short">เป้าหมาย</span>
+            </button>
+            <button class="nav-item" data-tab="bills">
+              <svg class="nav-ico nav-ico-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a1 1 0 0 1 1 1v17l-2.6-1.7-2.7 1.7-2.7-1.7-2.7 1.7-2.7-1.7L4 21V4a1 1 0 0 1 1-1z"/><path d="M8.5 8.5h7"/><path d="M8.5 12.5h7"/><path d="M8.5 16h4"/></svg>
+              <svg class="nav-ico nav-ico-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.2 2.5h13.6A1.7 1.7 0 0 1 20.5 4.2v16.45a.75.75 0 0 1-1.15.63l-2.25-1.45-2.3 1.48a.75.75 0 0 1-.82 0l-2-1.29-2 1.29a.75.75 0 0 1-.82 0l-2.3-1.48-2.25 1.45a.75.75 0 0 1-1.11-.63V4.2A1.7 1.7 0 0 1 5.2 2.5zM8 8a1 1 0 0 0 0 2h8a1 1 0 1 0 0-2H8zm0 4a1 1 0 0 0 0 2h5.5a1 1 0 1 0 0-2H8z"/></svg>
+              <span data-i18n="nav_bills_short">บิล &amp; ช้อป</span>
+            </button>
+            <button class="nav-item" data-tab="debts">
+              <svg class="nav-ico nav-ico-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h3.5"/></svg>
+              <svg class="nav-ico nav-ico-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M5 4.5h14A3 3 0 0 1 22 7.5V9H2V7.5A3 3 0 0 1 5 4.5z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M2 11h20v5.5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V11zm4.5 3.25a1 1 0 0 0 0 2h4a1 1 0 1 0 0-2h-4z"/></svg>
+              <span data-i18n="nav_debts_short">หนี้สิน</span>
+            </button>
+            <button class="nav-item" data-tab="settings">
+              <svg class="nav-ico nav-ico-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <svg class="nav-ico nav-ico-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.1 2.5a1.5 1.5 0 0 1 1.5-1.25h.8a1.5 1.5 0 0 1 1.5 1.25l.3 1.75c.62.19 1.21.44 1.76.74l1.46-1.02a1.5 1.5 0 0 1 1.92.18l.57.57a1.5 1.5 0 0 1 .18 1.92l-1.02 1.46c.3.55.55 1.14.74 1.76l1.75.3a1.5 1.5 0 0 1 1.25 1.5v.8a1.5 1.5 0 0 1-1.25 1.5l-1.75.3c-.19.62-.44 1.21-.74 1.76l1.02 1.46a1.5 1.5 0 0 1-.18 1.92l-.57.57a1.5 1.5 0 0 1-1.92.18l-1.46-1.02c-.55.3-1.14.55-1.76.74l-.3 1.75a1.5 1.5 0 0 1-1.5 1.25h-.8a1.5 1.5 0 0 1-1.5-1.25l-.3-1.75a7.9 7.9 0 0 1-1.76-.74l-1.46 1.02a1.5 1.5 0 0 1-1.92-.18l-.57-.57a1.5 1.5 0 0 1-.18-1.92l1.02-1.46a7.9 7.9 0 0 1-.74-1.76l-1.75-.3A1.5 1.5 0 0 1 1.25 12.4v-.8a1.5 1.5 0 0 1 1.25-1.5l1.75-.3c.19-.62.44-1.21.74-1.76L3.97 6.58a1.5 1.5 0 0 1 .18-1.92l.57-.57a1.5 1.5 0 0 1 1.92-.18l1.46 1.02c.55-.3 1.14-.55 1.76-.74l.24-1.69zM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5z"/></svg>
+              <span data-i18n="nav_settings_short">ตั้งค่า</span>
+            </button>
           </nav>
         </div>
 
@@ -1753,7 +1761,7 @@
       <div id="pocketGridWrap" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
 
       <!-- Collapsible Summary Pills (v2.0.1 Minimalist Style: Upcoming Bills & Pending Reimbursements) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 items-start">
         <div class="k-card overflow-hidden">
           <button id="btnToggleDueBills" class="w-full px-4 py-3 flex items-center justify-between text-xs hover:bg-white/5 transition">
             <span class="flex items-center gap-2.5 font-medium txt-ink">
@@ -2109,7 +2117,7 @@
               <span class="font-semibold txt-ink">Kura</span>
               <span class="txt-sub">Personal Finance PWA</span>
             </div>
-            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.11.0</span>
+            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.12.0</span>
           </div>
         </div>
 
@@ -2963,7 +2971,7 @@
         let drawX = minX;
         let sx = 1, sy = 1;
         let originX = '50%';
-        // v3.11.0 Strict volume-conserving liquid (sx * sy === 1):
+        // v3.12.0 Strict volume-conserving liquid (sx * sy === 1):
         // - Wall collision: colliding edge sticks to wall (0% or 100% origin) while opposite edge compresses inward from inertia
         // - Free glide: stretches horizontally while compressing top/bottom inversely, then softly rebounds
         if (wallSide !== 0 && wallSquish > 0.002) {
@@ -3031,27 +3039,27 @@
       function startAnim() {
         if (rafId) return;
         const step = () => {
-          // v3.11.0: Another ~30% slower viscous glide & collapse + instant wall bounce-back (never sticks)
+          // v3.12.0: Ultra-soft plush water-balloon physics (heavily damped, zero harsh bounce)
           if (!dragging) { wallPush = 0; wallReboundLatch = 0; }
           if (Math.abs(wallPush) < 0.08) wallReboundLatch = 0;
           const targetCx = (rawTargetL + rawTargetR) / 2;
           const targetW = Math.max(24, rawTargetR - rawTargetL);
-          const kPos = dragging ? 0.048 : 0.039;
-          const dPos = dragging ? 0.74 : 0.77;
+          const kPos = dragging ? 0.042 : 0.034;
+          const dPos = dragging ? 0.79 : 0.82;
           velCx = (velCx + (targetCx - springCx) * kPos) * dPos;
           springCx += velCx;
 
-          const kW = 0.043, dW = 0.72;
+          const kW = 0.038, dW = 0.78;
           velW = (velW + (targetW - springW) * kW) * dW;
           springW += velW;
 
-          // Whole Nav Bar calm scale (1.018x) & gentle horizontal shift (±3.4px)
-          const targetBarScale = scrubbingMode ? 1.018 : (tapGlide ? 1.005 : 1.0);
-          barScaleVel = (barScaleVel + (targetBarScale - barScale) * 0.048) * 0.72;
+          // Whole Nav Bar plush cushioned scale (1.015x) & soft shift
+          const targetBarScale = scrubbingMode ? 1.015 : (tapGlide ? 1.004 : 1.0);
+          barScaleVel = (barScaleVel + (targetBarScale - barScale) * 0.038) * 0.80;
           barScale += barScaleVel;
 
           const tShift = scrubbingMode ? targetBarShiftX : 0;
-          barShiftVel = (barShiftVel + (tShift - barShiftX) * 0.048) * 0.72;
+          barShiftVel = (barShiftVel + (tShift - barShiftX) * 0.038) * 0.80;
           barShiftX += barShiftVel;
 
           const navW = (cachedNavRect && cachedNavRect.width > 0) ? cachedNavRect.width : (nav.offsetWidth || 300);
@@ -3061,27 +3069,27 @@
           let minX = springCx - springW / 2;
           let maxX = springCx + springW / 2;
 
-          // One-shot elastic wall bounce-back (immediately rebounds instead of sticking/holding at wall)
-          if (minX <= wallMinL + 0.5 && (velCx < -0.25 || wallPush < -0.05)) {
+          // Ultra-soft water-balloon cushion squish at walls (no hard kick, gently decompresses)
+          if (minX <= wallMinL + 0.5 && (velCx < -0.20 || wallPush < -0.05)) {
             if (wallReboundLatch !== -1) {
               wallSide = -1;
               wallReboundLatch = -1;
-              wallSquish = Math.max(wallSquish, Math.min(0.11, 0.055 + Math.abs(velCx) * 0.012));
-              wallSquishVel = 0.016;
-              velCx = Math.max(2.4, Math.abs(velCx) * 0.48);
+              wallSquish = Math.max(wallSquish, Math.min(0.085, 0.042 + Math.abs(velCx) * 0.006));
+              wallSquishVel = 0.004;
+              velCx = Math.max(0.55, Math.abs(velCx) * 0.16);
             }
             if (minX < wallMinL) {
               minX = wallMinL;
               maxX = minX + springW;
               springCx = minX + springW / 2;
             }
-          } else if (maxX >= wallMaxR - 0.5 && (velCx > 0.25 || wallPush > 0.05)) {
+          } else if (maxX >= wallMaxR - 0.5 && (velCx > 0.20 || wallPush > 0.05)) {
             if (wallReboundLatch !== 1) {
               wallSide = 1;
               wallReboundLatch = 1;
-              wallSquish = Math.max(wallSquish, Math.min(0.11, 0.055 + Math.abs(velCx) * 0.012));
-              wallSquishVel = 0.016;
-              velCx = -Math.max(2.4, Math.abs(velCx) * 0.48);
+              wallSquish = Math.max(wallSquish, Math.min(0.085, 0.042 + Math.abs(velCx) * 0.006));
+              wallSquishVel = 0.004;
+              velCx = -Math.max(0.55, Math.abs(velCx) * 0.16);
             }
             if (maxX > wallMaxR) {
               maxX = wallMaxR;
@@ -3089,18 +3097,18 @@
               springCx = minX + springW / 2;
             }
           }
-          // Immediate soft spring rebound back to 0 (no held targetWallSquish)
-          wallSquishVel = (wallSquishVel + (0 - wallSquish) * 0.052) * 0.76;
-          wallSquish = Math.max(0, Math.min(0.13, wallSquish + wallSquishVel));
-          if (wallSquish < 0.002 && Math.abs(wallSquishVel) < 0.002) {
+          // Heavily damped plush water-balloon decompression (zero snappy oscillation)
+          wallSquishVel = (wallSquishVel + (0 - wallSquish) * 0.026) * 0.85;
+          wallSquish = Math.max(0, Math.min(0.095, wallSquish + wallSquishVel));
+          if (wallSquish < 0.0018 && Math.abs(wallSquishVel) < 0.0018) {
             wallSquish = 0; wallSquishVel = 0; wallSide = 0;
           }
 
-          const targetStretch = (scrubbingMode || tapGlide) && wallSquish < 0.01
-            ? Math.min(0.14, Math.abs(velCx) * 0.014)
+          const targetStretch = (scrubbingMode || tapGlide) && wallSquish < 0.008
+            ? Math.min(0.10, Math.abs(velCx) * 0.011)
             : 0;
-          stretchVel = (stretchVel + (targetStretch - stretchVal) * 0.040) * 0.78;
-          stretchVal = Math.max(-0.04, Math.min(0.15, stretchVal + stretchVel));
+          stretchVel = (stretchVel + (targetStretch - stretchVal) * 0.025) * 0.85;
+          stretchVal = Math.max(-0.02, Math.min(0.11, stretchVal + stretchVel));
 
           leadL = trailL = minX;
           leadR = trailR = maxX;
@@ -4608,9 +4616,10 @@
               </div>
             </div>`).join('')
         : `<div class="py-2 txt-sub text-center">${L('ไม่มีบิลค้างจ่ายในรอบนี้','No unpaid bills this cycle','未払いの固定費はありません','本期无待付账单')}</div>`;
+      refreshIcons(document.getElementById('dueBillsDrawer'));
       document.getElementById('dueBillsDrawer').onclick = (e) => {
         const pay = e.target.closest ? e.target.closest('[data-quick-pay]') : null;
-        if (pay) return openConfirmPayBillModal(pay.dataset.quickPay);
+        if (pay) { e.stopPropagation(); return openConfirmPayBillModal(pay.dataset.quickPay); }
         const ed = e.target.closest ? e.target.closest('[data-edit-home-bill]') : null;
         if (ed) return openEditBillModal(ed.dataset.editHomeBill);
         const row = e.target.closest ? e.target.closest('[data-row-home-bill]') : null;
@@ -5070,9 +5079,10 @@
           </div>
         </div>`).join('');
       billsWrap.onclick = (e) => {
-        const payBtn = e.target.closest ? e.target.closest('[data-pay-bill]') : null;
+        const payBtn = e.target.closest ? e.target.closest('[data-pay-bill], [data-toggle-bill]') : null;
         if (payBtn) {
-          const b = state.bills.find(x => x.id === payBtn.dataset.payBill);
+          e.stopPropagation();
+          const b = state.bills.find(x => x.id === (payBtn.dataset.payBill || payBtn.dataset.toggleBill));
           if (!b) return;
           if (b.paid) confirmDelete(L(`ยกเลิกสถานะจ่ายแล้วของ "${b.name}"`,`Mark "${b.name}" as unpaid`,`「${b.name}」を未払いに戻す`,`取消“${b.name}”的已付状态`), () => { b.paid = false; renderAll(); });
           else openConfirmPayBillModal(b.id);
@@ -12710,7 +12720,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <span class="text-xs font-bold font-mono txt-ink">${fmtMoney(b.amount)}</span>
-                  <button type="button" data-toggle-bill="${b.id}" class="w-9 h-5 rounded-full transition relative ${b.paid?'bg-emerald-500':'bg-white/15'}"><span class="w-3.5 h-3.5 rounded-full bg-white absolute top-0.5 transition ${b.paid?'right-0.5':'left-0.5'}"></span></button>
+                  <button type="button" data-pay-bill="${b.id}" class="w-9 h-5 rounded-full transition relative ${b.paid?'bg-emerald-500':'bg-white/15'}" title="${b.paid ? L('จ่ายแล้ว','Paid') : L('กดยืนยันจ่ายบิล','Confirm bill payment')}"><span class="w-3.5 h-3.5 rounded-full bg-white absolute top-0.5 transition pointer-events-none ${b.paid?'right-0.5':'left-0.5'}"></span></button>
                   <button type="button" data-edit-bill="${b.id}" class="p-1 txt-sub hover:txt-ink"><i data-lucide="pencil" class="w-3.5 h-3.5 pointer-events-none"></i></button>
                   <button type="button" data-del-bill="${b.id}" class="p-1 text-rose-400 hover:text-rose-300"><i data-lucide="trash-2" class="w-3.5 h-3.5 pointer-events-none"></i></button>
                 </div>
