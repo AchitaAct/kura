@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.6.0 — Personal Finance</title>
+  <title>Kura v3.7.0 — Personal Finance</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%23111319%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2214.5%22%20fill%3D%22%234FD1C5%22%2F%3E%3Cpath%20d%3D%22M35%2053C35%2048.03%2039.03%2044%2044%2044H48.2C47.4%2046.1%2047%2048.3%2047%2050.5H44C42.34%2050.5%2041%2051.84%2041%2053.5C41%2055.16%2042.34%2056.5%2044%2056.5H83C84.66%2056.5%2086%2055.16%2086%2053.5C86%2051.84%2084.66%2050.5%2083%2050.5H81C81%2048.3%2080.6%2046.1%2079.8%2044H84C88.97%2044%2093%2048.03%2093%2053V58.5H35V53Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Cpath%20d%3D%22M35%2054.5C35%2057.81%2037.69%2060.5%2041%2060.5H86C90.42%2060.5%2094%2064.08%2094%2068.5V70H81C74.92%2070%2070%2074.92%2070%2081C70%2087.08%2074.92%2092%2081%2092H94V94C94%2098.42%2090.42%20102%2086%20102H43C38.58%20102%2035%2098.42%2035%2094V54.5Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2273.5%22%20width%3D%2223%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Ccircle%20cx%3D%2281.5%22%20cy%3D%2281%22%20r%3D%223.4%22%20fill%3D%22%23111319%22%2F%3E%3C%2Fsvg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,12 +42,12 @@
       --accent: #16181F;
       --accent-fg: #FFFFFF;
       --accent-soft: rgba(22, 24, 31, 0.08);
-      --glass-bg: rgba(255, 255, 255, 0.56);
-      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-bg: rgba(255, 255, 255, 0.46);
+      --glass-border: rgba(255, 255, 255, 0.82);
       --glass-rim: rgba(18, 20, 26, 0.08);
-      --glass-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --pill-rest-bg: rgba(18, 20, 26, 0.08);
-      --pill-rest-border: rgba(18, 20, 26, 0.10);
+      --glass-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(15, 23, 42, 0.05);
+      --pill-rest-bg: rgba(15, 23, 42, 0.14);
+      --pill-rest-border: rgba(15, 23, 42, 0.13);
       --backdrop-line: rgba(18, 20, 26, 0.06);
       --backdrop-dot: rgba(18, 20, 26, 0.11);
       --aurora-1: rgba(99, 102, 241, 0.15);
@@ -73,12 +73,12 @@
       --accent: #F4F6FA;
       --accent-fg: #0D1017;
       --accent-soft: rgba(255, 255, 255, 0.10);
-      --glass-bg: rgba(20, 24, 36, 0.54);
-      --glass-border: rgba(255, 255, 255, 0.15);
-      --glass-rim: rgba(255, 255, 255, 0.12);
-      --glass-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      --pill-rest-bg: rgba(255, 255, 255, 0.13);
-      --pill-rest-border: rgba(255, 255, 255, 0.14);
+      --glass-bg: rgba(255, 255, 255, 0.12);
+      --glass-border: rgba(255, 255, 255, 0.24);
+      --glass-rim: rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+      --pill-rest-bg: rgba(10, 14, 24, 0.44);
+      --pill-rest-border: rgba(255, 255, 255, 0.16);
       --backdrop-line: rgba(255, 255, 255, 0.055);
       --backdrop-dot: rgba(255, 255, 255, 0.11);
       --aurora-1: rgba(99, 102, 241, 0.22);
@@ -602,16 +602,18 @@
       box-shadow: 2px 2px 0px var(--pack-accent-2, #00F0FF);
     }
 
-    /* Sticky Header Scrim & Fade Backdrop (prevents scroll text clash!) */
+    /* Apple iOS 26 Liquid Glass Floating Header (translucent, see-through behind bar) */
     header.kura-header {
-      background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 52%, transparent 100%);
+      background: transparent;
+      pointer-events: none;
     }
-    .header-bar-surface {
-      background: color-mix(in srgb, var(--surface) 82%, transparent);
+    header.kura-header .header-bar-surface {
+      pointer-events: auto;
+      background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      backdrop-filter: blur(32px) saturate(1.85);
-      -webkit-backdrop-filter: blur(32px) saturate(1.85);
+      backdrop-filter: blur(22px) saturate(195%) brightness(1.06);
+      -webkit-backdrop-filter: blur(22px) saturate(195%) brightness(1.06);
     }
     html[data-glass="off"] .header-bar-surface {
       background: var(--surface);
@@ -842,62 +844,117 @@
     .glass-pill-slider .lens-svg {
       display: none !important;
     }
-    /* iOS 26 Crystal Water Droplet: ultra-clear transparent glass + prismatic edge refraction + real optical text zoom */
+    /* Kura v3.7.0 — True Crystal-Clear Clipped Optical Magnifying Water Droplet Lens (Zero Milky Fog, Zero Underlying Jump) */
+    .glass-nav {
+      overflow: visible;
+    }
     .glass-nav .nav-item {
-      transition: transform 0.22s cubic-bezier(0.22,1,0.36,1), color 0.18s ease, text-shadow 0.22s ease;
-      transform-origin: center center;
+      transition: color 0.18s ease;
+      transform: none !important;
     }
-    html:not([data-glass="off"]) .glass-nav.tapping .nav-item.active,
-    html:not([data-glass="off"]) .glass-nav.scrubbing .nav-item.active {
-      transform: scale(1.13);
-      text-shadow: 0 0 10px rgba(255,255,255,0.24);
-      position: relative;
-      z-index: 3;
+    .glass-pill-slider {
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.26), inset 0 -0.5px 0 rgba(255,255,255,0.18), 0 1px 3px rgba(0,0,0,0.18);
     }
+    html:not(.dark) .glass-pill-slider {
+      box-shadow: inset 0 1px 2px rgba(15,23,42,0.10), 0 1px 2px rgba(255,255,255,0.45);
+    }
+    .glass-pill-slider::after {
+      display: none !important;
+    }
+    .glass-pill-slider .lens-mag-track {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 0.12s ease;
+    }
+    .glass-pill-slider .lens-mag-item {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      pointer-events: none;
+      color: var(--ink-sub);
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      user-select: none;
+    }
+    .glass-pill-slider .lens-mag-item.active {
+      color: var(--ink);
+    }
+    html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider .lens-mag-track,
+    html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider .lens-mag-track {
+      opacity: 1;
+    }
+    /* Tap glide: crystal-clear lens with crisp optical rim (0% milky white fog) */
     html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider {
-      top: 0px;
-      bottom: 0px;
-      z-index: 4;
-      background: radial-gradient(ellipse 92% 68% at var(--glare-x, 50%) 20%, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.02) 56%, rgba(255,255,255,0.09) 100%);
-      border: 1px solid rgba(255,255,255,0.52);
-      backdrop-filter: blur(0.4px) contrast(1.10) brightness(1.12) saturate(1.45);
-      -webkit-backdrop-filter: blur(0.4px) contrast(1.10) brightness(1.12) saturate(1.45);
+      top: -2px;
+      bottom: -2px;
+      z-index: 6;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.58);
+      backdrop-filter: contrast(1.06) brightness(1.05) saturate(1.35);
+      -webkit-backdrop-filter: contrast(1.06) brightness(1.05) saturate(1.35);
       box-shadow:
-        inset 0 1.5px 2px rgba(255,255,255,0.85),
-        inset 0 -1.5px 2px rgba(255,255,255,0.30),
-        inset 2px 0 4px rgba(125,211,252,0.36),
-        inset -2px 0 4px rgba(244,114,182,0.28),
-        0 6px 18px rgba(0,0,0,0.26);
+        inset 0 1.5px 1.5px rgba(255,255,255,0.92),
+        inset 0 -1.5px 1.5px rgba(255,255,255,0.34),
+        inset 2.5px 0 3px rgba(125,211,252,0.52),
+        inset -2.5px 0 3px rgba(244,114,182,0.42),
+        0 8px 22px rgba(0,0,0,0.26);
     }
+    /* Press & hold / scrub: noticeably larger & flattened like squishing a real water drop */
     html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider {
-      top: -3px;
-      bottom: -3px;
-      z-index: 4;
-      background: radial-gradient(ellipse 92% 72% at var(--glare-x, 50%) 18%, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.015) 54%, rgba(255,255,255,0.11) 100%);
-      border: 1.25px solid rgba(255,255,255,0.68);
-      backdrop-filter: blur(0.3px) contrast(1.12) brightness(1.15) saturate(1.55);
-      -webkit-backdrop-filter: blur(0.3px) contrast(1.12) brightness(1.15) saturate(1.55);
+      top: -8px;
+      bottom: -8px;
+      z-index: 6;
+      background: transparent;
+      border: 1.35px solid rgba(255,255,255,0.72);
+      backdrop-filter: contrast(1.08) brightness(1.07) saturate(1.48);
+      -webkit-backdrop-filter: contrast(1.08) brightness(1.07) saturate(1.48);
       box-shadow:
-        inset 0 2px 2.5px rgba(255,255,255,0.92),
-        inset 0 -2px 2.5px rgba(255,255,255,0.38),
-        inset 3px 0 5px rgba(125,211,252,0.48),
-        inset -3px 0 5px rgba(244,114,182,0.38),
-        0 10px 26px rgba(0,0,0,0.34);
-    }
-    html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider::after,
-    html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider::after {
-      opacity: 0.9;
+        inset 0 2px 2px rgba(255,255,255,0.96),
+        inset 0 -2px 2px rgba(255,255,255,0.42),
+        inset 3.5px 0 4px rgba(125,211,252,0.62),
+        inset -3.5px 0 4px rgba(244,114,182,0.50),
+        0 14px 32px rgba(0,0,0,0.34);
     }
     html:not(.dark):not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider,
     html:not(.dark):not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider {
-      background: radial-gradient(ellipse 92% 70% at var(--glare-x, 50%) 20%, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.08) 56%, rgba(255,255,255,0.28) 100%);
-      border: 1.25px solid rgba(255,255,255,0.95);
+      background: transparent;
+      border: 1.35px solid rgba(255,255,255,0.96);
+      backdrop-filter: contrast(1.06) brightness(1.03) saturate(1.35);
+      -webkit-backdrop-filter: contrast(1.06) brightness(1.03) saturate(1.35);
       box-shadow:
         inset 0 2px 2px rgba(255,255,255,0.98),
-        inset 0 -1.5px 2px rgba(14,165,233,0.18),
-        inset 2.5px 0 4px rgba(56,189,248,0.34),
-        inset -2.5px 0 4px rgba(244,114,182,0.24),
-        0 8px 20px rgba(15,23,42,0.14);
+        inset 0 -1.5px 2px rgba(14,165,233,0.22),
+        inset 3px 0 4px rgba(56,189,248,0.44),
+        inset -3px 0 4px rgba(244,114,182,0.34),
+        0 12px 26px rgba(15,23,42,0.16);
+    }
+    /* System-wide Goal Reached celebration styling */
+    .k-goal-reached {
+      border-color: rgba(16, 185, 129, 0.56) !important;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(245, 158, 11, 0.08) 58%, var(--surface) 100%) !important;
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.22), 0 10px 26px -12px rgba(16, 185, 129, 0.36);
+    }
+    html:not(.dark) .k-goal-reached {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.11) 0%, rgba(245, 158, 11, 0.07) 58%, #ffffff 100%) !important;
+    }
+    .k-goal-bar-reached {
+      background: linear-gradient(90deg, #10B981 0%, #34D399 55%, #FBBF24 100%) !important;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+    }
+    .k-goal-badge-reached {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.24), rgba(245, 158, 11, 0.24));
+      color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.42);
+    }
+    html:not(.dark) .k-goal-badge-reached {
+      color: #047857;
     }
     /* Hero Balance Card 3D interactive tilt & pointer specular glare */
     #totalBalanceCard {
@@ -1828,7 +1885,7 @@
               <span class="font-semibold txt-ink">Kura</span>
               <span class="txt-sub">Personal Finance PWA</span>
             </div>
-            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.6.0</span>
+            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.7.0</span>
           </div>
         </div>
 
@@ -2524,7 +2581,7 @@
       const nav = document.getElementById(navId);
       if (!nav) return;
       const slider = nav.querySelector('.glass-pill-slider');
-      const items = () => Array.from(nav.querySelectorAll('.nav-item'));
+      const items = () => Array.from(nav.querySelectorAll(':scope > .nav-item'));
 
       // Inject crystal-clear 3D optical refractive meniscus lens
       const uid = 'lens_' + navId;
@@ -2553,6 +2610,10 @@
       const lensBody = slider.querySelector('.lens-body');
       const lensInner = slider.querySelector('.lens-inner');
       const lensPrism = slider.querySelector('.lens-prism');
+      const magTrack = document.createElement('div');
+      magTrack.className = 'lens-mag-track';
+      slider.appendChild(magTrack);
+      let magClones = [];
 
       let leadL = 0, leadR = 60, trailL = 0, trailR = 60;
       let rawTargetL = 0, rawTargetR = 60;
@@ -2563,13 +2624,39 @@
       let cachedItems = [], cachedMetrics = [], cachedH = 36, cachedNavRect = null;
       let lastRenderW = -1, lastRenderH = -1, lastDarkFlag = null;
 
-      // Cache pure layout coordinates (offsetLeft/offsetWidth) so 60fps lens frames cause ZERO layout reflow!
+      // Cache pure layout coordinates + mirror items into clipped optical lens track
       function refreshNavMetrics() {
         cachedItems = items();
-        cachedMetrics = cachedItems.map(el => ({ x: el.offsetLeft, w: el.offsetWidth }));
-        const sh = slider.offsetHeight || (nav.offsetHeight - 8);
+        const navW = nav.offsetWidth || 0;
+        const navH = nav.offsetHeight || 40;
+        cachedMetrics = cachedItems.map(el => ({
+          x: el.offsetLeft,
+          y: el.offsetTop,
+          w: el.offsetWidth,
+          h: el.offsetHeight
+        }));
+        const sh = slider.offsetHeight || (navH - 8);
         if (sh > 16) cachedH = sh;
         cachedNavRect = nav.getBoundingClientRect();
+        // Rebuild optical lens mirror layer whenever layout/labels change
+        if (navW > 0 && navH > 0) {
+          magTrack.style.width = `${navW}px`;
+          magTrack.style.height = `${navH}px`;
+          magTrack.style.marginTop = `${(-navH / 2).toFixed(2)}px`;
+          magTrack.innerHTML = '';
+          magClones = cachedItems.map((el, i) => {
+            const m = cachedMetrics[i];
+            const clone = document.createElement('div');
+            clone.className = el.className.replace(/\bnav-item\b/g, 'lens-mag-item');
+            clone.style.left = `${m.x}px`;
+            clone.style.top = `${m.y}px`;
+            clone.style.width = `${m.w}px`;
+            clone.style.height = `${m.h}px`;
+            clone.innerHTML = el.innerHTML;
+            magTrack.appendChild(clone);
+            return clone;
+          });
+        }
       }
       function measureItem(el) {
         const idx = cachedItems.indexOf(el);
@@ -2596,36 +2683,41 @@
         ].join(' ');
       }
 
-      // Zoom ONLY the tab item actually inside/passing through the droplet lens [minX, maxX]!
+      // True Clipped Optical Lens: magnify ONLY inside the droplet aperture without touching underlying .nav-item transforms
       function updateRimMagnification(minX, maxX, active) {
         const list = cachedItems.length ? cachedItems : items();
         const lensCx = (minX + maxX) / 2;
-        const lensHalf = Math.max(16, (maxX - minX) / 2);
-        const strength = scrubbingMode ? 1.0 : 0.45;
+        const lensActive = !!(active && state.glassEffects);
+        if (lensActive) {
+          const magScale = scrubbingMode ? 1.18 : 1.09;
+          magTrack.style.transformOrigin = `${lensCx.toFixed(2)}px 50%`;
+          magTrack.style.transform = `translate3d(${(-minX).toFixed(2)}px, 0, 0) scale(${magScale.toFixed(3)})`;
+        } else {
+          magTrack.style.transform = `translate3d(${(-minX).toFixed(2)}px, 0, 0) scale(1)`;
+        }
         for (let i = 0; i < list.length; i++) {
           const btn = list[i];
-          let tgtSx = 1, tgtSy = 1;
-          if (active && state.glassEffects) {
+          if (btn.style.transform) btn.style.transform = '';
+          if (magClones[i]) {
+            magClones[i].classList.toggle('active', btn.classList.contains('active'));
+          }
+          if (lensActive) {
             const m = cachedMetrics[i] || measureItem(btn);
             const bLeft = m.x, bRight = m.x + m.w;
-            const overlap = Math.max(0, Math.min(bRight, maxX) - Math.max(bLeft, minX));
-            if (overlap > 4) {
-              const bx = m.x + m.w / 2;
-              const norm = Math.abs(bx - lensCx) / lensHalf;
-              const rimFactor = Math.exp(-Math.pow((norm - 0.82) / 0.28, 2));
-              const insideBoost = Math.min(1, overlap / Math.max(12, m.w)) * 0.04;
-              tgtSx = 1 + (insideBoost + 0.11 * rimFactor) * strength;
-              tgtSy = 1 + (insideBoost + 0.07 * rimFactor) * strength;
+            const overlap = Math.min(bRight, maxX) - Math.max(bLeft, minX);
+            if (overlap > 0.5) {
+              const cutL = Math.max(0, minX - bLeft);
+              const cutR = Math.min(m.w, maxX - bLeft);
+              const maskVal = `linear-gradient(90deg, #000 0px, #000 ${cutL.toFixed(1)}px, transparent ${cutL.toFixed(1)}px, transparent ${cutR.toFixed(1)}px, #000 ${cutR.toFixed(1)}px, #000 100%)`;
+              btn.style.webkitMaskImage = maskVal;
+              btn.style.maskImage = maskVal;
+            } else if (btn.style.maskImage || btn.style.webkitMaskImage) {
+              btn.style.webkitMaskImage = '';
+              btn.style.maskImage = '';
             }
-          }
-          const magK = active ? 0.30 : 0.16;
-          btn._sx = (btn._sx || 1) + (tgtSx - (btn._sx || 1)) * magK;
-          btn._sy = (btn._sy || 1) + (tgtSy - (btn._sy || 1)) * magK;
-          if (Math.abs(btn._sx - 1) > 0.003 || Math.abs(btn._sy - 1) > 0.003) {
-            btn.style.transform = `scale(${btn._sx.toFixed(3)}, ${btn._sy.toFixed(3)})`;
-          } else if (btn._sx !== 1 || btn._sy !== 1) {
-            btn._sx = 1; btn._sy = 1;
-            btn.style.transform = '';
+          } else if (btn.style.maskImage || btn.style.webkitMaskImage) {
+            btn.style.webkitMaskImage = '';
+            btn.style.maskImage = '';
           }
         }
       }
@@ -2739,7 +2831,7 @@
           if (d < bestDist) { bestDist = d; nearestIdx = idx; }
         }
         const m = cachedMetrics[nearestIdx] || measureItem(list[nearestIdx]);
-        const pad = scrubbingMode ? 8 : 2;
+        const pad = scrubbingMode ? 28 : 4;
         const lensW = Math.min(nr.width - 6, m.w + pad);
         if (isClickDown || !scrubbingMode) {
           rawTargetL = Math.max(3, m.x - pad / 2);
@@ -14161,6 +14253,172 @@
 
         const editBtn = document.getElementById('btnEditQuickChips360');
         if (editBtn) editBtn.onclick = () => openQuickChipsEditorModal(pocketId, fromActionMenu);
+      };
+
+      if (typeof renderAll === 'function') renderAll();
+    })();
+
+
+    // =========================================================================
+    // KURA v3.7.0 — SYSTEM-WIDE GOAL ACHIEVED STATE & CELEBRATION TOAST
+    // =========================================================================
+    (() => {
+      function isGoalReached370_(p) {
+        return !!(p && p.role === 'goal' && Number(p.goalTarget) > 0 && Number(p.balance) >= Number(p.goalTarget));
+      }
+
+      // Track reached goals so newly-crossed goals trigger a real-time celebration toast
+      let _initializedReached370 = false;
+      window._kuraReachedGoalIds = window._kuraReachedGoalIds || new Set();
+
+      function checkNewlyReachedGoals370_() {
+        const goalPks = (state.pockets || []).filter(p => p.role === 'goal' && Number(p.goalTarget) > 0);
+        const currentReached = new Set();
+        goalPks.forEach(p => {
+          if (Number(p.balance) >= Number(p.goalTarget)) currentReached.add(p.id);
+        });
+        if (!_initializedReached370) {
+          _initializedReached370 = true;
+          window._kuraReachedGoalIds = currentReached;
+          return;
+        }
+        goalPks.forEach(p => {
+          if (currentReached.has(p.id) && !window._kuraReachedGoalIds.has(p.id)) {
+            const label = DN(p.name, p.customName);
+            if (typeof haptic === 'function') haptic([15, 40, 20]);
+            if (typeof showToast === 'function') {
+              showToast(`🎉 ${L('ยินดีด้วย! เป้าหมาย','Congrats! Goal')} "${label}" ${L('ถึงเป้า 100% แล้ว!','reached 100%!')}`);
+            }
+          }
+        });
+        window._kuraReachedGoalIds = currentReached;
+      }
+
+      // 1. Upgrade Plans & Goals Tab (renderGoalsAndPort) with rich Goal Reached cards + header counter
+      const _v360RenderGoalsAndPort = renderGoalsAndPort;
+      renderGoalsAndPort = function() {
+        _v360RenderGoalsAndPort();
+        const grid = document.getElementById('goalsGrid');
+        const sumEl = document.getElementById('goalsTotalSummary');
+        if (!grid) return;
+
+        const goalPks = (state.pockets || []).filter(p => p.role === 'goal');
+        const withTarget = goalPks.filter(p => Number(p.goalTarget) > 0);
+        const reachedCount = withTarget.filter(isGoalReached370_).length;
+
+        // Add Goal Reached counter badge to summary bar
+        if (sumEl && withTarget.length > 0) {
+          const filterBar = sumEl.querySelector('#planFilterBar');
+          if (filterBar && !filterBar.querySelector('[data-goal-reached-counter]')) {
+            const pill = document.createElement('span');
+            pill.setAttribute('data-goal-reached-counter', '1');
+            pill.className = `px-2.5 py-1 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 ${reachedCount > 0 ? 'k-goal-badge-reached' : 'bg-muted-tok txt-sub border border-tok'}`;
+            pill.textContent = `🏆 ${L('ถึงเป้าแล้ว','Reached')} ${reachedCount}/${withTarget.length}`;
+            filterBar.appendChild(pill);
+          }
+        }
+
+        // Enhance every achieved goal card across the grid
+        goalPks.forEach(p => {
+          if (!isGoalReached370_(p)) return;
+          const card = grid.querySelector(`[data-plan-card="goal"][data-plan-pk="${p.id}"]`);
+          if (!card) return;
+          const cur = Math.max(0, Number(p.balance) || 0);
+          const tgt = Math.max(0, Number(p.goalTarget) || 0);
+          const surplus = Math.max(0, cur - tgt);
+          card.classList.add('k-goal-reached');
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold k-goal-badge-reached">🏆 ${L('ถึงเป้าแล้ว!','Goal Reached!')}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/15 text-emerald-400">🎯 ${L('เป้าหมายออม','Goal')}</span>
+                </div>
+                <div class="text-sm font-semibold txt-ink truncate">${escHtml(DN(p.name, p.customName))}</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-base font-bold font-mono text-emerald-400">100% ✓</div>
+              </div>
+            </div>
+            <div class="h-2.5 rounded-full bg-muted-tok overflow-hidden">
+              <div class="h-full rounded-full transition-all k-goal-bar-reached" style="width:100%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="txt-ink font-semibold">${fmtMoney(cur)} / ${fmtMoney(tgt)}</span>
+              <span class="text-emerald-400 font-semibold">${surplus > 0 ? `${L('เกินเป้า','Surplus')} +${fmtMoney(surplus)} 🎉` : `${L('ครบเป้าหมายแล้ว 🎉','Target Complete 🎉')}`}</span>
+            </div>`;
+        });
+      };
+
+      // 2. Upgrade Home Grid View (renderPocketGrid) with Goal Reached highlight + mini progress bar
+      const _v360RenderPocketGrid = renderPocketGrid;
+      renderPocketGrid = function() {
+        _v360RenderPocketGrid();
+        const wrap = document.getElementById('pocketGridWrap');
+        if (!wrap) return;
+        (state.pockets || []).forEach(p => {
+          if (p.role !== 'goal' || !(Number(p.goalTarget) > 0)) return;
+          const card = wrap.querySelector(`[data-grid-pid="${p.id}"]`);
+          if (!card) return;
+          const cur = Math.max(0, Number(p.balance) || 0);
+          const tgt = Math.max(1, Number(p.goalTarget));
+          const pct = Math.min(100, Math.round((cur / tgt) * 100));
+          const reached = cur >= tgt;
+          if (reached) {
+            card.classList.add('k-goal-reached');
+            const topRow = card.querySelector('.flex.items-center.justify-between');
+            if (topRow && !card.querySelector('[data-home-goal-badge]')) {
+              const b = document.createElement('span');
+              b.setAttribute('data-home-goal-badge', '1');
+              b.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold k-goal-badge-reached';
+              b.textContent = `🏆 ${L('ถึงเป้า','100%')}`;
+              topRow.insertBefore(b, topRow.lastElementChild);
+            }
+          }
+          if (!card.querySelector('[data-home-goal-bar]')) {
+            const barWrap = document.createElement('div');
+            barWrap.setAttribute('data-home-goal-bar', '1');
+            barWrap.className = 'pt-1 space-y-1';
+            barWrap.innerHTML = `
+              <div class="h-1.5 rounded-full bg-muted-tok overflow-hidden">
+                <div class="h-full rounded-full ${reached ? 'k-goal-bar-reached' : ''}" style="width:${pct}%;${reached ? '' : `background:${p.color || '#10B981'}`}"></div>
+              </div>
+              <div class="flex justify-between text-[10px] font-mono ${reached ? 'text-emerald-400 font-semibold' : 'txt-sub'}">
+                <span>${reached ? L('ถึงเป้าแล้ว ✓','Reached ✓') : `🎯 ${pct}%`}</span>
+                <span>${fmtMoney(tgt, p.hidden)}</span>
+              </div>`;
+            card.appendChild(barWrap);
+          }
+        });
+      };
+
+      // 3. Upgrade Home Fluid Chamber labels + trigger transition celebration toast on renderAll
+      const _v360RenderAll = renderAll;
+      renderAll = function() {
+        _v360RenderAll();
+        checkNewlyReachedGoals370_();
+        // Add subtle 🏆 badge on achieved goal tiles inside Fluid Chamber
+        const labelsWrap = document.getElementById('fluidLabels');
+        if (labelsWrap) {
+          (state.pockets || []).forEach(p => {
+            const node = labelsWrap.querySelector(`[data-pid="${p.id}"]`);
+            if (!node) return;
+            const existing = node.querySelector('[data-fluid-reached-badge]');
+            if (isGoalReached370_(p)) {
+              if (!existing) {
+                const badge = document.createElement('span');
+                badge.setAttribute('data-fluid-reached-badge', '1');
+                badge.className = 'inline-block ml-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold k-goal-badge-reached align-middle';
+                badge.textContent = '🏆 100%';
+                const titleEl = node.querySelector('.font-semibold, .font-bold, span');
+                if (titleEl && titleEl.parentNode) titleEl.parentNode.appendChild(badge);
+                else node.appendChild(badge);
+              }
+            } else if (existing) {
+              existing.remove();
+            }
+          });
+        }
       };
 
       if (typeof renderAll === 'function') renderAll();
