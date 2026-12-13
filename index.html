@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.7.0 — Personal Finance</title>
+  <title>Kura v3.8.0 — Personal Finance</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%23111319%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2214.5%22%20fill%3D%22%234FD1C5%22%2F%3E%3Cpath%20d%3D%22M35%2053C35%2048.03%2039.03%2044%2044%2044H48.2C47.4%2046.1%2047%2048.3%2047%2050.5H44C42.34%2050.5%2041%2051.84%2041%2053.5C41%2055.16%2042.34%2056.5%2044%2056.5H83C84.66%2056.5%2086%2055.16%2086%2053.5C86%2051.84%2084.66%2050.5%2083%2050.5H81C81%2048.3%2080.6%2046.1%2079.8%2044H84C88.97%2044%2093%2048.03%2093%2053V58.5H35V53Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Cpath%20d%3D%22M35%2054.5C35%2057.81%2037.69%2060.5%2041%2060.5H86C90.42%2060.5%2094%2064.08%2094%2068.5V70H81C74.92%2070%2070%2074.92%2070%2081C70%2087.08%2074.92%2092%2081%2092H94V94C94%2098.42%2090.42%20102%2086%20102H43C38.58%20102%2035%2098.42%2035%2094V54.5Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2273.5%22%20width%3D%2223%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Ccircle%20cx%3D%2281.5%22%20cy%3D%2281%22%20r%3D%223.4%22%20fill%3D%22%23111319%22%2F%3E%3C%2Fsvg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -844,13 +844,29 @@
     .glass-pill-slider .lens-svg {
       display: none !important;
     }
-    /* Kura v3.7.0 — True Crystal-Clear Clipped Optical Magnifying Water Droplet Lens (Zero Milky Fog, Zero Underlying Jump) */
+    /* Kura v3.8.0 — Authentic Apple iOS 26 Liquid Glass: Pure Crystal Specular Rim (Zero Neon), Bright White Labels Always, Whole-Bar Spring + Rubber-Band Physics */
     .glass-nav {
-      overflow: visible;
+      overflow: visible !important;
+      transform-origin: center center;
+      will-change: transform;
     }
+    /* All nav items stay bright crisp ink/white at all times (just like iOS 26 tab bar) */
     .glass-nav .nav-item {
-      transition: color 0.18s ease;
+      color: var(--ink) !important;
+      opacity: 0.90;
+      font-weight: 500;
+      transition: opacity 0.16s ease;
       transform: none !important;
+    }
+    .glass-nav .nav-item.active {
+      color: var(--ink) !important;
+      opacity: 1;
+      font-weight: 700;
+    }
+    .k-view-pill-active {
+      background: var(--pill-rest-bg);
+      border: 1px solid var(--pill-rest-border);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.22);
     }
     .glass-pill-slider {
       box-shadow: inset 0 1px 2px rgba(0,0,0,0.26), inset 0 -0.5px 0 rgba(255,255,255,0.18), 0 1px 3px rgba(0,0,0,0.18);
@@ -868,7 +884,7 @@
       pointer-events: none;
       opacity: 0;
       will-change: transform, opacity;
-      transition: opacity 0.12s ease;
+      transition: opacity 0.10s ease;
     }
     .glass-pill-slider .lens-mag-item {
       position: absolute;
@@ -877,7 +893,8 @@
       justify-content: center;
       white-space: nowrap;
       pointer-events: none;
-      color: var(--ink-sub);
+      color: var(--ink);
+      opacity: 0.95;
       font-weight: 600;
       border: none;
       background: transparent;
@@ -885,54 +902,56 @@
     }
     .glass-pill-slider .lens-mag-item.active {
       color: var(--ink);
+      opacity: 1;
+      font-weight: 700;
     }
     html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider .lens-mag-track,
     html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider .lens-mag-track {
       opacity: 1;
     }
-    /* Tap glide: crystal-clear lens with crisp optical rim (0% milky white fog) */
+    /* Tap glide: pure crystal glass lens (matching image_2828cc.png & iOS 26 video — zero neon, zero fog) */
     html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider {
       top: -2px;
       bottom: -2px;
       z-index: 6;
       background: transparent;
-      border: 1px solid rgba(255,255,255,0.58);
-      backdrop-filter: contrast(1.06) brightness(1.05) saturate(1.35);
-      -webkit-backdrop-filter: contrast(1.06) brightness(1.05) saturate(1.35);
+      border: 1.15px solid rgba(255,255,255,0.52);
+      backdrop-filter: contrast(1.05) brightness(1.04) saturate(1.18);
+      -webkit-backdrop-filter: contrast(1.05) brightness(1.04) saturate(1.18);
       box-shadow:
-        inset 0 1.5px 1.5px rgba(255,255,255,0.92),
-        inset 0 -1.5px 1.5px rgba(255,255,255,0.34),
-        inset 2.5px 0 3px rgba(125,211,252,0.52),
-        inset -2.5px 0 3px rgba(244,114,182,0.42),
+        inset 0 1.5px 1.5px rgba(255,255,255,0.88),
+        inset 0 -1.5px 1.5px rgba(255,255,255,0.42),
+        inset 1.5px 0 2px rgba(255,255,255,0.28),
+        inset -1.5px 0 2px rgba(255,255,255,0.28),
         0 8px 22px rgba(0,0,0,0.26);
     }
-    /* Press & hold / scrub: noticeably larger & flattened like squishing a real water drop */
+    /* Press & hold / scrub: tall plump crystal droplet bulging smoothly outside the bar */
     html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider {
-      top: -8px;
-      bottom: -8px;
+      top: -7px;
+      bottom: -7px;
       z-index: 6;
       background: transparent;
-      border: 1.35px solid rgba(255,255,255,0.72);
-      backdrop-filter: contrast(1.08) brightness(1.07) saturate(1.48);
-      -webkit-backdrop-filter: contrast(1.08) brightness(1.07) saturate(1.48);
+      border: 1.3px solid rgba(255,255,255,0.68);
+      backdrop-filter: contrast(1.07) brightness(1.06) saturate(1.24);
+      -webkit-backdrop-filter: contrast(1.07) brightness(1.06) saturate(1.24);
       box-shadow:
-        inset 0 2px 2px rgba(255,255,255,0.96),
-        inset 0 -2px 2px rgba(255,255,255,0.42),
-        inset 3.5px 0 4px rgba(125,211,252,0.62),
-        inset -3.5px 0 4px rgba(244,114,182,0.50),
+        inset 0 2px 2px rgba(255,255,255,0.95),
+        inset 0 -1.8px 2px rgba(255,255,255,0.52),
+        inset 2px 0 2.5px rgba(255,255,255,0.34),
+        inset -2px 0 2.5px rgba(255,255,255,0.34),
         0 14px 32px rgba(0,0,0,0.34);
     }
     html:not(.dark):not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider,
     html:not(.dark):not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider {
       background: transparent;
       border: 1.35px solid rgba(255,255,255,0.96);
-      backdrop-filter: contrast(1.06) brightness(1.03) saturate(1.35);
-      -webkit-backdrop-filter: contrast(1.06) brightness(1.03) saturate(1.35);
+      backdrop-filter: contrast(1.05) brightness(1.03) saturate(1.18);
+      -webkit-backdrop-filter: contrast(1.05) brightness(1.03) saturate(1.18);
       box-shadow:
         inset 0 2px 2px rgba(255,255,255,0.98),
-        inset 0 -1.5px 2px rgba(14,165,233,0.22),
-        inset 3px 0 4px rgba(56,189,248,0.44),
-        inset -3px 0 4px rgba(244,114,182,0.34),
+        inset 0 -1.5px 2px rgba(15,23,42,0.12),
+        inset 2px 0 2.5px rgba(255,255,255,0.75),
+        inset -2px 0 2.5px rgba(255,255,255,0.75),
         0 12px 26px rgba(15,23,42,0.16);
     }
     /* System-wide Goal Reached celebration styling */
@@ -1507,9 +1526,9 @@
           <span id="pocketCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-muted-tok txt-sub">0</span>
         </div>
         <div class="flex items-center gap-2">
-          <div class="inline-flex p-0.5 rounded-full bg-muted-tok border border-tok">
-            <button id="btnViewGrid" class="px-2.5 py-1 rounded-full text-xs txt-sub transition" title="Card Grid"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i></button>
-            <button id="btnViewFluid" class="px-2.5 py-1 rounded-full text-xs txt-ink bg-white/15 transition" title="Fluid Chamber"><i data-lucide="droplet" class="w-3.5 h-3.5"></i></button>
+          <div class="inline-flex p-0.5 rounded-full lg-surface">
+            <button id="btnViewGrid" class="px-2.5 py-1 rounded-full text-xs txt-ink transition" title="Card Grid"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i></button>
+            <button id="btnViewFluid" class="px-2.5 py-1 rounded-full text-xs txt-ink transition" title="Fluid Chamber"><i data-lucide="droplet" class="w-3.5 h-3.5"></i></button>
           </div>
           <button id="btnAddPocket" class="tap btn-accent px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
@@ -1774,13 +1793,13 @@
 
       <!-- Scrubbable Debt Mode Switcher -->
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <nav id="subDebtNav" class="glass-nav max-w-full overflow-x-auto no-scrollbar">
+        <nav id="subDebtNav" class="glass-nav flex-wrap sm:flex-nowrap">
           <div class="glass-pill-slider"></div>
           <button class="nav-item active px-2.5 py-1.5 text-xs" data-sub="all" data-i18n="debt_all">ทั้งหมด</button>
-          <button class="nav-item px-2.5 py-1.5 text-xs" data-sub="owed" data-i18n="debt_owed_tab">ติดหนี้</button>
+          <button class="nav-item px-2.5 py-1.5 text-xs" data-sub="owed" data-i18n="debt_owed_tab">หนี้ค้างจ่าย</button>
           <button class="nav-item px-2.5 py-1.5 text-xs" data-sub="installment">ผ่อนชำระ</button>
           <button class="nav-item px-2.5 py-1.5 text-xs" data-sub="receivable" data-i18n="debt_recv_tab">รอรับคืน</button>
-          <button class="nav-item px-2.5 py-1.5 text-xs" data-sub="settled" id="debtSettledTabBtn">คืนครบแล้ว</button>
+          <button class="nav-item px-2.5 py-1.5 text-xs" data-sub="settled" id="debtSettledTabBtn">ปิดยอดแล้ว</button>
           
         </nav>
         <div id="debtCatFilters" class="flex flex-wrap gap-1.5"></div>
@@ -1885,7 +1904,7 @@
               <span class="font-semibold txt-ink">Kura</span>
               <span class="txt-sub">Personal Finance PWA</span>
             </div>
-            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.7.0</span>
+            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.8.0</span>
           </div>
         </div>
 
@@ -2618,6 +2637,8 @@
       let leadL = 0, leadR = 60, trailL = 0, trailR = 60;
       let rawTargetL = 0, rawTargetR = 60;
       let smoothTargetL = 0, smoothTargetR = 60;
+      let springCx = 30, springW = 60, velCx = 0, velW = 0;
+      let barScale = 1, barScaleVel = 0, barShiftX = 0, barShiftVel = 0, targetBarShiftX = 0;
       let dragging = false, scrubbingMode = false, tapGlide = false, holdTimer = null;
       let pointerId = null, startX = 0, didDrag = false;
       let lastHoverIdx = -1, rafId = null, lastNavW = 0;
@@ -2722,23 +2743,27 @@
         }
       }
 
-      function renderLens(minX, maxX, stretch) {
+      function renderLens(minX, maxX, velocity) {
         const w = Math.max(24, maxX - minX);
         const h = Math.max(24, cachedH || 36);
-        const sqY = Math.max(0.82, 1 - stretch * 0.0024);
-        slider.style.transform = `translate3d(${minX.toFixed(2)}px, 0, 0) scaleY(${sqY.toFixed(3)})`;
+        const spd = Math.abs(velocity || 0);
+        // iOS 26 velocity-driven jelly stretch/squish (sleek & elongated while gliding fast, plump when stopping)
+        const sx = (scrubbingMode || tapGlide) ? (1 + Math.min(0.18, spd * 0.011)) : 1;
+        const sy = (scrubbingMode || tapGlide) ? Math.max(0.84, 1 - Math.min(0.15, spd * 0.009)) : 1;
+        slider.style.transform = `translate3d(${minX.toFixed(2)}px, 0, 0) scaleX(${sx.toFixed(3)}) scaleY(${sy.toFixed(3)})`;
         if (Math.abs(w - lastRenderW) > 0.25 || Math.abs(h - lastRenderH) > 0.25) {
           lastRenderW = w; lastRenderH = h;
           slider.style.width = `${w.toFixed(2)}px`;
-          lensSvg.setAttribute('viewBox', `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`);
-          const d = buildMetaballPath(w, h, 0);
-          lensBody.setAttribute('d', d);
-          lensInner.setAttribute('d', d);
-          lensPrism.setAttribute('d', d);
         }
-        if (lastDarkFlag !== state.dark) {
-          lastDarkFlag = state.dark;
-          lensBody.setAttribute('fill-opacity', state.dark ? '0.24' : '0.40');
+        // Apply whole-bar scale + rubber-band horizontal shift (matching iOS 26 tab bar video)
+        if (state.glassEffects) {
+          if (Math.abs(barScale - 1) > 0.0008 || Math.abs(barShiftX) > 0.05) {
+            nav.style.transform = `translate3d(${barShiftX.toFixed(2)}px, 0, 0) scale(${barScale.toFixed(4)})`;
+          } else if (nav.style.transform) {
+            nav.style.transform = '';
+          }
+        } else if (nav.style.transform) {
+          nav.style.transform = '';
         }
         const active = scrubbingMode || tapGlide;
         updateRimMagnification(minX, maxX, active);
@@ -2757,6 +2782,10 @@
         if (instant) {
           smoothTargetL = leadL = trailL = rawTargetL;
           smoothTargetR = leadR = trailR = rawTargetR;
+          springCx = (rawTargetL + rawTargetR) / 2;
+          springW = Math.max(24, rawTargetR - rawTargetL);
+          velCx = 0; velW = 0;
+          barScale = 1; barScaleVel = 0; barShiftX = 0; barShiftVel = 0; targetBarShiftX = 0;
           renderLens(rawTargetL, rawTargetR, 0);
         } else {
           startAnim();
@@ -2766,39 +2795,47 @@
       function startAnim() {
         if (rafId) return;
         const step = () => {
-          // Snappy low-pass filter target (responsive ~0.25-0.3s settle, zero jitter)
-          const tgtSmooth = dragging ? 0.30 : 0.32;
-          smoothTargetL += (rawTargetL - smoothTargetL) * tgtSmooth;
-          smoothTargetR += (rawTargetR - smoothTargetR) * tgtSmooth;
+          // Real iOS 26 Damped Spring Physics for Droplet (snappy response + organic settle)
+          const targetCx = (rawTargetL + rawTargetR) / 2;
+          const targetW = Math.max(24, rawTargetR - rawTargetL);
+          const kPos = dragging ? 0.28 : 0.24;
+          const dPos = dragging ? 0.68 : 0.70;
+          velCx = (velCx + (targetCx - springCx) * kPos) * dPos;
+          springCx += velCx;
 
-          // Balanced silky liquid tracking: responsive while dragging, gentler collapse on release
-          const movingRight = (smoothTargetL + smoothTargetR) >= (leadL + leadR);
-          const fast = dragging ? 0.16 : 0.17;
-          const slow = dragging ? 0.088 : 0.095;
-          const speedL = movingRight ? slow : fast;
-          const speedR = movingRight ? fast : slow;
+          const kW = 0.24, dW = 0.70;
+          velW = (velW + (targetW - springW) * kW) * dW;
+          springW += velW;
 
-          leadL += (smoothTargetL - leadL) * speedL;
-          leadR += (smoothTargetR - leadR) * speedR;
-          const trailSpeed = dragging ? (slow * 0.85) : (slow * 0.80);
-          trailL += (smoothTargetL - trailL) * trailSpeed;
-          trailR += (smoothTargetR - trailR) * trailSpeed;
+          // Whole Nav Bar spring scale (expands ~3.2% when holding/scrubbing) & rubber-band horizontal shift
+          const targetBarScale = scrubbingMode ? 1.032 : (tapGlide ? 1.012 : 1.0);
+          barScaleVel = (barScaleVel + (targetBarScale - barScale) * 0.24) * 0.70;
+          barScale += barScaleVel;
 
-          const minX = Math.min(leadL, trailL);
-          const maxX = Math.max(leadR, trailR);
-          const restW = Math.max(24, rawTargetR - rawTargetL);
-          const stretch = Math.max(0, (maxX - minX) - restW);
-          renderLens(minX, maxX, stretch);
+          const tShift = scrubbingMode ? targetBarShiftX : 0;
+          barShiftVel = (barShiftVel + (tShift - barShiftX) * 0.22) * 0.72;
+          barShiftX += barShiftVel;
+
+          const minX = springCx - springW / 2;
+          const maxX = springCx + springW / 2;
+          leadL = trailL = minX;
+          leadR = trailR = maxX;
+          renderLens(minX, maxX, velCx);
 
           const done = !dragging
-            && Math.abs(rawTargetL - leadL) < 0.45 && Math.abs(rawTargetR - leadR) < 0.45
-            && Math.abs(rawTargetL - trailL) < 0.45 && Math.abs(rawTargetR - trailR) < 0.45;
+            && Math.abs(targetCx - springCx) < 0.35 && Math.abs(velCx) < 0.25
+            && Math.abs(targetW - springW) < 0.35 && Math.abs(velW) < 0.25
+            && Math.abs(1 - barScale) < 0.001 && Math.abs(barScaleVel) < 0.001
+            && Math.abs(barShiftX) < 0.08 && Math.abs(barShiftVel) < 0.08;
 
           if (!done) {
             rafId = requestAnimationFrame(step);
           } else {
-            smoothTargetL = leadL = trailL = rawTargetL;
-            smoothTargetR = leadR = trailR = rawTargetR;
+            springCx = targetCx; springW = targetW;
+            velCx = 0; velW = 0;
+            barScale = 1; barScaleVel = 0; barShiftX = 0; barShiftVel = 0; targetBarShiftX = 0;
+            leadL = trailL = rawTargetL;
+            leadR = trailR = rawTargetR;
             renderLens(rawTargetL, rawTargetR, 0);
             if (!dragging) {
               tapGlide = false;
@@ -2840,6 +2877,9 @@
           rawTargetL = Math.max(3, Math.min(nr.width - lensW - 3, relX - lensW / 2));
           rawTargetR = rawTargetL + lensW;
         }
+        // iOS 26 whole-bar rubber-band shift toward whichever side the user drags/presses (±6px)
+        const normPos = Math.max(-1, Math.min(1, ((relX / Math.max(1, nr.width)) - 0.5) * 2));
+        targetBarShiftX = normPos * 6.0;
         // Update pointer-following specular glare inside the Liquid Glass pill
         const glarePct = Math.max(10, Math.min(90, ((relX - rawTargetL) / Math.max(1, lensW)) * 100));
         slider.style.setProperty('--glare-x', glarePct.toFixed(1) + '%');
@@ -3031,6 +3071,9 @@
       } else {
         requestAnimationFrame(() => {
           syncAllNavSliders(false);
+          if (tab === 'home' && typeof fluidEngine !== 'undefined' && fluidEngine.resize) {
+            fluidEngine.resize();
+          }
           renderTabIfDirty(tab);
         });
       }
@@ -3246,6 +3289,13 @@
 
             </div>
           `;
+          const matchB = bodies.find(bx => bx.id === p.id);
+          if (matchB) {
+            const ix = (matchB.labelX != null ? matchB.labelX : matchB.x) || (W / 2);
+            const iy = (matchB.labelY != null ? matchB.labelY : matchB.y) || (H / 2);
+            el.style.left = `${ix.toFixed(1)}px`;
+            el.style.top = `${iy.toFixed(1)}px`;
+          }
           bindDropletPointer(el, p.id);
           labelsWrap.appendChild(el);
         });
@@ -4184,8 +4234,8 @@
       const isFluid = state.pocketView === 'fluid';
       document.getElementById('fluidChamberWrap').classList.toggle('hidden', !isFluid);
       document.getElementById('pocketGridWrap').classList.toggle('hidden', isFluid);
-      document.getElementById('btnViewFluid').className = `px-2.5 py-1 rounded-full text-xs transition ${isFluid ? 'btn-accent' : 'txt-sub'}`;
-      document.getElementById('btnViewGrid').className = `px-2.5 py-1 rounded-full text-xs transition ${!isFluid ? 'btn-accent' : 'txt-sub'}`;
+      document.getElementById('btnViewFluid').className = `px-2.5 py-1 rounded-full text-xs transition ${isFluid ? 'k-view-pill-active txt-ink' : 'txt-ink opacity-75 hover:opacity-100'}`;
+      document.getElementById('btnViewGrid').className = `px-2.5 py-1 rounded-full text-xs transition ${!isFluid ? 'k-view-pill-active txt-ink' : 'txt-ink opacity-75 hover:opacity-100'}`;
 
       fluidEngine.syncBodies();
       renderPocketGrid();
@@ -7342,7 +7392,12 @@
             if (cloud && typeof cloud === 'object' && hasFinancialData(cloud)) {
               _restoring = true;
               if (cloud.backdrop === 'aurora') cloud.backdrop = 'stardust';
+              const prevBills380 = Array.isArray(state.bills) ? state.bills : [];
+              const cloudBillsEmpty = !Array.isArray(cloud.bills) || cloud.bills.length === 0;
+              const cloudNoRoles = Array.isArray(cloud.pockets) && cloud.pockets.length > 0 && !cloud.pockets.some(p => p.role === 'goal' || p.role === 'budget');
+              window._kuraOldGasWarning = Boolean(cloudBillsEmpty && cloudNoRoles);
               Object.assign(state, cloud);
+              if (cloudBillsEmpty && prevBills380.length > 0) state.bills = prevBills380;
               const mergedSnap = extractPersistable();
               try { localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedSnap)); } catch(_) {}
               if (fbDb && fbUser) {
@@ -14419,6 +14474,90 @@
             }
           });
         }
+      };
+
+      if (typeof renderAll === 'function') renderAll();
+    })();
+
+
+    // =========================================================================
+    // KURA v3.8.0 — SPAYLATER INSTALLMENT AUTO-CLASSIFICATION, DEBTS WORDING
+    //               & OUTDATED APPS SCRIPT HELPER BANNER
+    // =========================================================================
+    (() => {
+      function isInstallmentDebt380_(d) {
+        if (!d || d.type === 'receivable') return false;
+        if (d.type === 'installment' || d.category === 'installment' || d.sheetType === 'ผ่อนชำระ') return true;
+        if ((Number(d.instTotal) || 0) > 0) return true;
+        const hint = `${d.title || ''} ${d.party || ''} ${d.category || ''} ${d.sheetType || ''} ${d.note || ''}`.toLowerCase();
+        return /spay|ผ่อน|งวด/.test(hint);
+      }
+
+      function normalizeDebts380_() {
+        if (!Array.isArray(state.debts)) return;
+        state.debts.forEach(d => {
+          if (!d) return;
+          if (isInstallmentDebt380_(d)) {
+            d.type = 'installment';
+            d.category = 'installment';
+            d.sheetType = 'ผ่อนชำระ';
+          }
+        });
+      }
+
+      // Override renderDebts to ensure SPayLater & all installment items ALWAYS appear under ผ่อนชำระ + clean wording + KPI breakdown
+      const _v370RenderDebts = renderDebts;
+      renderDebts = function() {
+        normalizeDebts380_();
+        _v370RenderDebts();
+
+        // Enforce clean consistent tab labels
+        const owedTabBtn = document.querySelector('#subDebtNav [data-sub="owed"]');
+        if (owedTabBtn) owedTabBtn.textContent = L('หนี้ค้างจ่าย', 'Owed');
+        const settledTabBtn = document.getElementById('debtSettledTabBtn');
+        if (settledTabBtn) settledTabBtn.textContent = L('ปิดยอดแล้ว', 'Settled');
+
+        // Add clear breakdown under KPI card 1 (หนี้ปกติ vs ผ่อนชำระ) so totals match Google Sheet 1-to-1
+        const debts = Array.isArray(state.debts) ? state.debts : [];
+        const active = debts.filter(d => Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0)) > 0.005);
+        const owedOnly = active.filter(d => d.type === 'owed').reduce((s, d) => s + Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0)), 0);
+        const instOnly = active.filter(d => d.type === 'installment').reduce((s, d) => s + Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0)), 0);
+        const owedEl = document.getElementById('debtOwedTotal');
+        if (owedEl && owedEl.parentElement) {
+          let sub = owedEl.parentElement.querySelector('[data-debt-kpi-sub]');
+          if (!sub) {
+            sub = document.createElement('div');
+            sub.setAttribute('data-debt-kpi-sub', '1');
+            sub.className = 'text-[10px] txt-sub font-mono mt-1 leading-snug';
+            owedEl.parentElement.appendChild(sub);
+          }
+          sub.textContent = `${L('หนี้ปกติ','Regular')} ${fmtMoney(owedOnly)} · ${L('ผ่อนชำระ','Inst.')} ${fmtMoney(instOnly)}`;
+        }
+      };
+
+      // Helpful notice banner if cloud sync detected outdated Apps Script (0 bills & 0 pocket roles)
+      function injectOldGasBanner380_(containerId) {
+        const host = document.getElementById(containerId);
+        if (!host) return;
+        const prev = host.querySelector('[data-old-gas-banner]');
+        if (!window._kuraOldGasWarning) {
+          if (prev) prev.remove();
+          return;
+        }
+        if (prev) return;
+        const div = document.createElement('div');
+        div.setAttribute('data-old-gas-banner', '1');
+        div.className = 'mb-3 p-3.5 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-xs txt-ink flex items-start gap-2.5';
+        div.innerHTML = `<span class="text-base leading-none">⚠️</span><div><div class="font-semibold text-amber-300">${L('ยังไม่ได้อัปเดต Code.gs ใน Apps Script เป็นเวอร์ชันล่าสุด','Apps Script Code.gs needs re-deployment')}</div><div class="text-[11px] txt-sub mt-0.5">${L('ข้อมูลบิลและเป้าหมายอยู่ใน Google Sheet ครบแล้ว แต่ตัว Apps Script ที่ Deploy อยู่ยังเป็นเวอร์ชันเก่า — กรุณาวาง Code.gs ล่าสุด แล้วกด Deploy → Manage deployments → แก้ไข ✏️ → New version → Deploy จากนั้นกดปุ่มซิงก์ด้านบนครับ','Your Bills & Goals are safe in Google Sheet. Paste the latest Code.gs in Apps Script, click Deploy → Manage deployments → Edit → New version → Deploy, then tap Sync.')}</div></div>`;
+        host.insertBefore(div, host.firstChild);
+      }
+
+      const _v370RenderAll = renderAll;
+      renderAll = function() {
+        normalizeDebts380_();
+        _v370RenderAll();
+        injectOldGasBanner380_('subpanel-goals');
+        injectOldGasBanner380_('subpanel-bills');
       };
 
       if (typeof renderAll === 'function') renderAll();
