@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.2.3 — Personal Finance</title>
+  <title>Kura v3.2.4 — Personal Finance</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%23111319%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2214.5%22%20fill%3D%22%234FD1C5%22%2F%3E%3Cpath%20d%3D%22M35%2053C35%2048.03%2039.03%2044%2044%2044H48.2C47.4%2046.1%2047%2048.3%2047%2050.5H44C42.34%2050.5%2041%2051.84%2041%2053.5C41%2055.16%2042.34%2056.5%2044%2056.5H83C84.66%2056.5%2086%2055.16%2086%2053.5C86%2051.84%2084.66%2050.5%2083%2050.5H81C81%2048.3%2080.6%2046.1%2079.8%2044H84C88.97%2044%2093%2048.03%2093%2053V58.5H35V53Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Cpath%20d%3D%22M35%2054.5C35%2057.81%2037.69%2060.5%2041%2060.5H86C90.42%2060.5%2094%2064.08%2094%2068.5V70H81C74.92%2070%2070%2074.92%2070%2081C70%2087.08%2074.92%2092%2081%2092H94V94C94%2098.42%2090.42%20102%2086%20102H43C38.58%20102%2035%2098.42%2035%2094V54.5Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2273.5%22%20width%3D%2223%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Ccircle%20cx%3D%2281.5%22%20cy%3D%2281%22%20r%3D%223.4%22%20fill%3D%22%23111319%22%2F%3E%3C%2Fsvg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1675,12 +1675,13 @@
 
       <!-- Scrubbable Debt Mode Switcher -->
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <nav id="subDebtNav" class="glass-nav">
+        <nav id="subDebtNav" class="glass-nav max-w-full overflow-x-auto no-scrollbar">
           <div class="glass-pill-slider"></div>
           <button class="nav-item active px-2.5 py-1.5 text-xs" data-sub="all" data-i18n="debt_all">ทั้งหมด</button>
           <button class="nav-item px-2.5 py-1.5 text-xs" data-sub="owed" data-i18n="debt_owed_tab">ติดหนี้</button>
           <button class="nav-item px-2.5 py-1.5 text-xs" data-sub="installment">ผ่อนชำระ</button>
           <button class="nav-item px-2.5 py-1.5 text-xs" data-sub="receivable" data-i18n="debt_recv_tab">รอรับคืน</button>
+          <button class="nav-item px-2.5 py-1.5 text-xs" data-sub="settled" id="debtSettledTabBtn">คืนครบแล้ว</button>
           
         </nav>
         <div id="debtCatFilters" class="flex flex-wrap gap-1.5"></div>
@@ -6053,7 +6054,7 @@
     const SUB_ORDERS = {
       goal: ['goals', 'budgets', 'portfolio'],
       bill: ['bills', 'shopping', 'history'],
-      debt: ['all', 'owed', 'installment', 'receivable']
+      debt: ['all', 'owed', 'installment', 'receivable', 'settled']
     };
     bindGlassScrubBar('subGoalNav', (btn) => {
       const prev = state.subGoal, next = btn.dataset.sub;
@@ -10458,7 +10459,7 @@
 
 
     // =========================================================================
-    // KURA v3.2.3 HOTFIXES:
+    // KURA v3.2.4 HOTFIXES:
     // 1. Cleaner, labeled, non-confusing Add/Edit Debt Modal (3 clear types, no redundant dropdown)
     // 2. Hard-strip any legacy holding category on every render
     // =========================================================================
@@ -10604,6 +10605,483 @@
             state.debts = state.debts.filter(x => x.id !== d.id);
             closeModal(); renderAll();
           });
+        };
+      };
+
+      if (typeof renderAll === 'function') renderAll();
+    })();
+
+
+    // =========================================================================
+    // Kura v3.2.4: Debt UX Overhaul
+    // 1. Full multi-line notes on cards & textarea in modal
+    // 2. Editable due date (hide when noDue checked, show & prefill when unchecked)
+    // 3. Clear high-contrast labels on every field in Add/Edit Debt modal
+    // 4. Optional pocket deduction/credit on settle + dedicated "คืนครบแล้ว" tab
+    // =========================================================================
+    (function initKuraV324() {
+      const isDebtSettled_ = (d) => {
+        const tot = Number(d.total) || 0;
+        const paid = Number(d.paid) || 0;
+        return Math.max(0, tot - paid) <= 0.005;
+      };
+
+      // 1. Enhanced renderDebts: active vs settled separation + full wrapped notes
+      renderDebts = function() {
+        if (typeof migrateHoldingDebts_ === 'function') migrateHoldingDebts_();
+        const debts = Array.isArray(state.debts) ? state.debts : [];
+        const isInst = (d) => d.type === 'installment' || d.category === 'installment';
+
+        const activeDebts = debts.filter(d => !isDebtSettled_(d));
+        const settledDebts = debts.filter(d => isDebtSettled_(d));
+
+        // Update "คืนครบแล้ว" tab badge count
+        const settledBtn = document.getElementById('debtSettledTabBtn');
+        if (settledBtn) {
+          settledBtn.textContent = settledDebts.length > 0
+            ? L(`คืนครบแล้ว (${settledDebts.length})`, `Settled (${settledDebts.length})`)
+            : L('คืนครบแล้ว', 'Settled');
+        }
+
+        // KPI totals based on active (remaining) balances
+        const owed = activeDebts.filter(d => d.type === 'owed' && !isInst(d)).reduce((s, d) => s + Math.max(0, (Number(d.total)||0) - (Number(d.paid)||0)), 0);
+        const instRem = activeDebts.filter(d => isInst(d)).reduce((s, d) => s + Math.max(0, (Number(d.total)||0) - (Number(d.paid)||0)), 0);
+        const recv = activeDebts.filter(d => d.type === 'receivable').reduce((s, d) => s + Math.max(0, (Number(d.total)||0) - (Number(d.paid)||0)), 0);
+        const net = recv - (owed + instRem);
+
+        const owedEl = document.getElementById('debtOwedTotal');
+        const recvEl = document.getElementById('debtRecvTotal');
+        const netEl = document.getElementById('debtNetTotal');
+        if (owedEl) owedEl.textContent = fmtMoney(owed + instRem);
+        if (recvEl) recvEl.textContent = fmtMoney(recv);
+        if (netEl) {
+          netEl.textContent = (net >= 0 ? '+' : '') + fmtMoney(net);
+          netEl.className = `text-lg font-bold font-mono mt-1 ${net >= 0 ? 'text-emerald-500' : 'text-rose-500'}`;
+        }
+
+        const holdBanner = document.getElementById('debtHoldingBanner');
+        if (holdBanner) { holdBanner.classList.add('hidden'); holdBanner.innerHTML = ''; }
+
+        const modeFilter = (d) => {
+          if (state.subDebt === 'settled') return isDebtSettled_(d);
+          if (isDebtSettled_(d)) return false;
+          if (state.subDebt === 'all') return true;
+          if (state.subDebt === 'installment') return isInst(d);
+          if (state.subDebt === 'owed') return d.type === 'owed' && !isInst(d);
+          return d.type === state.subDebt;
+        };
+
+        const cf = document.getElementById('debtCatFilters');
+        const modeList = debts.filter(modeFilter);
+        const counts = {};
+        modeList.forEach(d => { counts[d.category] = (counts[d.category] || 0) + 1; });
+        const usedCats = (typeof DEBT_CATS !== 'undefined' ? DEBT_CATS : []).filter(c => counts[c.id] > 0);
+        if (state.debtCatFilter !== 'all' && !counts[state.debtCatFilter]) state.debtCatFilter = 'all';
+        if (cf) {
+          cf.innerHTML = `
+            <div class="relative inline-flex items-center">
+              <select id="debtCatSelect" class="lg-pill appearance-none pl-3.5 pr-8 py-1.5 rounded-full text-xs font-medium bg-[var(--surface)] txt-ink cursor-pointer leading-tight">
+                <option value="all" ${state.debtCatFilter==='all'?'selected':''}>${L('ทุกหมวด','All Categories')} (${modeList.length})</option>
+                ${usedCats.map(c => `<option value="${c.id}" ${state.debtCatFilter===c.id?'selected':''}>${state.lang==='th'?c.th:c.en} (${counts[c.id]})</option>`).join('')}
+              </select>
+              <svg class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 txt-sub" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>`;
+          const selEl = document.getElementById('debtCatSelect');
+          if (selEl) selEl.onchange = (e) => { state.debtCatFilter = e.target.value; renderDebts(); };
+        }
+
+        const dq = (_uiSearch.debt || '').trim().toLowerCase();
+        const list = modeList.filter(d => {
+          if (state.debtCatFilter !== 'all' && d.category !== state.debtCatFilter) return false;
+          if (dq && !`${d.title || ''} ${d.party || ''} ${d.note || ''}`.toLowerCase().includes(dq)) return false;
+          return true;
+        });
+
+        const debtPg = paginateList(list, 'debt', 15);
+        const debtSearchBar = renderSearchHeader('debt', L('ค้นหารายการหนี้สิน...','Search debts...'), list.length, '', '');
+        const emptyMsg = state.subDebt === 'settled'
+          ? L('ยังไม่มีรายการที่คืนครบแล้ว','No settled items yet')
+          : L('ไม่มีรายการในหมวดนี้','No entries in this filter');
+
+        const dlEl = document.getElementById('debtList');
+        if (!dlEl) return;
+
+        dlEl.innerHTML = debtSearchBar + (debtPg.items.length ? debtPg.items.map(d => {
+          const tot = Number(d.total) || 0;
+          const paid = Number(d.paid) || 0;
+          const rem = Math.max(0, tot - paid);
+          const settled = isDebtSettled_(d);
+          const pct = settled ? 100 : Math.min(100, Math.round((paid / Math.max(1, tot)) * 100));
+          const inst = isInst(d), recvD = d.type === 'receivable';
+
+          const badgeCls = settled
+            ? 'bg-emerald-500/15 text-emerald-400'
+            : (inst ? 'bg-violet-500/15 text-violet-400' : (recvD ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'));
+          const badgeTxt = settled
+            ? L('✓ คืนครบแล้ว','✓ Settled')
+            : (inst ? L(`ผ่อนชำระ ${d.instPaid||0}/${d.instTotal||'?'} งวด`,`Installment ${d.instPaid||0}/${d.instTotal||'?'}`) : (recvD ? L('รอคนอื่นคืน','Owed to Me') : L('หนี้ที่เราติด','I Owe')));
+          const barCls = settled ? 'bg-emerald-400' : (inst ? 'bg-violet-400' : (recvD ? 'bg-emerald-400' : 'bg-rose-400'));
+          const amtCls = settled ? 'text-emerald-400' : (inst ? 'text-violet-400' : (recvD ? 'text-emerald-500' : 'text-rose-500'));
+
+          const dueLabel = settled && d.settledDate
+            ? `${L('คืนครบเมื่อ','Settled on')} ${fmtDate(d.settledDate)}`
+            : (d.noDue || !d.dueDate ? L('ไม่มีกำหนดวันคืน','No due date') : `${L('ครบกำหนด','Due')} ${fmtDate(d.dueDate)}`);
+
+          const noteBlock = (d.note && String(d.note).trim())
+            ? `<div class="text-[11px] txt-body whitespace-pre-wrap break-words leading-relaxed bg-muted-tok/70 border border-tok/50 rounded-xl px-3 py-2">${escHtml(String(d.note).trim())}</div>`
+            : '';
+
+          return `
+            <div class="k-card p-4 space-y-2.5 ${settled ? 'opacity-90' : ''}">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="space-y-1 min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${badgeCls}">${badgeTxt}</span>
+                    ${!settled && inst && d.instMonthly ? `<span class="px-2 py-0.5 rounded-full text-[10px] bg-muted-tok txt-body font-mono">${L('งวดละ','Per mo')} ${fmtMoney(d.instMonthly)}</span>` : ''}
+                    ${d.party ? `<span class="text-[11px] txt-sub">· ${escHtml(d.party)}</span>` : ''}
+                  </div>
+                  <div class="text-sm font-semibold txt-ink break-words">${escHtml(d.title || '')}</div>
+                  <div class="text-[11px] txt-sub">${dueLabel}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-base font-bold font-mono ${amtCls}">${settled ? fmtMoney(tot || paid) : fmtMoney(rem)}</div>
+                  <div class="text-[10px] txt-sub font-mono">${L('จ่ายแล้ว','Paid')} ${fmtMoney(paid)} / ${fmtMoney(tot)}</div>
+                </div>
+              </div>
+              <div class="h-1.5 rounded-full bg-muted-tok overflow-hidden"><div class="h-full rounded-full ${barCls}" style="width:${pct}%"></div></div>
+              ${noteBlock}
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <span class="text-[10px] txt-sub">${settled ? L('ย้ายมาอยู่หน้าคืนครบแล้ว','Archived in Settled') : (d.updated ? `${L('อัปเดต','Updated')} ${fmtDate(d.updated)}` : '')}</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${!settled
+                    ? `<button class="tap btn-accent px-3 py-1.5 rounded-full text-[11px] font-semibold" data-settle-debt="${d.id}">${inst ? L('จ่ายงวดนี้','Pay Installment') : (recvD ? L('รับโอนคืน','Receive') : L('จ่าย/ทยอยคืน','Pay / Partial'))}</button>`
+                    : `<button class="lg-pill px-3 py-1.5 rounded-full text-[11px] font-medium txt-body" data-reopen-debt="${d.id}">${L('คืนสถานะ','Reopen')}</button>`
+                  }
+                  <button class="lg-pill p-1.5 rounded-full txt-sub" data-edit-debt="${d.id}" title="${escAttr(L('แก้ไข','Edit'))}"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                  <button class="lg-pill p-1.5 rounded-full text-rose-500" data-del-debt="${d.id}" title="${escAttr(L('ลบ','Delete'))}"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+              </div>
+            </div>`;
+        }).join('') + renderPaginationBar('debt', debtPg.page, debtPg.totalPages, debtPg.total, debtPg.start, debtPg.end)
+          : `<div class="k-card p-8 text-center text-xs txt-sub">${emptyMsg}</div>`);
+
+        dlEl.onclick = (e) => {
+          const sb = e.target.closest ? e.target.closest('[data-settle-debt]') : null;
+          if (sb) return openSettleDebtModal(sb.dataset.settleDebt);
+          const rb = e.target.closest ? e.target.closest('[data-reopen-debt]') : null;
+          if (rb) {
+            const d = (state.debts || []).find(x => x.id === rb.dataset.reopenDebt);
+            if (!d) return;
+            saveUndoSnapshot();
+            d.paid = 0;
+            d.settledDate = '';
+            if ((d.type === 'installment' || d.category === 'installment') && d.instTotal && d.instPaid >= d.instTotal) {
+              d.instPaid = Math.max(0, d.instTotal - 1);
+            }
+            d.updated = kuraTodayIso();
+            renderAll();
+            showToast(L(`คืนสถานะ "${d.title}" กลับไปรายการค้างชำระแล้ว`, `Reopened "${d.title}"`), true);
+            return;
+          }
+          const eb = e.target.closest ? e.target.closest('[data-edit-debt]') : null;
+          if (eb) return openDebtModal(eb.dataset.editDebt);
+          const db = e.target.closest ? e.target.closest('[data-del-debt]') : null;
+          if (db) {
+            const d = (state.debts || []).find(x => x.id === db.dataset.delDebt);
+            if (!d) return;
+            confirmDelete(d.title, () => {
+              saveUndoSnapshot();
+              state.debts = state.debts.filter(x => x.id !== d.id);
+              renderAll();
+            });
+          }
+        };
+        refreshIcons(dlEl);
+      };
+
+      // 2. Enhanced openDebtModal: clear labels, textarea note, working due date toggle
+      openDebtModal = function(editId = null) {
+        if (typeof migrateHoldingDebts_ === 'function') migrateHoldingDebts_();
+        const isEdit = Boolean(editId);
+        const d = isEdit ? ((state.debts || []).find(x => x.id === editId) || {}) : {
+          title: '',
+          type: state.subDebt === 'receivable' ? 'receivable' : (state.subDebt === 'installment' ? 'installment' : 'owed'),
+          category: 'personal', party: '', total: '', paid: 0, dueDate: '', noDue: true, includeInNet: true,
+          note: '', instTotal: 1, instPaid: 0, instMonthly: ''
+        };
+        let selType = (d.type === 'holding' || d.category === 'holding') ? 'installment' : (d.type || 'owed');
+        const rem = Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0));
+        const hasDue = !d.noDue && Boolean(d.dueDate);
+        const initDueVal = d.dueDate || kuraTodayIso();
+
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold txt-ink">${isEdit ? L('แก้ไขรายการหนี้ / ผ่อนชำระ','Edit Debt / Installment') : L('เพิ่มหนี้สิน / ผ่อนชำระ','Add Debt / Installment')}</h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="text-[11px] font-medium txt-body block mb-1.5">${L('ประเภท','Type')}</label>
+              <div class="grid grid-cols-3 gap-1.5" id="dbTypePills">
+                <button type="button" data-db-tp="owed" class="py-2 rounded-xl text-xs font-medium transition ${selType==='owed'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">${L('หนี้ที่เราติด','I Owe')}</button>
+                <button type="button" data-db-tp="installment" class="py-2 rounded-xl text-xs font-medium transition ${selType==='installment'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">${L('ผ่อนชำระ','Installment')}</button>
+                <button type="button" data-db-tp="receivable" class="py-2 rounded-xl text-xs font-medium transition ${selType==='receivable'?'btn-accent':'bg-muted-tok txt-sub border border-tok'}">${L('รอคนอื่นคืน','Owed to Me')}</button>
+              </div>
+            </div>
+            <div>
+              <label for="dbTitle" class="text-[11px] font-medium txt-body block mb-1">${L('ชื่อรายการ / เจ้าหนี้-ลูกหนี้','Title / Counterparty')}</label>
+              <input id="dbTitle" value="${escAttr(d.title||'')}" placeholder="${escAttr(L('เช่น SPayLater ผ่อน 1 เดือน / TrueMoney / ชื่อเพื่อน','e.g. SPayLater 1-mo / Friend loan'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+            </div>
+            <div>
+              <label for="dbParty" class="text-[11px] font-medium txt-body block mb-1">${L('ช่องทาง / ชื่อบัญชี','Account / Channel')}</label>
+              <input id="dbParty" value="${escAttr(d.party||'')}" placeholder="${escAttr(L('เช่น SPayLater / Dime! / TrueMoney / เลขบัญชี','e.g. SPayLater / Bank / Wallet'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="dbTotal" class="text-[11px] font-medium txt-body block mb-1">${L('ยอดเต็ม','Total Amount')}</label>
+                <input id="dbTotal" type="number" step="0.01" value="${d.total!==undefined && d.total!=='' ? d.total : ''}" placeholder="0.00" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+              <div>
+                <label for="dbPaid" class="text-[11px] font-medium txt-body block mb-1">${L('จ่าย/รับคืนแล้ว','Paid So Far')}</label>
+                <input id="dbPaid" type="number" step="0.01" value="${d.paid||0}" placeholder="0.00" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+            </div>
+            <div id="dbInstBox" class="${selType==='installment'?'':'hidden'} p-3 rounded-xl bg-violet-500/10 border border-violet-500/25 space-y-2">
+              <div class="text-[11px] font-semibold text-violet-300">${L('รายละเอียดงวดผ่อนชำระ','Installment Schedule')}</div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label for="dbInstPaid" class="txt-body block mb-1 text-[10px]">${L('จ่ายแล้ว (งวด)','Paid #')}</label>
+                  <input id="dbInstPaid" type="number" min="0" value="${d.instPaid||0}" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                </div>
+                <div>
+                  <label for="dbInstTotal" class="txt-body block mb-1 text-[10px]">${L('ทั้งหมด (งวด)','Total #')}</label>
+                  <input id="dbInstTotal" type="number" min="1" value="${d.instTotal||1}" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                </div>
+                <div>
+                  <label for="dbInstMonthly" class="txt-body block mb-1 text-[10px]">${L('ค่างวด/เดือน','Per Mo')}</label>
+                  <input id="dbInstMonthly" type="number" step="0.01" value="${d.instMonthly||''}" placeholder="${rem>0?Math.round(rem/(d.instTotal||1)):''}" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                </div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-muted-tok border border-tok/60 space-y-2">
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input id="dbNoDue" type="checkbox" ${!hasDue?'checked':''} class="rounded w-4 h-4 accent-emerald-500" />
+                <span class="txt-ink font-medium">${L('ไม่มีกำหนดวันคืน','No Due Date')}</span>
+              </label>
+              <div id="dbDueWrap" class="${!hasDue?'hidden':''} pt-1">
+                <label for="dbDue" class="text-[11px] font-medium txt-body block mb-1">${L('วันครบกำหนดคืน','Due Date')}</label>
+                <input id="dbDue" type="date" value="${escAttr(initDueVal)}" class="w-full p-2.5 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+              </div>
+            </div>
+            <div>
+              <label for="dbNote" class="text-[11px] font-medium txt-body block mb-1">${L('หมายเหตุ / รายละเอียด','Details / Note')}</label>
+              <textarea id="dbNote" rows="3" placeholder="${escAttr(L('รายละเอียดเพิ่มเติม / รอบบิล / แจกแจงยอด','Full details / billing cycle / breakdown'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok leading-relaxed resize-y">${escHtml(d.note||'')}</textarea>
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input id="dbNet" type="checkbox" ${d.includeInNet!==false?'checked':''} class="rounded w-4 h-4 accent-emerald-500" />
+              <span class="txt-body">${L('นับรวมในยอดสุทธิหน้าแรก','Include in Home Net Balance')}</span>
+            </label>
+            <div class="flex gap-2 pt-1">
+              ${isEdit ? `<button type="button" id="btnDelDebt324" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 font-semibold">${L('ลบ','Delete')}</button>` : ''}
+              <button type="button" id="btnSaveDebt324" class="flex-1 py-2.5 rounded-xl btn-accent font-semibold">${L('บันทึกรายการ','Save')}</button>
+            </div>
+          </div>
+        `);
+
+        const pills = document.querySelectorAll('#dbTypePills [data-db-tp]');
+        const instBox = document.getElementById('dbInstBox');
+        pills.forEach(btn => {
+          btn.onclick = () => {
+            selType = btn.dataset.dbTp;
+            pills.forEach(b => {
+              b.className = `py-2 rounded-xl text-xs font-medium transition ${b.dataset.dbTp===selType?'btn-accent':'bg-muted-tok txt-sub border border-tok'}`;
+            });
+            if (instBox) instBox.classList.toggle('hidden', selType !== 'installment');
+          };
+        });
+
+        const noDueCb = document.getElementById('dbNoDue');
+        const dueWrap = document.getElementById('dbDueWrap');
+        const dueEl = document.getElementById('dbDue');
+        if (noDueCb && dueWrap && dueEl) {
+          noDueCb.onchange = () => {
+            if (noDueCb.checked) {
+              dueWrap.classList.add('hidden');
+            } else {
+              dueWrap.classList.remove('hidden');
+              if (!dueEl.value) dueEl.value = kuraTodayIso();
+              try { dueEl.focus(); } catch (_) {}
+            }
+          };
+        }
+
+        document.getElementById('btnSaveDebt324').onclick = () => {
+          const title = (document.getElementById('dbTitle').value || '').trim();
+          const total = parseFloat(document.getElementById('dbTotal').value);
+          if (!title || isNaN(total) || total < 0) return showToast(L('กรุณากรอกชื่อรายการและยอดเงิน','Please enter title and amount'));
+          const paid = Math.max(0, parseFloat(document.getElementById('dbPaid').value) || 0);
+          const noDue = Boolean(document.getElementById('dbNoDue').checked);
+          const dueDate = noDue ? '' : (document.getElementById('dbDue').value || '');
+          const instPaid = parseInt(document.getElementById('dbInstPaid').value, 10) || 0;
+          const instTotal = Math.max(1, parseInt(document.getElementById('dbInstTotal').value, 10) || 1);
+          const instMonthly = parseFloat(document.getElementById('dbInstMonthly').value) || Math.round((total / instTotal) * 100) / 100;
+          let note = (document.getElementById('dbNote').value || '').trim();
+          if (selType === 'installment' && !note.includes('งวด')) {
+            note = `งวด ${instPaid}/${instTotal} · งวดละ ${instMonthly}` + (note ? ' · ' + note : '');
+          }
+          const sType = selType === 'installment' ? 'ผ่อนชำระ' : (selType === 'receivable' ? 'คนอื่นติดเรา' : 'หนี้ที่เราค้าง');
+          const settledNow = Math.max(0, total - paid) <= 0.005;
+          const obj = {
+            id: isEdit ? d.id : ('db' + Date.now()),
+            title, type: selType, sheetType: sType,
+            category: selType === 'installment' ? 'installment' : 'personal',
+            party: (document.getElementById('dbParty').value || '').trim(),
+            total, paid, dueDate, noDue,
+            updated: kuraTodayIso(),
+            settledDate: settledNow ? (d.settledDate || kuraTodayIso()) : '',
+            includeInNet: Boolean(document.getElementById('dbNet').checked),
+            note,
+            instPaid: selType === 'installment' ? instPaid : 0,
+            instTotal: selType === 'installment' ? instTotal : 0,
+            instMonthly: selType === 'installment' ? instMonthly : 0
+          };
+          saveUndoSnapshot();
+          if (isEdit) {
+            const idx = state.debts.findIndex(x => x.id === d.id);
+            if (idx >= 0) state.debts[idx] = obj;
+          } else {
+            state.debts.unshift(obj);
+          }
+          closeModal(); renderAll();
+          showToast(settledNow ? L('บันทึกแล้ว — ย้ายไปหน้า "คืนครบแล้ว"', 'Saved — moved to Settled') : L('บันทึกรายการเรียบร้อย','Saved'));
+        };
+
+        const delBtn = document.getElementById('btnDelDebt324');
+        if (delBtn) delBtn.onclick = () => {
+          confirmDelete(d.title, () => {
+            saveUndoSnapshot();
+            state.debts = state.debts.filter(x => x.id !== d.id);
+            closeModal(); renderAll();
+          });
+        };
+      };
+
+      // 3. Unified openSettleDebtModal: optional pocket deduction/credit + auto-move to Settled tab
+      openSettleDebtModal = function(did) {
+        const d = (state.debts || []).find(x => x.id === did);
+        if (!d) return;
+        const isInst = d.type === 'installment' || d.category === 'installment';
+        const isRecv = d.type === 'receivable';
+        const rem = Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0));
+        const defaultPay = isInst ? Math.min(rem, Number(d.instMonthly) || rem) : rem;
+
+        const modalTitle = isInst
+          ? L('จ่ายค่างวดผ่อนชำระ','Pay Installment')
+          : (isRecv ? L('รับโอนคืน','Receive Repayment') : L('จ่าย / ทยอยคืนหนี้','Repay Debt'));
+        const affectLabel = isRecv
+          ? L('รับเงินเข้ากระเป๋าและลงธุรกรรมด้วย','Credit to pocket & log transaction')
+          : L('ตัดเงินจากกระเป๋าและลงธุรกรรมด้วย','Deduct from pocket & log transaction');
+        const pocketLabel = isRecv
+          ? L('เลือกกระเป๋าที่รับเงินเข้า','Select pocket to credit')
+          : L('เลือกกระเป๋าที่ตัดยอด','Select pocket to deduct from');
+
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold txt-ink">${modalTitle}</h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="p-3 rounded-xl ${isInst ? 'bg-violet-500/10 border border-violet-500/20' : 'bg-muted-tok border border-tok/50'}">
+              <div class="font-semibold txt-ink break-words">${escHtml(d.title || '')}</div>
+              <div class="txt-sub mt-0.5">
+                ${isInst ? `${L('งวดที่','Installment')} ${(d.instPaid||0)+1}/${d.instTotal||'?'} · ` : ''}
+                ${L('คงเหลือ','Remaining')}: <strong class="font-mono txt-ink">${fmtMoney(rem)}</strong>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="stAmt324" class="text-[11px] font-medium txt-body">${L('จำนวนเงินที่คืน / จ่าย','Amount')}</label>
+                ${defaultPay < rem - 0.01 ? `<button type="button" id="btnFillFullRem" class="text-[11px] font-medium text-emerald-400 hover:underline">${L('ใส่เต็มยอดคงเหลือ','Pay full remaining')}</button>` : ''}
+              </div>
+              <input id="stAmt324" type="number" step="0.01" value="${defaultPay}" class="w-full p-3 rounded-xl bg-muted-tok txt-ink text-base font-mono border border-tok" />
+            </div>
+            <div class="p-3 rounded-xl bg-muted-tok border border-tok/60 space-y-2.5">
+              <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                <input id="stAffectPocket" type="checkbox" checked class="rounded w-4 h-4 mt-0.5 accent-emerald-500" />
+                <div>
+                  <div class="txt-ink font-medium">${affectLabel}</div>
+                  <div class="text-[10px] txt-sub mt-0.5">${L('หากไม่ติ๊ก จะอัปเดตเฉพาะสถานะหนี้โดยไม่ตัดหรือเพิ่มยอดในกระเป๋า','If unchecked, only updates debt status without changing pocket balances')}</div>
+                </div>
+              </label>
+              <div id="stPocketWrap">
+                <label for="stPocket324" class="text-[11px] font-medium txt-body block mb-1">${pocketLabel}</label>
+                <select id="stPocket324" class="w-full p-2.5 rounded-xl bg-[var(--surface)] txt-ink border border-tok">
+                  ${(state.pockets || []).map(p => `<option value="${p.id}">${escHtml(DN(p.name, p.customName))} (${fmtMoney(p.balance)})</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <button type="button" id="btnDoSettle324" class="w-full py-2.5 rounded-xl btn-accent font-semibold">${L('ยืนยันการบันทึก','Confirm')}</button>
+          </div>
+        `);
+
+        const fillBtn = document.getElementById('btnFillFullRem');
+        if (fillBtn) {
+          fillBtn.onclick = () => {
+            const amtEl = document.getElementById('stAmt324');
+            if (amtEl) amtEl.value = rem;
+          };
+        }
+
+        const affectCb = document.getElementById('stAffectPocket');
+        const pkWrap = document.getElementById('stPocketWrap');
+        if (affectCb && pkWrap) {
+          affectCb.onchange = () => {
+            pkWrap.classList.toggle('hidden', !affectCb.checked);
+          };
+        }
+
+        document.getElementById('btnDoSettle324').onclick = () => {
+          const amt = parseFloat(document.getElementById('stAmt324').value);
+          if (!amt || amt <= 0) return showToast(L('กรุณากรอกจำนวนเงินที่ถูกต้อง','Please enter a valid amount'));
+          const affectPocket = Boolean(document.getElementById('stAffectPocket').checked);
+          const pid = document.getElementById('stPocket324') ? document.getElementById('stPocket324').value : '';
+          const pk = affectPocket ? (state.pockets || []).find(x => x.id === pid) : null;
+
+          saveUndoSnapshot();
+          d.paid = Math.min(Number(d.total) || amt, Math.round(((Number(d.paid) || 0) + amt) * 100) / 100);
+          if (isInst) {
+            d.instPaid = Math.min(d.instTotal || 999, (Number(d.instPaid) || 0) + 1);
+          }
+          d.updated = kuraTodayIso();
+          const nowSettled = isDebtSettled_(d);
+          if (nowSettled) {
+            d.settledDate = kuraTodayIso();
+            if (isInst && d.instTotal) d.instPaid = d.instTotal;
+          }
+
+          if (affectPocket && pk) {
+            pk.balance = Math.round((pk.balance + (isRecv ? amt : -amt)) * 100) / 100;
+            state.txs.unshift({
+              id: 't' + Date.now(),
+              date: kuraTodayIso(),
+              title: (isInst ? `จ่ายงวด ${d.instPaid}/${d.instTotal||'?'} ` : (isRecv ? 'รับคืน ' : 'จ่ายคืน ')) + d.title,
+              amount: amt,
+              type: isRecv ? 'income' : 'expense',
+              pocketId: pid
+            });
+          }
+
+          closeModal();
+          if (affectPocket && pk && typeof fluidEngine !== 'undefined' && fluidEngine.syncBodies) {
+            fluidEngine.syncBodies(pid);
+          }
+          renderAll();
+          const suffix = affectPocket ? '' : L(' (ไม่ตัดบัญชี)', ' (no pocket change)');
+          if (nowSettled) {
+            showToast(L(`เคลียร์ "${d.title}" ครบแล้ว ย้ายไปหน้า "คืนครบแล้ว"${suffix}`, `Settled "${d.title}" — moved to Settled tab${suffix}`), true);
+          } else {
+            showToast(L(`อัปเดตยอด "${d.title}" เรียบร้อย${suffix}`, `Updated "${d.title}"${suffix}`), true);
+          }
         };
       };
 
