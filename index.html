@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.4.1 — Personal Finance</title>
+  <title>Kura v3.5.0 — Personal Finance</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%23111319%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2214.5%22%20fill%3D%22%234FD1C5%22%2F%3E%3Cpath%20d%3D%22M35%2053C35%2048.03%2039.03%2044%2044%2044H48.2C47.4%2046.1%2047%2048.3%2047%2050.5H44C42.34%2050.5%2041%2051.84%2041%2053.5C41%2055.16%2042.34%2056.5%2044%2056.5H83C84.66%2056.5%2086%2055.16%2086%2053.5C86%2051.84%2084.66%2050.5%2083%2050.5H81C81%2048.3%2080.6%2046.1%2079.8%2044H84C88.97%2044%2093%2048.03%2093%2053V58.5H35V53Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Cpath%20d%3D%22M35%2054.5C35%2057.81%2037.69%2060.5%2041%2060.5H86C90.42%2060.5%2094%2064.08%2094%2068.5V70H81C74.92%2070%2070%2074.92%2070%2081C70%2087.08%2074.92%2092%2081%2092H94V94C94%2098.42%2090.42%20102%2086%20102H43C38.58%20102%2035%2098.42%2035%2094V54.5Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2273.5%22%20width%3D%2223%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Ccircle%20cx%3D%2281.5%22%20cy%3D%2281%22%20r%3D%223.4%22%20fill%3D%22%23111319%22%2F%3E%3C%2Fsvg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -812,55 +812,57 @@
       color: var(--ink);
       font-weight: 600;
     }
-    /* Resting state: calm subtle capsule */
+    /* Resting state: calm iOS 26 Liquid Glass capsule (stays cleanly inside nav track) */
     .glass-pill-slider {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
+      top: 3px;
+      bottom: 3px;
       left: 0;
       border-radius: 999px;
       z-index: 1;
       pointer-events: none;
       background: var(--pill-rest-bg);
       border: 1px solid var(--pill-rest-border);
+      box-shadow: inset 0 1px 0.5px rgba(255,255,255,0.22), 0 1px 4px rgba(0,0,0,0.12);
       transform-origin: center;
       will-change: transform, width;
-      transition: background 0.32s ease, border-color 0.32s ease, top 0.34s cubic-bezier(0.22,1,0.36,1), bottom 0.34s cubic-bezier(0.22,1,0.36,1), opacity 0.28s ease;
-      overflow: visible;
+      transition: background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, top 0.24s cubic-bezier(0.22,1,0.36,1), bottom 0.24s cubic-bezier(0.22,1,0.36,1);
+      overflow: hidden;
     }
-    .glass-pill-slider .lens-svg {
+    .glass-pill-slider::after {
+      content: "";
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-      opacity: 0;
+      border-radius: inherit;
       pointer-events: none;
-      transition: opacity 0.30s ease;
+      opacity: 0;
+      background: radial-gradient(circle 48px at var(--glare-x, 50%) 18%, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.12) 45%, transparent 78%);
+      transition: opacity 0.2s ease;
     }
-    /* Tap/Click state: smaller expansion than Hold & Drag, still uses crystal metaball */
-    html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider {
-      top: -2px;
-      bottom: -2px;
-      z-index: 3;
-      background: transparent;
-      border-color: transparent;
-      box-shadow: none;
+    .glass-pill-slider .lens-svg {
+      display: none !important;
     }
-    html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider .lens-svg {
-      opacity: 1;
-    }
-    /* Hold & Drag (Scrubbing) state: fuller overflowing crystal-clear glass droplet (zero cloudiness!) */
+    /* iOS 26 Liquid Glass Tap & Scrubbing state: luminous frosted specular pill, zero ugly overflow */
+    html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider,
     html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider {
-      top: -8px;
-      bottom: -8px;
-      z-index: 3;
-      background: transparent;
-      border-color: transparent;
-      box-shadow: none;
+      top: 2px;
+      bottom: 2px;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.11) 52%, rgba(255,255,255,0.16) 100%);
+      border: 1px solid rgba(255,255,255,0.44);
+      backdrop-filter: blur(14px) saturate(185%);
+      -webkit-backdrop-filter: blur(14px) saturate(185%);
+      box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.62), inset 0 -1px 1px rgba(255,255,255,0.18), 0 4px 16px rgba(0,0,0,0.26);
     }
-    html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider .lens-svg {
+    html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider::after,
+    html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider::after {
       opacity: 1;
+    }
+    html:not(.dark):not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider,
+    html:not(.dark):not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider {
+      background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.62) 55%, rgba(255,255,255,0.74) 100%);
+      border: 1px solid rgba(255,255,255,0.92);
+      box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -1px 1px rgba(15,23,42,0.06), 0 4px 14px rgba(15,23,42,0.12);
     }
     /* Hero Balance Card 3D interactive tilt & pointer specular glare */
     #totalBalanceCard {
@@ -1791,7 +1793,7 @@
               <span class="font-semibold txt-ink">Kura</span>
               <span class="txt-sub">Personal Finance PWA</span>
             </div>
-            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.4.1</span>
+            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.5.0</span>
           </div>
         </div>
 
@@ -2678,12 +2680,12 @@
         rafId = requestAnimationFrame(step);
       }
 
-      function selectIndex(idx, list) {
+      let initialActiveIdx = -1;
+      function previewIndex(idx, list) {
         const chosen = list[idx];
         if (!chosen) return;
         list.forEach((b, i) => b.classList.toggle('active', i === idx));
         lastHoverIdx = idx;
-        onSelect(chosen);
       }
 
       function updateFromClientX(clientX, isClickDown = false) {
@@ -2698,18 +2700,21 @@
           if (d < bestDist) { bestDist = d; nearestIdx = idx; }
         }
         const m = cachedMetrics[nearestIdx] || measureItem(list[nearestIdx]);
-        const pad = scrubbingMode ? 12 : 4;
-        const lensW = m.w + pad;
+        const pad = scrubbingMode ? 8 : 2;
+        const lensW = Math.min(nr.width - 6, m.w + pad);
         if (isClickDown || !scrubbingMode) {
-          rawTargetL = Math.max(2, m.x - pad / 2);
-          rawTargetR = Math.min(nr.width - 2, rawTargetL + lensW);
+          rawTargetL = Math.max(3, m.x - pad / 2);
+          rawTargetR = Math.min(nr.width - 3, rawTargetL + lensW);
         } else {
-          rawTargetL = Math.max(2, Math.min(nr.width - lensW - 2, relX - lensW / 2));
+          rawTargetL = Math.max(3, Math.min(nr.width - lensW - 3, relX - lensW / 2));
           rawTargetR = rawTargetL + lensW;
         }
+        // Update pointer-following specular glare inside the Liquid Glass pill
+        const glarePct = Math.max(10, Math.min(90, ((relX - rawTargetL) / Math.max(1, lensW)) * 100));
+        slider.style.setProperty('--glare-x', glarePct.toFixed(1) + '%');
         if (nearestIdx !== lastHoverIdx) {
           haptic(6);
-          selectIndex(nearestIdx, list);
+          previewIndex(nearestIdx, list);
         }
       }
 
@@ -2725,7 +2730,7 @@
         scrubbingMode = false;
         tapGlide = true;
         window._kuraNavScrubbing = false;
-        nav.setPointerCapture(pointerId);
+        try { nav.setPointerCapture(pointerId); } catch(_){}
         nav.classList.add('tapping');
         nav.classList.remove('scrubbing');
 
@@ -2738,19 +2743,21 @@
             updateFromClientX(startX, true);
             startAnim();
           }
-        }, 140);
+        }, 120);
 
         const list = cachedItems;
-        lastHoverIdx = list.findIndex(b => b.classList.contains('active'));
+        initialActiveIdx = list.findIndex(b => b.classList.contains('active'));
+        lastHoverIdx = initialActiveIdx;
         const clickedIdx = list.indexOf(btn);
         if (clickedIdx !== -1) {
           if (clickedIdx !== lastHoverIdx) {
             haptic(6);
-            selectIndex(clickedIdx, list);
+            previewIndex(clickedIdx, list);
           }
           const m = cachedMetrics[clickedIdx] || measureItem(list[clickedIdx]);
           rawTargetL = m.x;
           rawTargetR = m.x + m.w;
+          slider.style.setProperty('--glare-x', '50%');
         }
         startAnim();
       });
@@ -2778,18 +2785,22 @@
         clearTimeout(holdTimer);
         dragging = false;
         const wasScrub = scrubbingMode;
+        const isCancel = e.type === 'pointercancel';
         scrubbingMode = false;
         window._kuraNavScrubbing = false;
         nav.classList.remove('scrubbing');
         try { nav.releasePointerCapture(pointerId); } catch(_){}
-        const active = nav.querySelector('.nav-item.active');
-        if (wasScrub && active) {
-          // Flush any deferred heavy tab render right when scrubbing finishes
-          if (window._kuraFlushTabRender) window._kuraFlushTabRender();
-        } else if (!didDrag && active) {
-          // Tap on already-active tab (e.g. reset scroll/subtab)
-          const idx = (cachedItems.length ? cachedItems : items()).indexOf(active);
-          if (idx === lastHoverIdx) onSelect(active);
+        const list = cachedItems.length ? cachedItems : items();
+        if (isCancel && initialActiveIdx >= 0 && list[initialActiveIdx]) {
+          previewIndex(initialActiveIdx, list);
+        } else {
+          const targetIdx = (lastHoverIdx >= 0 && list[lastHoverIdx]) ? lastHoverIdx : list.findIndex(b => b.classList.contains('active'));
+          const chosen = list[targetIdx];
+          if (chosen) {
+            previewIndex(targetIdx, list);
+            onSelect(chosen);
+          }
+          if (wasScrub && window._kuraFlushTabRender) window._kuraFlushTabRender();
         }
         if (wasScrub) {
           nav.classList.remove('tapping');
@@ -10682,7 +10693,7 @@
 
 
     // =========================================================================
-    // Kura v3.4.1: Debt UX Overhaul
+    // Kura v3.5.0: Debt UX Overhaul
     // 1. Full multi-line notes on cards & textarea in modal
     // 2. Editable due date (hide when noDue checked, show & prefill when unchecked)
     // 3. Clear high-contrast labels on every field in Add/Edit Debt modal
@@ -11157,7 +11168,7 @@
 
 
     // =========================================================================
-    // Kura v3.4.1:
+    // Kura v3.5.0:
     // 1. Smart Debt Due Dates (1 inst -> exact date, >1 inst -> monthly day 1-31) + Home Calendar dots
     // 2. Debt Action Modal on card tap (Green: จ่าย/รับคืน | Red: เพิ่มยอดหนี้ | Edit Details button)
     // 3. Unified "แผนกระเป๋า & งบ" (Goals + Budgets merged, switchable mode, auto-create Home pocket)
@@ -12496,7 +12507,7 @@
   
 
     // =========================================================================
-    // KURA v3.4.1 — SHEET-FIRST 1-TO-1 PLANS & BUDGETS, FULL COLOR PICKER,
+    // KURA v3.5.0 — SHEET-FIRST 1-TO-1 PLANS & BUDGETS, FULL COLOR PICKER,
     // SAFE-TO-SPEND HIGHLIGHTED CHECKBOXES & DYNAMIC PAYDAY/DAYS
     // =========================================================================
     (function initKuraV341() {
@@ -13015,6 +13026,714 @@
           if (!card) return;
           openPlanModal(card.dataset.planCard, card.dataset.planPk);
         };
+      };
+
+      if (typeof renderAll === 'function') renderAll();
+    })();
+
+
+    // =========================================================================
+    // KURA v3.5.0 — FLEXIBLE BUDGET CYCLES, PLACEHOLDER 0, SMART/UNEQUAL
+    // INSTALLMENTS & FULL SHEET<->APP FIELD PARITY (BILLS, SHOPPING, HISTORY)
+    // =========================================================================
+    (function initKuraV350() {
+      // -----------------------------------------------------------------------
+      // 0. Helpers for Flexible Budget Cycles
+      // -----------------------------------------------------------------------
+      window.kuraBudgetCycleLabel = function(cycle, customDays) {
+        const c = cycle || 'monthly';
+        if (c === 'daily') return L('รายวัน', 'Daily');
+        if (c === 'weekly') return L('รายสัปดาห์', 'Weekly');
+        if (c === 'yearly') return L('รายปี', 'Yearly');
+        if (c === 'custom') {
+          const d = Math.max(1, parseInt(customDays, 10) || 14);
+          return L(`ทุก ${d} วัน`, `Every ${d}d`);
+        }
+        return L('รายเดือน', 'Monthly');
+      };
+
+      window.kuraBudgetLimitLabel = function(cycle, customDays) {
+        const c = cycle || 'monthly';
+        if (c === 'daily') return L('วงเงินใช้จ่ายต่อวัน', 'Daily Spending Limit');
+        if (c === 'weekly') return L('วงเงินใช้จ่ายต่อสัปดาห์', 'Weekly Spending Limit');
+        if (c === 'yearly') return L('วงเงินใช้จ่ายต่อปี', 'Yearly Spending Limit');
+        if (c === 'custom') {
+          const d = Math.max(1, parseInt(customDays, 10) || 14);
+          return L(`วงเงินใช้จ่าย (ทุก ${d} วัน)`, `Limit (Every ${d} days)`);
+        }
+        return L('วงเงินใช้จ่ายต่อเดือน', 'Monthly Spending Limit');
+      };
+
+      window.kuraBudgetSpentLabel = function(cycle, customDays) {
+        const c = cycle || 'monthly';
+        if (c === 'daily') return L('ใช้ไปแล้ววันนี้', 'Spent Today');
+        if (c === 'weekly') return L('ใช้ไปแล้วสัปดาห์นี้', 'Spent This Week');
+        if (c === 'yearly') return L('ใช้ไปแล้วปีนี้', 'Spent This Year');
+        if (c === 'custom') {
+          const d = Math.max(1, parseInt(customDays, 10) || 14);
+          return L(`ใช้ไปแล้วใน ${d} วันล่าสุด`, `Spent Last ${d}d`);
+        }
+        return L('ใช้ไปแล้วเดือนนี้', 'Spent This Month');
+      };
+
+      window.getPocketCycleExpense350_ = function(pid, cycle, customDays) {
+        const c = cycle || 'monthly';
+        const todayIso = kuraTodayIso();
+        const ym = todayIso.slice(0, 7);
+        const yr = todayIso.slice(0, 4);
+        let minIso = '';
+        if (c === 'weekly') {
+          const now = new Date(todayIso + 'T00:00:00');
+          const dow = (now.getDay() + 6) % 7; // Monday = 0
+          now.setDate(now.getDate() - dow);
+          minIso = now.toISOString().slice(0, 10);
+        } else if (c === 'custom') {
+          const days = Math.max(1, parseInt(customDays, 10) || 14);
+          const now = new Date(todayIso + 'T00:00:00');
+          now.setDate(now.getDate() - (days - 1));
+          minIso = now.toISOString().slice(0, 10);
+        }
+        return Math.round((state.txs || []).filter(t => {
+          if (t.pocketId !== pid || t.type !== 'expense') return false;
+          const dt = String(t.date || '').slice(0, 10);
+          if (!dt) return false;
+          if (c === 'daily') return dt === todayIso;
+          if (c === 'weekly') return dt >= minIso && dt <= todayIso;
+          if (c === 'yearly') return dt.startsWith(yr);
+          if (c === 'custom') return dt >= minIso && dt <= todayIso;
+          return dt.startsWith(ym);
+        }).reduce((s, t) => s + (Number(t.amount) || 0), 0) * 100) / 100;
+      };
+
+      // -----------------------------------------------------------------------
+      // 1. Enhance openPocketSettingsModal: Flexible Budget Cycle + Placeholder 0
+      // -----------------------------------------------------------------------
+      const _v341OpenPocketSettingsModal = openPocketSettingsModal;
+      openPocketSettingsModal = function(pid = null, fromActionMenu = false) {
+        _v341OpenPocketSettingsModal(pid, fromActionMenu);
+        const existing = pid ? (state.pockets || []).find(p => p.id === pid) : null;
+        const gEl = document.getElementById('pkGoalTarget');
+        const bEl = document.getElementById('pkBudgetLimit');
+        if (gEl && (gEl.value === '0' || Number(gEl.value) === 0)) { gEl.value = ''; gEl.placeholder = '0'; }
+        if (bEl && (bEl.value === '0' || Number(bEl.value) === 0)) { bEl.value = ''; bEl.placeholder = '0'; }
+
+        const bFields = document.getElementById('pkRoleBudgetFields');
+        if (bFields) {
+          const curCycle = (existing && existing.budgetCycle) || 'monthly';
+          const curDays = (existing && existing.budgetCycleDays) || 14;
+          const curVal = bEl ? bEl.value : '';
+          bFields.classList.add('space-y-2');
+          bFields.innerHTML = `
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="txt-sub block mb-1 text-[10px]">${L('รอบการคุมงบ','Budget Cycle')}</label>
+                <select id="pkBudgetCycle" class="w-full p-2 rounded-lg bg-[var(--card-bg)] txt-ink border border-tok">
+                  <option value="daily" ${curCycle==='daily'?'selected':''}>${L('รายวัน','Daily')}</option>
+                  <option value="weekly" ${curCycle==='weekly'?'selected':''}>${L('รายสัปดาห์','Weekly')}</option>
+                  <option value="monthly" ${curCycle==='monthly'?'selected':''}>${L('รายเดือน','Monthly')}</option>
+                  <option value="yearly" ${curCycle==='yearly'?'selected':''}>${L('รายปี','Yearly')}</option>
+                  <option value="custom" ${curCycle==='custom'?'selected':''}>${L('กำหนดเอง (ทุก N วัน)','Custom (every N days)')}</option>
+                </select>
+              </div>
+              <div>
+                <label id="pkBudgetLimitLbl" class="txt-sub block mb-1 text-[10px]">${kuraBudgetLimitLabel(curCycle, curDays)}</label>
+                <input id="pkBudgetLimit" type="number" step="0.01" min="0" value="${escAttr(curVal)}" placeholder="0" class="w-full p-2 rounded-lg bg-[var(--card-bg)] txt-ink font-mono border border-tok" />
+              </div>
+            </div>
+            <div id="pkBudgetCustomWrap" class="${curCycle==='custom'?'':'hidden'}">
+              <label class="txt-sub block mb-1 text-[10px]">${L('จำนวนวันต่อรอบ (N วัน)','Days per Cycle')}</label>
+              <input id="pkBudgetCycleDays" type="number" min="1" max="365" value="${curDays}" placeholder="14" class="w-full p-2 rounded-lg bg-[var(--card-bg)] txt-ink font-mono border border-tok" />
+            </div>
+          `;
+          const cycEl = document.getElementById('pkBudgetCycle');
+          const daysEl = document.getElementById('pkBudgetCycleDays');
+          const cusWrap = document.getElementById('pkBudgetCustomWrap');
+          const limLbl = document.getElementById('pkBudgetLimitLbl');
+          const syncPkCyc = () => {
+            const c = cycEl ? cycEl.value : 'monthly';
+            const d = daysEl ? daysEl.value : 14;
+            if (cusWrap) cusWrap.classList.toggle('hidden', c !== 'custom');
+            if (limLbl) limLbl.textContent = kuraBudgetLimitLabel(c, d);
+          };
+          if (cycEl) cycEl.onchange = syncPkCyc;
+          if (daysEl) daysEl.oninput = syncPkCyc;
+        }
+
+        const saveBtn = document.getElementById('btnSavePk') || document.querySelector('#modalPanel button.btn-accent');
+        if (saveBtn) {
+          const prevSave341 = saveBtn.onclick;
+          saveBtn.onclick = function(ev) {
+            const bCycle = document.getElementById('pkBudgetCycle')?.value || 'monthly';
+            const bDays = Math.max(1, parseInt(document.getElementById('pkBudgetCycleDays')?.value, 10) || 14);
+            const prevCount = state.pockets.length;
+            if (typeof prevSave341 === 'function') prevSave341.call(this, ev);
+            const targetPk = pid
+              ? state.pockets.find(p => p.id === pid)
+              : (state.pockets.length > prevCount ? state.pockets[state.pockets.length - 1] : null);
+            if (targetPk) {
+              targetPk.budgetCycle = bCycle;
+              targetPk.budgetCycleDays = bDays;
+              renderAll();
+            }
+          };
+        }
+      };
+
+      // -----------------------------------------------------------------------
+      // 2. Enhance openPlanModal & renderGoalsAndPort: Flexible Budget Cycle + Placeholder 0
+      // -----------------------------------------------------------------------
+      const _v341OpenPlanModal = window.openPlanModal;
+      window.openPlanModal = function(initialMode = 'goal', pocketId = null) {
+        _v341OpenPlanModal(initialMode, pocketId);
+        const existingPk = pocketId ? (state.pockets || []).find(p => p.id === pocketId) : null;
+
+        // Placeholder 0 instead of pre-filled value="0"
+        const initAmtEl = document.getElementById('pmInitAmt');
+        if (initAmtEl && (initAmtEl.value === '0' || Number(initAmtEl.value) === 0)) {
+          initAmtEl.value = '';
+          initAmtEl.placeholder = '0';
+        }
+        const tgtEl = document.getElementById('pmTarget');
+        if (tgtEl && (tgtEl.value === '0' || Number(tgtEl.value) === 0)) {
+          tgtEl.value = '';
+          tgtEl.placeholder = '0';
+        }
+
+        // Inject Flexible Budget Cycle selector inside #pmBudgetOnly
+        const budgetOnly = document.getElementById('pmBudgetOnly');
+        if (budgetOnly) {
+          const curCycle = (existingPk && existingPk.budgetCycle) || 'monthly';
+          const curDays = (existingPk && existingPk.budgetCycleDays) || 14;
+          const cycBlock = document.createElement('div');
+          cycBlock.className = 'space-y-2 pb-1';
+          cycBlock.innerHTML = `
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="pmBudgetCycle" class="text-[11px] font-medium txt-body block mb-1">${L('รอบการคุมงบ','Budget Cycle')}</label>
+                <select id="pmBudgetCycle" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok">
+                  <option value="daily" ${curCycle==='daily'?'selected':''}>${L('รายวัน','Daily')}</option>
+                  <option value="weekly" ${curCycle==='weekly'?'selected':''}>${L('รายสัปดาห์','Weekly')}</option>
+                  <option value="monthly" ${curCycle==='monthly'?'selected':''}>${L('รายเดือน','Monthly')}</option>
+                  <option value="yearly" ${curCycle==='yearly'?'selected':''}>${L('รายปี','Yearly')}</option>
+                  <option value="custom" ${curCycle==='custom'?'selected':''}>${L('กำหนดเอง (ทุก N วัน)','Custom (every N days)')}</option>
+                </select>
+              </div>
+              <div id="pmBudgetDaysWrap" class="${curCycle==='custom'?'':'hidden'}">
+                <label for="pmBudgetDays" class="text-[11px] font-medium txt-body block mb-1">${L('จำนวนวันต่อรอบ','Days per Cycle')}</label>
+                <input id="pmBudgetDays" type="number" min="1" max="365" value="${curDays}" placeholder="14" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />
+              </div>
+            </div>
+          `;
+          budgetOnly.insertBefore(cycBlock, budgetOnly.firstChild);
+
+          const cycSel = document.getElementById('pmBudgetCycle');
+          const daysIn = document.getElementById('pmBudgetDays');
+          const daysWrap = document.getElementById('pmBudgetDaysWrap');
+          const pkSel = document.getElementById('pmPocket');
+          const curEl = document.getElementById('pmCurrent');
+
+          const syncBudgetCycleUI = () => {
+            const isBudgetMode = !budgetOnly.classList.contains('hidden');
+            const c = cycSel ? cycSel.value : 'monthly';
+            const d = daysIn ? daysIn.value : 14;
+            if (daysWrap) daysWrap.classList.toggle('hidden', c !== 'custom');
+            if (isBudgetMode) {
+              const tLbl = document.getElementById('pmTargetLbl');
+              const cLbl = document.getElementById('pmCurrentLbl');
+              if (tLbl) tLbl.textContent = kuraBudgetLimitLabel(c, d);
+              if (cLbl) cLbl.textContent = kuraBudgetSpentLabel(c, d);
+              const pidVal = pkSel ? pkSel.value : '';
+              if (curEl && pidVal && pidVal !== '__CREATE_NEW__') {
+                curEl.value = getPocketCycleExpense350_(pidVal, c, d);
+              }
+            }
+          };
+          syncBudgetCycleUI();
+          if (cycSel) cycSel.onchange = syncBudgetCycleUI;
+          if (daysIn) daysIn.oninput = syncBudgetCycleUI;
+
+          // Also sync when pocket selection or mode pill changes
+          if (pkSel) {
+            const prevPkChange = pkSel.onchange;
+            pkSel.onchange = function(ev) {
+              if (typeof prevPkChange === 'function') prevPkChange.call(this, ev);
+              const pk = (state.pockets || []).find(p => p.id === pkSel.value);
+              if (pk && cycSel) {
+                cycSel.value = pk.budgetCycle || 'monthly';
+                if (daysIn) daysIn.value = pk.budgetCycleDays || 14;
+              }
+              if (tgtEl && (tgtEl.value === '0' || Number(tgtEl.value) === 0)) tgtEl.value = '';
+              syncBudgetCycleUI();
+            };
+          }
+          document.querySelectorAll('#pmModePills [data-pm-mode]').forEach(btn => {
+            const prevClick = btn.onclick;
+            btn.onclick = function(ev) {
+              if (typeof prevClick === 'function') prevClick.call(this, ev);
+              syncBudgetCycleUI();
+            };
+          });
+
+          // Wrap Save Plan to also persist budgetCycle & budgetCycleDays
+          const saveBtn = document.getElementById('btnSavePlan341');
+          if (saveBtn) {
+            const prevSave = saveBtn.onclick;
+            saveBtn.onclick = function(ev) {
+              const c = cycSel ? cycSel.value : 'monthly';
+              const d = Math.max(1, parseInt(daysIn?.value, 10) || 14);
+              const selVal = pkSel ? pkSel.value : '__CREATE_NEW__';
+              const prevLen = state.pockets.length;
+              if (typeof prevSave === 'function') prevSave.call(this, ev);
+              const targetPk = selVal === '__CREATE_NEW__'
+                ? (state.pockets.length > prevLen ? state.pockets[state.pockets.length - 1] : null)
+                : (state.pockets || []).find(p => p.id === selVal);
+              if (targetPk) {
+                targetPk.budgetCycle = c;
+                targetPk.budgetCycleDays = d;
+                renderAll();
+              }
+            };
+          }
+        }
+      };
+      openEditGoalModal = (id) => openPlanModal('goal', id || null);
+      openEditBudgetModal = (id) => openPlanModal('budget', id || null);
+
+      // Update renderGoalsAndPort to calculate cycle-accurate spend + display cycle badge
+      const _v341RenderGoalsAndPort = renderGoalsAndPort;
+      renderGoalsAndPort = function() {
+        _v341RenderGoalsAndPort();
+        const grid = document.getElementById('goalsGrid');
+        const sumEl = document.getElementById('goalsTotalSummary');
+        if (!grid) return;
+
+        // Recompute budget cards with their custom budgetCycle
+        const budgetPks = (state.pockets || []).filter(p => p.role === 'budget');
+        if (!budgetPks.length) return;
+        const goalSum = (state.pockets || []).filter(p => p.role === 'goal').reduce((s, p) => s + Math.max(0, Number(p.balance) || 0), 0);
+        let budgetSpent = 0, budgetLimit = 0;
+
+        budgetPks.forEach(p => {
+          const cyc = p.budgetCycle || 'monthly';
+          const cycDays = p.budgetCycleDays || 14;
+          const spent = getPocketCycleExpense350_(p.id, cyc, cycDays);
+          const limit = Math.max(0, Number(p.budgetLimit) || 0);
+          budgetSpent += spent;
+          budgetLimit += limit;
+
+          const card = grid.querySelector(`[data-plan-card="budget"][data-plan-pk="${p.id}"]`);
+          if (!card) return;
+          const hasLimit = limit > 0;
+          const pct = hasLimit ? Math.min(100, Math.round((spent / limit) * 100)) : 0;
+          const over = hasLimit && spent > limit;
+          const rem = hasLimit ? (limit - spent) : 0;
+          const barCol = over ? '#F43F5E' : (p.color || '#38BDF8');
+          const focusRem = (p.displayMode || 'spent') === 'remaining';
+          const cycLabel = kuraBudgetCycleLabel(cyc, cycDays);
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 text-sky-400">🛡️ ${L('คุมงบ','Budget')}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-indigo-500/15 text-indigo-300">${escHtml(cycLabel)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] bg-muted-tok txt-sub">${focusRem ? L('โหมด: คงเหลือ','Mode: Left') : L('โหมด: ใช้ไป','Mode: Spent')}</span>
+                </div>
+                <div class="text-sm font-semibold txt-ink truncate">${escHtml(DN(p.name, p.customName))}</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-base font-bold font-mono ${over ? 'text-rose-400' : 'txt-ink'}">${!hasLimit ? '—' : (focusRem ? fmtMoney(rem) : `${pct}%`)}</div>
+              </div>
+            </div>
+            <div class="h-2 rounded-full bg-muted-tok overflow-hidden"><div class="h-full rounded-full transition-all" style="width:${pct}%;background:${barCol}"></div></div>
+            <div class="flex items-center justify-between text-[11px] txt-sub font-mono">
+              <span>${L('ใช้ไป','Spent')} ${fmtMoney(spent)} / ${fmtMoney(limit)}</span>
+              <span class="${over ? 'text-rose-400 font-semibold' : ''}">${!hasLimit ? L('แตะเพื่อตั้งวงเงิน','Tap to set limit') : (over ? `${L('เกินงบ','Over')} ${fmtMoney(Math.abs(rem))}` : `${L('เหลือ','Left')} ${fmtMoney(rem)}`)}</span>
+            </div>`;
+        });
+
+        if (sumEl) {
+          const monoEl = sumEl.querySelector('.font-mono');
+          if (monoEl) {
+            monoEl.innerHTML = `${L('ออมรวม','Saved')} <span class="txt-ink font-semibold">${fmtMoney(goalSum)}</span> · ${L('งบใช้ไป','Budget')} <span class="txt-ink font-semibold">${fmtMoney(budgetSpent)}</span> / ${fmtMoney(budgetLimit)}`;
+          }
+        }
+      };
+
+      // -----------------------------------------------------------------------
+      // 3. Smart Auto-Calc Installments + Unequal Installment Schedule
+      // -----------------------------------------------------------------------
+      const _v341OpenDebtModal = openDebtModal;
+      openDebtModal = function(did = null) {
+        _v341OpenDebtModal(did);
+        const existing = did ? (state.debts || []).find(x => x.id === did) : null;
+        const dbTotalEl = document.getElementById('dbTotal');
+        const dbPaidEl = document.getElementById('dbPaid');
+        const dbInstTotEl = document.getElementById('dbInstTotal');
+        const dbInstMonEl = document.getElementById('dbInstMonthly');
+        const dbInstBox = document.getElementById('dbInstBox');
+
+        // Placeholder 0 instead of pre-filled value="0"
+        if (dbTotalEl && (dbTotalEl.value === '0' || Number(dbTotalEl.value) === 0)) { dbTotalEl.value = ''; dbTotalEl.placeholder = '0'; }
+        if (dbPaidEl && (dbPaidEl.value === '0' || Number(dbPaidEl.value) === 0)) { dbPaidEl.value = ''; dbPaidEl.placeholder = '0'; }
+
+        if (!dbInstBox || !dbInstTotEl || !dbInstMonEl) return;
+
+        const initUnequal = Boolean(existing && existing.unequalInst);
+        let scheduleVals = Array.isArray(existing && existing.instSchedule) ? existing.instSchedule.slice() : [];
+
+        // Inject "แต่ละงวดจ่ายไม่เท่ากัน" toggle + dynamic per-installment schedule grid
+        const unequalWrap = document.createElement('div');
+        unequalWrap.className = 'pt-1.5 border-t border-violet-500/20 space-y-2';
+        unequalWrap.innerHTML = `
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input id="dbUnequalInst" type="checkbox" ${initUnequal ? 'checked' : ''} class="rounded w-4 h-4 accent-violet-500" />
+            <span class="text-[11px] font-medium txt-ink">${L('แต่ละงวดจ่ายไม่เท่ากัน (ระบุยอดแยกทีละงวด)','Unequal installments (set each period)')}</span>
+          </label>
+          <div id="dbInstScheduleBox" class="${initUnequal ? '' : 'hidden'} space-y-1.5">
+            <div class="flex items-center justify-between text-[10px] txt-sub">
+              <span>${L('ระบุยอดของแต่ละงวด (ระบบจะรวมเป็นยอดเต็มให้อัตโนมัติ)','Enter each installment (auto-sums to Total)')}</span>
+              <span id="dbInstSchedSum" class="font-mono text-violet-300 font-semibold"></span>
+            </div>
+            <div id="dbInstScheduleGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-44 overflow-y-auto pr-0.5"></div>
+          </div>
+        `;
+        dbInstBox.appendChild(unequalWrap);
+
+        const unequalCb = document.getElementById('dbUnequalInst');
+        const schedBox = document.getElementById('dbInstScheduleBox');
+        const schedGrid = document.getElementById('dbInstScheduleGrid');
+        const schedSumEl = document.getElementById('dbInstSchedSum');
+
+        const autoCalcMonthly = () => {
+          if (unequalCb && unequalCb.checked) return;
+          const tot = parseFloat(dbTotalEl?.value) || 0;
+          const cnt = Math.max(1, parseInt(dbInstTotEl.value, 10) || 1);
+          if (tot > 0 && cnt > 0) {
+            const per = Math.round((tot / cnt) * 100) / 100;
+            dbInstMonEl.value = per;
+          }
+        };
+
+        const renderScheduleInputs = () => {
+          if (!schedGrid) return;
+          const cnt = Math.min(60, Math.max(1, parseInt(dbInstTotEl.value, 10) || 1));
+          const tot = parseFloat(dbTotalEl?.value) || 0;
+          const fallbackPer = cnt > 0 && tot > 0 ? Math.round((tot / cnt) * 100) / 100 : '';
+          // Preserve current DOM values before re-rendering
+          const curInputs = schedGrid.querySelectorAll('[data-sched-idx]');
+          if (curInputs.length) {
+            scheduleVals = Array.from(curInputs).map(el => parseFloat(el.value) || 0);
+          }
+          let htmlGrid = '';
+          for (let i = 0; i < cnt; i++) {
+            const v = scheduleVals[i] !== undefined && scheduleVals[i] > 0 ? scheduleVals[i] : (scheduleVals.length === 0 ? fallbackPer : '');
+            htmlGrid += `
+              <div class="flex items-center gap-1 bg-[var(--surface)] border border-tok rounded-lg px-2 py-1">
+                <span class="text-[10px] txt-sub shrink-0">#${i + 1}</span>
+                <input type="number" step="0.01" min="0" data-sched-idx="${i}" value="${v}" placeholder="0" class="w-full bg-transparent txt-ink font-mono text-[11px] outline-none text-right" />
+              </div>`;
+          }
+          schedGrid.innerHTML = htmlGrid;
+
+          const syncSum = () => {
+            const vals = Array.from(schedGrid.querySelectorAll('[data-sched-idx]')).map(el => Math.max(0, parseFloat(el.value) || 0));
+            scheduleVals = vals;
+            const sum = Math.round(vals.reduce((a, b) => a + b, 0) * 100) / 100;
+            if (schedSumEl) schedSumEl.textContent = `${L('รวม','Sum')} ${fmtMoney(sum)}`;
+            if (unequalCb && unequalCb.checked && sum > 0 && dbTotalEl) {
+              dbTotalEl.value = sum;
+              dbInstMonEl.value = vals.length ? Math.round((sum / vals.length) * 100) / 100 : '';
+            }
+          };
+          schedGrid.querySelectorAll('[data-sched-idx]').forEach(inp => { inp.oninput = syncSum; });
+          syncSum();
+        };
+
+        const syncUnequalUI = () => {
+          const isUneq = Boolean(unequalCb && unequalCb.checked);
+          if (schedBox) schedBox.classList.toggle('hidden', !isUneq);
+          if (dbInstMonEl) {
+            dbInstMonEl.readOnly = isUneq;
+            dbInstMonEl.classList.toggle('opacity-60', isUneq);
+          }
+          if (isUneq) renderScheduleInputs();
+          else autoCalcMonthly();
+        };
+
+        if (dbTotalEl) {
+          const prevTotIn = dbTotalEl.oninput;
+          dbTotalEl.oninput = function(ev) {
+            if (typeof prevTotIn === 'function') prevTotIn.call(this, ev);
+            autoCalcMonthly();
+          };
+        }
+        const prevInstTotIn = dbInstTotEl.oninput;
+        dbInstTotEl.oninput = function(ev) {
+          if (typeof prevInstTotIn === 'function') prevInstTotIn.call(this, ev);
+          if (unequalCb && unequalCb.checked) renderScheduleInputs();
+          else autoCalcMonthly();
+        };
+        if (unequalCb) unequalCb.onchange = syncUnequalUI;
+
+        // Initial calc when opening modal
+        if (initUnequal) syncUnequalUI();
+        else if (!dbInstMonEl.value && parseFloat(dbTotalEl?.value) > 0) autoCalcMonthly();
+
+        // Wrap Save Debt to persist unequalInst & instSchedule
+        const saveBtn = document.getElementById('btnSaveDebt330');
+        if (saveBtn) {
+          const prevSaveDebt = saveBtn.onclick;
+          saveBtn.onclick = function(ev) {
+            const isUneq = Boolean(unequalCb && unequalCb.checked);
+            const schedArr = isUneq
+              ? Array.from(schedGrid.querySelectorAll('[data-sched-idx]')).map(el => Math.max(0, parseFloat(el.value) || 0))
+              : [];
+            const prevLen = state.debts.length;
+            if (typeof prevSaveDebt === 'function') prevSaveDebt.call(this, ev);
+            const targetDb = existing
+              ? state.debts.find(x => x.id === existing.id)
+              : (state.debts.length > prevLen ? state.debts[0] : null);
+            if (targetDb) {
+              targetDb.unequalInst = isUneq;
+              targetDb.instSchedule = isUneq ? schedArr : [];
+              renderAll();
+            }
+          };
+        }
+      };
+
+      // Enhance openDebtActionModal to auto-fill exact upcoming installment for unequal schedules
+      const _v341OpenDebtActionModal = window.openDebtActionModal;
+      window.openDebtActionModal = function(did) {
+        _v341OpenDebtActionModal(did);
+        const d = (state.debts || []).find(x => x.id === did);
+        if (!d) return;
+        const isInst = d.type === 'installment' || d.category === 'installment';
+        if (isInst && d.unequalInst && Array.isArray(d.instSchedule) && d.instSchedule.length) {
+          const nextIdx = Math.min(d.instSchedule.length - 1, Math.max(0, parseInt(d.instPaid, 10) || 0));
+          const nextAmt = Number(d.instSchedule[nextIdx]) || 0;
+          const rem = Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0));
+          const amtEl = document.getElementById('daAmt');
+          if (amtEl && nextAmt > 0) {
+            amtEl.value = Math.min(rem, nextAmt);
+          }
+          const lbl = document.getElementById('daAmtLabel');
+          if (lbl && nextAmt > 0) {
+            lbl.textContent = L(`จำนวนเงินงวดที่ ${nextIdx + 1} (ตามตารางผ่อน)`, `Installment #${nextIdx + 1} (Scheduled)`);
+          }
+        }
+      };
+      openSettleDebtModal = window.openDebtActionModal;
+
+      // -----------------------------------------------------------------------
+      // 4. Full Sheet<->App Field Parity for Bills, Shopping Plan & Purchase History
+      // -----------------------------------------------------------------------
+      // 4a. Bills (Pocket!E:L): include detail (แพ็กเกจ/รายละเอียด Col H) & statusNote (สถานะ/หมายเหตุ Col K)
+      const _v341OpenEditBillModal = openEditBillModal;
+      openEditBillModal = function(bid = null) {
+        _v341OpenEditBillModal(bid);
+        const isEdit = Boolean(bid);
+        const b = isEdit ? (state.bills || []).find(x => x.id === bid) : null;
+        const saveBtn = document.getElementById('btnSaveEb330');
+        if (!saveBtn) return;
+
+        const amtEl = document.getElementById('ebAmt');
+        if (amtEl && (amtEl.value === '0' || Number(amtEl.value) === 0)) { amtEl.value = ''; amtEl.placeholder = '0'; }
+
+        const extraDiv = document.createElement('div');
+        extraDiv.className = 'space-y-2.5';
+        extraDiv.innerHTML = `
+          <div>
+            <label for="ebDetail" class="text-[11px] font-medium txt-body block mb-1">${L('แพ็กเกจ / รายละเอียด (คอลัมน์ H ใน Sheet)','Package / Details (Sheet Col H)')}</label>
+            <input id="ebDetail" value="${escAttr((b && b.detail) || '')}" placeholder="${escAttr(L('เช่น แพ็กเกจ 200GB / แชร์ครอบครัว','e.g. 200GB Plan / Family share'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
+          </div>
+          <div>
+            <label for="ebStatusNote" class="text-[11px] font-medium txt-body block mb-1">${L('สถานะ / หมายเหตุ (คอลัมน์ K ใน Sheet)','Status / Note (Sheet Col K)')}</label>
+            <input id="ebStatusNote" value="${escAttr((b && b.statusNote) || '')}" placeholder="${escAttr(L('เช่น ✅ ใช้งานอยู่ปกติ / ตัดผ่านบัตร','e.g. Active / Auto-pay card'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
+          </div>
+        `;
+        saveBtn.parentNode.insertBefore(extraDiv, saveBtn);
+
+        const prevSave = saveBtn.onclick;
+        saveBtn.onclick = function(ev) {
+          const detail = (document.getElementById('ebDetail')?.value || '').trim();
+          const statusNote = (document.getElementById('ebStatusNote')?.value || '').trim();
+          const prevLen = state.bills.length;
+          if (typeof prevSave === 'function') prevSave.call(this, ev);
+          const targetB = isEdit
+            ? (state.bills || []).find(x => x.id === bid)
+            : (state.bills.length > prevLen ? state.bills[state.bills.length - 1] : null);
+          if (targetB) {
+            targetB.detail = detail;
+            targetB.statusNote = statusNote;
+            renderAll();
+          }
+        };
+      };
+
+      // 4b. Shopping Plan (Shopping Plan!A:F): edit ALL 6 columns (category, priority, name, spec, price, when)
+      openEditShopModal = function(sid = null) {
+        const isEdit = Boolean(sid);
+        const s = isEdit ? (state.shopping || []).find(x => x.id === sid) : { name: '', price: 0, category: '', priority: 'กลาง', spec: '', when: '' };
+        if (isEdit && !s) return;
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold txt-ink">${isEdit ? L('แก้ไขแผนช้อปปิ้ง (ซิงก์ครบทุกช่อง Sheet)','Edit Shopping Plan') : L('เพิ่มแผนช้อปปิ้งใหม่','Add Shopping Plan')}</h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label for="esName" class="text-[11px] font-medium txt-body block mb-1">${L('รายการสินค้า','Item Name')}</label>
+              <input id="esName" value="${escAttr(s.name || '')}" placeholder="${escAttr(L('ชื่อสินค้า','Item name'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="esCategory" class="text-[11px] font-medium txt-body block mb-1">${L('หมวดหมู่','Category')}</label>
+                <input id="esCategory" value="${escAttr(s.category || '')}" placeholder="${escAttr(L('เช่น เกม / อุปกรณ์คอม / มังงะ','e.g. Games / Gear'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
+              </div>
+              <div>
+                <label for="esPriority" class="text-[11px] font-medium txt-body block mb-1">${L('เฟส / ความสำคัญ','Phase / Priority')}</label>
+                <input id="esPriority" value="${escAttr(s.priority || '')}" placeholder="${escAttr(L('เช่น เฟส 1 / สูง / กลาง','e.g. Phase 1 / High'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="esPrice" class="text-[11px] font-medium txt-body block mb-1">${L('ราคา (THB)','Price')}</label>
+                <input id="esPrice" type="number" step="0.01" min="0" value="${Number(s.price) > 0 ? s.price : ''}" placeholder="0" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
+              </div>
+              <div>
+                <label for="esWhen" class="text-[11px] font-medium txt-body block mb-1">${L('ช่วงเวลาที่วางแผนซื้อ','Planned Period')}</label>
+                <input id="esWhen" value="${escAttr(s.when || '')}" placeholder="${escAttr(L('เช่น ปลายปี / ช่วง Sale','e.g. Q4 / Steam Sale'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
+              </div>
+            </div>
+            <div>
+              <label for="esSpec" class="text-[11px] font-medium txt-body block mb-1">${L('รายละเอียด / สเปก','Details / Spec')}</label>
+              <textarea id="esSpec" rows="2" placeholder="${escAttr(L('สเปก รุ่น ลิงก์ หรือหมายเหตุเพิ่มเติม','Specs, model, or notes'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok resize-y">${escHtml(s.spec || '')}</textarea>
+            </div>
+            <button type="button" id="btnSaveEs350" class="w-full py-2.5 rounded-xl btn-accent font-semibold">${L('บันทึกแผนช้อปปิ้ง','Save Shopping Item')}</button>
+          </div>
+        `);
+        document.getElementById('btnSaveEs350').onclick = () => {
+          const name = (document.getElementById('esName').value || '').trim();
+          if (!name) return showToast(L('กรุณากรอกชื่อสินค้า','Please enter item name'));
+          const price = Math.max(0, parseFloat(document.getElementById('esPrice').value) || 0);
+          const category = (document.getElementById('esCategory').value || '').trim();
+          const priority = (document.getElementById('esPriority').value || '').trim() || 'กลาง';
+          const when = (document.getElementById('esWhen').value || '').trim();
+          const spec = (document.getElementById('esSpec').value || '').trim();
+          saveUndoSnapshot();
+          if (isEdit) {
+            s.name = name; s.price = price; s.category = category; s.priority = priority; s.when = when; s.spec = spec;
+          } else {
+            if (!Array.isArray(state.shopping)) state.shopping = [];
+            state.shopping.unshift({ id: 's' + Date.now(), name, price, saved: 0, category, priority, when, spec });
+          }
+          closeModal(); renderAll();
+          showToast(L('บันทึกแผนช้อปปิ้งแล้ว','Shopping plan saved'));
+        };
+      };
+
+      // 4c. Purchase History (ประวัติการซื้อ (History)!A:E): edit ALL 5 columns (date, name, buyPrice, sellPrice, note)
+      openEditPhModal = function(phid = null) {
+        const existing = phid ? (state.purchaseHistory || []).find(x => x.id === phid) : null;
+        const ph = existing || { name: '', price: 0, sellPrice: 0, date: kuraTodayIso(), note: '', pocketId: state.pockets[0]?.id || '' };
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold txt-ink">${existing ? L('แก้ไขประวัติการซื้อ (ซิงก์ครบทุกช่อง Sheet)','Edit Purchase History') : L('เพิ่มประวัติการซื้อ','Add Purchase History')}</h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label for="ephName" class="text-[11px] font-medium txt-body block mb-1">${L('รายการสินค้า','Item Name')}</label>
+              <input id="ephName" value="${escAttr(ph.name || '')}" placeholder="${escAttr(L('ชื่อรายการที่ซื้อ','Purchased item'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="ephPrice" class="text-[11px] font-medium txt-body block mb-1">${L('ราคาซื้อ (THB)','Buy Price')}</label>
+                <input id="ephPrice" type="number" step="0.01" min="0" value="${Number(ph.price) > 0 ? ph.price : ''}" placeholder="0" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
+              </div>
+              <div>
+                <label for="ephSellPrice" class="text-[11px] font-medium txt-body block mb-1">${L('ราคาขาย (ถ้าขายต่อ)','Sell Price (if sold)')}</label>
+                <input id="ephSellPrice" type="number" step="0.01" min="0" value="${Number(ph.sellPrice) > 0 ? ph.sellPrice : ''}" placeholder="0" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="ephDate" class="text-[11px] font-medium txt-body block mb-1">${L('วันที่ซื้อ','Purchase Date')}</label>
+                <input id="ephDate" type="date" value="${escAttr(ph.date || kuraTodayIso())}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
+              </div>
+              <div>
+                <label for="ephPocket" class="text-[11px] font-medium txt-body block mb-1">${L('กระเป๋าที่จ่าย (ในแอป)','Pocket (App)')}</label>
+                <select id="ephPocket" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok">
+                  ${(state.pockets || []).map(p => `<option value="${p.id}" ${ph.pocketId===p.id?'selected':''}>${escHtml(DN(p.name, p.customName))}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="ephNote" class="text-[11px] font-medium txt-body block mb-1">${L('สถานะ / หมายเหตุ (คอลัมน์ E ใน Sheet)','Status / Note (Sheet Col E)')}</label>
+              <textarea id="ephNote" rows="2" placeholder="${escAttr(L('เช่น จ่ายครบแล้ว รับของแล้ว / SPayLater 0%','e.g. Paid & received / SPayLater 0%'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok resize-y">${escHtml(ph.note || '')}</textarea>
+            </div>
+            <button type="button" id="btnSaveEph350" class="w-full py-2.5 rounded-xl btn-accent font-semibold">${L('บันทึกประวัติการซื้อ','Save Purchase')}</button>
+          </div>
+        `);
+        document.getElementById('btnSaveEph350').onclick = () => {
+          const name = (document.getElementById('ephName').value || '').trim();
+          if (!name) return showToast(L('กรุณากรอกชื่อรายการ','Please enter item name'));
+          const price = Math.max(0, parseFloat(document.getElementById('ephPrice').value) || 0);
+          const sellPrice = Math.max(0, parseFloat(document.getElementById('ephSellPrice').value) || 0);
+          const date = document.getElementById('ephDate').value || kuraTodayIso();
+          const pocketId = document.getElementById('ephPocket').value;
+          const note = (document.getElementById('ephNote').value || '').trim();
+          saveUndoSnapshot();
+          if (existing) {
+            existing.name = name; existing.price = price; existing.sellPrice = sellPrice; existing.date = date; existing.pocketId = pocketId; existing.note = note;
+          } else {
+            if (!Array.isArray(state.purchaseHistory)) state.purchaseHistory = [];
+            state.purchaseHistory.unshift({ id: 'ph' + Date.now(), name, price, sellPrice, date, pocketId, note });
+          }
+          closeModal(); renderAll();
+          showToast(existing ? L('อัปเดตประวัติการซื้อแล้ว','Purchase updated') : L('เพิ่มประวัติการซื้อแล้ว','Purchase added'));
+        };
+      };
+
+      // Show bill detail/statusNote & purchaseHistory sellPrice cleanly in renderBillsAndShop
+      const _v341RenderBills = renderBillsAndShop;
+      renderBillsAndShop = function() {
+        _v341RenderBills();
+        // Enhance bill cards with detail & statusNote if present
+        const billsList = document.getElementById('billsList');
+        if (billsList) {
+          (state.bills || []).forEach(b => {
+            if (!b.detail && !b.statusNote) return;
+            const editBtn = billsList.querySelector(`[data-edit-bill="${b.id}"]`);
+            const card = editBtn ? editBtn.closest('.k-card, .rounded-2xl, .rounded-xl') : null;
+            if (!card || card.querySelector('.kura-bill-meta-350')) return;
+            const infoParts = [];
+            if (b.detail) infoParts.push(escHtml(b.detail));
+            if (b.statusNote) infoParts.push(escHtml(b.statusNote));
+            const sub = document.createElement('div');
+            sub.className = 'kura-bill-meta-350 text-[10px] txt-sub mt-1 truncate';
+            sub.textContent = infoParts.join(' · ');
+            const nameBox = card.querySelector('.min-w-0');
+            if (nameBox) nameBox.appendChild(sub);
+          });
+        }
+        // Enhance purchase history cards with sellPrice badge when > 0
+        const histList = document.getElementById('purchaseHistoryList') || document.getElementById('histList');
+        if (histList) {
+          (state.purchaseHistory || []).forEach(ph => {
+            if (!(Number(ph.sellPrice) > 0)) return;
+            const editBtn = histList.querySelector(`[data-edit-ph="${ph.id}"]`);
+            const card = editBtn ? editBtn.closest('.k-card, .rounded-2xl, .rounded-xl') : null;
+            if (!card || card.querySelector('.kura-ph-sell-350')) return;
+            const badge = document.createElement('span');
+            badge.className = 'kura-ph-sell-350 inline-block ml-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-emerald-500/15 text-emerald-400';
+            badge.textContent = `${L('ขายต่อ','Sold')} ${fmtMoney(ph.sellPrice)}`;
+            const subLine = card.querySelector('.txt-sub');
+            if (subLine) subLine.appendChild(badge);
+          });
+        }
       };
 
       if (typeof renderAll === 'function') renderAll();
