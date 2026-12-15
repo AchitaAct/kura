@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kura-v3.26.1-cache';
+const CACHE_NAME = 'kura-v3.27.0-cache';
 const STATIC_ASSETS = [
   './manifest.json',
   './favicon.png',
@@ -27,6 +27,9 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
+  // Never cache version.json so OTA version check is always live
+  if (url.pathname.endsWith('version.json')) return;
+
   // Never intercept Google Apps Script / Firebase / API calls
   if (url.hostname.includes('script.google.com') ||
       url.hostname.includes('script.googleusercontent.com') ||
@@ -38,7 +41,7 @@ self.addEventListener('fetch', (event) => {
   // Network-First for HTML navigations so new versions load immediately
   if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {
     event.respondWith(
-      fetch(req, { cache: 'no-cache' })
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           if (res && res.ok) {
             const clone = res.clone();
