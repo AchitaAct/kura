@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.28.0 — Personal Finance</title>
+  <title>Kura v3.30.0 — Personal Finance</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%23111319%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2214.5%22%20fill%3D%22%234FD1C5%22%2F%3E%3Cpath%20d%3D%22M35%2053C35%2048.03%2039.03%2044%2044%2044H48.2C47.4%2046.1%2047%2048.3%2047%2050.5H44C42.34%2050.5%2041%2051.84%2041%2053.5C41%2055.16%2042.34%2056.5%2044%2056.5H83C84.66%2056.5%2086%2055.16%2086%2053.5C86%2051.84%2084.66%2050.5%2083%2050.5H81C81%2048.3%2080.6%2046.1%2079.8%2044H84C88.97%2044%2093%2048.03%2093%2053V58.5H35V53Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Cpath%20d%3D%22M35%2054.5C35%2057.81%2037.69%2060.5%2041%2060.5H86C90.42%2060.5%2094%2064.08%2094%2068.5V70H81C74.92%2070%2070%2074.92%2070%2081C70%2087.08%2074.92%2092%2081%2092H94V94C94%2098.42%2090.42%20102%2086%20102H43C38.58%20102%2035%2098.42%2035%2094V54.5Z%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2273.5%22%20width%3D%2223%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%23F5F6F8%22%2F%3E%3Ccircle%20cx%3D%2281.5%22%20cy%3D%2281%22%20r%3D%223.4%22%20fill%3D%22%23111319%22%2F%3E%3C%2Fsvg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -871,7 +871,7 @@
     html:not(.dark) .glass-pill-slider {
       box-shadow: inset 0 1px 2px rgba(15,23,42,0.10), 0 1px 2px rgba(255,255,255,0.45);
     }
-    /* v3.28.0 Luminous ~40% brighter translucent Liquid Glass bars + sharp white top/bottom hairlines */
+    /* v3.30.0 Luminous ~40% brighter translucent Liquid Glass bars + sharp white top/bottom hairlines */
     html.dark:not([data-glass="off"]) .header-bar-surface,
     html.dark:not([data-glass="off"]) .glass-nav:not(#mainNavDesktop) {
       background: rgba(74, 84, 108, 0.34) !important;
@@ -892,7 +892,7 @@
       -webkit-backdrop-filter: blur(12px) saturate(185%) contrast(1.04) !important;
       box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.16) !important;
     }
-    /* v3.28.0 Frameless desktop nav inside single outer header bar + spacious resting pill almost flush with outer bar */
+    /* v3.30.0 Frameless desktop nav inside single outer header bar + spacious resting pill almost flush with outer bar */
     #mainNavDesktop {
       display: grid !important;
       grid-template-columns: repeat(5, 78px) !important;
@@ -942,7 +942,7 @@
       line-height: 1.15 !important;
       border-radius: 999px;
     }
-    /* v3.28.0 Steady normal white always (zero flash/glow), solid borderless filled icon inside frame/droplet vs outline outside */
+    /* v3.30.0 Steady normal white always (zero flash/glow), solid borderless filled icon inside frame/droplet vs outline outside */
     .glass-nav .nav-item,
     .glass-pill-slider .lens-mag-item {
       color: var(--ink) !important;
@@ -963,7 +963,7 @@
     /* Inside raised droplet aperture: EVERY item slice entering the droplet immediately renders solid borderless filled! */
     .glass-pill-slider .lens-mag-item .nav-ico-outline { display: none !important; }
     .glass-pill-slider .lens-mag-item .nav-ico-filled { display: block !important; }
-    /* v3.28.0 Grid pocket cards: menu-style crystal glass + center-bright top/bottom specular hairlines */
+    /* v3.30.0 Grid pocket cards: menu-style crystal glass + center-bright top/bottom specular hairlines */
     html:not([data-glass="off"]) [data-grid-pid] {
       position: relative;
       overflow: hidden;
@@ -1288,7 +1288,7 @@
 
 
 
-    /* === v3.28.0: Dynamic Rim Highlight, Whitespace Modes, Apple Sliders & Perf === */
+    /* === v3.30.0: Dynamic Rim Highlight, Whitespace Modes, Apple Sliders & Perf === */
     :root {
       --kura-rim-x: 50%;
       --kura-rim-alpha: 0.34;
@@ -1326,7 +1326,7 @@
     html[data-density="balanced"] .tab-panel > :not([hidden]) ~ :not([hidden]) { margin-top: 1.45rem !important; }
 
 
-    /* === v3.28.0: Unified Bottom-Sheet Modals, 1-Tap Pocket Chips & Calm Form Controls === */
+    /* === v3.30.0: Unified Bottom-Sheet Modals, 1-Tap Pocket Chips & Calm Form Controls === */
     #modalPanel::before {
       content: '';
       display: block;
@@ -1454,7 +1454,7 @@
       contain-intrinsic-size: auto 380px;
     }
 
-    /* === v3.28.0: iOS Minimalist Whitespace, Elevated Surfaces & Typography Polish === */
+    /* === v3.30.0: iOS Minimalist Whitespace, Elevated Surfaces & Typography Polish === */
     :root { --card-radius: 24px; }
     .font-mono { font-variant-numeric: tabular-nums; }
     .k-card {
@@ -1481,7 +1481,7 @@
     /* Calmer secondary labels */
     .txt-sub { opacity: 0.86; }
 
-    /* v3.28.0: Soften CSS top/bottom hairline on sub-menus while WebGL pinched droplet is active */
+    /* v3.30.0: Soften CSS top/bottom hairline on sub-menus while WebGL pinched droplet is active */
     .glass-nav.scrubbing::before,
     .glass-nav.scrubbing::after,
     .glass-nav.tapping::before,
@@ -1500,7 +1500,7 @@
       justify-content: center;
       transform: translate(-50%, -50%);
       filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.42));
-      /* v3.28.0: removed permanent GPU layer */
+      /* v3.30.0: removed permanent GPU layer */
     }
     @keyframes orbMorph {
       0%   { border-radius: 46% 54% 50% 50% / 50% 46% 54% 50%; }
@@ -1533,6 +1533,65 @@
       100% { opacity: 1; transform: scale(1); }
     }
     .splash-enter { animation: splashPop 0.48s cubic-bezier(0.22,1,0.36,1) forwards; }
+
+    /* v3.30.0: Animated Coin-Bounce Launch Splash & Progress Bar */
+    @keyframes kuraCoinBounce {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      16%      { transform: translateY(4px) scale(1.07, 0.92); }
+      46%      { transform: translateY(-25px) scale(0.95, 1.06); }
+      74%      { transform: translateY(3px) scale(1.06, 0.94); }
+      88%      { transform: translateY(-2px) scale(0.99, 1.01); }
+    }
+    @keyframes kuraWalletCushion {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      16%      { transform: translateY(2px) scale(1.02, 0.98); }
+      46%      { transform: translateY(-1px) scale(0.995, 1.005); }
+      74%      { transform: translateY(2.5px) scale(1.025, 0.975); }
+    }
+    @keyframes kuraBarShimmer {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+    .kura-coin-bounce {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: kuraCoinBounce 1.15s cubic-bezier(0.36, 0, 0.24, 1) infinite;
+    }
+    .kura-wallet-cushion {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: kuraWalletCushion 1.15s cubic-bezier(0.36, 0, 0.24, 1) infinite;
+    }
+    .kura-splash-bar-track {
+      width: 152px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+      position: relative;
+    }
+    .kura-splash-bar-fill {
+      height: 100%;
+      width: 18%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4FD1C5 0%, #38BDF8 100%);
+      box-shadow: 0 0 12px rgba(79, 209, 197, 0.55);
+      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .kura-splash-bar-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+      animation: kuraBarShimmer 1.25s ease-in-out infinite;
+    }
+    body.kura-splash-active #kuraSyncBanner {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
 
     #toastBar {
       transform: translate(-50%, -140%);
@@ -1678,7 +1737,7 @@
     input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.75; }
   
     /* =========================================================================
-       v3.28.0: Crystal-Clear iOS 26 Liquid Glass (Zero Cloudiness)
+       v3.30.0: Crystal-Clear iOS 26 Liquid Glass (Zero Cloudiness)
        - Zero milky blur on bars & droplet
        - Ultra-thin 1px razor-sharp specular hairlines fading gently center -> edges (top & bottom)
        - All-4-sides capsule edge pinch (#kuraBarEdgeRefract) + Image-2 RGB Color Fringing
@@ -1850,7 +1909,7 @@
 
   
     /* =========================================================================
-       v3.28.0 (Rev 2): True iOS 26 Liquid Glass + Merged 5-Tab + Decluttered UI
+       v3.30.0 (Rev 2): True iOS 26 Liquid Glass + Merged 5-Tab + Decluttered UI
        - 5 Clean Renamed Tabs: หน้าแรก | สรุป | เป้าหมาย | แผนจ่าย | ตั้งค่า
        - ZERO fake painted color rim on droplet border (.lens-prism hidden, neutral glass rim)
        - True OBJECT-EDGE-ONLY RGB Color Fringing via #kuraMainNavLens on BOTH Mobile & Desktop
@@ -1917,7 +1976,7 @@
       display: none !important;
     }
 
-    /* v3.28.0: 100% iOS Safari/WebKit GPU-native convex stretch + object-edge RGB fringing (no WebKit-broken feImage filter!) */
+    /* v3.30.0: 100% iOS Safari/WebKit GPU-native convex stretch + object-edge RGB fringing (no WebKit-broken feImage filter!) */
     html:not([data-glass="off"]) .glass-nav.tapping .glass-pill-slider .lens-optic-stage,
     html:not([data-glass="off"]) .glass-nav.scrubbing .glass-pill-slider .lens-optic-stage {
       filter: none !important;
@@ -1926,7 +1985,7 @@
     }
     .glass-pill-slider .lens-mag-item {
       transform-origin: center center;
-      /* v3.28.0: GPU layer promoted only on active interaction */
+      /* v3.30.0: GPU layer promoted only on active interaction */
     }
 
     /* SOLID BORDERLESS FILLED ICONS strictly inside droplet frame; OUTLINE icons outside */
@@ -2010,7 +2069,7 @@
     }
 
   
-    /* v3.28.0: WebGL1 2D Capsule SDF Radial Lens Shader Canvas (100% iOS Safari GPU native!) */
+    /* v3.30.0: WebGL1 2D Capsule SDF Radial Lens Shader Canvas (100% iOS Safari GPU native!) */
     .glass-pill-slider .lens-gl-canvas {
       position: absolute;
       inset: 0;
@@ -2040,7 +2099,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
   <style id="kura-perf-v319">
-    /* v3.28.0 Multi-Device & 60/120fps Performance Optimizations (100% visuals preserved) */
+    /* v3.30.0 Multi-Device & 60/120fps Performance Optimizations (100% visuals preserved) */
     html, body {
       overscroll-behavior-y: contain;
       -webkit-tap-highlight-color: transparent;
@@ -2048,7 +2107,7 @@
     button, a, .tap, .nav-btn, .lg-pill, .tab-pill {
       touch-action: manipulation;
     }
-    /* v3.28.0: Fix iOS Safari native input[type="date"] overflowing modal right edge */
+    /* v3.30.0: Fix iOS Safari native input[type="date"] overflowing modal right edge */
     input[type="date"], input[type="time"], input[type="datetime-local"] {
       display: block !important;
       width: 100% !important;
@@ -2077,7 +2136,7 @@
     html.kura-bg-paused *, html.kura-bg-paused *::before, html.kura-bg-paused *::after {
       animation-play-state: paused !important;
     }
-    /* v3.28.0: Keep Goals/Budget filter pills cleanly on 1 line (zero wrapping on 'คุมงบ') */
+    /* v3.30.0: Keep Goals/Budget filter pills cleanly on 1 line (zero wrapping on 'คุมงบ') */
     #planFilterBar {
       display: flex !important;
       flex-wrap: nowrap !important;
@@ -2092,7 +2151,7 @@
       white-space: nowrap !important;
       flex-shrink: 0 !important;
     }
-    /* v3.28.0: Global zero-wrap guard for ALL menus, nav tabs, sub-nav pills & filter bars */
+    /* v3.30.0: Global zero-wrap guard for ALL menus, nav tabs, sub-nav pills & filter bars */
     .glass-nav button, .glass-nav span,
     .sub-nav button, .sub-nav span,
     .tab-pill, header button,
@@ -2101,7 +2160,7 @@
     [data-tab], [data-sub], [data-qchip] {
       white-space: nowrap !important;
     }
-    /* v3.28.0: Silky 120fps Home pocket scrolling on iOS Safari (no compositor stall) */
+    /* v3.30.0: Silky 120fps Home pocket scrolling on iOS Safari (no compositor stall) */
     .fluid-chamber {
       touch-action: pan-y;
       transform: translateZ(0);
@@ -2125,7 +2184,7 @@
       content-visibility: auto;
       contain-intrinsic-size: auto 68px;
     }
-    /* v3.28.0: Scroll-aware throttling — pause decorative ambient animations while scrolling for 120fps */
+    /* v3.30.0: Scroll-aware throttling — pause decorative ambient animations while scrolling for 120fps */
     html.kura-scrolling .kura-orb,
     html.kura-scrolling .aurora-blob,
     html.kura-scrolling [class*="animate-"],
@@ -2146,7 +2205,7 @@
       }
     }
   
-    /* === v3.28.0: Ultra-Cool Thermal & Battery Optimization === */
+    /* === v3.30.0: Ultra-Cool Thermal & Battery Optimization === */
     @media (hover: none), (pointer: coarse), (max-width: 768px) {
       html.dark:not([data-glass="off"]) .header-bar-surface,
       html.dark:not([data-glass="off"]) .glass-nav:not(#mainNavDesktop) {
@@ -2169,11 +2228,11 @@
 </style>
 </head>
 <body>
-  <!-- Kura v3.28.0 Optical Convex Glass Lens SVG Displacement Filter -->
+  <!-- Kura v3.30.0 Optical Convex Glass Lens SVG Displacement Filter -->
   <svg aria-hidden="true" width="0" height="0" style="position:fixed;left:-9999px;top:-9999px;pointer-events:none">
     <defs>
       <filter id="kuraConvexLens" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">
-        <!-- v3.28.0 Sub-nav Droplet: Razor-sharp flat center + Image-2 opposing RGB Color Fringing (+62 / +20 / -26) -->
+        <!-- v3.30.0 Sub-nav Droplet: Razor-sharp flat center + Image-2 opposing RGB Color Fringing (+62 / +20 / -26) -->
         <feImage href="data:image/png;base64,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" result="subObjMap" preserveAspectRatio="none"/>
         <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chR"/>
         <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chG"/>
@@ -2185,7 +2244,7 @@
         <feBlend in="dispRG" in2="dispB" mode="screen"/>
       </filter>
       <filter id="kuraBackdropRefract" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
-        <!-- v3.28.0 Sub-nav Droplet Backdrop: All-4-sides crystal rim pinch + opposing RGB fringe -->
+        <!-- v3.30.0 Sub-nav Droplet Backdrop: All-4-sides crystal rim pinch + opposing RGB fringe -->
         <feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAACACAYAAADktbcKAAAb6UlEQVR42u1d63LcOK9skJzdN/me87x3RuL5IUJqgiClycbJJgtUsUZzsWM76kbjQlD+97//q1IBAYAK6LW0a5jn8uR5BZLzmeS8n+jrEz3nx+4a19cn83i+zu8BSEIL9Ij2e4f9Z03g3DN0L3b3kN4z9j6S8XWh+0681/h1+nqhr9Hn9n2hr797Dud90HWpioB6vFDbtSJDiaEyUir99ZznAqDa12r7mPTvV7lIptJz/RH0Nf36akBbaaUMSKJfOE3+ODA/f9h/2+jeqrUtvt7767S3+8khE32N7zN9fXhN6GvMvdndtx6QsXhO/8gK/CJAgVz4HUjAAPgE7IQIZp8Reu0kgvZDVAJ/99y8p+/zfxbKAfKUGmsmAn1yGJP/MHHbh9FtLEwE1Vn79bjv7b7e29p6p9IRAa77Tsy9J97npf/8cO8+Af7kMxb8EKCcwDMkcOLbuFypDvW116olBoyEUokwqiEMfn56fOnVA/Lh6bMCP7fHRgLdtQW/+SMFC4TB3JtigL+zxNzbateyA9iu13O7Vkc4ePQ7z40JYDECt5cW5IQnXt8Dv0BDgDqSwCnVMdHdmLy2CAX4+6mX189YFcDXKBfQcz6WAj0zCTQC8MIAiGHgAH8Y377V3IuNAEDyfzcEwOA/n28HMeTtUAawMt56f+Pt8UT6e0BfgF8m4O9DgCckgAdE4Mh+jrP089W8xipAcGRbJF+A56We/1QBtLqQgEMBhAIIe64ATkW6Xyog7UQCuwN+IgFdWa/r2tuvAO6FA0vgPwQ/NAkoBstTEvDUwCwJOAsFKA8gHvBV4usqdJ2u9wb5T+Bn4KdJDiAsbJYMVMm/t0oANPafkcB2vH8Cn6/f13XSEMGJ9eGB1APzDPge0Bev6XUZknoyJwGs1MDM86OP7ztvT1+jwC8E+FIMGWQCfZ57/1UScMi+hoXzt08o7q9KBhrba+w/UQDVKIBqSKC8fSJYSvwPlAAegJ+flwo/3p95/YEIpFfU1ckHDAqDJVcCUgEKgf8kgXKBvnskApA0Pp6ePzmeP1AfdscIpAT2lu1PRASsAqouqwIa+HMjgI4I3kDZgPSmPhoT72OVGFwl+j4Av8CUAZ+SQOf8q4nrZ7LKeH8BkF4X8Es5AF+s7C89AXTeP49eP3kJQIzNEWFhU5VaqfJEeQChEEC8SoBRAdb7MwHoOonAA/xMCdg81gehAIyiKGeZTT4ngamW8lQB/ZFTA3ahdXr+Msb+HQGw51cCWPQA2KSHkkFYmL19hZN/VA3gMuBO9X/tBdAcwKkEmABm4KdraSvtftn6aYjwKfjHHMDEBhK486JOvN95fQt+vVbgG/AzAYiR/7qUBLCo/UcSMOxJElBMMtDmBDQk2BsRaHfgSQREAN16H8uqAKHHTg08Bb34vQLyCQGsVIDnyZdqwJFVKY/A78BvPX8Zvf4J/Gzq/cmp+ctY/w/vH/ZEBdRFQlCsEqhXUrBuFxHAqAG8ARQ/DBDz+HpTu7E8WFgohwX4h1bgaTnwztPLWjkwyF8FKK977+/K/uwn/Kznh9f5J2O7ZlhY58uqc11NGGCUABMAE8EQDhSjAhoZVAI+vgHIx30uLT+AD7z+jAA8h9j1ATz76yxIYUIEFQT211oB5EXmX1Kf9Lvz/C7wbQIzGCDMKFVb4RKTGPSUgM0N1P0q89lwANsB8FMJZKA2wKMtzQfIt+Px9X4O/Efe/5NGIA/wS2VAb6TUA/31Gp9nLv8tPH+X7X/i+TFeB/jDPiEBDl+5O/BOCcjegK1EkHsCqLkpgWzIgLw/1NG15683bZtfhAVe0nBWWvQbge4SgA8tpcvjvwj8rzvvvwA/l/hgSn2dl7ce3+yQCgt7Wg3gxOBQFcAFfiSc3YJcHmSwV+4L2C6PjzdQ2/0NVgL5IAUlgfStkYA8JwDMcgNMAJoD+CT+X72f88Trv/o8QDblP9vsI6bDb+n5Zx5fnMgkSCDsrhJg75u6UASpVwKg6sBJDo0Mhg5BA3oG/3m/s/p9A2V/6P0NAXhJwCEHMAP2UxWgYO4Sfa8Hmf/sN/t4rb0wDT4z4Iv3S4SF3ZkYz8/304QITtWgMyzSFRaA8wLp8PbdoxKBqoA0Ab+q4AkJuOVvTBLjbg7AoPx8OkG/fZk9f3ldJPAq1yq284+7/RJ5/myAn+a/CBbJvuV/cFjYhwlt0Nb5UylwaMDTa5rn3+UCNjYCfpP/18wxUgSpJwUOgZNDAlgpAszzZPc5gIeufyb7X5PMfynOFt/sbOqZ1fWtxJcAetgPVgALYjj3z5DX78BfL4JQNQA5nqedPL84BPAmlct7WxYkgJuQwAsFegIQs0UX/WsrLjiz/a8ryfd6jfX+Yuv9zv7+tNjNB2caSsT2Yb+MGDhXYBRBVypsoDqVgO4e9MAvvue329t13kVu1QGswO8ogX4zUOq36n7i+VMi0D+I+3Pxh3vkvN7Ku2roCQv71YRQ7ZZ5cRqI5AoJVA1AVQDv5ptsY+9G3jERvMfqAOQ++TdvBDKefxUaWKn/Yu9fJt7fm+5j+vkD+GG/IxlUu4FOejUgcoUDen/XHc4WQCw7ADsVIMDf75vGn4US6BqBzhl88JOBzGovU9573XT7DaO9TLJvyPbD7OAL4If9RkTAg3Vtkn1v5w3skwGfS+DTyrT+2h4m/6aNQHc1QHqvPKj1s9cfvL8zyWe25zmAH/Y7EkE3Z5Ox1foGdlUDGAlgNuWXD7fJSgK4SOC1Y9n26yYBNR6xScBTDRhSyGnR4fcagd/t8PPm+PHwDsS+/bA/jwjEjs1v+QAkUgHegR7oH4fTrQT4xmrgDeR67/XRDQRJGId51LkaGDy86fCbZfvPsd4rzw/E2O6wP87c0fvpwtluYSaUH2QCABUKFPRoHcXteXkvvP4yBzADPsX+r/Thzr5JzJ8m2c7w+mF/vBrwfGtqJGBP96GV5Oob0seze1gaAbT3/tqxLP/B6wPg8/nOQzuo5zmniad3OvzKTZOPSIA/7L+rBqQ6k7NbOX73VAATASsAIoFvpAQKhQJYlAD9PgBPCYgBuE0A5mcdft2BHQH+sCCBznYNDQjwmwE/dw9nQwQ0ZAhlm8f9PEW4cDdTreYcPi35pXldfwX+IeMf4A8Le0QCzuDfrlv4JIDaZou0MIAXhwKAnwsoNZntjRoONCJIYib45mvlBfCHQzsC/GFhj0igAthJCez1UALcNbzVc6jQ8ViBd+2HDtd3ExTeBrphJqCJ+U/pn5yafvHLfcW096bJ8VwB/rCwOQnotDGRgwg2Ew64iUATAuj6ex9lPyuCLgkIQwQZ4+AOPsCjkMzPdFpvNv3KlgQC/GFhcxI454i0zUMiwNbCglQP758qsOXL+xeMRw5sAPb3gWM3BwDqAxgaf4Qy/2ZuX5mc2pvzvMMP0eATFnZLAqAW4opjfoBuF9CJ4zRe4FhN+pc6TBzHhmPb8KACZjkAJYKMvpOPY//T+yejAKSP+ZOV/wH+sLAlCfAUbi4J7o0I9nqogVQJ/LmFAJoDqP2BRC9WAY9yAHKBm+v6ZZLlz9zlJ5O4H4juvrCwO+MBI5oPaPjZWyjQef88KoHNJANZBYw5AA0BaKBBwgj0jgRSv5LMy32M+8B/WNiNCsDYkFelhQHpSgampgS2eq13brmA2pPChmtKGexQUJUD54GI2mOc53v4VzX+meQP6R8W9lk+oNKkIa0MpDZdSEOCrXbDhjvQWxWgZwvASwJ22X8T49tsv836rxp9QvqHhf2zUKA7oLjto9GEYKZcwLkyAb8pgw3HzAA3BBAaYljgxPhpIfvFeH8Q8EP6h4X9o1BAr2sjhF2uYSKaE8hOOMBkwOqgoM8FnPMAlGLOzP6DMp+dUCLOPuZAf1jYD1ABJhRQAththQDr9donIYAC9uziWykAedbjH6fwhoX9QxVg8gAcCuwUCmyqAmw4gOszu+YXQH0A59FGaJ1/FvimxGe9/3BiaU8wYWFhP4AIAHPsgBAROH0Cu1MJUBLgMKBrBe4AT3K/a/O1wwkxkkF4/7Cwr1MBZ2dg7UOBreUEtDrAYcHuhQFQBdD+JTu2i7P9nfd3Rnlx4i+AHxb2BUSAPiF4hgWsAJQYKBzoCAE9SI8cQJMFJ8BNjX/Y4CM3Xj+8f1jYD1cBtfpqYJc+Mai5AKsAdlICGgacOYCzrPc00y/XrDLOAYSFhX0tGZxeH0dzT6cEZFIhQJ8MVElxVgGS19iTxpN7BjJQ5x8df2FhXwt+2yFIRMAKoBrQW/DvdELRqQBkAvyuySeZmF96uR85gLCwr88B8GldpyJQJZCAfSc14JABn09QKnX0deeQi3MYoYySP5p+wsJ+onECsI4hQdck1MhAr88egvaZY5CIBXvyr63nF4mW37CwX6UEgL4fwCqBE/yqAPaxUnASgHcEsXcwofX8ivpIAIaF/VwS6E4fxqgEOnIwhKBEgaqbgWyMz51+aX5aqSWCUAFhYT/B+1vgWxUAGiemoK8X8HdcRwCcIYBMwD4r/wHjwI+wsLCfRwbAWBHo4nxLDkQEuyoApAngk+/to+svLOxfRgLwk4IM+n2n0CBRCLCU+JNTRTj2DxYIC/sFRp6f64OV2MH1/mYVSRe47Wmi3NzDct9L+gUHhIX95FwAKwATFlRDAlYpgAlgAD/8jT7i6P7o/AsL+0VEYA70QXU2CqGvGnQ9BJwDwATosgJ8TP0NC/sl3t9WBDpCkD5HAPTEAHq8QgAH1GKuO6DHjr+wsH8FIZyjw0j+24GiViUApAA8b7506QH+sLB/HQmgrrFb+XXdDchnkQ9SPlAeFvb7mNyQBEz/AFgBrL4qLCzs97UFxgsSlQye4j6IISzs91EA3pb9TgFw5rA+AL0sPhcWFvbzcb9qzJHJ53giUKXEAG80UFLomguCBMLC/lXgZ88uGHt6OiKgxyMEoKPBuFY4qP06aT6AqU2GhYV9qcr3EvUzoGN2WK8qAO4Nht1UgH7QQD+T6JpTFhYW9pPJwJP5s05ewdjl24UATAIEfDjyv2LMA4b3Dwv7uSqAn3f79Lx9PHaDHxOAt0uo7j0J2J1GXQ5AEJWBsLBfwAJi4gLesdvt6p3s+j1zAAr6c5BAMkRg9xp7OYKwsLBfkg9wZ3YQ8LvBPolyAGgHCfLIIPb+O88Yo3yAxv+cBAwLC/vJ4Lf7dVaTvMzIP0jbDFRrIwH0I4P2vSmBfTJzrDobDYIMwsK+Nva3szlmw3zskN90Df8VORx4FwLw+OC6m6miGEMB/SlqAD8s7KcSgXhEADPBWyYTv70QYKfTQ7154nWfDBqgJECQQFjYT1IBmJ/TYQHvne59hQA0M7ybKLo7p4tMlEA1J5eGhYV9HQPMkn7D6d3m0J/u5K/E8wCkHyXcLTpnrDpKAOgrAtERGBb2dZ5/GMpjG37MeZ6zg351D9A5Eeg8W3xCBBVzJQD0J5dGZ2BY2BeQgO3ln3j+2UG/OQEpN++vI8F0r/AU/LU/b7xKP3Zol0YmkQgMC/spSqBL9sEv/yVPAeRGAjQF7FAAADaZnCVej+vNkgEI/KT/NRdQa5BBWNgPk/9mQO8U8O207zzx/CkBOV/KvZsJ2IFfgV9JCdDpol2ZkHYSRg4gLOxrcwDeSd02w6/Az0wCjQgur92qAPrdt3x5fqsAOkKgkEBVgX6bipYDCBUQFvbDvL/r9WE8vziAbx5fH3Puh4ieVQAh4J+rEiFUowIq5QQwbiFGqICwsB8b92Ps/htifSaBfKkABX9KpNAr5QAgV7lvs2RQaenzBGRcpcJkGoRCBYSF/XjvL06JL6fL+w8rt+RfexTa/n90ApothBoGzNbp/TFWCDS04OEh0RwUFvb9DODF/KtMv3r62WL5L9wHoCyziRMGOGtXFUChwI6rF4A9fyQFw8K+w/tzCNBIIBkSyKnP/HsKoCOA2qvzLgRQxtky8Fbw67VDBrm9lpoyECcUCBUQFvYPvf9C+qcJ6Eu+cgB6XeUq0YNDAEg/QFC9/xsEflAOgFamcCDJVRHg88miQzAs7APsT+b7pVn8P5H7JQOlXM9hMAkvBNB9ARb0qgjeAIpVAi0c0G8leyMBBT+iPyAs7BPpb+f7DZ7fkf0lG+9PS+gAIOHTgbskIHUbbWlUAe8KFKsE2nVqz0WVQPvheY5ghAJhYZ9Lf/b8Q4nP8fqD9y99OK4hgMAeD07hwA7gXUw4UK/H3OS/Vg1SPZb2CUjbOATQ0WQsP8LCwgbp72X7xanz59TH+HblBv5SqPZPU7/FSwLaQwO2dCkAzgV4SiDR2kGdgbuR/pEPCAubxv2wI7zTszLfKfvLAfpTAZD3P3HOfQB2jLBVAVuhEKCt0h4zVwI0F9CkhajkT00NkBKIpGBY2Aj+QfInf4OPzfYXBj55/ux5fzPKf5oD0NfeRgXoyrTU87/btznzARQKJBP+BwmEhY3g90iAe/nPGJ+8fLfMa533x4McgFUEVS4V8KZcQK6kBHD1A+gSHKXBU9nsY/4vSCAswO9P9E0PpL96+S7+L9frOvFbK3K8UefKARjZz6FApwKkX1kO8KfaqwAmgOHosp0SgkECYQH++x7/CfALA//lK4HT+5PHr9InAwvS6P09InjLGAJ8Q4tPFgRgzy0LEggL8N+D/5zgswL/C3gVB/zFnOJNMb8NB4rIeIwwnNNEd1IB30wOIIP2J2O+ffH8OXQCaZBAWIB/OLQj5VH2u/E+rVe5lIBO/GWpbxvyziSgB3iXCCghmHGFAZwIzE0d6KAC8UIBIRVgSQD9XuWwsD8H+f1oL1mV+qz0N5n9DvyO/Hez/gZkSghnH8ATIhAB3q8W/xP4M00o0SqAePPLTR9w4hhlNwoh1EDYH+b1wSO805jwy9b7lzHj//JA/1pI/0UI0M8DgO/17fxxDQW+0Rgib0SROHuZsfX/DgRIOmSQ6oSqAKqEGgj7A7y+wdDM8yfH87vSn2L/F12z9O9+hjrO69Rw+8oBLLw+yxZoWbCB/0wEegQgY4cTlAikZ8i090rAdiwFEYT9zsA/435zQCeP6+7i/VXM/xrVAE/6nXp8+x4mOQBXCRhVoKFAtipgcjihmIYjVQOqAnYcJUWgj1HOoSKVyCSIIOxfCvzzwVHV3ck9d+29C/C/POlfjdOsHc47Z8tqoHhg5yylSwAmH8DnkN0C36zahg9qclCkbSeu157l7pcJIgj7HYFvvb8zrXeV7X+x3Dflv7ry9uz0HUY4+wDulID3C9UEfEvjIYTdmeTOH8ELB9JGOQEdUVxJDdQrKTgQQZBB2C8CvQU+5B78s1JfLhPv//Kl/6tQa++Tn7eOaqDrAxgAjzn4z+EhLSk4qIBEj3wgIW8Y0LUR6PdrtJiSQLVqgGaaAdfzzoIQwr4I8AwgLLw+TLJPnjb5WO9vkn76uiQf/Ix19vw2CYh6RwATJWB/wb0cPQLJ/KIDATDw3+g6h2ojgrpfakDaTkIhNdC1NrZfgn/B20MJghjCPgS6m+CT8bkX79sGn076l3mHn9fgw+BP6fs9fxcCzEp+9uhhTMAvCxLoPL8HfLqubahAovFCpxJIfUiA/UoSDoqAycADfswkC/sOIrCgZ4d5KuXUe32O98+z+XI/q9/z/C9a5TXW/i34pxiXSTJQuBHoSfIPc+/vkYCkXvZI7smASaG2QQNVn6sSSFePgPDiA0eqQwTtmrdBdv95oQDCPontnwBfSLEa1csO0R7SUZ52+N3V+j9w/Pb1ggdy3xIAFtn+vQDv7INf7AYC6h3OZtxwouOJFPzaK1B3ygnsxHLVCQUqOf+YShr2hAPEIQQ7Ng8G9Dr8RnoFzJ4/TUp9uUw29ZiSX1ok/O7GbQ55Aeg8gCeZ/w8IQKsDbwV/A7qYHUSi3p6JYDsUQW6PdQNqPshAjBpQ8Nc0Jgg9RQDEPoOwh/E91h5/wIfx/GkB/uSM7so2w28Sf+WTbP8HpLDMAdjXH4EfNAswAe+/LxKQBnax3r/tLqq5gZ+IQNVAzc37b30ocIYETpKwI4IggbDvAP+srg+v0iWj15fkA//O+9uYn/fvr/JYbuOP4/n5+p4AnoAf/ikmIsD2F5HA+1i6n1ga8JFhxgtdBFApHKjbQQRnOMBKwJQKp0SAOLA0bBL63zT0rDx/V/268fzZDO2c7ezT9t76QUK7I4EHIW+5rfuvCGAB/K5M+DryAtb7yxuoNGWkluO5VQKVy4M7IBuFAwslwJsgNBcg9fHfJuw/mPCXSXnvzvMPwLdxf3F2+BkCYCWQUt+y69rDytZKBZR/BH55sPQfzcc5Awp8fuxPH8E1epgI4AwHmAhopRsloElAJoGwMC/5J4t2Xph+/i7bn0fZn2yn38z7F1/y1ydeqo7VC6sCOuDX6/s+IgB84PVtLsD+8fa/RiJg8KsCOJXALBzYr+RgqsC+L3ICGNVAWNg0DzDrf7GxvlyAZxLwav1D7O/U/1NCV7XScPUu9vfUwNNDuMrH4P8O0NvP1XxsKRbr9fk5HUnEBFApFwCuDtS+VDhtGIocQNhdDmCyhbcr8U2afIZmnzLu789meGcmr19lkdR7QgbVIYGFCihu+e8B+L2xv7fEAEcNVAf45pEJANQfoGEAKDG4N9An7hGo/YTUAH/YjATc3hezxyUlp7+fNvfMMv/FmfCTpPf67PHrItFnPX79HhIAUD4FPyY5guF74KavQH/GBOx/A+/dAT2FATB5gDMx2AhAwa8KoCMCzgtECBB2lw10DugYvH4aJ/h6m3ySOaJbwX/KfW5UEydZV8cQxQP70Oj6hATqg0Ygfg13eQAY5nwQIpwEl1sX4asHe+ZwYPdVAO8iVNmfaCehzQegPgurwv4jXh/j+DrvoI4pAVjvn5zYP/fAP72+TLy/5/nrRBVUk8MwgPdIoM8BzJIeT/MAmFQM2NPbcqMlC0MEqD0RdEuJYO8XqwAF/r6Pk4bcmCosPL+5H9Mk/k/OFF93fz8rAemBrwDvxnXb0fkzzz8r/90A3m0Eegz+ifd+rAQ8BTB5DS00qOloJIL1+hb82xXvKwmg9qVB3i8QlYCwZQXAif+7MV5mlt8w2ouu7QY1BXmtfZzPct96+Seef6YGXBKgUKA8Bv8d8CeJPjcXQATBsqX7D+D/lHI0E50lvs0BP3UFqgJQ4FczVSjagcNc8GPd8ZoMAXSen/b5n4m9evXwV4zz+DTmZ4Db2J/zAtMqwIwIHpBA8cC/TPQNgZNTBfCk/0oBiH9+gL0+KOsgA8BUAupIBKoCqgV/AD/M4wFn56s36s5e59yfccGSng/ntM09Q7MP9wCIHwp0VQBHEVRZJAgdEijTwR9OWQQ3SmD2GWCM/wVz7w+Yr8XYq63KoOI4fhxoJxCT9++uMc4VDCIIY+DbHMDQAMRhAPq+kkr3aDXHcFUawOGqAJpbYXMDNhSwhIEPPiMOCZQp+MUffHDnuT3pP3h0GTOvwHiSkKcCZJHFrbqrUBkXF/AHIoj7PszeR6twt9J9Vq97yzpc1/tzrF/78/mqlfq1J4JlKHBHBDJpCaYf/P8BYGfUqu148wQAAAAASUVORK5CYII=" result="subBgMap" preserveAspectRatio="none"/>
         <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="sbR"/>
         <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="sbG"/>
@@ -2197,7 +2256,7 @@
         <feBlend in="sbDRG" in2="sbDB" mode="screen"/>
       </filter>
       <filter id="kuraMainNavLens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <!-- v3.28.0 Main Droplet: Crystal-clear center + vivid Image-2 Cyan/Orange-Red Color Fringing (+76 / +24 / -34) -->
+        <!-- v3.30.0 Main Droplet: Crystal-clear center + vivid Image-2 Cyan/Orange-Red Color Fringing (+76 / +24 / -34) -->
         <feImage x="0%" y="0%" width="100%" height="100%" href="data:image/png;base64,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" result="mainObjMap" preserveAspectRatio="none"/>
         <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="mR"/>
         <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="mG"/>
@@ -2222,7 +2281,7 @@
         <feBlend in="lDispRG" in2="lDispB" mode="screen"/>
       </filter>
       <filter id="kuraMainNavBackdrop" x="-14%" y="-14%" width="128%" height="128%" color-interpolation-filters="sRGB">
-        <!-- v3.28.0 Main Droplet Backdrop: Strong Image-1/2 rim pinch + RGB dispersion -->
+        <!-- v3.30.0 Main Droplet Backdrop: Strong Image-1/2 rim pinch + RGB dispersion -->
         <feImage href="data:image/png;base64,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" result="mainBgMap" preserveAspectRatio="none"/>
         <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="mbR"/>
         <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="mbG"/>
@@ -2234,7 +2293,7 @@
         <feBlend in="mbDRG" in2="mbDB" mode="screen"/>
       </filter>
       <filter id="kuraBarEdgeRefract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-        <!-- v3.28.0 Outer Bar: Image-1 all-4-sides crisp edge pinch + zero cloudiness + subtle edge RGB split -->
+        <!-- v3.30.0 Outer Bar: Image-1 all-4-sides crisp edge pinch + zero cloudiness + subtle edge RGB split -->
         <feImage href="data:image/png;base64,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" result="barRimMap" preserveAspectRatio="none"/>
         <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="bR"/>
         <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="bG"/>
@@ -2251,35 +2310,39 @@
   <div id="kuraSyncBanner" role="status" aria-live="polite"><span id="kuraSyncIcon"></span><span id="kuraSyncText"></span></div>
   <div id="backdropLayer"></div>
 
-  <!-- v3.28.0: AUTO-UPDATE SPLASH OVERLAY -->
-  <div id="kuraUpdateSplash" class="fixed inset-0 z-[10050] hidden flex-col items-center justify-center gap-5 px-6 text-center no-select" style="background:rgba(10,12,18,0.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)">
-    <div class="flex flex-col items-center gap-3">
-      <svg width="84" height="84" class="w-20 h-20 text-white drop-shadow-lg" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="64" cy="40" r="18" fill="#4FD1C5"/>
-        <path d="M27 50C27 43.37 32.37 38 39 38H44.6C43.5 40.7 43 43.5 43 46.5H39C36.79 46.5 35 48.29 35 50.5C35 52.71 36.79 54.5 39 54.5H89C91.21 54.5 93 52.71 93 50.5C93 48.29 91.21 46.5 89 46.5H85C85 43.5 84.5 40.7 83.4 38H89C95.63 38 101 43.37 101 50V57H27V50Z" fill="currentColor"/>
-        <path d="M27 52C27 56.42 30.58 60 35 60H92C97.52 60 102 64.48 102 70V72H86C78.27 72 72 78.27 72 86C72 93.73 78.27 100 86 100H102V102C102 107.52 97.52 112 92 112H37C31.48 112 27 107.52 27 102V52Z" fill="currentColor"/>
+  <!-- v3.30.0: AUTO-UPDATE SPLASH OVERLAY (TEXT-FREE BOUNCING COIN + PROGRESS BAR) -->
+  <div id="kuraUpdateSplash" class="fixed inset-0 z-[10050] hidden flex-col items-center justify-center gap-6 px-6 no-select" style="background:var(--bg)" aria-label="Updating">
+    <div class="splash-enter flex flex-col items-center gap-5">
+      <svg width="96" height="108" class="w-24 h-28 txt-ink drop-shadow-lg overflow-visible" viewBox="0 -18 128 146" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="kura-coin-bounce" cx="64" cy="40" r="18" fill="#4FD1C5"/>
+        <g class="kura-wallet-cushion">
+          <path d="M27 50C27 43.37 32.37 38 39 38H44.6C43.5 40.7 43 43.5 43 46.5H39C36.79 46.5 35 48.29 35 50.5C35 52.71 36.79 54.5 39 54.5H89C91.21 54.5 93 52.71 93 50.5C93 48.29 91.21 46.5 89 46.5H85C85 43.5 84.5 40.7 83.4 38H89C95.63 38 101 43.37 101 50V57H27V50Z" fill="currentColor"/>
+          <path d="M27 52C27 56.42 30.58 60 35 60H92C97.52 60 102 64.48 102 70V72H86C78.27 72 72 78.27 72 86C72 93.73 78.27 100 86 100H102V102C102 107.52 97.52 112 92 112H37C31.48 112 27 107.52 27 102V52Z" fill="currentColor"/>
+          <rect x="77" y="76.5" width="29" height="19" rx="9.5" fill="currentColor"/>
+          <circle cx="86.5" cy="86" r="4.3" style="fill:var(--bg)"/>
+        </g>
       </svg>
-      <div class="text-xl font-bold tracking-tight text-white">Kura</div>
-    </div>
-    <div class="flex flex-col items-center gap-2.5">
-      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-white">
-        <svg class="w-4 h-4 kura-spin text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-        <span id="kuraUpdateSplashMsg">พบเวอร์ชันใหม่ · กำลังอัปเดตแอป...</span>
+      <div class="kura-splash-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+        <div id="kuraUpdateBarFill" class="kura-splash-bar-fill" style="width:72%"></div>
       </div>
-      <div id="kuraUpdateSplashVer" class="text-[11px] font-mono text-slate-400">v3.28.0</div>
     </div>
   </div>
 
-  <!-- LAUNCH SPLASH (TRANSPARENT LOGO ONLY — NO BLACK BOX) -->
-  <div id="splashScreen" class="fixed inset-0 z-[100] flex items-center justify-center cursor-pointer no-select" style="background:var(--bg)">
-    <div class="splash-enter flex items-center justify-center">
-      <svg width="88" height="88" class="w-24 h-24 txt-ink drop-shadow-lg" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="64" cy="40" r="18" fill="#4FD1C5"/>
-        <path d="M27 50C27 43.37 32.37 38 39 38H44.6C43.5 40.7 43 43.5 43 46.5H39C36.79 46.5 35 48.29 35 50.5C35 52.71 36.79 54.5 39 54.5H89C91.21 54.5 93 52.71 93 50.5C93 48.29 91.21 46.5 89 46.5H85C85 43.5 84.5 40.7 83.4 38H89C95.63 38 101 43.37 101 50V57H27V50Z" fill="currentColor"/>
-        <path d="M27 52C27 56.42 30.58 60 35 60H92C97.52 60 102 64.48 102 70V72H86C78.27 72 72 78.27 72 86C72 93.73 78.27 100 86 100H102V102C102 107.52 97.52 112 92 112H37C31.48 112 27 107.52 27 102V52Z" fill="currentColor"/>
-        <rect x="77" y="76.5" width="29" height="19" rx="9.5" fill="currentColor"/>
-        <circle cx="86.5" cy="86" r="4.3" style="fill:var(--bg)"/>
+  <!-- v3.30.0: UNIFIED LAUNCH SPLASH (TEXT-FREE BOUNCING COIN + PROGRESS BAR FOR UPDATE CHECK & CLOUD SYNC) -->
+  <div id="splashScreen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center cursor-pointer no-select" style="background:var(--bg)" aria-label="Loading">
+    <div class="splash-enter flex flex-col items-center gap-5">
+      <svg width="96" height="108" class="w-24 h-28 txt-ink drop-shadow-lg overflow-visible" viewBox="0 -18 128 146" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="kura-coin-bounce" cx="64" cy="40" r="18" fill="#4FD1C5"/>
+        <g class="kura-wallet-cushion">
+          <path d="M27 50C27 43.37 32.37 38 39 38H44.6C43.5 40.7 43 43.5 43 46.5H39C36.79 46.5 35 48.29 35 50.5C35 52.71 36.79 54.5 39 54.5H89C91.21 54.5 93 52.71 93 50.5C93 48.29 91.21 46.5 89 46.5H85C85 43.5 84.5 40.7 83.4 38H89C95.63 38 101 43.37 101 50V57H27V50Z" fill="currentColor"/>
+          <path d="M27 52C27 56.42 30.58 60 35 60H92C97.52 60 102 64.48 102 70V72H86C78.27 72 72 78.27 72 86C72 93.73 78.27 100 86 100H102V102C102 107.52 97.52 112 92 112H37C31.48 112 27 107.52 27 102V52Z" fill="currentColor"/>
+          <rect x="77" y="76.5" width="29" height="19" rx="9.5" fill="currentColor"/>
+          <circle cx="86.5" cy="86" r="4.3" style="fill:var(--bg)"/>
+        </g>
       </svg>
+      <div class="kura-splash-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+        <div id="kuraSplashBarFill" class="kura-splash-bar-fill" style="width:16%"></div>
+      </div>
     </div>
   </div>
   <!-- LOGIN GATE (Default before sign-in in Production) -->
@@ -2836,48 +2899,58 @@
     <!-- ==================== TAB 5: SETTINGS ==================== -->
     <section id="tab-settings" class="tab-panel hidden">
       <div class="settings-viewport">
-        <!-- Main Settings Menu -->
+        <!-- Main Settings Menu (v3.30.0 Deduplicated & Plain-Language) -->
         <div id="settingsMain" class="settings-page settings-main space-y-3">
-          <!-- v2.0.1 Cloud Sync, Font Size & Gmail Reminder Quick Card -->
-          <div class="k-card p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-semibold txt-ink" data-i18n="set_conn_title">การเชื่อมต่อ &amp; การแสดงผล</div>
-              <span id="cloudSyncBadge" class="px-2.5 py-0.5 rounded-full text-[10px] bg-amber-500/15 text-amber-400 font-medium">รอเชื่อมต่อ Sheet</span>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs py-2 border-t border-tok">
-              <div class="min-w-0">
-                <div class="txt-ink font-medium" data-i18n="set_gsheet_title">เชื่อมต่อ Google Sheet (Apps Script)</div>
-                <div id="gsheetSyncSub" class="text-[11px] txt-sub">ยังไม่ตั้งค่า URL · กดตั้งค่าเพื่อซิงก์ข้อมูล</div>
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-base font-bold txt-ink" data-i18n="nav_settings">ตั้งค่า</h2>
+            <span id="cloudSyncBadge" class="px-2.5 py-0.5 rounded-full text-[10px] bg-amber-500/15 text-amber-400 font-medium">ยังไม่เชื่อมต่อคลาวด์</span>
+          </div>
+
+          <!-- Compact Cloud Sync Bar -->
+          <div class="k-card p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0"><i data-lucide="cloud" class="w-4 h-4"></i></div>
+                <div class="min-w-0">
+                  <div class="txt-ink font-semibold" data-i18n="set_gsheet_title">ซิงก์ข้อมูลคลาวด์</div>
+                  <div id="gsheetSyncSub" class="text-[11px] txt-sub truncate">ยังไม่เชื่อมต่อคลาวด์ · กดตั้งค่าเพื่อซิงก์ข้อมูล</div>
+                </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button id="btnConfigGas" type="button" class="tap lg-pill px-2.5 py-1 rounded-full text-[11px] font-medium txt-ink">ตั้งค่า URL</button>
-                <button id="btnSyncNow" type="button" class="tap btn-accent px-3 py-1 rounded-full text-[11px] font-semibold inline-flex items-center gap-1"><i data-lucide="refresh-cw" class="w-3 h-3"></i><span>ซิงก์ตอนนี้</span></button>
+                <button id="btnConfigGas" type="button" class="tap lg-pill px-2.5 py-1.5 rounded-full text-[11px] font-medium txt-ink">ตั้งค่าเชื่อมต่อ</button>
+                <button id="btnSyncNow" type="button" class="tap btn-accent px-3 py-1.5 rounded-full text-[11px] font-semibold inline-flex items-center gap-1"><i data-lucide="refresh-cw" class="w-3 h-3"></i><span>ซิงก์ตอนนี้</span></button>
               </div>
             </div>
-            <div class="flex items-center justify-between text-xs py-2 border-t border-tok">
-              <div><div class="txt-ink font-medium">โหมดมืด (Dark Mode)</div><div class="text-[11px] txt-sub">สลับโหมดสว่าง-มืดได้ทันที</div></div>
+          </div>
+
+          <!-- Quick Preferences (No Duplication) -->
+          <div class="k-card p-4 space-y-3">
+            <div class="text-[11px] font-semibold uppercase tracking-wider txt-sub">ตั้งค่าด่วน</div>
+            <div class="flex items-center justify-between text-xs pt-1">
+              <div><div class="txt-ink font-medium">โหมดมืด</div><div class="text-[11px] txt-sub">สลับหน้าจอสว่าง-มืดได้ทันที</div></div>
               <button id="btnQuickDarkToggle" type="button" role="switch" aria-checked="true" class="ios-toggle"><span class="ios-toggle-knob"></span></button>
             </div>
-            <div class="flex items-center justify-between text-xs py-2 border-t border-tok">
+            <div class="flex items-center justify-between text-xs pt-2.5 border-t border-tok">
               <div><div class="txt-ink font-medium" data-i18n="set_font_size">ขนาดตัวอักษร</div><div class="text-[11px] txt-sub" data-i18n="set_font_sub">ปรับให้อ่านสบายตา</div></div>
               <div class="inline-flex p-0.5 rounded-full bg-muted-tok border border-tok">
                 <button id="btnFontNormal" type="button" class="px-3 py-1 rounded-full text-xs font-medium transition">ปกติ</button>
                 <button id="btnFontLarge" type="button" class="px-3 py-1 rounded-full text-xs font-medium transition">ใหญ่</button>
               </div>
             </div>
-            <div class="flex items-center justify-between text-xs py-1.5 border-t border-tok">
-              <div><div class="txt-ink font-medium" data-i18n="set_gmail_bill">แจ้งเตือนบิลใกล้ตัดรอบ (Gmail)</div><div class="text-[11px] txt-sub" data-i18n="set_gmail_sub">เช็กทุกเช้า 08:00 น. · เตือนก่อนตัด 1–2 วัน</div></div>
+            <div class="flex items-center justify-between text-xs pt-2.5 border-t border-tok">
+              <div><div class="txt-ink font-medium" data-i18n="set_gmail_bill">แจ้งเตือนบิลใกล้ตัดรอบ</div><div class="text-[11px] txt-sub" data-i18n="set_gmail_sub">ส่งอีเมลเตือนก่อนตัดรอบ 1–2 วัน (08:00 น.)</div></div>
               <button id="btnToggleGmailBill" class="w-10 h-6 rounded-full bg-white/15 relative transition"><span class="w-4 h-4 rounded-full bg-white absolute top-1 left-1 transition-all"></span></button>
             </div>
           </div>
-          <h2 class="text-base font-bold txt-ink px-1" data-i18n="nav_settings">ตั้งค่า</h2>
+
+          <!-- Organized Settings Categories -->
           <div class="k-card divide-y divide-[var(--border)] overflow-hidden">
             <button class="w-full p-4 flex items-center justify-between text-left hover:bg-[var(--surface-muted)] transition" data-open-sub="account">
               <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4"></i></div>
                 <div>
                   <div class="text-sm font-semibold txt-ink" data-i18n="set_account">บัญชีและการเชื่อมต่อ</div>
-                  <div class="text-xs txt-sub">Google · Email Linking</div>
+                  <div class="text-xs txt-sub">บัญชี Google · อีเมลและรหัสผ่าน</div>
                 </div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 txt-sub"></i>
@@ -2907,7 +2980,7 @@
                 <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
                 <div>
                   <div class="text-sm font-semibold txt-ink" data-i18n="set_privacy">ความเป็นส่วนตัว PIN และสำรองข้อมูล</div>
-                  <div class="text-xs txt-sub" data-i18n="set_privacy_sub">ซ่อนยอดตอนเปิด · PIN 4 หลัก · Export/Import</div>
+                  <div class="text-xs txt-sub" data-i18n="set_privacy_sub">ซ่อนยอดตอนเปิด · รหัส PIN · สำรองและกู้คืนข้อมูล</div>
                 </div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 txt-sub"></i>
@@ -2918,7 +2991,7 @@
               <span class="font-semibold txt-ink">Kura</span>
               <span class="txt-sub">Personal Finance PWA</span>
             </div>
-            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.28.0</span>
+            <span id="kuraVersionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.30.0</span>
           </div>
         </div>
 
@@ -3305,13 +3378,13 @@
         sub_history:'ประวัติ', filter_all: 'ทั้งหมด', filter_monthly: 'รายเดือน', filter_yearly: 'รายปี', btn_reset_bills: 'รีเซ็ตบิลต้นเดือน',
         set_conn_title: 'การเชื่อมต่อ & การแสดงผล',
         set_cloud_active: 'Cloud Sync (AppConfig) ทำงานอยู่',
-        set_gsheet_title: 'เชื่อมต่อ Google Sheet (Apps Script)',
+        set_gsheet_title: 'ซิงก์ข้อมูลคลาวด์',
         set_gsheet_sub: 'พร้อมซิงก์ในเวอร์ชัน Production',
         set_connected: 'เชื่อมต่อแล้ว',
         set_font_size: 'ขนาดตัวอักษร',
         set_font_sub: 'ปรับให้อ่านสบายตา',
-        set_gmail_bill: 'แจ้งเตือนบิลใกล้ตัดรอบ (Gmail)',
-        set_gmail_sub: 'เช็กทุกเช้า 08:00 น. · เตือนก่อนตัด 1–2 วัน',
+        set_gmail_bill: 'แจ้งเตือนบิลใกล้ตัดรอบ',
+        set_gmail_sub: 'ส่งอีเมลเตือนก่อนตัดรอบ 1–2 วัน (08:00 น.)',
         set_google_ok: 'เชื่อมต่อแล้ว · Cloud Sync ปกติ',
         set_not_linked: 'ยังไม่ได้ผูกบัญชี',
         set_link_btn: 'ผูกบัญชี',
@@ -3332,7 +3405,7 @@
         debt_all:'ทั้งหมด', debt_owed_tab:'หนี้ที่เราติด', debt_recv_tab:'รอคนอื่นคืน',
         kpi_owed:'หนี้ที่เราติด', kpi_recv:'รอคนอื่นคืน', kpi_net:'สถานะสุทธิ',
         set_account:'บัญชีและการเชื่อมต่อ', set_appearance:'ตกแต่ง ธีม และฉากหลัง', set_locale:'ภาษา วันที่ เวลา และตัวเลข',
-        set_privacy:'ความเป็นส่วนตัว PIN และสำรองข้อมูล', set_privacy_sub:'ซ่อนยอดตอนเปิด · PIN 4 หลัก · Export/Import',
+        set_privacy:'ความเป็นส่วนตัว PIN และสำรองข้อมูล', set_privacy_sub:'ซ่อนยอดตอนเปิด · รหัส PIN · สำรองและกู้คืนข้อมูล',
         primary_secondary_title:'สีหลักและสีรอง (Primary & Secondary)', reset_theme_colors:'รีเซ็ตสีตามธีม',
         primary_color_desc:'สีหลัก (Primary — ปุ่มหลัก, แท็บแอ็กทีฟ, เส้นหลัก)', secondary_color_desc:'สีรอง (Secondary — แสงธีม, กราฟรอง, ไฮไลต์)',
         theme_packs:'ชุดธีม (Theme Packs)', backdrop_title:'ฉากหลัง (Backdrop)',
@@ -3353,7 +3426,7 @@
         sub_history: 'Purchase History', filter_all: 'All', filter_monthly: 'Monthly', filter_yearly: 'Yearly', btn_reset_bills: 'Reset Monthly Bills',
         set_conn_title: 'Sync & Display',
         set_cloud_active: 'Cloud Sync (AppConfig) Active',
-        set_gsheet_title: 'Google Sheet Sync (Apps Script)',
+        set_gsheet_title: 'Cloud Sync',
         set_gsheet_sub: 'Ready to sync in Production build',
         set_connected: 'Connected',
         set_font_size: 'Font Size',
@@ -3401,7 +3474,7 @@
         sub_history: '購入履歴', filter_all: 'すべて', filter_monthly: '月額', filter_yearly: '年額', btn_reset_bills: '月初リセット',
         set_conn_title: '同期と表示',
         set_cloud_active: 'Cloud Sync (AppConfig) 稼働中',
-        set_gsheet_title: 'Google Sheet 連携 (Apps Script)',
+        set_gsheet_title: 'クラウド同期',
         set_gsheet_sub: '本番ビルドで自動同期可能',
         set_connected: '接続済み',
         set_font_size: '文字サイズ',
@@ -3449,7 +3522,7 @@
         sub_history: '购买记录', filter_all: '全部', filter_monthly: '按月', filter_yearly: '按年', btn_reset_bills: '月初重置账单',
         set_conn_title: '同步与显示',
         set_cloud_active: 'Cloud Sync (AppConfig) 运行中',
-        set_gsheet_title: '连接 Google Sheet (Apps Script)',
+        set_gsheet_title: '云端数据同步',
         set_gsheet_sub: '正式版支持自动同步',
         set_connected: '已连接',
         set_font_size: '字体大小',
@@ -3654,7 +3727,7 @@
       const magTrack = document.createElement('div');
       magTrack.className = 'lens-mag-track';
       opticStage.appendChild(magTrack);
-      // v3.28.0: True WebGL1 2D Capsule SDF Radial Convex Lens Shader (100% iOS Safari/WebKit GPU!)
+      // v3.30.0: True WebGL1 2D Capsule SDF Radial Convex Lens Shader (100% iOS Safari/WebKit GPU!)
       const glCanvas = document.createElement('canvas');
       glCanvas.className = 'lens-gl-canvas';
       opticStage.appendChild(glCanvas);
@@ -3662,7 +3735,7 @@
       let magClones = [];
 
       const kuraGlLens = (() => {
-        // v3.28.0: Ultra-Cool Lazy Low-Power WebGL1 Lens (0 GPU contexts allocated at idle!)
+        // v3.30.0: Ultra-Cool Lazy Low-Power WebGL1 Lens (0 GPU contexts allocated at idle!)
         let _inst = null;
         let _failed = false;
         let _pendingBake = null;
@@ -3670,7 +3743,7 @@
           if (_inst) return _inst;
           if (_failed) return null;
           _inst = (() => {
-        // v3.28.0: Enabled across ALL .glass-nav menus (main dock + top sub-menus #subBillNav, #subGoalNav, #subDebtNav)
+        // v3.30.0: Enabled across ALL .glass-nav menus (main dock + top sub-menus #subBillNav, #subGoalNav, #subDebtNav)
         let gl = null;
         try {
           gl = glCanvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true, preserveDrawingBuffer: false, powerPreference: 'low-power', depth: false, stencil: false, antialias: false });
@@ -3702,7 +3775,7 @@
           uniform float u_pinchScale;
 
           vec2 sampleMonotonicLens(vec2 c, vec2 n, float r, float coeff, float zoom, float halfH) {
-            // v3.28.0: Strictly monotonic 1-to-1 convex dome lens: h(r) = r - coeff * r^4
+            // v3.30.0: Strictly monotonic 1-to-1 convex dome lens: h(r) = r - coeff * r^4
             // Because coeff * 4.0 < 1.0, h'(r) = 1 - 4*coeff*r^3 > 0 EVERYWHERE on [0, 1]:
             // ZERO fold-back, ZERO reflection, ZERO duplicate copy — continuously stretches the ACTUAL menu itself!
             float r2 = r * r;
@@ -3741,7 +3814,7 @@
             float aG = sampleAlpha(sampleMonotonicLens(c, n, r, cG, zoom, halfH));
             float aB = sampleAlpha(sampleMonotonicLens(c, n, r, cB, zoom, halfH));
 
-            // v3.28.0: Full 2D Capsule SDF of the underlying tab bar (pinches top, bottom, AND left/right rounded corners together!)
+            // v3.30.0: Full 2D Capsule SDF of the underlying tab bar (pinches top, bottom, AND left/right rounded corners together!)
             // Gentler, refined zoom-out pinch (~12.5% = ~3.75px inward around the entire bar capsule!)
             float barHalfW = u_navSize.x * 0.5;
             float barHalfH = u_navSize.y * 0.5;
@@ -3809,7 +3882,7 @@
               rgb = mix(sub, ink, overlap);
             }
             float outA = maxA * mask;
-            // v3.28.0: Dynamic Fresnel rim specular highlight (sweeps with drag/velocity + adapts to underlying surface luminance)
+            // v3.30.0: Dynamic Fresnel rim specular highlight (sweeps with drag/velocity + adapts to underlying surface luminance)
             float rimFresnel = smoothstep(0.76, 0.99, r) * mask;
             float normX = clamp(p.x / max(aspect, 1.0), -1.0, 1.0);
             float topSweep = exp(-pow((normX - u_glareX) / 0.52, 2.0)) * smoothstep(0.05, 0.92, -n.y);
@@ -3996,7 +4069,7 @@
             }
           },
           draw(lensCx, pillW, pillH, strength, isDark, glareNorm = 0, bgLuma = 0.5) {
-            if (strength < 0.55) return; // v3.28.0: Skip WebGL draw at rest — CSS resting pill handles idle state at 0% GPU
+            if (strength < 0.55) return; // v3.30.0: Skip WebGL draw at rest — CSS resting pill handles idle state at 0% GPU
             const inst = _initGl();
             if (inst) inst.draw(lensCx, pillW, pillH, strength, isDark, glareNorm, bgLuma);
           }
@@ -4193,7 +4266,7 @@
         let drawX = minX;
         let sx = 1, sy = 1;
         let originX = '50%';
-        // v3.28.0 Strict volume-conserving liquid (sx * sy === 1):
+        // v3.30.0 Strict volume-conserving liquid (sx * sy === 1):
         // - Wall collision: colliding edge sticks to wall (0% or 100% origin) while opposite edge compresses inward from inertia
         // - Free glide: stretches horizontally while compressing top/bottom inversely, then softly rebounds
         if (wallSide !== 0 && wallSquish > 0.002) {
@@ -4221,7 +4294,7 @@
           lastRenderW = w; lastRenderH = h;
           slider.style.width = `${w.toFixed(2)}px`;
         }
-        // v3.28.0: Apply smooth inward squeeze (scaleY < 1, subtle scaleX) directly to the OUTER bar (.header-bar-surface or .glass-nav)
+        // v3.30.0: Apply smooth inward squeeze (scaleY < 1, subtle scaleX) directly to the OUTER bar (.header-bar-surface or .glass-nav)
         const barTarget = (nav.id === 'mainNavDesktop') ? (nav.closest('.header-bar-surface') || nav) : nav;
         const lensStageEl = slider.querySelector('.lens-optic-stage');
         if (state.glassEffects) {
@@ -4271,7 +4344,7 @@
         if (rafId) return;
         let lastFrameTs = performance.now();
         const step = (nowTs) => {
-          // v3.28.0: Snappy, silky critically-damped glide (~0.22s settle, zero wild bounce) normalized for 60Hz & 120Hz displays
+          // v3.30.0: Snappy, silky critically-damped glide (~0.22s settle, zero wild bounce) normalized for 60Hz & 120Hz displays
           const ts = typeof nowTs === 'number' ? nowTs : performance.now();
           const dt = Math.max(0.35, Math.min(2.0, (ts - lastFrameTs) / 16.667));
           lastFrameTs = ts;
@@ -5580,7 +5653,7 @@
         return inside;
       }
 
-      // v3.28.0: Native CSS touch-action: pan-y avoids iOS Safari passive:false scroll stutter!
+      // v3.30.0: Native CSS touch-action: pan-y avoids iOS Safari passive:false scroll stutter!
       // Only lock touch-action when actively dragging a droplet via .is-dragging class.
 
       // Delegate chamber background touches/clicks to the containing pocket polygon!
@@ -7625,17 +7698,87 @@
       }
     });
 
-    // Splash Screen
+    // v3.30.0: Unified Launch Splash (Animated Coin-Bounce + Progress Bar: Update Check + Cloud Sync, Zero Text)
+    let _kuraBootRunning330 = false;
+    let _kuraBootDismissed330 = false;
+    function setSplashProgress330_(pct) {
+      const bar = document.getElementById('kuraSplashBarFill');
+      if (bar) bar.style.width = Math.max(8, Math.min(100, Number(pct) || 0)) + '%';
+    }
+    function hideSplash330_() {
+      if (_kuraBootDismissed330) return;
+      _kuraBootDismissed330 = true;
+      const sp = document.getElementById('splashScreen');
+      setSplashProgress330_(100);
+      setTimeout(() => {
+        if (sp) {
+          sp.classList.add('splash-hide');
+          setTimeout(() => {
+            sp.style.display = 'none';
+            document.body.classList.remove('kura-splash-active');
+          }, 560);
+        } else {
+          document.body.classList.remove('kura-splash-active');
+        }
+      }, 180);
+    }
     function playSplash() {
       const sp = document.getElementById('splashScreen');
       if (!sp) return;
+      _kuraBootDismissed330 = false;
+      document.body.classList.add('kura-splash-active');
       sp.classList.remove('splash-hide');
       sp.style.display = 'flex';
-      setTimeout(() => { sp.classList.add('splash-hide'); setTimeout(() => sp.style.display='none', 750); }, 1045);
+      setSplashProgress330_(18);
+      if (_kuraBootRunning330) return;
+      _kuraBootRunning330 = true;
+
+      (async function runUnifiedBoot330_() {
+        const startedAt = Date.now();
+        const raceTimeout = (p, ms) => Promise.race([
+          Promise.resolve(p).catch(() => false),
+          new Promise(res => setTimeout(() => res(false), ms))
+        ]);
+
+        // Stage 1: Check for OTA App Update (version.json)
+        setTimeout(() => { if (!_kuraBootDismissed330) setSplashProgress330_(38); }, 160);
+        let updating = false;
+        try {
+          if (typeof window._kuraCheckAppUpdate === 'function') {
+            updating = !!(await raceTimeout(window._kuraCheckAppUpdate(false), 3200));
+          }
+        } catch (_) {}
+        if (updating) {
+          setSplashProgress330_(88);
+          return; // Keep splash visible while OTA reloads cleanly
+        }
+        setSplashProgress330_(58);
+
+        // Stage 2: Sync Latest Cloud Data (if connected)
+        try {
+          let hasGasUrl = false;
+          try { hasGasUrl = !!(localStorage.getItem('kura_v3_gas_url') || localStorage.getItem('kura_gas_url_v3')); } catch (_) {}
+          const isGasHost = typeof google !== 'undefined' && google.script && google.script.run;
+          if ((hasGasUrl || isGasHost) && typeof window._kuraSyncSheet === 'function') {
+            setTimeout(() => { if (!_kuraBootDismissed330) setSplashProgress330_(78); }, 250);
+            await raceTimeout(window._kuraSyncSheet('pull'), 4500);
+          } else {
+            setSplashProgress330_(82);
+          }
+        } catch (_) {}
+
+        // Ensure at least one smooth coin bounce (850ms min) before revealing app
+        const elapsed = Date.now() - startedAt;
+        const remain = Math.max(0, 850 - elapsed);
+        if (remain > 0) await new Promise(r => setTimeout(r, remain));
+        _kuraBootRunning330 = false;
+        hideSplash330_();
+      })();
     }
     document.getElementById('splashScreen').onclick = () => {
-      const sp = document.getElementById('splashScreen');
-      sp.classList.add('splash-hide'); setTimeout(() => sp.style.display='none', 680);
+      if (window._kuraOtaUpdating330) return;
+      _kuraBootRunning330 = false;
+      hideSplash330_();
     };
 
     // Settings Push Sub-Pages
@@ -8891,9 +9034,13 @@
     window._kuraGasSyncUI = function(statusText, connected) {
       const sub = document.getElementById('gsheetSyncSub');
       const badge = document.getElementById('cloudSyncBadge');
-      if (sub && statusText) sub.textContent = statusText;
+      if (sub && statusText) {
+        sub.textContent = String(statusText)
+          .replace(/Google Sheet \(Apps Script\)/gi, 'คลาวด์')
+          .replace(/Google Sheet/gi, 'คลาวด์');
+      }
       if (badge) {
-        badge.textContent = connected ? L('Cloud Sync (AppConfig) ทำงานอยู่','Cloud Sync Active','クラウド同期中','云端同步已开启') : L('รอเชื่อมต่อ Sheet','Sheet Not Linked','シート未連携','待连接表格');
+        badge.textContent = connected ? L('ซิงก์คลาวด์พร้อมใช้งาน','Cloud Sync Active','クラウド同期中','云端同步已开启') : L('ยังไม่เชื่อมต่อคลาวด์','Cloud Not Connected','クラウド未接続','未连接云端');
         badge.className = connected
           ? 'px-2.5 py-0.5 rounded-full text-[10px] bg-emerald-500/15 text-emerald-400 font-medium'
           : 'px-2.5 py-0.5 rounded-full text-[10px] bg-amber-500/15 text-amber-400 font-medium';
@@ -8903,24 +9050,35 @@
     window.openGasConfigModal = function() {
       let curUrl = '', curPin = '';
       try { curUrl = localStorage.getItem('kura_v3_gas_url') || ''; curPin = localStorage.getItem('kura_v3_gas_pin') || ''; } catch(_) {}
+      const isConnected = !!curUrl;
       openModal(`
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold txt-ink">${L('ตั้งค่าเชื่อมต่อ Google Sheet','Google Sheet Connection','Googleシート接続設定','Google 表格连接设置')}</h3>
+          <h3 class="text-sm font-bold txt-ink">${L('การซิงก์ข้อมูลคลาวด์','Cloud Sync Settings','クラウド同期設定','云端同步设置')}</h3>
           <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
         <div class="space-y-3 text-xs">
-          <div>
-            <label class="text-[11px] txt-sub block mb-1">Web App URL (${L('ลงท้ายด้วย /exec','ends with /exec','/exec で終わるURL','以 /exec 结尾')})</label>
-            <input id="inGasUrl" type="url" value="${curUrl.replace(/"/g,'&quot;')}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 rounded-xl bg-muted-tok border border-tok txt-ink font-mono text-[11px]" />
+          <div class="p-3 rounded-xl bg-muted-tok border border-tok text-[11px] txt-sub leading-relaxed">
+            ${isConnected
+              ? L('เชื่อมต่อคลาวด์เรียบร้อยแล้ว คุณสามารถกดดึงข้อมูลล่าสุดหรือส่งข้อมูลขึ้นคลาวด์ได้ทันที','Cloud sync is connected. Pull latest changes or push updates anytime.','クラウド同期は接続済みです。いつでも最新データを同期できます。','云端同步已连接，可随时拉取或上传最新数据。')
+              : L('เชื่อมกับฐานข้อมูลคลาวด์ของคุณเพื่อซิงก์ยอดเงินและรายการอัตโนมัติข้ามทุกอุปกรณ์','Connect your cloud database to sync balances and transactions across devices.','クラウドデータベースに接続して、デバイス間で自動同期します。','连接云端数据库以跨设备自动同步余额与记录。')}
           </div>
-          <div>
-            <label class="text-[11px] txt-sub block mb-1">PIN (${L('ถ้าตั้งไว้ใน Code.gs — ไม่มีเว้นว่างได้','Optional if set in Code.gs','Code.gsで設定時のみ','如在 Code.gs 中设置了 PIN')})</label>
-            <input id="inGasPin" type="password" value="${curPin.replace(/"/g,'&quot;')}" placeholder="Optional PIN" class="w-full p-2.5 rounded-xl bg-muted-tok border border-tok txt-ink text-xs" />
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btnGasPull" class="py-2.5 rounded-xl lg-pill text-xs font-medium">${L('ดึงข้อมูลล่าสุด','Pull Latest Data','最新データを取得','拉取最新数据')}</button>
+            <button type="button" id="btnGasPush" class="py-2.5 rounded-xl lg-pill text-xs font-medium">${L('ส่งข้อมูลขึ้นคลาวด์','Push to Cloud','クラウドへ送信','上传至云端')}</button>
           </div>
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" id="btnGasPull" class="py-2 rounded-xl lg-pill text-xs font-medium">${L('ดึงข้อมูลจาก Sheet','Pull from Sheet','シートから取得','从表格拉取')}</button>
-            <button type="button" id="btnGasPush" class="py-2 rounded-xl lg-pill text-xs font-medium">${L('ส่งข้อมูลขึ้น Sheet','Push to Sheet','シートへ送信','推送至表格')}</button>
-          </div>
+          <details class="rounded-xl bg-muted-tok/60 border border-tok p-3" ${isConnected ? '' : 'open'}>
+            <summary class="text-[11px] font-semibold txt-ink cursor-pointer select-none">${L('ตั้งค่าการเชื่อมต่อขั้นสูง','Advanced Connection Settings','高度な接続設定','高级连接设置')}</summary>
+            <div class="space-y-2.5 mt-3">
+              <div>
+                <label class="text-[11px] txt-sub block mb-1">${L('ลิงก์เชื่อมต่อคลาวด์ (Web App Link)','Cloud Connection Link (Web App)','クラウド接続リンク','云端连接链接')}</label>
+                <input id="inGasUrl" type="url" value="${curUrl.replace(/"/g,'&quot;')}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 rounded-xl bg-muted-tok border border-tok txt-ink font-mono text-[11px]" />
+              </div>
+              <div>
+                <label class="text-[11px] txt-sub block mb-1">${L('รหัสผ่านเชื่อมต่อ (ไม่บังคับ)','Connection PIN (Optional)','接続PIN（任意）','连接密码（可选）')}</label>
+                <input id="inGasPin" type="password" value="${curPin.replace(/"/g,'&quot;')}" placeholder="${L('เว้นว่างได้ถ้าไม่ได้ตั้ง','Optional','任意','可选')}" class="w-full p-2.5 rounded-xl bg-muted-tok border border-tok txt-ink text-xs" />
+              </div>
+            </div>
+          </details>
           <div class="flex gap-2 pt-1">
             <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl lg-pill text-xs font-medium">${L('ยกเลิก','Cancel','キャンセル','取消')}</button>
             <button type="button" id="btnSaveGasCfg" class="flex-1 py-2.5 rounded-xl btn-accent text-xs font-semibold">${L('บันทึกและซิงก์','Save & Sync','保存して同期','保存并同步')}</button>
@@ -8940,7 +9098,7 @@
       document.getElementById('btnSaveGasCfg').onclick = () => {
         const { u } = saveInputs();
         closeModal();
-        if (!u) { window._kuraGasSyncUI(L('ยังไม่ตั้งค่า URL · กดตั้งค่าเพื่อซิงก์ข้อมูล','URL not set','URL未設定','尚未设置 URL'), false); showToast(L('ล้างการเชื่อมต่อ Sheet แล้ว','Cleared Sheet URL','URLを削除しました','已清除连接')); return; }
+        if (!u) { window._kuraGasSyncUI(L('ยังไม่เชื่อมต่อคลาวด์ · กดตั้งค่าเชื่อมต่อเพื่อซิงก์ข้อมูล','URL not set','URL未設定','尚未设置 URL'), false); showToast(L('ล้างการเชื่อมต่อ Sheet แล้ว','Cleared Sheet URL','URLを削除しました','已清除连接')); return; }
         if (window._kuraSyncSheet) window._kuraSyncSheet('pull');
         else { window._kuraGasSyncUI(L('บันทึก URL แล้ว (พร้อมซิงก์บนเว็บจริง)','URL saved','URLを保存しました','已保存 URL'), true); showToast(L('บันทึก URL แล้ว','URL saved','保存しました','已保存')); }
       };
@@ -9000,7 +9158,7 @@
       // 0. Zero-Default Production State (All balances & lists start at 0 before login)
       function hasFinancialData(obj) {
         if (!obj || typeof obj !== 'object') return false;
-        return ['pockets', 'txs', 'bills', 'shopping', 'purchaseHistory', 'dcas', 'debts', 'goals', 'budgets']
+        return ['pockets', 'txs', 'bills', 'shopping', 'purchaseHistory', 'dcas', 'debts', 'goals', 'budgets', 'standalonePlans']
           .some((k) => Array.isArray(obj[k]) && obj[k].length > 0);
       }
 
@@ -9071,7 +9229,7 @@
         if (isGAS || gasUrl) {
           window._kuraGasSyncUI(L('เชื่อมต่อ Google Sheet แล้ว · กดซิงก์ได้ทันที','Connected to Google Sheet','Googleシート接続済み','已连接 Google 表格'), true);
         } else {
-          window._kuraGasSyncUI(L('ยังไม่ตั้งค่า URL · กด "ตั้งค่า URL" เพื่อเชื่อมต่อ Sheet','Not configured · tap Set URL','URL未設定 · 設定を押してください','未设置 URL · 请点击设置'), false);
+          window._kuraGasSyncUI(L('ยังไม่เชื่อมต่อคลาวด์ · กด "ตั้งค่าเชื่อมต่อ" เพื่อเริ่มซิงก์ข้อมูล','Not configured · tap Set URL','URL未設定 · 設定を押してください','未设置 URL · 请点击设置'), false);
         }
       }
       updateGasBadgeInit();
@@ -9229,7 +9387,7 @@
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
               if (window.syncGmailToggleUI) window.syncGmailToggleUI();
-              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.28.0 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.28.0 · ${pCnt} pockets · ${tCnt} txs)`,`同期完了 ✓ (v3.28.0)`,`同步成功 ✓ (v3.28.0)`));
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.30.0 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.30.0 · ${pCnt} pockets · ${tCnt} txs)`,`同期完了 ✓ (v3.30.0)`,`同步成功 ✓ (v3.30.0)`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -9662,7 +9820,7 @@
               if (d && d.ok === false) throw new Error(d.error || 'Error');
               showToast(enabled ? L('เปิดแจ้งเตือนบิลทาง Gmail (08:00 ทุกวัน) แล้ว ✓','Daily 08:00 Gmail bill alerts enabled ✓','毎朝8時のメール通知をオンにしました ✓','已开启每日 08:00 邮件提醒 ✓') : L('ปิดแจ้งเตือนบิลทาง Gmail แล้ว','Gmail bill alerts disabled','メール通知をオフにしました','已关闭邮件提醒'));
             } else {
-              showToast(L('บันทึกแล้ว · กรุณาตั้งค่า URL Google Sheet เพื่อให้ส่งเมลอัตโนมัติ','Saved · set Google Sheet URL to enable email triggers','保存済み · 自動メールにはシートURL設定が必要です','已保存 · 请配置表格 URL 以启用自动邮件'));
+              showToast(L('บันทึกแล้ว · กรุณาเชื่อมต่อคลาวด์เพื่อให้ส่งอีเมลเตือนอัตโนมัติ','Saved · set Google Sheet URL to enable email triggers','保存済み · 自動メールにはシートURL設定が必要です','已保存 · 请配置表格 URL 以启用自动邮件'));
             }
           } catch (err) {
             showToast(L('ตั้งค่าแจ้งเตือนเมลไม่สำเร็จ: ','Email trigger failed: ','通知設定エラー: ','邮件提醒设置失败: ') + (err.message || ''));
@@ -9720,7 +9878,7 @@
         if (tip) dot.title = tip;
       };
 
-      // Wire Header Quick Sync button (v3.28.0: unified safe pull via _kuraSyncSheet — zero bounce-back push)
+      // Wire Header Quick Sync button (v3.30.0: unified safe pull via _kuraSyncSheet — zero bounce-back push)
       const hdrSync = document.getElementById('btnQuickSyncHeader');
       if (hdrSync) {
         hdrSync.onclick = async () => {
@@ -11533,7 +11691,7 @@
         if (typeof _prevPersistAll === 'function') _prevPersistAll();
         setTimeout(() => window._kuraSetSyncDot('ok', 'ซิงก์ล่าสุดแล้ว'), 1500);
       };
-      // v3.28.0: Guarantee zero data loss on tab switch / app close + scroll-aware throttling
+      // v3.30.0: Guarantee zero data loss on tab switch / app close + scroll-aware throttling
       if (!window._kuraPerfHooksInstalled) {
         window._kuraPerfHooksInstalled = true;
         window.addEventListener('pagehide', () => { if (typeof window._kuraFlushLocalNow === 'function') window._kuraFlushLocalNow(); });
@@ -16586,7 +16744,7 @@
   </script>
 
   <script>
-    // v3.28.0: True 2-Way Auto-Sync — auto-pull fresh Sheet edits when returning to Kura (throttled 15s)
+    // v3.30.0: True 2-Way Auto-Sync — auto-pull fresh Sheet edits when returning to Kura (throttled 15s)
     (function initKuraDeltaAndPerf319() {
       const DELTA_QUEUE_KEY = 'kura_delta_queue_v319';
       const SETTING_KEYS = [
@@ -16773,7 +16931,7 @@
       if (!(localStorage.getItem('kura_v3_gas_url') || localStorage.getItem('kura_gas_url_v3') || '') && !(typeof google !== 'undefined' && google.script && google.script.run)) {
         window._kuraCloudHydrated = true;
       }
-      // v3.28.0: Removed 5s auto-hydrate timeout that allowed stale local cache to overwrite Google Sheets
+      // v3.30.0: Removed 5s auto-hydrate timeout that allowed stale local cache to overwrite Google Sheets
 
       window._kuraTwoWayPull = function() {
         const now = Date.now();
@@ -16817,7 +16975,7 @@
   </script>
 
   <script>
-    // === v3.28.0: Ultra-Cool Scoped Dynamic Rim Engine (Zero :root recalc, Zero pointermove wakeups) ===
+    // === v3.30.0: Ultra-Cool Scoped Dynamic Rim Engine (Zero :root recalc, Zero pointermove wakeups) ===
     (function initKuraDynamicRim() {
       window._kuraGlassPrefs = { distort: 70, fringe: 65, pinch: 65, rim: 34, dynamicRim: true, density: 'airy' };
       let rimTimer = 0, rimTargets = null;
@@ -16869,7 +17027,7 @@
     })();
 
     // =========================================================================
-    // v3.28.0: Standalone / Unlinked Goals & Budgets ('Goals' Sheet Tab)
+    // v3.30.0: Standalone / Unlinked Goals & Budgets ('Goals' Sheet Tab)
     // =========================================================================
     (function initKuraV3250StandalonePlans() {
       if (window._kuraV3250Init) return;
@@ -17247,30 +17405,33 @@
 
 
     // =========================================================================
-    // v3.28.0: Auto-Update Splash & Live version.json OTA Checker
+    // v3.30.0: Auto-Update Splash & Live version.json OTA Checker
     // =========================================================================
     (function initKuraV3270AutoUpdater() {
       if (window._kuraV3270UpdaterInit) return;
       window._kuraV3270UpdaterInit = true;
-      const CURRENT_VER = '3.28.0';
+      const CURRENT_VER = '3.30.0';
       window.KURA_APP_VERSION = CURRENT_VER;
       let _lastCheckTs = 0;
       let _isUpdating = false;
 
       window._kuraShowUpdateSplash = function(nextVer, msg) {
         const el = document.getElementById('kuraUpdateSplash');
-        const msgEl = document.getElementById('kuraUpdateSplashMsg');
-        const verEl = document.getElementById('kuraUpdateSplashVer');
+        const bar = document.getElementById('kuraUpdateBarFill');
         if (!el) return;
-        if (msgEl) msgEl.textContent = msg || L('พบเวอร์ชันใหม่ · กำลังอัปเดตแอป...', 'New version found · Updating app...');
-        if (verEl) verEl.textContent = nextVer ? `v${CURRENT_VER} → v${nextVer}` : `v${CURRENT_VER}`;
+        document.body.classList.add('kura-splash-active');
         el.classList.remove('hidden');
         el.classList.add('flex');
+        if (bar) {
+          bar.style.width = '45%';
+          setTimeout(() => { bar.style.width = '88%'; }, 160);
+        }
       };
 
       async function applyOtaUpdate_(nextVer) {
         if (_isUpdating) return;
         _isUpdating = true;
+        window._kuraOtaUpdating330 = true;
         try { sessionStorage.setItem('kura_ota_reloaded_ver', String(nextVer || '')); } catch (_) {}
         window._kuraShowUpdateSplash(nextVer, L(`กำลังอัปเดต Kura เป็น v${nextVer}...`, `Updating Kura to v${nextVer}...`));
 
@@ -17288,6 +17449,7 @@
           }
         } catch (_) {}
 
+        const _uBar = document.getElementById('kuraUpdateBarFill'); if (_uBar) _uBar.style.width = '100%';
         setTimeout(() => {
           try {
             const u = new URL(window.location.href);
@@ -17339,7 +17501,7 @@
       };
 
       // Check immediately on launch & whenever returning to foreground
-      setTimeout(() => { window._kuraCheckAppUpdate(false); }, 450);
+      // Launch update check is now driven directly by playSplash() unified boot sequence
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
           window._kuraCheckAppUpdate(false);
@@ -17349,7 +17511,7 @@
 
 
     // =========================================================================
-    // v3.28.0: UX Simplification Overhaul + 2-Step Safe Goal Reset + Settings Polish
+    // v3.30.0: UX Simplification Overhaul + 2-Step Safe Goal Reset + Settings Polish
     // =========================================================================
     (function initKuraV3280UXOverhaul() {
       if (window._kuraV3280Init) return;
@@ -17374,7 +17536,7 @@
               ? await window._kuraCheckAppUpdate(true)
               : false;
             if (!updated) {
-              showToast(L(`คุณใช้เวอร์ชันล่าสุดแล้ว (v${window.KURA_APP_VERSION || '3.28.0'}) ✓`, `Up to date (v${window.KURA_APP_VERSION || '3.28.0'}) ✓`));
+              showToast(L(`คุณใช้เวอร์ชันล่าสุดแล้ว (v${window.KURA_APP_VERSION || '3.30.0'}) ✓`, `Up to date (v${window.KURA_APP_VERSION || '3.30.0'}) ✓`));
             }
           } finally {
             chkBtn.disabled = false;
@@ -17543,5 +17705,243 @@
     })();
 
   </script>
+
+    <!-- ========================================================================= -->
+    <!-- KURA v3.30.0 UNIFIED MODAL STANDARD (2-STEP SAFE DELETE) & EMPTY STATES   -->
+    <!-- ========================================================================= -->
+    <script>
+    (function initKuraV329UxOverhaul() {
+      // -----------------------------------------------------------------------
+      // PILLAR 3: Unified Modal Standard Across the Entire App
+      // Automatically equips ANY edit modal's 1-tap Delete button (outside
+      // #pmDangerZone328, which already has 2-step reset+delete) with a safe
+      // inline 2-step confirmation bar ("ยกเลิก" / "ยืนยันลบ") so users never
+      // accidentally delete transactions, bills, debts, pockets, or items.
+      // -----------------------------------------------------------------------
+      function applyUnifiedModalStandard329_(panel) {
+        if (!panel) return;
+        const buttons = Array.from(panel.querySelectorAll('button'));
+        buttons.forEach((btn) => {
+          if (!btn || btn.dataset.kuraSafeDel329 === '1') return;
+          if (btn.closest('#pmDangerZone328') || btn.closest('.kura-inline-confirm-329')) return;
+          const txt = (btn.textContent || '').trim();
+          const cls = String(btn.className || '');
+          const isRoseBtn = cls.includes('rose-500') || cls.includes('rose-400') || cls.includes('red-500');
+          const isDeleteWord = /^(ลบ|เอาออก|Delete|Remove|削除|删除)/i.test(txt) || /ลบรายการ|ลบกระเป๋า|ลบบิล|ลบหนี้|ลบแผน/i.test(txt);
+          if (!isRoseBtn || !isDeleteWord) return;
+          if (btn.id === 'btnConfirmOk' || btn.id === 'btnSignOutAccount') return;
+
+          btn.dataset.kuraSafeDel329 = '1';
+          // Capture click in capture phase so original onclick/addEventListener only fires after confirmation
+          btn.addEventListener('click', function onFirstDelTap(ev) {
+            if (btn.dataset.kuraDelConfirmed329 === '1') {
+              btn.dataset.kuraDelConfirmed329 = '0';
+              return; // Allow original handler to run
+            }
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+
+            // Avoid duplicating confirm bar
+            let existing = panel.querySelector('.kura-inline-confirm-329');
+            if (existing) existing.remove();
+
+            const th = (typeof state !== 'undefined' && state.lang === 'th') || true;
+            const bar = document.createElement('div');
+            bar.className = 'kura-inline-confirm-329 mt-3 p-3 rounded-xl bg-rose-500/12 border border-rose-500/35 space-y-2.5 animate-fade-in';
+            bar.innerHTML = `
+              <div class="text-xs font-semibold text-rose-300">${th ? 'แน่ใจหรือไม่ว่าจะลบรายการนี้?' : 'Are you sure you want to delete this?'}</div>
+              <div class="text-[11px] txt-sub">${th ? 'การลบไม่สามารถย้อนกลับได้ กดยืนยันอีกครั้งเพื่อดำเนินการ' : 'This action cannot be undone. Tap confirm to proceed.'}</div>
+              <div class="flex items-center gap-2 pt-0.5">
+                <button type="button" class="kura-del-cancel-329 flex-1 py-2 rounded-xl lg-pill text-xs font-medium txt-ink">${th ? 'ยกเลิก' : 'Cancel'}</button>
+                <button type="button" class="kura-del-confirm-329 flex-1 py-2 rounded-xl bg-rose-500 text-white text-xs font-semibold shadow">${th ? 'ยืนยันลบ' : 'Confirm Delete'}</button>
+              </div>
+            `;
+            const parentBox = btn.closest('.flex, .grid, .space-y-3, .space-y-2') || btn.parentElement;
+            if (parentBox && parentBox.parentElement) {
+              parentBox.parentElement.insertBefore(bar, parentBox.nextSibling);
+            } else {
+              panel.appendChild(bar);
+            }
+            bar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            bar.querySelector('.kura-del-cancel-329').onclick = () => bar.remove();
+            bar.querySelector('.kura-del-confirm-329').onclick = () => {
+              bar.remove();
+              btn.dataset.kuraDelConfirmed329 = '1';
+              btn.click();
+            };
+          }, true);
+        });
+      }
+
+      // Hook openModal cleanly
+      if (typeof window.openModal === 'function' && !window.openModal._kuraWrapped329) {
+        const origOpenModal = window.openModal;
+        window.openModal = function(html) {
+          const res = origOpenModal.apply(this, arguments);
+          try {
+            // Defer microtask so caller finishes attaching btn.onclick before we inspect or wrap
+            setTimeout(() => applyUnifiedModalStandard329_(document.getElementById('modalPanel')), 0);
+          } catch (_) {}
+          return res;
+        };
+        window.openModal._kuraWrapped329 = true;
+      }
+
+      // -----------------------------------------------------------------------
+      // PILLAR 4: Guided First-Time / Empty-State Cards (1-2-3 Onboarding)
+      // -----------------------------------------------------------------------
+      function makeEmptyCardHtml329_(icon, title, desc, ctaLabel, ctaId, showSteps) {
+        const stepsHtml = showSteps ? `
+          <div class="grid grid-cols-3 gap-2 pt-1 text-left">
+            <div class="p-2.5 rounded-xl bg-muted-tok border border-tok">
+              <div class="text-[10px] font-bold text-emerald-400">1. สร้างกระเป๋า</div>
+              <div class="text-[10px] txt-sub mt-0.5">แยกเงินตามการใช้</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-muted-tok border border-tok">
+              <div class="text-[10px] font-bold text-sky-400">2. จดรายการ</div>
+              <div class="text-[10px] txt-sub mt-0.5">รับ-จ่ายง่ายใน 5 วิ</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-muted-tok border border-tok">
+              <div class="text-[10px] font-bold text-violet-400">3. ตั้งงบ/เป้า</div>
+              <div class="text-[10px] txt-sub mt-0.5">คุมงบไม่ให้บาน</div>
+            </div>
+          </div>` : '';
+        return `
+          <div class="kura-empty-state-329 k-card p-6 text-center space-y-3 col-span-full">
+            <div class="w-11 h-11 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+              <i data-lucide="${icon}" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-sm font-bold txt-ink">${title}</div>
+              <div class="text-xs txt-sub mt-1 leading-relaxed">${desc}</div>
+            </div>
+            ${stepsHtml}
+            ${ctaLabel ? `<button id="${ctaId}" type="button" class="tap btn-accent px-5 py-2.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i><span>${ctaLabel}</span></button>` : ''}
+          </div>
+        `;
+      }
+
+      function injectEmptyStates329_() {
+        if (typeof state === 'undefined') return;
+        // 1. Home Pockets Empty -> 1-2-3 Guided Onboarding
+        const pGrid = document.getElementById('pocketGridWrap');
+        const pFluid = document.getElementById('fluidChamberWrap');
+        if (pGrid && Array.isArray(state.pockets) && state.pockets.length === 0 && !pGrid.querySelector('.kura-empty-state-329')) {
+          if (pFluid) pFluid.classList.add('hidden');
+          pGrid.classList.remove('hidden');
+          pGrid.innerHTML = makeEmptyCardHtml329_(
+            'sparkles',
+            'ยินดีต้อนรับสู่ Kura — เริ่มต้นใน 3 ขั้นตอน',
+            'สร้างกระเป๋าเงินใบแรกของคุณ เพื่อแยกเงินออม เงินใช้รายวัน และคุมงบให้เห็นภาพชัดเจน',
+            'สร้างกระเป๋าแรก',
+            'btnEmptyAddPocket329',
+            true
+          );
+          const b = document.getElementById('btnEmptyAddPocket329');
+          if (b) b.onclick = () => {
+            const addBtn = document.getElementById('btnAddPocket');
+            if (addBtn) addBtn.click();
+            else if (typeof openPocketSettingsModal === 'function') openPocketSettingsModal(null);
+          };
+          if (typeof refreshIcons === 'function') refreshIcons(pGrid);
+        }
+
+        // 2. Recent Transactions Empty
+        const txList = document.getElementById('recentTxList');
+        if (txList && Array.isArray(state.txs) && state.txs.length === 0 && !txList.querySelector('.kura-empty-state-329')) {
+          txList.innerHTML = makeEmptyCardHtml329_(
+            'receipt',
+            'ยังไม่มีรายการรับ-จ่าย',
+            'เริ่มจดรายจ่ายหรือรายรับรายการแรก เพื่อให้ Kura ช่วยสรุปยอดและคุมงบอัตโนมัติ',
+            'จดรายการแรก',
+            'btnEmptyAddTx329',
+            false
+          );
+          const b = document.getElementById('btnEmptyAddTx329');
+          if (b) b.onclick = () => { if (typeof openTxModal === 'function') openTxModal(); };
+          if (typeof refreshIcons === 'function') refreshIcons(txList);
+        }
+
+        // 3. Goals & Budgets Empty
+        const gGrid = document.getElementById('goalsGrid');
+        const hasAnyPlan = (Array.isArray(state.goals) && state.goals.length > 0) ||
+                           (Array.isArray(state.budgets) && state.budgets.length > 0) ||
+                           (Array.isArray(state.standalonePlans) && state.standalonePlans.length > 0);
+        if (gGrid && !hasAnyPlan && !gGrid.querySelector('.kura-empty-state-329')) {
+          gGrid.innerHTML = makeEmptyCardHtml329_(
+            'target',
+            'ยังไม่มีเป้าหมายออมเงินหรืองบคุมรายจ่าย',
+            'ตั้งเป้าหมายเก็บเงินหรือคุมงบรายเดือน (เช่น เติมเกม ค่าอาหาร) ได้ทั้งแบบเชื่อมกระเป๋าและแบบอิสระ',
+            'สร้างเป้าหมายหรือคุมงบแรก',
+            'btnEmptyAddPlan329',
+            false
+          );
+          const b = document.getElementById('btnEmptyAddPlan329');
+          if (b) b.onclick = () => {
+            const addBtn = document.getElementById('btnAddGoalOrDca') || document.getElementById('btnAddGoal');
+            if (addBtn) addBtn.click();
+          };
+          if (typeof refreshIcons === 'function') refreshIcons(gGrid);
+        }
+
+        // 4. Bills Empty
+        const billsList = document.getElementById('billsListWrap');
+        if (billsList && Array.isArray(state.bills) && state.bills.length === 0 && !billsList.querySelector('.kura-empty-state-329')) {
+          billsList.innerHTML = makeEmptyCardHtml329_(
+            'calendar-clock',
+            'ยังไม่มีบิลหรือค่าใช้จ่ายประจำ',
+            'เพิ่มค่าเน็ต ค่าบริการรายเดือน หรือบิลประจำ เพื่อให้ Kura แจ้งเตือนก่อนถึงวันตัดรอบ',
+            'เพิ่มบิลประจำ',
+            'btnEmptyAddBill329',
+            false
+          );
+          const b = document.getElementById('btnEmptyAddBill329');
+          if (b) b.onclick = () => {
+            const addBtn = document.getElementById('btnAddBillOrShop') || document.getElementById('btnAddBill');
+            if (addBtn) addBtn.click();
+          };
+          if (typeof refreshIcons === 'function') refreshIcons(billsList);
+        }
+
+        // 5. Debts Empty
+        const debtsList = document.getElementById('debtList');
+        if (debtsList && Array.isArray(state.debts) && state.debts.length === 0 && !debtsList.querySelector('.kura-empty-state-329')) {
+          debtsList.innerHTML = makeEmptyCardHtml329_(
+            'shield-check',
+            'ไม่มีรายการหนี้สินหรือผ่อนชำระ',
+            'ยอดเยี่ยม! หากมีรายการผ่อนของหรือยืมเงินที่อยากติดตาม สามารถเพิ่มได้ที่นี่',
+            'เพิ่มรายการหนี้ / ผ่อน',
+            'btnEmptyAddDebt329',
+            false
+          );
+          const b = document.getElementById('btnEmptyAddDebt329');
+          if (b) b.onclick = () => {
+            const addBtn = document.getElementById('btnAddDebt');
+            if (addBtn) addBtn.click();
+          };
+          if (typeof refreshIcons === 'function') refreshIcons(debtsList);
+        }
+      }
+
+      // Hook core renderers cleanly
+      ['renderHome', 'renderTxs', 'renderGoalsAndPort', 'renderBills', 'renderDebts', 'renderAll'].forEach((fnName) => {
+        if (typeof window[fnName] === 'function' && !window[fnName]._kuraEmpty329) {
+          const orig = window[fnName];
+          window[fnName] = function() {
+            const r = orig.apply(this, arguments);
+            try { injectEmptyStates329_(); } catch (_) {}
+            return r;
+          };
+          window[fnName]._kuraEmpty329 = true;
+        }
+      });
+
+      window._kuraApplyUnifiedModal329 = applyUnifiedModalStandard329_;
+      window._kuraInjectEmptyStates329 = injectEmptyStates329_;
+      setTimeout(() => { try { injectEmptyStates329_(); } catch (_) {} }, 120);
+    })();
+    </script>
+
 </body>
 </html>
