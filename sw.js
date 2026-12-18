@@ -1,10 +1,16 @@
-const CACHE_NAME = 'kura-v3.70.3-cache';
+const CACHE_NAME = 'kura-v3.72.0-cache';
 const STATIC_ASSETS = [
   './manifest.json',
   './favicon.png',
   './apple-touch-icon.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './kura-tailwind.css?v=3.72.0',
+  './kura-theme.css?v=3.72.0',
+  './kura-core.js?v=3.72.0',
+  './kura-sync.js?v=3.72.0',
+  './kura-glass.js?v=3.72.0',
+  './kura-ux.js?v=3.72.0'
 ];
 
 self.addEventListener('install', (event) => {
@@ -54,7 +60,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-While-Revalidate for static/CDN assets
+  // Stale-While-Revalidate for static/modular/CDN assets
   event.respondWith(
     caches.match(req).then((cached) => {
       const net = fetch(req).then((res) => {
