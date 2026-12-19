@@ -37,7 +37,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.74.1 — Personal Finance</title>
+  <title>Kura v3.74.2 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -5123,6 +5123,7 @@ html:not(.dark):not([data-glass="off"]) :is(.glass-nav, nav#mainNavDesktop.glass
 }
 :is(html.dark, html:not(.dark)):not([data-glass="off"]) :is(.glass-nav, .glass-nav:not(#mainNavDesktop), nav.glass-nav#mainNavMobile, nav.glass-nav#mainNavDesktop, nav.glass-nav#pocketViewSeg, nav.glass-nav#subGoalNav, nav.glass-nav#subBillNav, nav.glass-nav#subDebtNav, nav.glass-nav#quickThemeSeg334, nav.glass-nav#fontSizeSeg, nav.glass-nav#themeModeSeg)::before {
   content: "" !important;
+  display: block !important;
   position: absolute !important;
   top: -1px !important;
   right: -1px !important;
@@ -5537,9 +5538,9 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
   <script src="https://unpkg.com/lucide@0.469.0"></script>
   
   <meta name="theme-color" content="#090C12" />
-  <link rel="manifest" href="manifest.json?v=3.74.1" />
-  <link rel="icon" type="image/png" href="favicon.png?v=3.74.1" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.74.1" />
+  <link rel="manifest" href="manifest.json?v=3.74.2" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3.74.2" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.74.2" />
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -6410,8 +6411,8 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <div class="inline-flex p-0.5 rounded-full border border-tok bg-muted-tok text-xs">
-              <button id="btnTxListView" class="px-3 py-1 rounded-full inline-flex items-center gap-1.5 font-medium transition"><i data-lucide="list" class="w-3.5 h-3.5"></i> รายการ</button>
-              <button id="btnTxCalView" class="px-3 py-1 rounded-full inline-flex items-center gap-1.5 font-medium transition"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> ปฏิทิน</button>
+              <button id="btnTxListView" class="px-3 py-1 rounded-full inline-flex items-center gap-1.5 font-medium transition"><i data-lucide="list" class="w-3.5 h-3.5"></i> <span id="lblTxListView3742">รายการ</span></button>
+              <button id="btnTxCalView" class="px-3 py-1 rounded-full inline-flex items-center gap-1.5 font-medium transition"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> <span id="lblTxCalView3742">ปฏิทิน</span></button>
             </div>
             <button id="btnTxShowAll" class="px-3 py-1.5 rounded-full border border-tok text-xs txt-body hover:txt-ink transition">ดูทั้งหมด (0)</button>
           </div>
@@ -6759,7 +6760,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           <div id="kuraVersionCard" class="k-card mt-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="font-semibold txt-ink">Kura</span>
-              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.74.1</span>
+              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.74.2</span>
             </div>
             <button id="btnCheckUpdateReload373" type="button" class="tap lg-pill px-3 py-1.5 rounded-full text-[11px] font-medium txt-ink inline-flex items-center gap-1.5">
               <i data-lucide="rotate-cw" class="w-3 h-3"></i>
@@ -14097,7 +14098,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
               if (window.syncGmailToggleUI) window.syncGmailToggleUI();
-              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.74.1 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.74.1 · ${pCnt} pockets · ${tCnt} txs)`,`同期完了 ✓ (v3.74.1)`,`同步成功 ✓ (v3.74.1)`));
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.74.2 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.74.2 · ${pCnt} pockets · ${tCnt} txs)`,`同期完了 ✓ (v3.74.2)`,`同步成功 ✓ (v3.74.2)`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -14267,7 +14268,18 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
       const _origApplyTheme = applyTheme;
       applyTheme = function() { _origApplyTheme(); if (typeof window.persistAll === 'function') window.persistAll(); };
       const _origApplyLanguage = applyLanguage;
-      applyLanguage = function() { _origApplyLanguage(); if (typeof window.persistAll === 'function') window.persistAll(); };
+      applyLanguage = function() {
+        _origApplyLanguage();
+        const lList = document.getElementById('lblTxListView3742');
+        const lCal = document.getElementById('lblTxCalView3742');
+        if (lList) lList.textContent = L('รายการ','List','リスト','列表');
+        if (lCal) lCal.textContent = L('ปฏิทิน','Calendar','カレンダー','日历');
+        const uBtnSp = document.querySelector('#btnCheckUpdateReload373 span');
+        if (uBtnSp) uBtnSp.textContent = L('เช็กอัปเดต / รีโหลด','Check Update / Reload','更新確認 / 再読込','检查更新 / 重载');
+        const fRowTitle = document.querySelector('#faceIdRow374 .text-sm');
+        if (fRowTitle) fRowTitle.textContent = L('ปลดล็อกด้วย Face ID','Unlock with Face ID','Face IDでロック解除','使用 Face ID 解锁');
+        if (typeof window.persistAll === 'function') window.persistAll();
+      };
 
       // 2. Email & Password Link Modal (Real linkWithCredential — NEVER triggers Google!)
       function openEmailLinkModal() {
@@ -19105,65 +19117,123 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         if (isEdit && !b) return;
         const curDay = b.day || (b.due ? parseInt(String(b.due).slice(-2), 10) : 1) || 1;
         const curCycle = b.cycle || 'monthly';
+        const nowD = new Date();
+        const pad2 = (n) => String(n).padStart(2, '0');
+        const curMonth = b.dueMonth ? Math.min(12, Math.max(1, Number(b.dueMonth))) : (nowD.getMonth() + 1);
+        const curNextDue = (b.nextDue && /^\d{4}-\d{2}-\d{2}$/.test(b.nextDue))
+          ? b.nextDue
+          : `${nowD.getFullYear()}-${pad2(curMonth)}-${pad2(Math.min(28, curDay))}`;
+        const isMonthlyInit = curCycle === 'monthly';
 
         openModal(`
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-bold txt-ink">${isEdit ? L('แก้ไขบิล / สมาชิก','Edit Bill / Subscription') : L('เพิ่มบิล / สมาชิกใหม่','Add Bill / Subscription')}</h3>
-            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <h3 class="text-sm font-bold txt-ink">${isEdit ? L('แก้ไขบิล / สมาชิก','Edit Bill / Subscription','固定費を編集','编辑账单 / 订阅') : L('เพิ่มบิล / สมาชิกใหม่','Add Bill / Subscription','固定費を追加','添加账单 / 订阅')}</h3>
+            <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
           <div class="space-y-3 text-xs">
             <div>
-              <label for="ebName" class="text-[11px] font-medium txt-body block mb-1">${L('ชื่อบิล / บริการ','Bill / Service Name')}</label>
-              <input id="ebName" value="${escAttr(b.name||'')}" placeholder="${escAttr(L('เช่น Netflix / ค่าเน็ต / iCloud','e.g. Netflix / Internet / iCloud'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
+              <label for="ebName" class="text-[11px] font-medium txt-body block mb-1">${L('ชื่อบิล / บริการ','Bill / Service Name','項目名','账单 / 服务名称')}</label>
+              <input id="ebName" value="${escAttr(b.name||'')}" placeholder="${escAttr(L('เช่น Netflix / ค่าเน็ต / iCloud','e.g. Netflix / Internet / iCloud','例：Netflix / 通信費 / iCloud','例如：Netflix / 网费 / iCloud'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label for="ebAmt" class="text-[11px] font-medium txt-body block mb-1">${L('ยอดเงินต่อรอบ','Amount per Cycle')}</label>
+                <label for="ebAmt" class="text-[11px] font-medium txt-body block mb-1">${L('ยอดเงินต่อรอบ','Amount per Cycle','金額（1回）','每期金额')}</label>
                 <input id="ebAmt" type="number" step="0.01" value="${b.amount||''}" placeholder="0.00" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
               </div>
-              <div>
-                <label for="ebDay" class="text-[11px] font-medium txt-body block mb-1">${L('วันตัดรอบ (1–31)','Due Day (1–31)')}</label>
+              <div id="ebDayWrap" class="${isMonthlyInit ? '' : 'hidden'}">
+                <label for="ebDay" class="text-[11px] font-medium txt-body block mb-1">${L('วันตัดรอบ (1–31)','Due Day (1–31)','支払日（1–31）','扣款日（1–31）')}</label>
                 <input id="ebDay" type="number" min="1" max="31" value="${curDay}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
+              </div>
+              <div id="ebNextDueWrap" class="${isMonthlyInit ? 'hidden' : ''}">
+                <label for="ebNextDue" class="text-[11px] font-medium txt-body block mb-1">${L('วันตัดรอบถัดไป','Next Due Date','次回支払日','下次扣款日期')}</label>
+                <input id="ebNextDue" type="date" value="${curNextDue}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
               </div>
             </div>
             <div>
-              <label for="ebCycle" class="text-[11px] font-medium txt-body block mb-1">${L('รอบการตัดบิล','Billing Cycle')}</label>
+              <label for="ebCycle" class="text-[11px] font-medium txt-body block mb-1">${L('รอบการตัดบิล','Billing Cycle','支払サイクル','扣款周期')}</label>
               <select id="ebCycle" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok">
-                <option value="weekly" ${curCycle==='weekly'?'selected':''}>${L('รายสัปดาห์ (ทุก 7 วัน)','Weekly')}</option>
-                <option value="monthly" ${curCycle==='monthly'?'selected':''}>${L('รายเดือน (ทุกเดือน)','Monthly')}</option>
-                <option value="quarterly" ${curCycle==='quarterly'?'selected':''}>${L('รายไตรมาส (ทุก 3 เดือน)','Quarterly (3 mo)')}</option>
-                <option value="semiannual" ${curCycle==='semiannual'?'selected':''}>${L('ทุก 6 เดือน','Semi-Annual (6 mo)')}</option>
-                <option value="yearly" ${curCycle==='yearly'?'selected':''}>${L('รายปี (ทุก 12 เดือน)','Yearly')}</option>
-                <option value="custom" ${curCycle==='custom'?'selected':''}>${L('กำหนดเอง (ทุก N เดือน)','Custom (every N months)')}</option>
+                <option value="weekly" ${curCycle==='weekly'?'selected':''}>${L('รายสัปดาห์ (ทุก 7 วัน)','Weekly','毎週','每周')}</option>
+                <option value="monthly" ${curCycle==='monthly'?'selected':''}>${L('รายเดือน (ทุกเดือน)','Monthly','毎月','每月')}</option>
+                <option value="quarterly" ${curCycle==='quarterly'?'selected':''}>${L('รายไตรมาส (ทุก 3 เดือน)','Quarterly (3 mo)','四半期（3ヶ月）','每季度（3个月）')}</option>
+                <option value="semiannual" ${curCycle==='semiannual'?'selected':''}>${L('ทุก 6 เดือน','Semi-Annual (6 mo)','半年（6ヶ月）','每半年（6个月）')}</option>
+                <option value="yearly" ${curCycle==='yearly'?'selected':''}>${L('รายปี (ทุก 12 เดือน)','Yearly','毎年（12ヶ月）','每年（12个月）')}</option>
+                <option value="custom" ${curCycle==='custom'?'selected':''}>${L('กำหนดเอง (ทุก N เดือน)','Custom (every N months)','カスタム（Nヶ月毎）','自定义（每N个月）')}</option>
               </select>
             </div>
             <div id="ebCustomWrap" class="${curCycle==='custom'?'':'hidden'}">
-              <label for="ebCycleMonths" class="text-[11px] font-medium txt-body block mb-1">${L('จำนวนเดือนต่อรอบ (N เดือน)','Months per Cycle')}</label>
+              <label for="ebCycleMonths" class="text-[11px] font-medium txt-body block mb-1">${L('จำนวนเดือนต่อรอบ (N เดือน)','Months per Cycle','サイクル月数','每周期月数')}</label>
               <input id="ebCycleMonths" type="number" min="1" max="60" value="${b.cycleMonths||2}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok"/>
             </div>
-            <button type="button" id="btnSaveEb330" class="w-full py-2.5 rounded-xl btn-accent font-semibold">${L('บันทึกบิล','Save Bill')}</button>
+            <button type="button" id="btnSaveEb330" class="w-full py-2.5 rounded-xl btn-accent font-semibold">${L('บันทึกบิล','Save Bill','保存','保存账单')}</button>
+            ${isEdit ? `<button type="button" id="btnDelEb3742" class="w-full py-2 rounded-xl lg-pill text-rose-400 font-medium text-xs">${L('ลบบิลนี้','Delete Bill','この固定費を削除','删除此账单')}</button>` : ''}
           </div>
         `);
 
         const cycSel = document.getElementById('ebCycle');
         const cusWrap = document.getElementById('ebCustomWrap');
-        if (cycSel && cusWrap) cycSel.onchange = () => cusWrap.classList.toggle('hidden', cycSel.value !== 'custom');
+        const dayWrap = document.getElementById('ebDayWrap');
+        const nextDueWrap = document.getElementById('ebNextDueWrap');
+        const syncCycleUI = () => {
+          const c = cycSel ? cycSel.value : 'monthly';
+          if (cusWrap) cusWrap.classList.toggle('hidden', c !== 'custom');
+          if (dayWrap) dayWrap.classList.toggle('hidden', c !== 'monthly');
+          if (nextDueWrap) nextDueWrap.classList.toggle('hidden', c === 'monthly');
+        };
+        if (cycSel) cycSel.onchange = syncCycleUI;
+
+        const delBtn = document.getElementById('btnDelEb3742');
+        if (delBtn && isEdit) {
+          delBtn.onclick = async () => {
+            const ok = await window.kuraGlassConfirm({
+              title: L('ลบบิลนี้?','Delete this bill?','この固定費を削除しますか？','删除此账单？'),
+              message: L(`ต้องการลบ "${b.name}" ออกจากรายการบิลใช่ไหม?`,`Delete "${b.name}" from your bills?`,`「${b.name}」を削除しますか？`,`确定删除「${b.name}」吗？`),
+              confirmText: L('ลบบิล','Delete','削除','删除'),
+              danger: true
+            });
+            if (!ok) return;
+            saveUndoSnapshot();
+            state.bills = (state.bills || []).filter(x => x.id !== bid);
+            renderAll();
+            showToast(L('ลบบิลเรียบร้อย','Bill deleted','削除しました','已删除账单'));
+          };
+        }
 
         document.getElementById('btnSaveEb330').onclick = () => {
           const name = (document.getElementById('ebName').value || '').trim();
           const amount = parseFloat(document.getElementById('ebAmt').value);
-          const day = Math.min(31, Math.max(1, parseInt(document.getElementById('ebDay').value, 10) || 1));
           const cycle = document.getElementById('ebCycle').value || 'monthly';
           const cycleMonths = Math.max(1, parseInt(document.getElementById('ebCycleMonths').value, 10) || 2);
-          if (!name || isNaN(amount) || amount < 0) return showToast(L('กรุณากรอกชื่อและยอดเงิน','Please enter name and amount'));
+          let day = Math.min(31, Math.max(1, parseInt(document.getElementById('ebDay').value, 10) || 1));
+          let dueMonth = b.dueMonth || null;
+          let nextDue = '';
+          let dueText = '';
+          if (cycle !== 'monthly') {
+            const ndVal = (document.getElementById('ebNextDue')?.value || '').trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(ndVal)) {
+              nextDue = ndVal;
+              const parts = ndVal.split('-');
+              dueMonth = parseInt(parts[1], 10) || 1;
+              day = parseInt(parts[2], 10) || 1;
+              const mLbl = typeof getMonthName === 'function' ? getMonthName(dueMonth - 1) : parts[1];
+              dueText = cycle === 'weekly' ? `${day} ${mLbl}` : `${day} ${mLbl}`;
+            } else {
+              dueText = L(`วันที่ ${day}`, `Day ${day}`, `${day}日`, `${day}日`);
+            }
+          } else {
+            dueMonth = null;
+            nextDue = '';
+            dueText = L(`วันที่ ${day}`, `Day ${day}`, `${day}日`, `${day}日`);
+          }
+          if (!name || isNaN(amount) || amount < 0) return showToast(L('กรุณากรอกชื่อและยอดเงิน','Please enter name and amount','項目名と金額を入力してください','请输入名称和金额'));
           saveUndoSnapshot();
           if (isEdit) {
             b.name = name; b.amount = amount; b.day = day; b.cycle = cycle; b.cycleMonths = cycleMonths;
+            b.dueMonth = dueMonth; b.nextDue = nextDue; b.dueText = dueText; b._dueEdited = true;
           } else {
-            state.bills.push({ id: 'b' + Date.now(), name, amount, day, cycle, cycleMonths, paid: false });
+            state.bills.push({ id: 'b' + Date.now(), name, amount, day, dueMonth, nextDue, dueText, _dueEdited: true, cycle, cycleMonths, paid: false });
           }
           closeModal(); renderAll();
-          showToast(L('บันทึกบิลเรียบร้อย','Bill saved'));
+          showToast(L('บันทึกบิลเรียบร้อย','Bill saved','保存しました','已保存账单'));
         };
       };
 
@@ -21069,9 +21139,9 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           const newDay = dayEl ? dayEl.value : '';
           const dayChanged = isEdit && newDay !== origDay;
           if (typeof prevSave === 'function') prevSave.call(this, ev);
-          if (dayChanged && b) {
+          if (dayChanged && b && (b.cycle || 'monthly') === 'monthly') {
             b._dueEdited = true;
-            b.dueText = b.cycle === 'weekly' ? 'ทุกสัปดาห์' : (`วันที่ ${b.day}`);
+            b.dueText = L(`วันที่ ${b.day}`, `Day ${b.day}`, `${b.day}日`, `${b.day}日`);
           }
         };
       };
@@ -22244,7 +22314,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     (function initKuraV3270AutoUpdater() {
       if (window._kuraV3270UpdaterInit) return;
       window._kuraV3270UpdaterInit = true;
-      const CURRENT_VER = '3.74.1';
+      const CURRENT_VER = '3.74.2';
       window.KURA_APP_VERSION = CURRENT_VER;
       try {
         const _curU = new URL(window.location.href);
@@ -22744,16 +22814,16 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         const stepsHtml = showSteps ? `
           <div class="grid grid-cols-3 gap-2 pt-1 text-left">
             <div class="p-2.5 rounded-xl bg-muted-tok border border-tok">
-              <div class="text-[10px] font-bold text-emerald-400">1. สร้างกระเป๋า</div>
-              <div class="text-[10px] txt-sub mt-0.5">แยกเงินตามการใช้</div>
+              <div class="text-[10px] font-bold text-emerald-400">${L('1. สร้างกระเป๋า','1. Add Pocket','1. ポケット作成','1. 创建钱包')}</div>
+              <div class="text-[10px] txt-sub mt-0.5">${L('แยกเงินตามการใช้','Organize money','用途別に分類','分类管理资金')}</div>
             </div>
             <div class="p-2.5 rounded-xl bg-muted-tok border border-tok">
-              <div class="text-[10px] font-bold text-sky-400">2. จดรายการ</div>
-              <div class="text-[10px] txt-sub mt-0.5">รับ-จ่ายง่ายใน 5 วิ</div>
+              <div class="text-[10px] font-bold text-sky-400">${L('2. จดรายการ','2. Log Tx','2. 収支を記録','2. 记录收支')}</div>
+              <div class="text-[10px] txt-sub mt-0.5">${L('รับ-จ่ายง่ายใน 5 วิ','Quick 5-sec log','5秒で簡単入力','5秒快速记账')}</div>
             </div>
             <div class="p-2.5 rounded-xl bg-muted-tok border border-tok">
-              <div class="text-[10px] font-bold text-violet-400">3. ตั้งงบ/เป้า</div>
-              <div class="text-[10px] txt-sub mt-0.5">คุมงบไม่ให้บาน</div>
+              <div class="text-[10px] font-bold text-violet-400">${L('3. ตั้งงบ/เป้า','3. Set Goals','3. 予算・目標','3. 预算目标')}</div>
+              <div class="text-[10px] txt-sub mt-0.5">${L('คุมงบไม่ให้บาน','Stay on track','使いすぎ防止','轻松掌控预算')}</div>
             </div>
           </div>` : '';
         return `
@@ -22781,9 +22851,9 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           pGrid.classList.remove('hidden');
           pGrid.innerHTML = makeEmptyCardHtml329_(
             'sparkles',
-            'ยินดีต้อนรับสู่ Kura — เริ่มต้นใน 3 ขั้นตอน',
-            'สร้างกระเป๋าเงินใบแรกของคุณ เพื่อแยกเงินออม เงินใช้รายวัน และคุมงบให้เห็นภาพชัดเจน',
-            'สร้างกระเป๋าแรก',
+            L('ยินดีต้อนรับสู่ Kura — เริ่มต้นใน 3 ขั้นตอน','Welcome to Kura — Start in 3 Steps','Kuraへようこそ — 3ステップで開始','欢迎使用 Kura — 3步快速开始'),
+            L('สร้างกระเป๋าเงินใบแรกของคุณ เพื่อแยกเงินออม เงินใช้รายวัน และคุมงบให้เห็นภาพชัดเจน','Create your first pocket to organize savings, daily spending, and budgets clearly.','最初のポケットを作成して、貯金・日々の支出・予算を見やすく管理しましょう。','创建您的第一个钱包，清晰管理储蓄、日常开支和预算。'),
+            L('สร้างกระเป๋าแรก','Create First Pocket','最初のポケットを作成','创建第一个钱包'),
             'btnEmptyAddPocket329',
             true
           );
@@ -22801,14 +22871,14 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         if (txList && Array.isArray(state.txs) && state.txs.length === 0 && !txList.querySelector('.kura-empty-state-329')) {
           txList.innerHTML = makeEmptyCardHtml329_(
             'receipt',
-            'ยังไม่มีรายการรับ-จ่าย',
-            'เริ่มจดรายจ่ายหรือรายรับรายการแรก เพื่อให้ Kura ช่วยสรุปยอดและคุมงบอัตโนมัติ',
-            'จดรายการแรก',
+            L('ยังไม่มีรายการรับ-จ่าย','No Transactions Yet','まだ取引がありません','暂无收支记录'),
+            L('เริ่มจดรายจ่ายหรือรายรับรายการแรก เพื่อให้ Kura ช่วยสรุปยอดและคุมงบอัตโนมัติ','Log your first income or expense so Kura can track balances and budgets automatically.','最初の収支を記録して、自動集計と予算管理を始めましょう。','记录您的第一笔收入或支出，让 Kura 自动汇总余额与预算。'),
+            L('จดรายการแรก','Log First Transaction','最初の取引を記録','记录第一笔交易'),
             'btnEmptyAddTx329',
             false
           );
           const b = document.getElementById('btnEmptyAddTx329');
-          if (b) b.onclick = () => { if (typeof openTxModal === 'function') openTxModal(); };
+          if (b) b.onclick = () => { if (typeof openQuickTxModal === 'function') openQuickTxModal(); else if (typeof openTxModal === 'function') openTxModal(); };
           if (typeof refreshIcons === 'function') refreshIcons(txList);
         }
 
