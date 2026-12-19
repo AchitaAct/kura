@@ -37,7 +37,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.74.0 — Personal Finance</title>
+  <title>Kura v3.74.1 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -1291,12 +1291,15 @@
       overflow-x: auto;
       overflow-y: hidden;
       padding-bottom: 4px;
+      padding-right: 1.5rem;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-x;
       overscroll-behavior-x: contain;
       cursor: grab;
       user-select: none;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
     }
     .k-chip-strip.is-dragging-strip {
       cursor: grabbing;
@@ -5392,9 +5395,9 @@ html:not(.dark) .kura-pin-dots .pin-dot.is-filled {
 }
 .kura-pin-pad {
   display: grid !important;
-  grid-template-columns: repeat(3, 76px) !important;
-  column-gap: 24px !important;
-  row-gap: 16px !important;
+  grid-template-columns: repeat(3, clamp(60px, 16vw, 76px)) !important;
+  column-gap: clamp(16px, 5vw, 24px) !important;
+  row-gap: clamp(12px, 3vw, 16px) !important;
   justify-content: center !important;
   justify-items: center !important;
   align-items: center !important;
@@ -5402,12 +5405,12 @@ html:not(.dark) .kura-pin-dots .pin-dot.is-filled {
 .kura-pin-dots {
   display: flex !important;
   gap: 20px !important;
-  margin-bottom: 36px !important;
+  margin-bottom: clamp(20px, 4.5vh, 36px) !important;
 }
 .kura-pin-key {
   position: relative;
-  width: 76px;
-  height: 76px;
+  width: clamp(60px, 16vw, 76px);
+  height: clamp(60px, 16vw, 76px);
   border-radius: 9999px;
   border: 1px solid transparent;
   display: flex;
@@ -5420,18 +5423,27 @@ html:not(.dark) .kura-pin-dots .pin-dot.is-filled {
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.18s ease;
-  backdrop-filter: blur(16px) saturate(1.72);
-  -webkit-backdrop-filter: blur(16px) saturate(1.72);
+  backdrop-filter: blur(22px) saturate(1.85);
+  -webkit-backdrop-filter: blur(22px) saturate(1.85);
+  overflow: hidden;
+}
+.kura-pin-key::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 255, 255, 0) 70%);
 }
 html.dark .kura-pin-key {
-  background: rgba(110, 98, 88, 0.28);
+  background: linear-gradient(160deg, rgba(255, 248, 240, 0.18) 0%, rgba(110, 98, 88, 0.24) 55%, rgba(20, 16, 14, 0.34) 100%);
   color: #FFFBF4;
-  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 246, 0.38), inset 0 -1px 0 rgba(255, 250, 244, 0.12), 0 12px 28px -10px rgba(0, 0, 0, 0.65);
 }
 html:not(.dark) .kura-pin-key {
-  background: rgba(255, 255, 255, 0.68);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 252, 248, 0.56) 60%, rgba(242, 234, 224, 0.48) 100%);
   color: #1A1410;
-  box-shadow: 0 10px 24px -12px rgba(84, 52, 22, 0.20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.42), 0 10px 24px -12px rgba(84, 52, 22, 0.22);
 }
 .kura-pin-key::before {
   content: "";
@@ -5525,9 +5537,9 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
   <script src="https://unpkg.com/lucide@0.469.0"></script>
   
   <meta name="theme-color" content="#090C12" />
-  <link rel="manifest" href="manifest.json?v=3.74.0" />
-  <link rel="icon" type="image/png" href="favicon.png?v=3.74.0" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.74.0" />
+  <link rel="manifest" href="manifest.json?v=3.74.1" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3.74.1" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.74.1" />
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -6148,7 +6160,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
       <span class="pin-dot"></span>
     </div>
     <div class="kura-pin-pad grid grid-cols-3 gap-x-6 gap-y-4 justify-items-center" id="pinPad"></div>
-    <button id="btnPinCancel" class="mt-8 px-4 py-1.5 rounded-full text-xs font-medium txt-sub hover:txt-ink hidden" data-i18n="btn_cancel">ยกเลิก</button>
+    <button id="btnPinCancel" class="mt-8 lg-pill px-5 py-2 rounded-full text-xs font-medium txt-ink hidden" data-i18n="btn_cancel">ยกเลิก</button>
   </div>
 
   <!-- FLOATING TOAST WITH 5s UNDO -->
@@ -6431,12 +6443,12 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     <section id="tab-summary" class="tab-panel hidden space-y-4">
       <div class="k-card p-5 space-y-4">
         <div class="flex items-center justify-center gap-3">
-          <button id="sumPrevMonth" class="p-1.5 rounded-full hover:bg-white/10 txt-body"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+          <button id="sumPrevMonth" aria-label="Previous month" class="p-1.5 rounded-full hover:bg-white/10 txt-body"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
           <span class="px-3.5 py-1.5 rounded-full bg-muted-tok border border-tok text-xs font-semibold font-mono txt-ink inline-flex items-center gap-1.5">
             <i data-lucide="calendar" class="w-3.5 h-3.5 txt-sub"></i>
             <span id="sumTabMonthLabel">ธ.ค. 69</span>
           </span>
-          <button id="sumNextMonth" class="p-1.5 rounded-full hover:bg-white/10 txt-body"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          <button id="sumNextMonth" aria-label="Next month" class="p-1.5 rounded-full hover:bg-white/10 txt-body"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
         </div>
         <div class="grid grid-cols-2 divide-x divide-white/10 text-center">
           <div>
@@ -6675,7 +6687,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
                 <button id="btnQuickLight334" type="button" class="nav-item" data-seg="light"><span>สว่าง</span></button>
                 <button id="btnQuickDark334" type="button" class="nav-item active" data-seg="dark"><span>มืด</span></button>
               </nav>
-              <button id="btnQuickDarkToggle" type="button" class="hidden" aria-hidden="true"></button>
+              <button id="btnQuickDarkToggle" aria-label="Toggle dark mode" type="button" class="hidden" aria-hidden="true"></button>
             </div>
             <div class="flex items-center justify-between text-xs pt-2.5 border-t border-tok">
               <div><div class="txt-ink font-medium" data-i18n="set_font_size">ขนาดตัวอักษร</div><div class="text-[11px] txt-sub" data-i18n="set_font_sub">ปรับให้อ่านสบายตา</div></div>
@@ -6687,7 +6699,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             </div>
             <div class="flex items-center justify-between text-xs pt-2.5 border-t border-tok">
               <div><div class="txt-ink font-medium" data-i18n="set_gmail_bill">แจ้งเตือนบิลใกล้ตัดรอบ</div><div class="text-[11px] txt-sub" data-i18n="set_gmail_sub">ส่งอีเมลเตือนก่อนตัดรอบ 1–2 วัน (08:00 น.)</div></div>
-              <button id="btnToggleGmailBill" type="button" class="kura-glass-switch w-12 h-7 rounded-full relative"><span class="kura-glass-thumb w-5 h-5 rounded-full absolute top-1 left-1"></span></button>
+              <button id="btnToggleGmailBill" aria-label="Toggle Gmail bill reminders" type="button" class="kura-glass-switch w-12 h-7 rounded-full relative"><span class="kura-glass-thumb w-5 h-5 rounded-full absolute top-1 left-1"></span></button>
             </div>
           </div>
 
@@ -6747,7 +6759,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           <div id="kuraVersionCard" class="k-card mt-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="font-semibold txt-ink">Kura</span>
-              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.74.0</span>
+              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.74.1</span>
             </div>
             <button id="btnCheckUpdateReload373" type="button" class="tap lg-pill px-3 py-1.5 rounded-full text-[11px] font-medium txt-ink inline-flex items-center gap-1.5">
               <i data-lucide="rotate-cw" class="w-3 h-3"></i>
@@ -6927,7 +6939,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               </div>
               <div class="flex gap-2">
                 <button id="btnTestPin" class="tap lg-pill px-3 py-1.5 rounded-full text-xs font-medium hidden">ทดสอบล็อก</button>
-                <button id="btnSetupPin" class="tap btn-accent px-3.5 py-1.5 rounded-full text-xs font-semibold">ตั้ง PIN</button>
+                <button id="btnSetupPin" class="tap lg-pill px-3.5 py-1.5 rounded-full text-xs font-semibold txt-ink">ตั้ง PIN</button>
               </div>
             </div>
             <div id="faceIdRow374" class="p-4 flex items-center justify-between gap-3">
@@ -12567,9 +12579,90 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     document.getElementById('btnTime12').onclick = () => { state.timeFmt = '12'; renderAll(); };
     document.getElementById('btnToggleDec').onclick = () => { state.hideDecimals = !state.hideDecimals; renderAll(); };
     document.getElementById('btnToggleStartHidden').onclick = () => { state.startHidden = !state.startHidden; renderAll(); };
-    document.getElementById('btnSetupPin').onclick = () => {
-      if (state.pinCode) { state.pinCode = null; try { localStorage.removeItem('kura_faceid_cred_v1'); } catch (_) {} renderSettings(); showToast(state.lang==='th'?'ปิด PIN และ Face ID แล้ว':'PIN & Face ID disabled'); }
-      else openPinPad('setup');
+    // v3.74.1: Native-free Liquid Glass Confirm & Prompt Modals (iOS PWA safe)
+    window.kuraGlassConfirm = function(opts) {
+      const o = opts || {};
+      const title = o.title || L('ยืนยันการดำเนินการ','Confirm Action','確認','确认操作');
+      const msg = o.message || '';
+      const okText = o.confirmText || L('ยืนยัน','Confirm','確認','确认');
+      const cancelText = o.cancelText || L('ยกเลิก','Cancel','キャンセル','取消');
+      const danger = Boolean(o.danger);
+      return new Promise((resolve) => {
+        let settled = false;
+        const done = (val) => { if (!settled) { settled = true; closeModal(); resolve(val); } };
+        openModal(`
+          <div class="space-y-3 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold txt-ink">${title}</h3>
+              <button type="button" id="kuraCfgX" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <p class="text-xs txt-sub leading-relaxed">${msg}</p>
+            <div class="flex gap-2 pt-1">
+              <button type="button" id="kuraCfgCancel" class="flex-1 py-2.5 rounded-xl lg-pill text-xs font-medium txt-ink">${cancelText}</button>
+              <button type="button" id="kuraCfgOk" class="flex-1 py-2.5 rounded-xl text-xs font-semibold ${danger ? 'bg-rose-500/85 text-white border border-rose-400/40' : 'btn-accent'}">${okText}</button>
+            </div>
+          </div>
+        `);
+        const xBtn = document.getElementById('kuraCfgX');
+        const cBtn = document.getElementById('kuraCfgCancel');
+        const oBtn = document.getElementById('kuraCfgOk');
+        if (xBtn) xBtn.onclick = () => done(false);
+        if (cBtn) cBtn.onclick = () => done(false);
+        if (oBtn) oBtn.onclick = () => done(true);
+      });
+    };
+
+    window.kuraGlassPrompt = function(opts) {
+      const o = opts || {};
+      const title = o.title || L('กรอกข้อมูล','Enter Value','入力','输入');
+      const placeholder = o.placeholder || '';
+      const defaultVal = o.defaultValue || '';
+      const okText = o.confirmText || L('บันทึก','Save','保存','保存');
+      const cancelText = o.cancelText || L('ยกเลิก','Cancel','キャンセル','取消');
+      return new Promise((resolve) => {
+        let settled = false;
+        const done = (val) => { if (!settled) { settled = true; closeModal(); resolve(val); } };
+        openModal(`
+          <form id="kuraPrmForm" class="space-y-3 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold txt-ink">${title}</h3>
+              <button type="button" id="kuraPrmX" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <input id="kuraPrmInput" type="text" value="${String(defaultVal).replace(/"/g,'&quot;')}" placeholder="${String(placeholder).replace(/"/g,'&quot;')}" class="w-full p-2.5 rounded-xl bg-muted-tok border border-tok txt-ink text-xs" />
+            <div class="flex gap-2 pt-1">
+              <button type="button" id="kuraPrmCancel" class="flex-1 py-2.5 rounded-xl lg-pill text-xs font-medium txt-ink">${cancelText}</button>
+              <button type="submit" id="kuraPrmOk" class="flex-1 py-2.5 rounded-xl btn-accent text-xs font-semibold">${okText}</button>
+            </div>
+          </form>
+        `);
+        const inp = document.getElementById('kuraPrmInput');
+        if (inp) setTimeout(() => { inp.focus(); inp.select(); }, 60);
+        const xBtn = document.getElementById('kuraPrmX');
+        const cBtn = document.getElementById('kuraPrmCancel');
+        const frm = document.getElementById('kuraPrmForm');
+        if (xBtn) xBtn.onclick = () => done(null);
+        if (cBtn) cBtn.onclick = () => done(null);
+        if (frm) frm.onsubmit = (ev) => { ev.preventDefault(); done(inp ? inp.value : ''); };
+      });
+    };
+
+    document.getElementById('btnSetupPin').onclick = async () => {
+      if (state.pinCode) {
+        const ok = await window.kuraGlassConfirm({
+          title: L('ปิดล็อก PIN และ Face ID?','Disable PIN & Face ID?','PINとFace IDをオフにしますか？','关闭 PIN 与 Face ID？'),
+          message: L('ระบบจะปิดการล็อกแอปและล้างข้อมูล Face ID บนเครื่องนี้ คุณสามารถตั้งใหม่ได้ทุกเมื่อ','This disables app lock and clears Face ID on this device. You can set it up again anytime.','アプリロックを解除し、この端末のFace ID設定をクリアします。','这将关闭应用锁并清除此设备上的 Face ID 设置。'),
+          confirmText: L('ปิดล็อก','Disable','オフにする','关闭'),
+          danger: true
+        });
+        if (!ok) return;
+        state.pinCode = null;
+        try { localStorage.removeItem('kura_faceid_cred_v1'); } catch (_) {}
+        renderSettings();
+        if (typeof persistAll === 'function') persistAll();
+        showToast(L('ปิด PIN และ Face ID แล้ว','PIN & Face ID disabled','PINとFace IDをオフにしました','已关闭 PIN 与 Face ID'));
+      } else {
+        openPinPad('setup');
+      }
     };
     document.getElementById('btnTestPin').onclick = () => openPinPad('unlock');
 
@@ -13649,12 +13742,9 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               ? L('เชื่อมต่อคลาวด์เรียบร้อยแล้ว คุณสามารถกดดึงข้อมูลล่าสุดหรือส่งข้อมูลขึ้นคลาวด์ได้ทันที','Cloud sync is connected. Pull latest changes or push updates anytime.','クラウド同期は接続済みです。いつでも最新データを同期できます。','云端同步已连接，可随时拉取或上传最新数据。')
               : L('เชื่อมกับฐานข้อมูลคลาวด์ของคุณเพื่อซิงก์ยอดเงินและรายการอัตโนมัติข้ามทุกอุปกรณ์','Connect your cloud database to sync balances and transactions across devices.','クラウドデータベースに接続して、デバイス間で自動同期します。','连接云端数据库以跨设备自动同步余额与记录。')}
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="btnGasPull" class="py-2.5 rounded-xl lg-pill text-xs font-medium">${L('ดึงข้อมูลล่าสุด','Pull Latest Data','最新データを取得','拉取最新数据')}</button>
-            <button type="button" id="btnGasPush" class="py-2.5 rounded-xl lg-pill text-xs font-medium">${L('ส่งข้อมูลขึ้นคลาวด์','Push to Cloud','クラウドへ送信','上传至云端')}</button>
-          </div>
+          <button type="button" id="btnGasSmartSync" class="w-full py-2.5 rounded-xl btn-accent text-xs font-semibold">${L('ซิงก์อัจฉริยะ (ส่งของใหม่แล้วค่อยดึง)','Smart Sync (Upload First, Then Pull)','スマート同期（送信後に取得）','智能同步（先上传再拉取）')}</button>
           <details class="rounded-xl bg-muted-tok/60 border border-tok p-3" ${isConnected ? '' : 'open'}>
-            <summary class="text-[11px] font-semibold txt-ink cursor-pointer select-none">${L('ตั้งค่าการเชื่อมต่อขั้นสูง','Advanced Connection Settings','高度な接続設定','高级连接设置')}</summary>
+            <summary class="text-[11px] font-semibold txt-ink cursor-pointer select-none">${L('ตั้งค่าการเชื่อมต่อและตัวเลือกขั้นสูง','Connection & Advanced Options','接続設定と高度なオプション','连接与高级选项')}</summary>
             <div class="space-y-2.5 mt-3">
               <div>
                 <label class="text-[11px] txt-sub block mb-1">${L('ลิงก์เชื่อมต่อคลาวด์ (Web App Link)','Cloud Connection Link (Web App)','クラウド接続リンク','云端连接链接')}</label>
@@ -13663,6 +13753,13 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               <div>
                 <label class="text-[11px] txt-sub block mb-1">${L('รหัสผ่านเชื่อมต่อ (ไม่บังคับ)','Connection PIN (Optional)','接続PIN（任意）','连接密码（可选）')}</label>
                 <input id="inGasPin" type="password" value="${curPin.replace(/"/g,'&quot;')}" placeholder="${L('เว้นว่างได้ถ้าไม่ได้ตั้ง','Optional','任意','可选')}" class="w-full p-2.5 rounded-xl bg-muted-tok border border-tok txt-ink text-xs" />
+              </div>
+              <div class="pt-1 border-t border-tok/60 space-y-1.5">
+                <div class="text-[10.5px] txt-sub">${L('ตัวเลือกเขียนทับแบบบังคับ (ใช้เมื่อต้องการยึดข้อมูลฝั่งใดฝั่งหนึ่งเท่านั้น)','Force overwrite (use only when you want one side to replace the other)','強制上書き（片側で完全に置き換える場合のみ）','强制覆盖（仅在需要单向替换数据时使用）')}</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="btnGasPull" class="py-2 rounded-xl lg-pill text-[11px] font-medium">${L('บังคับดึงมาทับเครื่อง','Force Pull','強制取得','强制拉取')}</button>
+                  <button type="button" id="btnGasPush" class="py-2 rounded-xl lg-pill text-[11px] font-medium">${L('บังคับส่งไปทับคลาวด์','Force Push','強制送信','强制上传')}</button>
+                </div>
               </div>
             </div>
           </details>
@@ -13682,24 +13779,45 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         if (window._kuraSaveGasToCloud) window._kuraSaveGasToCloud(u, pin);
         return { u, pin };
       };
+      const smartBtn = document.getElementById('btnGasSmartSync');
+      if (smartBtn) smartBtn.onclick = () => {
+        const { u } = saveInputs();
+        if (!u) return showToast(L('กรุณากรอก Web App URL ก่อน','Please enter Web App URL','URLを入力してください','请先输入 URL'));
+        closeModal();
+        if (window._kuraSmartSync) window._kuraSmartSync(false);
+        else if (window._kuraSyncSheet) window._kuraSyncSheet('pull');
+      };
       document.getElementById('btnSaveGasCfg').onclick = () => {
         const { u } = saveInputs();
         closeModal();
         if (!u) { window._kuraGasSyncUI(L('ยังไม่เชื่อมต่อคลาวด์ · กดตั้งค่าเชื่อมต่อเพื่อซิงก์ข้อมูล','URL not set','URL未設定','尚未设置 URL'), false); showToast(L('ล้างการเชื่อมต่อ Sheet แล้ว','Cleared Sheet URL','URLを削除しました','已清除连接')); return; }
-        if (window._kuraSyncSheet) window._kuraSyncSheet('pull');
+        if (window._kuraSmartSync) window._kuraSmartSync(false);
+        else if (window._kuraSyncSheet) window._kuraSyncSheet('pull');
         else { window._kuraGasSyncUI(L('บันทึก URL แล้ว (พร้อมซิงก์บนเว็บจริง)','URL saved','URLを保存しました','已保存 URL'), true); showToast(L('บันทึก URL แล้ว','URL saved','保存しました','已保存')); }
       };
-      document.getElementById('btnGasPull').onclick = () => {
+      document.getElementById('btnGasPull').onclick = async () => {
         const { u } = saveInputs();
         if (!u) return showToast(L('กรุณากรอก Web App URL ก่อน','Please enter Web App URL','URLを入力してください','请先输入 URL'));
-        closeModal();
+        const ok = await window.kuraGlassConfirm({
+          title: L('บังคับดึงข้อมูลจากคลาวด์?','Force Pull from Cloud?','クラウドから強制取得しますか？','强制从云端拉取？'),
+          message: L('ข้อมูลใน Google Sheet จะถูกดึงมาแทนที่ข้อมูลในเครื่องนี้ทันที (รายการที่ยังไม่ส่งขึ้นคลาวด์อาจถูกทับ)','Cloud data will replace local data on this device. Unsynced local edits may be overwritten.','Googleシートのデータでこの端末のデータを上書きします。','云端数据将立即覆盖此设备上的本地数据。'),
+          confirmText: L('ดึงมาทับเครื่อง','Force Pull','強制取得','强制拉取'),
+          danger: true
+        });
+        if (!ok) return;
         if (window._kuraSyncSheet) window._kuraSyncSheet('pull');
         else showToast(L('ดึงข้อมูลได้บนเว็บจริง (Production)','Pull works in Production','本番環境で同期できます','请在正式版中同步'));
       };
-      document.getElementById('btnGasPush').onclick = () => {
+      document.getElementById('btnGasPush').onclick = async () => {
         const { u } = saveInputs();
         if (!u) return showToast(L('กรุณากรอก Web App URL ก่อน','Please enter Web App URL','URLを入力してください','请先输入 URL'));
-        closeModal();
+        const ok = await window.kuraGlassConfirm({
+          title: L('บังคับส่งข้อมูลไปทับคลาวด์?','Force Push to Cloud?','クラウドへ強制送信しますか？','强制上传覆盖云端？'),
+          message: L('ข้อมูลทั้งหมดในเครื่องนี้จะถูกเขียนทับลงใน Google Sheet ทันที','All local data on this device will overwrite Google Sheet immediately.','この端末の全データでGoogleシートを上書きします。','此设备上的所有本地数据将立即覆盖 Google 表格。'),
+          confirmText: L('ส่งไปทับคลาวด์','Force Push','強制送信','强制上传'),
+          danger: true
+        });
+        if (!ok) return;
         if (window._kuraSyncSheet) window._kuraSyncSheet('push');
         else showToast(L('ส่งข้อมูลได้บนเว็บจริง (Production)','Push works in Production','本番環境で同期できます','请在正式版中同步'));
       };
@@ -13712,6 +13830,8 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
       let u = ''; try { u = localStorage.getItem('kura_v3_gas_url') || ''; } catch(_) {}
       if (!u && !(typeof google !== 'undefined' && google.script && google.script.run)) {
         window.openGasConfigModal();
+      } else if (window._kuraSmartSync) {
+        window._kuraSmartSync(false);
       } else if (window._kuraSyncSheet) {
         window._kuraSyncSheet('pull');
       } else {
@@ -13889,11 +14009,12 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             if (isGAS) {
               google.script.run.saveFullState(snap, true);
             } else {
-              const resp = await fetch(gasUrl, {
+              const resp = await kuraFetchWithTimeout(gasUrl, {
                 method: 'POST',
+                redirect: 'follow',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ action: 'saveFullState', pin: gasPin, args: [snap, true] })
-              });
+              }, 22000);
               const data = await resp.json().catch(() => ({ ok: true }));
               if (data && data.ok === false) throw new Error(data.error || 'Push failed');
             }
@@ -13976,7 +14097,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
               if (window.syncGmailToggleUI) window.syncGmailToggleUI();
-              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.74.0 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.74.0 · ${pCnt} pockets · ${tCnt} txs)`,`同期完了 ✓ (v3.74.0)`,`同步成功 ✓ (v3.74.0)`));
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.74.1 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.74.1 · ${pCnt} pockets · ${tCnt} txs)`,`同期完了 ✓ (v3.74.1)`,`同步成功 ✓ (v3.74.1)`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -14025,39 +14146,56 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         } else {
           window._kuraLocalFlushTimer = setTimeout(() => window._kuraFlushLocalNow(), 120);
         }
+        window._kuraPendingCloudSnap = snap;
         clearTimeout(syncTimer);
         syncTimer = setTimeout(() => {
-          const gasUrlCheck = localStorage.getItem(GAS_URL_KEY);
-          if ((isGAS || gasUrlCheck) && !window._kuraCloudHydrated) return;
-          const deltaPlan = (typeof window._kuraBuildDelta === 'function') ? window._kuraBuildDelta(snap) : { mode: 'full' };
-          if (deltaPlan && deltaPlan.mode === 'noop') return;
-          const useDelta = deltaPlan && deltaPlan.mode === 'delta' && deltaPlan.payload;
+          if (typeof window._kuraFlushPendingPush === 'function') window._kuraFlushPendingPush();
+        }, 800);
+      }
+
+      window._kuraInFlightPush = null;
+      window._kuraFlushPendingPush = async function() {
+        clearTimeout(syncTimer);
+        if (typeof window._kuraFlushLocalNow === 'function') window._kuraFlushLocalNow();
+        if (window._kuraInFlightPush) {
+          try { await window._kuraInFlightPush; } catch (_) {}
+        }
+        const snap = window._kuraPendingCloudSnap;
+        if (!snap) return false;
+        window._kuraPendingCloudSnap = null;
+        const gasUrlCheck = localStorage.getItem(GAS_URL_KEY);
+        if ((isGAS || gasUrlCheck) && !window._kuraCloudHydrated) return false;
+        const deltaPlan = (typeof window._kuraBuildDelta === 'function') ? window._kuraBuildDelta(snap) : { mode: 'full' };
+        if (deltaPlan && deltaPlan.mode === 'noop') return false;
+        const useDelta = deltaPlan && deltaPlan.mode === 'delta' && deltaPlan.payload;
+
+        const runPush = (async () => {
           if (isGAS) {
-            try {
-              if (useDelta) {
-                google.script.run.withSuccessHandler(res => {
+            await new Promise((resolve) => {
+              try {
+                const handler = (res) => {
                   if (res && res.staleClientSkipped && typeof window._kuraTwoWayPull === 'function') window._kuraTwoWayPull();
                   else if (res && res.ok !== false && typeof window._kuraMarkSynced === 'function') window._kuraMarkSynced(snap, res.rev);
-                }).applyDeltaSync(deltaPlan.payload);
-              } else {
-                google.script.run.withSuccessHandler(res => {
-                  if (res && res.staleClientSkipped && typeof window._kuraTwoWayPull === 'function') window._kuraTwoWayPull();
-                  else if (res && res.ok !== false && typeof window._kuraMarkSynced === 'function') window._kuraMarkSynced(snap, res.rev);
-                }).saveFullState(snap);
-              }
-            } catch (e) {}
+                  resolve();
+                };
+                if (useDelta) google.script.run.withSuccessHandler(handler).withFailureHandler(resolve).applyDeltaSync(deltaPlan.payload);
+                else google.script.run.withSuccessHandler(handler).withFailureHandler(resolve).saveFullState(snap);
+              } catch (_) { resolve(); }
+            });
           } else {
             const gasUrl = gasUrlCheck;
             const gasPin = localStorage.getItem(GAS_PIN_KEY) || '';
             if (gasUrl) {
               const rpcAction = useDelta ? 'applyDeltaSync' : 'saveFullState';
               const rpcArgs = useDelta ? [deltaPlan.payload] : [Object.assign({}, snap, { _clientRev: window._kuraSyncRev || 0 })];
-              kuraFetchWithTimeout(gasUrl, {
-                method: 'POST',
-                redirect: 'follow',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action: rpcAction, pin: gasPin, args: rpcArgs })
-              }, 18000).then(r => r.json().catch(() => ({ ok: true }))).then(res => {
+              try {
+                const r = await kuraFetchWithTimeout(gasUrl, {
+                  method: 'POST',
+                  redirect: 'follow',
+                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                  body: JSON.stringify({ action: rpcAction, pin: gasPin, args: rpcArgs })
+                }, 18000);
+                const res = await r.json().catch(() => ({ ok: true }));
                 const dRes = (res && res.data && typeof res.data === 'object') ? res.data : res;
                 if (dRes && dRes.staleClientSkipped) {
                   if (typeof window._kuraTwoWayPull === 'function') window._kuraTwoWayPull();
@@ -14068,11 +14206,11 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
                   const modeTag = useDelta ? '⚡ ' : '';
                   window._kuraGasSyncUI(modeTag + L(`ซิงก์แล้ว ${nowStr()}`, `Synced ${nowStr()}`, `同期済み ${nowStr()}`, `已同步 ${nowStr()}`), true);
                 }
-              }).catch(() => {
+              } catch (_) {
                 if (useDelta && typeof window._kuraQueueOfflineDelta === 'function') {
                   window._kuraQueueOfflineDelta(deltaPlan.payload);
                 }
-              });
+              }
             }
           }
           if (fbDb && fbUser) {
@@ -14086,8 +14224,42 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             } catch (_) {}
             saveToUserCloudDoc(fbPayload);
           }
-        }, 800);
-      }
+          return true;
+        })();
+
+        window._kuraInFlightPush = runPush;
+        try { return await runPush; } finally {
+          if (window._kuraInFlightPush === runPush) window._kuraInFlightPush = null;
+        }
+      };
+
+      // v3.74.1: Unified Flush-Before-Pull Smart Sync (Zero local overwrite + OTA safe)
+      window._kuraSyncBusy = false;
+      window._kuraSmartSync = async function(silent = false) {
+        if (window._kuraSyncBusy) return;
+        const gasUrl = localStorage.getItem(GAS_URL_KEY) || '';
+        if (!isGAS && !gasUrl) {
+          if (!silent) window.openGasConfigModal();
+          return;
+        }
+        window._kuraSyncBusy = true;
+        try {
+          if (typeof window._kuraFlushPendingPush === 'function') {
+            await window._kuraFlushPendingPush();
+          }
+          if (typeof window._kuraFlushOfflineDeltas === 'function') {
+            await window._kuraFlushOfflineDeltas();
+          }
+          if (typeof window._kuraSyncSheet === 'function') {
+            await window._kuraSyncSheet('pull', silent);
+          }
+        } finally {
+          window._kuraSyncBusy = false;
+        }
+        if (!silent && typeof window._kuraCheckAppUpdate === 'function') {
+          window._kuraCheckAppUpdate(true);
+        }
+      };
 
       window.persistAll = persistAll;
       const _origRenderAll = renderAll;
@@ -14175,7 +14347,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               : 'px-3 py-1.5 rounded-full text-xs font-medium shrink-0 bg-emerald-500/15 text-emerald-400 opacity-85 cursor-not-allowed';
             gBtn.onclick = async () => {
               if (!canUnlink) return showToast(L('ต้องมีอย่างน้อย 1 บัญชีที่เชื่อมต่ออยู่เสมอ','At least 1 linked account is required','最低1つのアカウント連携が必要です','至少需要保留 1 个已绑定账户'));
-              if (!confirm(L('ต้องการยกเลิกการผูก Google Account ใช่ไหม?','Unlink Google Account?','Googleアカウントの連携を解除しますか？','确定解绑 Google 账户？'))) return;
+              if (!(await window.kuraGlassConfirm({ title: L('ยกเลิกการผูก Google?','Unlink Google Account?','Google連携を解除しますか？','解绑 Google 账户？'), message: L('ต้องการยกเลิกการผูก Google Account ใช่ไหม?','Unlink Google Account?','Googleアカウントの連携を解除しますか？','确定解绑 Google 账户？'), confirmText: L('ยกเลิกการผูก','Unlink','解除','解绑'), danger: true }))) return;
               try {
                 await fbUser.unlink('google.com');
                 await fbUser.reload();
@@ -14208,7 +14380,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               : 'px-3 py-1.5 rounded-full text-xs font-medium shrink-0 bg-emerald-500/15 text-emerald-400 opacity-85 cursor-not-allowed';
             eBtn.onclick = async () => {
               if (!canUnlink) return showToast(L('ต้องมีอย่างน้อย 1 บัญชีที่เชื่อมต่ออยู่เสมอ','At least 1 linked account is required','最低1つのアカウント連携が必要です','至少需要保留 1 个已绑定账户'));
-              if (!confirm(L('ต้องการยกเลิกการผูก Email & Password ใช่ไหม?','Unlink Email & Password?','メール連携を解除しますか？','确定解绑邮箱密码？'))) return;
+              if (!(await window.kuraGlassConfirm({ title: L('ยกเลิกการผูกอีเมล?','Unlink Email & Password?','メール連携を解除しますか？','解绑邮箱密码？'), message: L('ต้องการยกเลิกการผูก Email & Password ใช่ไหม?','Unlink Email & Password?','メール連携を解除しますか？','确定解绑邮箱密码？'), confirmText: L('ยกเลิกการผูก','Unlink','解除','解绑'), danger: true }))) return;
               try {
                 await fbUser.unlink('password');
                 await fbUser.reload();
@@ -14274,7 +14446,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
       if (btnSignOut) {
         btnSignOut.onclick = async () => {
           if (!fbAuth) return;
-          if (!confirm(L('ต้องการออกจากระบบใช่ไหม?','Sign out of Kura?','ログアウトしますか？','确定退出登录？'))) return;
+          if (!(await window.kuraGlassConfirm({ title: L('ออกจากระบบ?','Sign out of Kura?','ログアウトしますか？','退出登录？'), message: L('ต้องการออกจากระบบใช่ไหม? ข้อมูลบนคลาวด์จะยังคงปลอดภัย','Sign out of Kura? Your cloud data remains safe.','ログアウトしますか？クラウドデータは安全です。','确定退出登录？云端数据将保持安全。'), confirmText: L('ออกจากระบบ','Sign Out','ログアウト','退出登录'), danger: true }))) return;
           await fbAuth.signOut();
           _restoring = true;
           resetStateToZero();
@@ -14473,24 +14645,30 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
       const hdrSync = document.getElementById('btnQuickSyncHeader');
       if (hdrSync) {
         hdrSync.onclick = async () => {
+          if (hdrSync.disabled || window._kuraSyncBusy) return;
           const gasUrl = (localStorage.getItem('kura_v3_gas_url') || localStorage.getItem('kura_gas_url_v3') || '');
           if (!gasUrl && !(typeof google !== 'undefined' && google.script && google.script.run)) {
             showToast(L('ยังไม่ได้เชื่อม Google Sheet (ตั้งค่าในแท็บ ตั้งค่า)','Google Sheet not connected yet','シート未連携','尚未连接表格'));
             return;
           }
+          const hdrSvg = hdrSync.querySelector('svg');
+          hdrSync.disabled = true;
           window._kuraIsPullingSheet = true;
-          window._kuraSetSyncDot('syncing', 'กำลังดึงข้อมูลจาก Sheet...');
-          hdrSync.classList.add('animate-spin');
+          window._kuraSetSyncDot('syncing', L('กำลังซิงก์ข้อมูล...','Syncing...','同期中...','正在同步...'));
+          if (hdrSvg) hdrSvg.classList.add('kura-spin');
           try {
-            if (typeof window._kuraSyncSheet === 'function') {
+            if (typeof window._kuraSmartSync === 'function') {
+              await window._kuraSmartSync(false);
+            } else if (typeof window._kuraSyncSheet === 'function') {
               await window._kuraSyncSheet('pull', false);
             }
-            window._kuraSetSyncDot('ok', 'ซิงก์ล่าสุดแล้ว');
+            window._kuraSetSyncDot('ok', L('ซิงก์ล่าสุดแล้ว','Synced','同期済み','已同步'));
           } catch (_) {
-            window._kuraSetSyncDot('error', 'ซิงก์ไม่สำเร็จ');
+            window._kuraSetSyncDot('error', L('ซิงก์ไม่สำเร็จ','Sync failed','同期失敗','同步失败'));
           } finally {
             window._kuraIsPullingSheet = false;
-            hdrSync.classList.remove('animate-spin');
+            if (hdrSvg) hdrSvg.classList.remove('kura-spin');
+            hdrSync.disabled = false;
           }
         };
       }
@@ -14940,8 +15118,11 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           renderRows();
           const sw = document.getElementById('spPreviewRows'); if (sw) sw.scrollTop = 0;
         };
-        document.getElementById('btnSaveSplitPreset').onclick = () => {
-          const nm = prompt(L('ตั้งชื่อสูตรแบ่งเงิน (เช่น งบสัปดาห์ 2,500)','Preset name (e.g. Weekly 2,500)','プリセット名','预设名称'));
+        document.getElementById('btnSaveSplitPreset').onclick = async () => {
+          const nm = await window.kuraGlassPrompt({
+            title: L('ตั้งชื่อสูตรแบ่งเงิน','Save Split Preset','プリセット名を保存','保存分配方案'),
+            placeholder: L('เช่น งบสัปดาห์ 2,500','e.g. Weekly 2,500','例：週間予算 2,500','例如：每周预算 2,500')
+          });
           if (!nm || !nm.trim()) return;
           state.splitPresets.push({
             name: nm.trim(),
@@ -21483,7 +21664,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         let q = [];
         try { q = JSON.parse(localStorage.getItem(DELTA_QUEUE_KEY) || '[]'); } catch (_) { q = []; }
         if (!q.length) return;
-        const gasPin = localStorage.getItem('kura_gas_pin_v3') || '';
+        const gasPin = localStorage.getItem('kura_v3_gas_pin') || localStorage.getItem('kura_gas_pin_v3') || '';
         const remaining = [];
         for (let i = 0; i < q.length; i++) {
           try {
@@ -21496,7 +21677,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             const res = await resp.json().catch(() => ({ ok: true }));
             if (res && res.ok === false) remaining.push(q[i]);
           } catch (_) {
-            remaining.push(q[i]);
+            for (let j = i; j < q.length; j++) remaining.push(q[j]);
             break;
           }
         }
@@ -21512,7 +21693,9 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         const now = Date.now();
         if (now - (window._kuraLastPullTs || 0) < 12000) return;
         window._kuraLastPullTs = now;
-        if (typeof window._kuraSyncSheet === 'function') {
+        if (typeof window._kuraSmartSync === 'function') {
+          window._kuraSmartSync(true);
+        } else if (typeof window._kuraSyncSheet === 'function') {
           window._kuraSyncSheet('pull', true);
         }
       };
@@ -22061,7 +22244,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     (function initKuraV3270AutoUpdater() {
       if (window._kuraV3270UpdaterInit) return;
       window._kuraV3270UpdaterInit = true;
-      const CURRENT_VER = '3.74.0';
+      const CURRENT_VER = '3.74.1';
       window.KURA_APP_VERSION = CURRENT_VER;
       try {
         const _curU = new URL(window.location.href);
@@ -22229,11 +22412,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         });
       }
 
-      // Also check OTA whenever user taps header Sync or Settings Sync
-      ['btnQuickSyncHeader', 'btnSyncNow'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('click', () => { window._kuraCheckAppUpdate(true); });
-      });
+      // v3.74.1: OTA check after sync is now safely sequenced inside window._kuraSmartSync
 
       // Check on iOS PWA foreground return & BFCache restore
       let _hiddenAt331 = 0;
@@ -22293,9 +22472,13 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             ind.style.transform = 'translate(-50%, 6px)';
             txt.textContent = 'กำลังซิงก์และเช็กอัปเดต...';
             try {
-              const updating = await window._kuraCheckAppUpdate(true);
-              if (!updating && typeof window._kuraSyncSheet === 'function') {
+              if (typeof window._kuraSmartSync === 'function') {
+                await window._kuraSmartSync(true);
+              } else if (typeof window._kuraSyncSheet === 'function') {
                 await window._kuraSyncSheet('pull', true);
+              }
+              if (!window._kuraSyncBusy && typeof window._kuraCheckAppUpdate === 'function') {
+                await window._kuraCheckAppUpdate(true);
               }
             } catch (_) {}
             setTimeout(() => {
@@ -22319,39 +22502,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
       if (window._kuraV3280Init) return;
       window._kuraV3280Init = true;
 
-      // 1. Add Manual "ตรวจหาอัปเดต" button inside #kuraVersionCard
-      const verCard = document.getElementById('kuraVersionCard');
-      if (verCard && !document.getElementById('btnCheckAppUpdate328')) {
-        const rightWrap = document.createElement('div');
-        rightWrap.className = 'flex items-center gap-2';
-        const badge = document.getElementById('kuraVersionBadge');
-        const chkBtn = document.createElement('button');
-        chkBtn.type = 'button';
-        chkBtn.id = 'btnCheckAppUpdate328';
-        chkBtn.className = 'lg-pill px-2.5 py-1 rounded-full text-[11px] font-semibold txt-ink hover:brightness-110 transition';
-        chkBtn.textContent = L('ตรวจหาอัปเดต', 'Check Update');
-        chkBtn.onclick = async () => {
-          chkBtn.disabled = true;
-          chkBtn.textContent = L('กำลังตรวจ...', 'Checking...');
-          try {
-            const updated = typeof window._kuraCheckAppUpdate === 'function'
-              ? await window._kuraCheckAppUpdate(true)
-              : false;
-            if (!updated) {
-              showToast(L(`คุณใช้เวอร์ชันล่าสุดแล้ว (v${window.KURA_APP_VERSION || '3.74.0'}) ✓`, `Up to date (v${window.KURA_APP_VERSION || '3.74.0'}) ✓`));
-            }
-          } finally {
-            chkBtn.disabled = false;
-            chkBtn.textContent = L('ตรวจหาอัปเดต', 'Check Update');
-          }
-        };
-        if (badge && badge.parentNode === verCard) {
-          verCard.removeChild(badge);
-          rightWrap.appendChild(badge);
-        }
-        rightWrap.appendChild(chkBtn);
-        verCard.appendChild(rightWrap);
-      }
+      // 1. v3.74.1: Consolidated update button into dedicated #btnCheckUpdateReload373 (zero duplicate buttons)
 
       // 2. Wrap openPlanModal with Progressive Disclosure, Plain-Language Labels,
       //    and Separated 2-Step Anti-Misclick Reset & Delete Zone (Nielsen Norman Group pattern)

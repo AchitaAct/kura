@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kura-v3.74.0-cache';
+const CACHE_NAME = 'kura-v3.74.1-cache';
 const STATIC_ASSETS = [
   './manifest.json',
   './favicon.png',
@@ -49,7 +49,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
+        .catch(() => caches.match(req).then((r) => r || caches.match('./') || caches.match('./index.html')))
     );
     return;
   }
