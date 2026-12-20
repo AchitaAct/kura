@@ -37,7 +37,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.84.0 — Personal Finance</title>
+  <title>Kura v3.85.0 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -776,8 +776,8 @@
     }
     .glass-pill-slider {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
+      top: 2px;
+      bottom: 2px;
       left: 0;
       border-radius: 999px;
       z-index: 1;
@@ -2105,24 +2105,16 @@
         inset -0.8px 0 0 rgba(76, 198, 255, 0.62) !important;
       transition: transform 0.34s cubic-bezier(0.22, 1.15, 0.36, 1), left 0.34s cubic-bezier(0.22, 1.15, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease !important;
     }
-    .kura-glass-switch:active .kura-glass-thumb,
-    .kura-glass-switch.is-dragging .kura-glass-thumb {
-      transform: scale(1.30, 1.18) !important;
-      background: radial-gradient(
-        ellipse 76% 68% at 50% 48%,
-        rgba(255, 255, 255, 0.02) 0%,
-        rgba(255, 255, 255, 0.06) 66%,
-        rgba(255, 255, 255, 0.28) 100%
-      ) !important;
-      border: 0.8px solid rgba(255, 255, 255, 0.82) !important;
-      backdrop-filter: blur(0.8px) saturate(2.35) contrast(1.10) brightness(1.10) !important;
-      -webkit-backdrop-filter: blur(0.8px) saturate(2.35) contrast(1.10) brightness(1.10) !important;
+    .kura-glass-switch:active .kura-glass-thumb {
+      transform: scale(1.26, 1.14) !important;
+      background: rgba(255, 255, 255, 0.24) !important;
+      backdrop-filter: blur(4px) saturate(1.9) !important;
+      -webkit-backdrop-filter: blur(4px) saturate(1.9) !important;
       box-shadow:
-        0 8px 18px -2px rgba(0, 0, 0, 0.36),
-        inset 0 1.2px 1.4px rgba(255, 255, 255, 0.92),
-        inset 0 -1.2px 1.6px rgba(90, 224, 158, 0.42),
-        inset 1px 0 1px rgba(255, 255, 255, 0.44),
-        inset -1px 0 1px rgba(120, 220, 255, 0.46) !important;
+        0 4px 14px rgba(0, 0, 0, 0.35),
+        inset 1.2px 0 1px rgba(255, 118, 84, 0.82),
+        inset -1.2px 0 1px rgba(72, 204, 255, 0.86),
+        inset 0 1px 0.8px rgba(196, 128, 255, 0.55) !important;
     }
     html:not([data-glass="off"]) #btnToggleGlass,
     html:not([data-glass="off"]) #btnToggleAurora,
@@ -4792,22 +4784,20 @@
   html.dark:not([data-glass="off"]) .glass-nav:not(.tapping):not(.scrubbing) .glass-pill-slider,
   html.dark:not([data-glass="off"]) nav.glass-nav#mainNavMobile:not(.tapping):not(.scrubbing) .glass-pill-slider,
   html.dark:not([data-glass="off"]) nav.glass-nav#mainNavDesktop:not(.tapping):not(.scrubbing) .glass-pill-slider {
-    background: linear-gradient(180deg, rgba(16, 13, 11, 0.44) 0%, rgba(24, 20, 17, 0.34) 100%) !important;
-    border: none !important;
+    background: rgba(8, 10, 14, 0.56) !important;
+    border: 0.5px solid rgba(255, 255, 255, 0.06) !important;
     box-shadow:
-      inset 0 1px 1.5px rgba(0, 0, 0, 0.42),
-      inset 0 -1px 1px rgba(255, 255, 255, 0.20),
-      0 0 0 0.5px rgba(255, 255, 255, 0.12) !important;
+      inset 0 0.5px 0 rgba(255, 255, 255, 0.09),
+      inset 0 -0.5px 0 rgba(0, 0, 0, 0.40) !important;
   }
   html:not(.dark):not([data-glass="off"]) .glass-nav:not(.tapping):not(.scrubbing) .glass-pill-slider,
   html:not(.dark):not([data-glass="off"]) nav.glass-nav#mainNavMobile:not(.tapping):not(.scrubbing) .glass-pill-slider,
   html:not(.dark):not([data-glass="off"]) nav.glass-nav#mainNavDesktop:not(.tapping):not(.scrubbing) .glass-pill-slider {
-    background: linear-gradient(180deg, rgba(28, 24, 20, 0.115) 0%, rgba(28, 24, 20, 0.085) 100%) !important;
-    border: none !important;
+    background: rgba(20, 18, 16, 0.11) !important;
+    border: 0.5px solid rgba(20, 18, 16, 0.08) !important;
     box-shadow:
-      inset 0 1px 1.5px rgba(28, 22, 16, 0.09),
-      inset 0 -1px 1px rgba(255, 255, 255, 0.72),
-      0 0 0 0.5px rgba(28, 22, 16, 0.05) !important;
+      inset 0 0.5px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -0.5px 0 rgba(20, 18, 16, 0.08) !important;
   }
   html.dark:not([data-glass="off"]) .glass-nav::before,
   html.dark:not([data-glass="off"]) .glass-nav:not(#mainNavDesktop)::before,
@@ -5134,10 +5124,10 @@ html:not(.dark):not([data-glass="off"]) :is(.glass-nav, nav#mainNavDesktop.glass
   content: "" !important;
   display: block !important;
   position: absolute !important;
-  top: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  left: 0 !important;
+  top: -1px !important;
+  right: -1px !important;
+  bottom: -1px !important;
+  left: -1px !important;
   width: auto !important;
   height: auto !important;
   padding: 1px !important;
@@ -5149,21 +5139,34 @@ html:not(.dark):not([data-glass="off"]) :is(.glass-nav, nav#mainNavDesktop.glass
   -webkit-mask-composite: xor !important;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
   mask-composite: exclude !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  mix-blend-mode: normal !important;
   pointer-events: none !important;
   z-index: 4 !important;
   opacity: 1 !important;
   transition: none !important;
 }
 html.dark:not([data-glass="off"]) :is(.glass-nav, .glass-nav:not(#mainNavDesktop), nav.glass-nav#mainNavMobile, nav.glass-nav#mainNavDesktop, nav.glass-nav#pocketViewSeg, nav.glass-nav#subGoalNav, nav.glass-nav#subBillNav, nav.glass-nav#subDebtNav, nav.glass-nav#quickThemeSeg334, nav.glass-nav#fontSizeSeg, nav.glass-nav#themeModeSeg)::before {
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.16) 46%, rgba(255, 255, 255, 0.44) 100%) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 248, 0.72) 0%,
+    rgba(255, 252, 248, 0.28) 14%,
+    rgba(8, 10, 16, 0.72) 32%,
+    rgba(4, 6, 12, 0.88) 50%,
+    rgba(8, 10, 16, 0.72) 68%,
+    rgba(255, 250, 244, 0.22) 86%,
+    rgba(255, 250, 244, 0.56) 100%
+  ) !important;
 }
 html:not(.dark):not([data-glass="off"]) :is(.glass-nav, .glass-nav:not(#mainNavDesktop), nav.glass-nav#mainNavMobile, nav.glass-nav#mainNavDesktop, nav.glass-nav#pocketViewSeg, nav.glass-nav#subGoalNav, nav.glass-nav#subBillNav, nav.glass-nav#subDebtNav, nav.glass-nav#quickThemeSeg334, nav.glass-nav#fontSizeSeg, nav.glass-nav#themeModeSeg)::before {
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.28) 48%, rgba(255, 255, 255, 0.68) 100%) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.48) 15%,
+    rgba(20, 24, 34, 0.26) 34%,
+    rgba(12, 16, 26, 0.42) 50%,
+    rgba(20, 24, 34, 0.26) 66%,
+    rgba(255, 255, 255, 0.42) 85%,
+    rgba(255, 255, 255, 0.84) 100%
+  ) !important;
 }
 :is(html.dark, html:not(.dark)):not([data-glass="off"]) :is(.glass-nav, .glass-nav:not(#mainNavDesktop), nav.glass-nav#mainNavMobile, nav.glass-nav#mainNavDesktop, nav.glass-nav#pocketViewSeg, nav.glass-nav#subGoalNav, nav.glass-nav#subBillNav, nav.glass-nav#subDebtNav, nav.glass-nav#quickThemeSeg334, nav.glass-nav#fontSizeSeg, nav.glass-nav#themeModeSeg).gl-fullbar-active::before {
   opacity: 0 !important;
@@ -5175,7 +5178,7 @@ html:not(.dark):not([data-glass="off"]) :is(.glass-nav, .glass-nav:not(#mainNavD
   box-shadow: none !important;
 }
 
-/* Kura v3.84.0 — Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction (Zero Bar/Rim/Text Flash) */
+/* Kura v3.85.0 — Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction (Zero Bar/Rim/Text Flash) */
 html.dark:not([data-glass="off"]) :is(.glass-nav, nav#mainNavDesktop.glass-nav, nav#mainNavMobile.glass-nav, .glass-nav:not(#mainNavDesktop)).gl-fullbar-active {
   background: rgba(62, 54, 48, 0.28) !important;
   border: 1px solid transparent !important;
@@ -5733,7 +5736,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     }
 
 /* ============================================================================
-   Kura v3.84.0 — Apple iOS 27 & WWDC25 Full Liquid Glass Engine
+   Kura v3.85.0 — Apple iOS 27 & WWDC25 Full Liquid Glass Engine
    ============================================================================ */
 :root {
   --lg-tint: 0.5;
@@ -5770,263 +5773,15 @@ html:not(.dark):not([data-glass="off"]) :is(.lg-pill, .kura-lg-drop, #brandHomeB
   backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) !important;
 }
 
-/* WWDC25 Context-Aware Adaptive Shadows (deepen across ALL floating bars & header pills when scrolling) */
-html.dark:not([data-glass="off"])[data-lg-scrolled="1"] :is(.glass-nav, .header-bar-surface, #brandHomeBtn, #kuraHeaderToolsGroup, #btnOpenSplit) {
-  box-shadow: 0 20px 46px -10px rgba(0, 0, 0, 0.80), 0 3px 12px rgba(0, 0, 0, 0.38) !important;
+/* WWDC25 Context-Aware Adaptive Shadows (deepen when content scrolls behind floating bars) */
+html.dark:not([data-glass="off"])[data-lg-scrolled="1"] :is(.glass-nav, .header-bar-surface) {
+  box-shadow: 0 20px 46px -10px rgba(0, 0, 0, 0.78), 0 2px 10px rgba(0, 0, 0, 0.34) !important;
 }
-html:not(.dark):not([data-glass="off"])[data-lg-scrolled="1"] :is(.glass-nav, .header-bar-surface, #brandHomeBtn, #kuraHeaderToolsGroup, #btnOpenSplit) {
-  box-shadow: 0 18px 40px -10px rgba(48, 30, 14, 0.26), 0 3px 10px rgba(48, 30, 14, 0.12) !important;
-}
-
-/* v3.84.0: Apple iOS 26/27 Grouped Floating Glass Utility Pill (#kuraHeaderToolsGroup) */
-#kuraHeaderToolsGroup.lg-tool-group {
-  position: relative;
-  height: 42px;
-  border-radius: 9999px;
-  isolation: isolate;
-  transition: box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
-}
-html.dark:not([data-glass="off"]) #kuraHeaderToolsGroup.lg-tool-group {
-  background: var(--lg-pill-bg-dark, rgba(38, 34, 31, 0.08)) !important;
-  -webkit-backdrop-filter: blur(var(--lg-blur, 12px)) saturate(var(--lg-sat, 2.0)) !important;
-  backdrop-filter: blur(var(--lg-blur, 12px)) saturate(var(--lg-sat, 2.0)) !important;
-  border: none !important;
-  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.56) !important;
-}
-html:not(.dark):not([data-glass="off"]) #kuraHeaderToolsGroup.lg-tool-group {
-  background: var(--lg-pill-bg-light, rgba(255, 255, 255, 0.18)) !important;
-  -webkit-backdrop-filter: blur(var(--lg-blur, 12px)) saturate(var(--lg-sat, 2.0)) !important;
-  backdrop-filter: blur(var(--lg-blur, 12px)) saturate(var(--lg-sat, 2.0)) !important;
-  border: none !important;
-  box-shadow: 0 10px 22px -10px rgba(84, 56, 30, 0.18) !important;
+html:not(.dark):not([data-glass="off"])[data-lg-scrolled="1"] :is(.glass-nav, .header-bar-surface) {
+  box-shadow: 0 18px 40px -10px rgba(48, 30, 14, 0.24), 0 2px 8px rgba(48, 30, 14, 0.10) !important;
 }
 
-/* v3.84.0: Clean Full-Pixel 1px Specular Hairline (No Backdrop-Root Trap, No Dark-Mode Overlay Washout) */
-html:not([data-glass="off"]):not([data-lg-high-contrast="1"]) :is(#kuraHeaderToolsGroup, #brandHomeBtn, #btnOpenSplit, #kuraLgPopover, .lg-preview-mini-pill, .lg-preview-mini-action, .lg-preview-mini-bar) {
-  position: relative;
-  border-color: transparent !important;
-}
-html.dark:not([data-glass="off"]):not([data-lg-high-contrast="1"]) :is(#kuraHeaderToolsGroup, #brandHomeBtn, #btnOpenSplit, #kuraLgPopover, .lg-preview-mini-pill, .lg-preview-mini-action, .lg-preview-mini-bar)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 4;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.12) 48%, rgba(255, 255, 255, 0.34) 100%);
-}
-html:not(.dark):not([data-glass="off"]):not([data-lg-high-contrast="1"]) :is(#kuraHeaderToolsGroup, #brandHomeBtn, #btnOpenSplit, #kuraLgPopover, .lg-preview-mini-pill, .lg-preview-mini-action, .lg-preview-mini-bar)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 4;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.28) 48%, rgba(255, 255, 255, 0.72) 100%);
-}
-
-/* v3.84.0: Body-Level Sibling Adaptive Background-Sampling Optical Rim (ZERO Backdrop-Root Trap on iOS Safari!) */
-.kura-lg-adaptive-rim {
-  position: fixed;
-  pointer-events: none;
-  box-sizing: border-box;
-  border-radius: 9999px;
-  padding: 2.2px;
-  z-index: 60;
-  opacity: 0;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  -webkit-backdrop-filter: blur(2px) brightness(2.05) saturate(3.15) contrast(1.24);
-  backdrop-filter: blur(2px) brightness(2.05) saturate(3.15) contrast(1.24);
-  transition: opacity 0.16s ease;
-  will-change: transform, width, height, opacity;
-}
-html.dark .kura-lg-adaptive-rim {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.20) 100%);
-}
-html:not(.dark) .kura-lg-adaptive-rim {
-  -webkit-backdrop-filter: blur(2px) brightness(1.20) saturate(2.10) contrast(1.10);
-  backdrop-filter: blur(2px) brightness(1.20) saturate(2.10) contrast(1.10);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.38) 48%, rgba(255, 255, 255, 0.76) 100%);
-}
-html[data-glass="off"] .kura-lg-adaptive-rim,
-html[data-lg-high-contrast="1"] .kura-lg-adaptive-rim {
-  display: none !important;
-}
-
-/* v3.84.0: Visible Tap-Point Radial Illumination + Smooth Gel-Flex Bounce (Normal Blend, No Clipping of 1px Rim) */
-html:not([data-glass="off"]):not([data-lg-reduce-motion="1"]) :is(#kuraHeaderToolsGroup, #brandHomeBtn, #btnOpenSplit, .settings-back-btn, .lg-select-trigger, .glass-toggle-seg) {
-  overflow: visible;
-  position: relative;
-}
-html:not([data-glass="off"]):not([data-lg-reduce-motion="1"]) :is(#kuraHeaderToolsGroup, #brandHomeBtn, #btnOpenSplit, .settings-back-btn, .lg-select-trigger, .glass-toggle-seg)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 3;
-  opacity: 0;
-  background:
-    radial-gradient(circle 88px at var(--tap-x, 50%) var(--tap-y, 50%), rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.26) 40%, rgba(255, 255, 255, 0) 78%),
-    radial-gradient(ellipse 70% 55% at var(--tap-x, 50%) 118%, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0) 72%);
-  mix-blend-mode: normal;
-  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-}
-html:not([data-glass="off"]):not([data-lg-reduce-motion="1"]) :is(#kuraHeaderToolsGroup, #brandHomeBtn, #btnOpenSplit, .settings-back-btn, .lg-select-trigger, .glass-toggle-seg).is-energized::after {
-  opacity: 1;
-  transition: opacity 0.06s ease-out;
-}
-/* v3.84.0: WWDC25 2-Layer Optical Glass Bevel (Crisp 1.5px top rim + refracted white bottom rim; excludes .is-energized so Caustic Glow wins) */
-html.dark:not([data-glass="off"]):not([data-lg-high-contrast="1"]) :is(.glass-nav, nav.glass-nav#mainNavMobile, nav.glass-nav#mainNavDesktop, #kuraHeaderToolsGroup, #brandHomeBtn, #kuraLgPopover):not(.is-energized) {
-  border: none !important;
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
-    inset 1px 0 1px rgba(255, 255, 255, 0.12),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.20),
-    inset 0 9px 12px -8px rgba(255, 255, 255, 0.22),
-    inset 0 -10px 14px -10px rgba(255, 255, 255, 0.16),
-    0 0 0 0.5px rgba(0, 0, 0, 0.38),
-    0 16px 36px -12px rgba(0, 0, 0, 0.60),
-    0 3px 8px rgba(0, 0, 0, 0.28) !important;
-}
-html:not(.dark):not([data-glass="off"]):not([data-lg-high-contrast="1"]) :is(.glass-nav, nav.glass-nav#mainNavMobile, nav.glass-nav#mainNavDesktop, #kuraHeaderToolsGroup, #brandHomeBtn, #kuraLgPopover):not(.is-energized) {
-  border: none !important;
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 1),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.72),
-    inset 0 10px 14px -10px rgba(255, 255, 255, 0.92),
-    inset 0 -10px 14px -10px rgba(255, 255, 255, 0.55),
-    0 14px 30px -12px rgba(68, 44, 20, 0.20),
-    0 2px 6px rgba(68, 44, 20, 0.08) !important;
-}
-
-/* v3.84.0: WWDC25 External Caustic Press Glow (Light Radiates Outside Glass Edge Onto Background Surface) */
-html.dark:not([data-glass="off"]):not([data-lg-reduce-motion="1"]) :is(#kuraHeaderToolsGroup, #brandHomeBtn, #btnOpenSplit, .settings-back-btn).is-energized {
-  transform: scale(1.06, 1.03);
-  box-shadow:
-    inset 0 1.5px 3px rgba(255, 255, 255, 0.60),
-    inset 0 0 12px rgba(255, 255, 255, 0.20),
-    0 0 22px 2px rgba(255, 255, 255, 0.30),
-    0 18px 26px -10px rgba(255, 255, 255, 0.44),
-    0 6px 14px rgba(255, 255, 255, 0.16) !important;
-  transition: transform 0.28s cubic-bezier(0.22, 1.42, 0.36, 1), box-shadow 0.12s ease-out;
-}
-html:not([data-glass="off"]):not([data-lg-reduce-motion="1"]) #kuraHeaderToolsGroup.is-energized button {
-  filter: blur(1px);
-  opacity: 0.58;
-  transition: filter 0.22s ease, opacity 0.22s ease;
-}
-html:not(.dark):not([data-glass="off"]):not([data-lg-reduce-motion="1"]) :is(#kuraHeaderToolsGroup, #brandHomeBtn, #btnOpenSplit, .settings-back-btn).is-energized {
-  transform: scale(1.06, 1.03);
-  box-shadow:
-    inset 0 1.5px 3px rgba(255, 255, 255, 1),
-    inset 0 0 14px rgba(255, 255, 255, 0.88),
-    0 0 24px 3px rgba(255, 255, 255, 0.84),
-    0 16px 24px -10px rgba(255, 255, 255, 0.88),
-    0 12px 22px -8px rgba(60, 40, 20, 0.20) !important;
-  transition: transform 0.28s cubic-bezier(0.22, 1.42, 0.36, 1), box-shadow 0.12s ease-out;
-}
-
-/* v3.84.0: Crisp Accent Active Tab Legibility Across 0%-100% (hkM514hLvmk 00:00-00:06 & IrGYUq1mklk 08:32) */
-html:not([data-glass="off"]) .glass-nav .nav-item.active {
-  color: var(--accent, #0a84ff) !important;
-  font-weight: 700;
-}
-html.dark:not([data-glass="off"]) .glass-nav .nav-item.active {
-  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55));
-}
-html:not(.dark):not([data-glass="off"]) .glass-nav .nav-item.active {
-  filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.72));
-}
-html.dark:not([data-glass="off"]) .glass-nav .nav-item:not(.active) {
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
-}
-html:not(.dark):not([data-glass="off"]) .glass-nav .nav-item:not(.active) {
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.72);
-}
-html[data-glass="off"] #kuraHeaderToolsGroup.lg-tool-group {
-  background: var(--card-bg) !important;
-  border: 1px solid var(--border) !important;
-}
-html.dark[data-lg-high-contrast="1"]:not([data-glass="off"]) #kuraHeaderToolsGroup.lg-tool-group {
-  border: 1.5px solid rgba(255, 255, 255, 0.84) !important;
-}
-html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) #kuraHeaderToolsGroup.lg-tool-group {
-  border: 1.5px solid rgba(20, 18, 16, 0.72) !important;
-}
-/* Strip individual pill backgrounds/borders from the 3 grouped icons so they form ONE seamless Apple glass pill */
-#kuraHeaderToolsGroup .lg-tool-btn,
-#kuraHeaderToolsGroup #btnQuickSyncHeader,
-#kuraHeaderToolsGroup #btnOpenHelp,
-#kuraHeaderToolsGroup #btnGlobalEye {
-  width: 36px !important;
-  height: 36px !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  position: relative;
-  transition: background 0.18s ease, transform 0.24s cubic-bezier(0.22, 1.32, 0.36, 1), color 0.16s ease !important;
-}
-html.dark #kuraHeaderToolsGroup .lg-tool-btn:hover,
-html.dark #kuraHeaderToolsGroup .lg-tool-btn:active {
-  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 72%, transparent 100%) !important;
-  color: #ffffff !important;
-}
-html:not(.dark) #kuraHeaderToolsGroup .lg-tool-btn:hover,
-html:not(.dark) #kuraHeaderToolsGroup .lg-tool-btn:active {
-  background: radial-gradient(circle at 50% 50%, rgba(20, 18, 16, 0.12) 0%, rgba(20, 18, 16, 0.04) 72%, transparent 100%) !important;
-  color: #15110f !important;
-}
-#kuraHeaderToolsGroup .lg-tool-btn:active {
-  transform: scale(0.90) !important;
-}
-
-/* v3.84.0: Crisp Ultra-Clear 0% Icon & Label Legibility on Floating Glass Nav */
-html.dark:not([data-glass="off"]) .glass-nav .nav-item {
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
-}
-html:not(.dark):not([data-glass="off"]) .glass-nav .nav-item {
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
-}
-html.dark:not([data-glass="off"]) .glass-nav .glass-pill-slider {
-  background: rgba(255, 255, 255, 0.13) !important;
-  box-shadow: inset 0 0.8px 0.6px rgba(255, 255, 255, 0.28), 0 4px 12px -4px rgba(0, 0, 0, 0.42) !important;
-}
-html:not(.dark):not([data-glass="off"]) .glass-nav .glass-pill-slider {
-  background: rgba(20, 18, 16, 0.08) !important;
-  box-shadow: inset 0 0.8px 0.6px rgba(255, 255, 255, 0.88), 0 4px 10px -4px rgba(48, 30, 14, 0.14) !important;
-}
-
-/* v3.84.0: App-Wide Liquid Glass Sheen on Segmented Controls & Floating Back Pill */
-html.dark:not([data-glass="off"]) :is(.glass-toggle-seg, .settings-back-btn) {
-  background: var(--lg-pill-bg-dark, rgba(38, 34, 31, 0.18));
-  -webkit-backdrop-filter: blur(var(--lg-blur, 10px)) saturate(var(--lg-sat, 1.9));
-  backdrop-filter: blur(var(--lg-blur, 10px)) saturate(var(--lg-sat, 1.9));
-  box-shadow: inset 0 0.6px 0.5px rgba(255, 255, 255, 0.26);
-}
-html:not(.dark):not([data-glass="off"]) :is(.glass-toggle-seg, .settings-back-btn) {
-  background: var(--lg-pill-bg-light, rgba(255, 255, 255, 0.34));
-  -webkit-backdrop-filter: blur(var(--lg-blur, 10px)) saturate(var(--lg-sat, 1.9));
-  backdrop-filter: blur(var(--lg-blur, 10px)) saturate(var(--lg-sat, 1.9));
-  box-shadow: inset 0 0.6px 0.5px rgba(255, 255, 255, 0.88);
-}
-
-/* WWDC25 Progressive Blur Soft Edge Dissolve (content blurs & dissolves smoothly behind floating top/bottom bars) */
+/* WWDC25 Adaptive Scroll Edge Effects (soft dissolve behind floating header & bottom nav) */
 .kura-scroll-edge-top,
 .kura-scroll-edge-bottom {
   position: fixed;
@@ -6035,39 +5790,27 @@ html:not(.dark):not([data-glass="off"]) :is(.glass-toggle-seg, .settings-back-bt
   pointer-events: none;
   z-index: 25;
   opacity: 0;
-  -webkit-backdrop-filter: blur(16px) saturate(1.35);
-  backdrop-filter: blur(16px) saturate(1.35);
-  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .kura-scroll-edge-top {
   top: 0;
-  height: 84px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.88) 22%, rgba(0,0,0,0.52) 52%, rgba(0,0,0,0.16) 78%, rgba(0,0,0,0) 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.88) 22%, rgba(0,0,0,0.52) 52%, rgba(0,0,0,0.16) 78%, rgba(0,0,0,0) 100%);
+  height: 78px;
 }
 .kura-scroll-edge-bottom {
   bottom: 0;
   height: 98px;
-  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,0.88) 22%, rgba(0,0,0,0.52) 52%, rgba(0,0,0,0.16) 78%, rgba(0,0,0,0) 100%);
-  mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,0.88) 22%, rgba(0,0,0,0.52) 52%, rgba(0,0,0,0.16) 78%, rgba(0,0,0,0) 100%);
 }
 html.dark:not([data-glass="off"]) .kura-scroll-edge-top {
-  background:
-    radial-gradient(ellipse 58% 90% at 50% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 42%, rgba(255, 255, 255, 0) 76%),
-    linear-gradient(to bottom, rgba(14, 11, 9, 0.64) 0%, rgba(14, 11, 9, 0.24) 55%, rgba(14, 11, 9, 0) 100%);
+  background: linear-gradient(to bottom, rgba(16, 13, 11, 0.76) 0%, rgba(16, 13, 11, 0.34) 55%, rgba(16, 13, 11, 0) 100%);
 }
 html.dark:not([data-glass="off"]) .kura-scroll-edge-bottom {
-  background:
-    radial-gradient(ellipse 58% 90% at 50% 100%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 42%, rgba(255, 255, 255, 0) 76%),
-    linear-gradient(to top, rgba(14, 11, 9, 0.68) 0%, rgba(14, 11, 9, 0.26) 55%, rgba(14, 11, 9, 0) 100%);
+  background: linear-gradient(to top, rgba(16, 13, 11, 0.80) 0%, rgba(16, 13, 11, 0.36) 56%, rgba(16, 13, 11, 0) 100%);
 }
 html:not(.dark):not([data-glass="off"]) .kura-scroll-edge-top {
-  background:
-    radial-gradient(ellipse 62% 92% at 50% 0%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.42) 48%, rgba(255, 255, 255, 0) 82%);
+  background: linear-gradient(to bottom, rgba(247, 244, 239, 0.86) 0%, rgba(247, 244, 239, 0.42) 55%, rgba(247, 244, 239, 0) 100%);
 }
 html:not(.dark):not([data-glass="off"]) .kura-scroll-edge-bottom {
-  background:
-    radial-gradient(ellipse 62% 92% at 50% 100%, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.44) 48%, rgba(255, 255, 255, 0) 82%);
+  background: linear-gradient(to top, rgba(247, 244, 239, 0.90) 0%, rgba(247, 244, 239, 0.44) 56%, rgba(247, 244, 239, 0) 100%);
 }
 html:not([data-glass="off"])[data-lg-scrolled="1"] .kura-scroll-edge-top { opacity: 1; }
 html:not([data-glass="off"])[data-lg-has-below="1"] .kura-scroll-edge-bottom { opacity: 1; }
@@ -6075,7 +5818,7 @@ html[data-glass="off"] .kura-scroll-edge-top,
 html[data-glass="off"] .kura-scroll-edge-bottom { display: none !important; }
 
 /* =========================================================================
-   KURA v3.84.0 — GROUND-UP APPLE iOS 27 & WWDC25 LIQUID GLASS ENGINE
+   KURA v3.85.0 — GROUND-UP APPLE iOS 27 & WWDC25 LIQUID GLASS ENGINE
    ========================================================================= */
 
 /* 1. WWDC25 Tap-to-Energize Illumination ("Illuminates from Within") + Neighbor Spill + Apple Spring Gel-Flex */
@@ -6115,83 +5858,29 @@ html:not([data-glass="off"]) .lg-neighbor-spill {
   box-shadow: 0 0 18px -4px rgba(255, 255, 255, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.36) !important;
 }
 
-/* 2. WWDC25 Selective Colored Liquid Glass Tinting for Primary Floating CTA (#btnQuickLog) */
+/* 2. WWDC25 Selective Tinting for Primary Floating CTA (#btnQuickLog) */
 html:not([data-glass="off"]) #btnQuickLog {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--accent) 76%, rgba(255, 255, 255, 0.24)) 0%,
-    color-mix(in srgb, var(--accent) 82%, transparent) 100%
-  ) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(1.85) !important;
-  backdrop-filter: blur(16px) saturate(1.85) !important;
-  border: 1px solid rgba(255, 255, 255, 0.34) !important;
   box-shadow:
-    0 12px 28px -6px color-mix(in srgb, var(--accent) 56%, transparent),
-    inset 0 1.2px 1px rgba(255, 255, 255, 0.56),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.16) !important;
+    0 12px 28px -8px color-mix(in srgb, var(--accent) 58%, transparent),
+    inset 0 1px 1px rgba(255, 255, 255, 0.48) !important;
 }
 
-/* 3. WWDC25 & iOS 27 Origin-Locked Fluid Morphing (03:54-04:04, 05:50) for Modals, Confirm & Popovers */
+/* 3. WWDC25 Inline Fluid Morphing (03:54-04:04) for Modals & Confirm Dialogs */
 @keyframes kuraLgMorphIn {
   0% {
     opacity: 0;
-    transform: translate3d(var(--morph-dx, 0px), var(--morph-dy, 12px), 0) scale(0.84);
-    border-radius: 34px;
-    filter: blur(5px);
+    transform: scale(0.84);
+    filter: blur(6px);
   }
-  64% {
+  65% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1.016);
-    border-radius: 24px;
+    transform: scale(1.018);
     filter: blur(0px);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    border-radius: 24px;
+    transform: scale(1);
     filter: blur(0px);
-  }
-}
-@keyframes kuraLgPopoverMorphIn {
-  0% {
-    opacity: 0.18;
-    transform: translate3d(var(--morph-dx, 0px), var(--morph-dy, 0px), 0) scale(var(--morph-sx, 0.58), var(--morph-sy, 0.30));
-    border-radius: 34px;
-    filter: blur(4px);
-  }
-  62% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1.015, 1.012);
-    border-radius: 20px;
-    filter: blur(0px);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1, 1);
-    border-radius: 20px;
-    filter: blur(0px);
-  }
-}
-@keyframes kuraLgPopoverMorphOut {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1, 1);
-    border-radius: 20px;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--morph-dx, 0px), var(--morph-dy, 0px), 0) scale(var(--morph-sx, 0.62), var(--morph-sy, 0.34));
-    border-radius: 32px;
-  }
-}
-@keyframes kuraLgPopoverItemIn {
-  0% {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 html:not([data-glass="off"]):not([data-lg-reduce-motion="1"]) #modalPanel.lg-morph-in,
@@ -6363,35 +6052,19 @@ html[data-lg-reduce-motion="1"] :is(.glass-pill-slider, .lg-illuminate, .lg-slid
   overflow: hidden;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
 }
-.lg-slider-track::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 9999px;
-  transform: translate(-50%, -50%);
-  background: rgba(255, 255, 255, 0.48);
-  pointer-events: none;
-  z-index: 1;
-}
 .lg-slider-fill {
   position: absolute;
-  left: 50%;
+  left: 0;
   top: 0;
   bottom: 0;
-  width: 7px;
-  transform: translateX(-50%);
+  width: 50%;
   border-radius: 9999px;
-  z-index: 2;
-  background: linear-gradient(90deg, #0a84ff, color-mix(in srgb, var(--accent, #0a84ff) 70%, #38bdf8));
+  background: linear-gradient(90deg, var(--accent, #0a84ff), color-mix(in srgb, var(--accent, #0a84ff) 74%, #38bdf8));
 }
 .lg-slider-thumb {
   position: absolute;
   top: 50%;
   left: 50%;
-  z-index: 4;
   width: 38px;
   height: 24px;
   border-radius: 9999px;
@@ -6409,59 +6082,25 @@ html[data-lg-reduce-motion="1"] :is(.glass-pill-slider, .lg-illuminate, .lg-slid
               border-color 0.16s ease,
               transform 0.28s cubic-bezier(0.22, 1.38, 0.36, 1);
 }
-/* iOS 27 True Crystal Lens Lift on Drag (04:50 & 07:20) — Ultra-Clear Hollow Optical Capsule */
-.lg-slider-thumb::before,
-.lg-slider-thumb::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.18s ease;
-}
-.lg-slider-thumb::before {
-  padding: 1px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(255, 255, 255, 0.14) 48%,
-    rgba(130, 212, 255, 0.62) 100%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-.lg-slider-thumb::after {
-  inset: 2px 6px auto 6px;
-  height: 38%;
-  border-radius: 9999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 100%);
-}
+/* iOS 27 & WWDC25 (04:24-04:30) Authentic Refractive Crystal Lens Lift on Drag */
 .lg-slider-track-wrap.is-dragging .lg-slider-thumb {
-  width: 56px;
-  height: 34px;
-  transform: translate(-50%, -50%) scale(1.02);
+  width: 54px;
+  height: 32px;
   background: radial-gradient(
-    ellipse 78% 70% at 50% 48%,
-    rgba(255, 255, 255, 0.015) 0%,
-    rgba(255, 255, 255, 0.04) 64%,
-    rgba(255, 255, 255, 0.22) 100%
+    ellipse 74% 66% at 50% 42%,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.10) 60%,
+    rgba(255, 255, 255, 0.28) 100%
   );
-  -webkit-backdrop-filter: blur(0.6px) saturate(2.45) contrast(1.12) brightness(1.08);
-  backdrop-filter: blur(0.6px) saturate(2.45) contrast(1.12) brightness(1.08);
-  border: 0.75px solid rgba(255, 255, 255, 0.76);
+  -webkit-backdrop-filter: blur(2.5px) saturate(2.05) brightness(1.10);
+  backdrop-filter: blur(2.5px) saturate(2.05) brightness(1.10);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow:
-    0 12px 26px -4px rgba(0, 0, 0, 0.36),
-    0 2px 8px -1px rgba(0, 0, 0, 0.22),
-    inset 0 1.4px 1.6px rgba(255, 255, 255, 0.88),
-    inset 0 -1.6px 2.2px rgba(72, 196, 255, 0.42),
-    inset 1.2px 0 1.2px rgba(255, 255, 255, 0.45),
-    inset -1.2px 0 1.2px rgba(112, 214, 255, 0.48);
-}
-.lg-slider-track-wrap.is-dragging .lg-slider-thumb::before,
-.lg-slider-track-wrap.is-dragging .lg-slider-thumb::after {
-  opacity: 1;
+    0 12px 26px -4px rgba(0, 0, 0, 0.38),
+    inset 0 1.6px 2px rgba(255, 255, 255, 0.92),
+    inset 1.6px 0 1.4px rgba(255, 118, 84, 0.78),
+    inset -1.6px 0 1.4px rgba(72, 206, 255, 0.84),
+    inset 0 -1.4px 2px rgba(178, 132, 255, 0.42);
 }
 html[data-lg-reduce-motion="1"] .lg-slider-track-wrap.is-dragging .lg-slider-thumb {
   width: 40px;
@@ -6535,225 +6174,13 @@ html[data-glass="off"] .kura-glass-switch.is-on {
   left: 23px;
 }
 
-/* =========================================================================
-   KURA v3.84.0 — APP-WIDE APPLE iOS 27 LIQUID GLASS DROPDOWNS, MODALS & TOASTS
-   ========================================================================= */
-
-/* 1. Custom Liquid Glass Dropdown Trigger (replaces native <select> visually) */
-select.kura-lg-select-native {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-  pointer-events: none !important;
-}
-.lg-select-trigger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 34px;
-  padding: 6px 12px;
-  border-radius: 9999px;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.25;
-  cursor: pointer;
-  user-select: none;
-  text-align: left;
-  max-width: 100%;
-  color: var(--txt-ink);
-  transition: transform 0.28s cubic-bezier(0.22, 1.38, 0.36, 1), background 0.18s ease, border-color 0.18s ease, box-shadow 0.22s ease;
-}
-.lg-select-trigger.lg-select-block {
-  display: flex;
-  width: 100%;
-  border-radius: 14px;
-  min-height: 38px;
-  padding: 8px 12px;
-}
-html.dark:not([data-glass="off"]) .lg-select-trigger {
-  background: var(--lg-pill-bg-dark, rgba(54, 47, 42, 0.45));
-  -webkit-backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.75));
-  backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.75));
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0.5px rgba(255, 255, 255, 0.26);
-}
-html:not(.dark):not([data-glass="off"]) .lg-select-trigger {
-  background: var(--lg-pill-bg-light, rgba(255, 255, 255, 0.58));
-  -webkit-backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.75));
-  backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.75));
-  border: 1px solid rgba(20, 18, 16, 0.14);
-  box-shadow: 0 6px 16px -8px rgba(48, 30, 14, 0.16), inset 0 1px 0.5px rgba(255, 255, 255, 0.85);
-}
-html[data-glass="off"] .lg-select-trigger {
-  background: var(--surface, var(--muted-bg));
-  border: 1px solid var(--border);
-}
-html.dark[data-lg-high-contrast="1"]:not([data-glass="off"]) .lg-select-trigger {
-  border-color: rgba(255, 255, 255, 0.72) !important;
-}
-html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) .lg-select-trigger {
-  border-color: rgba(20, 18, 16, 0.62) !important;
-}
-.lg-select-trigger-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  flex: 1;
-  min-width: 0;
-}
-.lg-select-chevron {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-  opacity: 0.72;
-  transition: transform 0.26s cubic-bezier(0.22, 1.28, 0.36, 1);
-}
-.lg-select-trigger[aria-expanded="true"] .lg-select-chevron {
-  transform: rotate(180deg);
-}
-
-/* 2. Floating WWDC25 Liquid Glass Popover Menu (#kuraLgPopover) */
-#kuraLgPopover {
-  position: fixed;
-  z-index: 120;
-  min-width: 170px;
-  max-width: min(320px, calc(100vw - 24px));
-  max-height: min(320px, 52vh);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 6px;
-  border-radius: 20px;
-  display: none;
-  flex-direction: column;
-  gap: 2px;
-  contain: layout style;
-}
-#kuraLgPopover.is-open {
-  display: flex;
-}
-html:not([data-glass="off"]):not([data-lg-reduce-motion="1"]) #kuraLgPopover.is-open {
-  animation: kuraLgPopoverMorphIn 0.34s cubic-bezier(0.22, 1.22, 0.36, 1) both;
-  will-change: transform, opacity, border-radius;
-}
-html:not([data-glass="off"]):not([data-lg-reduce-motion="1"]) #kuraLgPopover.is-closing {
-  animation: kuraLgPopoverMorphOut 0.16s cubic-bezier(0.4, 0, 0.85, 0.6) both;
-  pointer-events: none;
-}
-html:not([data-glass="off"]):not([data-lg-reduce-motion="1"]) #kuraLgPopover.is-open .lg-popover-item {
-  animation: kuraLgPopoverItemIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--item-idx, 0) * 16ms);
-}
-html.dark:not([data-glass="off"]) #kuraLgPopover {
-  background: color-mix(in srgb, var(--lg-nav-bg-dark, rgba(34, 29, 25, 0.72)) 82%, rgba(20, 17, 15, 0.62));
-  -webkit-backdrop-filter: blur(calc(var(--lg-blur, 20px) + 6px)) saturate(var(--lg-sat, 1.8));
-  backdrop-filter: blur(calc(var(--lg-blur, 20px) + 6px)) saturate(var(--lg-sat, 1.8));
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  box-shadow:
-    0 22px 48px -12px rgba(0, 0, 0, 0.68),
-    inset 0 1px 0.8px rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0.8px rgba(255, 255, 255, 0.08);
-  color: #f8f6f2;
-}
-html:not(.dark):not([data-glass="off"]) #kuraLgPopover {
-  background: color-mix(in srgb, var(--lg-nav-bg-light, rgba(255, 255, 255, 0.78)) 86%, rgba(255, 255, 255, 0.56));
-  -webkit-backdrop-filter: blur(calc(var(--lg-blur, 20px) + 6px)) saturate(var(--lg-sat, 1.8));
-  backdrop-filter: blur(calc(var(--lg-blur, 20px) + 6px)) saturate(var(--lg-sat, 1.8));
-  border: 1px solid rgba(20, 18, 16, 0.14);
-  box-shadow:
-    0 20px 44px -12px rgba(48, 30, 14, 0.26),
-    inset 0 1px 0.8px rgba(255, 255, 255, 0.94);
-  color: #181411;
-}
-html[data-glass="off"] #kuraLgPopover {
-  background: var(--modal-bg, #1b1714);
-  border: 1px solid var(--border);
-  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.45);
-  color: var(--txt-ink);
-}
-html.dark[data-lg-high-contrast="1"]:not([data-glass="off"]) #kuraLgPopover {
-  border-color: rgba(255, 255, 255, 0.76) !important;
-}
-html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) #kuraLgPopover {
-  border-color: rgba(20, 18, 16, 0.66) !important;
-}
-.lg-popover-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 9px 12px;
-  border-radius: 13px;
-  font-size: 13px;
-  font-weight: 500;
-  text-align: left;
-  background: transparent;
-  color: inherit;
-  border: none;
-  cursor: pointer;
-  transition: background 0.14s ease, transform 0.18s cubic-bezier(0.22, 1.38, 0.36, 1);
-}
-.lg-popover-item:hover,
-.lg-popover-item:focus-visible {
-  background: rgba(255, 255, 255, 0.14);
-  outline: none;
-}
-html:not(.dark) .lg-popover-item:hover,
-html:not(.dark) .lg-popover-item:focus-visible {
-  background: rgba(20, 18, 16, 0.08);
-}
-.lg-popover-item:active {
-  transform: scale(0.98);
-}
-.lg-popover-item.is-selected {
-  font-weight: 700;
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
-}
-.lg-popover-check {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-  color: var(--accent);
-}
-
-/* 3. App-Wide Liquid Glass Modals & Toast Notifications (synchronized with iOS 27 Clear <-> Tinted) */
-html.dark:not([data-glass="off"]) .modal-panel,
-html.dark:not([data-glass="off"]) #toast {
-  background: color-mix(in srgb, var(--lg-nav-bg-dark, rgba(32, 27, 23, 0.76)) 74%, rgba(18, 15, 13, 0.72)) !important;
-  -webkit-backdrop-filter: blur(calc(var(--lg-blur, 22px) + 6px)) saturate(var(--lg-sat, 1.72)) !important;
-  backdrop-filter: blur(calc(var(--lg-blur, 22px) + 6px)) saturate(var(--lg-sat, 1.72)) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  box-shadow: 0 26px 64px -14px rgba(0, 0, 0, 0.76), inset 0 1px 0.8px rgba(255, 255, 255, 0.30) !important;
-}
-html:not(.dark):not([data-glass="off"]) .modal-panel,
-html:not(.dark):not([data-glass="off"]) #toast {
-  background: color-mix(in srgb, var(--lg-nav-bg-light, rgba(255, 255, 255, 0.84)) 82%, rgba(255, 255, 255, 0.68)) !important;
-  -webkit-backdrop-filter: blur(calc(var(--lg-blur, 22px) + 6px)) saturate(var(--lg-sat, 1.72)) !important;
-  backdrop-filter: blur(calc(var(--lg-blur, 22px) + 6px)) saturate(var(--lg-sat, 1.72)) !important;
-  border: 1px solid rgba(20, 18, 16, 0.14) !important;
-  box-shadow: 0 22px 52px -14px rgba(48, 30, 14, 0.24), inset 0 1px 0.8px rgba(255, 255, 255, 0.94) !important;
-}
-html.dark[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-panel, #toast) {
-  border-color: rgba(255, 255, 255, 0.74) !important;
-}
-html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-panel, #toast) {
-  border-color: rgba(20, 18, 16, 0.64) !important;
-}
-
 </style>
   <script src="https://unpkg.com/lucide@0.469.0"></script>
   
   <meta name="theme-color" content="#090C12" />
-  <link rel="manifest" href="manifest.json?v=3.84.0" />
-  <link rel="icon" type="image/png" href="favicon.png?v=3.84.0" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.84.0" />
+  <link rel="manifest" href="manifest.json?v=3.85.0" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3.85.0" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.85.0" />
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -7430,19 +6857,17 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
           </nav>
         </div>
 
-        <!-- Header Right Actions (Apple iOS 26/27 Grouped Floating Glass Utility Pill) -->
+        <!-- Header Right Actions -->
         <div class="flex items-center gap-1.5 shrink-0">
-          <div id="kuraHeaderToolsGroup" class="lg-tool-group inline-flex items-center rounded-full p-[3px] gap-0.5" role="group" aria-label="Quick tools">
-            <button id="btnQuickSyncHeader" class="tap lg-tool-btn w-9 h-9 rounded-full flex items-center justify-center txt-sub hover:txt-ink" title="ซิงก์จาก Google Sheet">
-              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            </button>
-            <button id="btnOpenHelp" class="tap lg-tool-btn flex w-9 h-9 rounded-full items-center justify-center txt-sub hover:txt-ink" title="คู่มือใช้งาน Kura">
-              <i data-lucide="help-circle" class="w-4 h-4"></i>
-            </button>
-            <button id="btnGlobalEye" class="tap lg-tool-btn w-9 h-9 rounded-full flex items-center justify-center txt-sub hover:txt-ink" title="Privacy (H)">
-              <i data-lucide="eye" class="w-4 h-4"></i>
-            </button>
-          </div>
+          <button id="btnQuickSyncHeader" class="tap lg-pill w-8 h-8 rounded-full flex items-center justify-center txt-sub hover:txt-ink" title="ซิงก์จาก Google Sheet">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          </button>
+          <button id="btnOpenHelp" class="tap lg-pill flex w-8 h-8 rounded-full items-center justify-center txt-sub hover:txt-ink" title="คู่มือใช้งาน Kura">
+            <i data-lucide="help-circle" class="w-4 h-4"></i>
+          </button>
+          <button id="btnGlobalEye" class="tap lg-pill w-8 h-8 rounded-full flex items-center justify-center txt-sub hover:txt-ink" title="Privacy (H)">
+            <i data-lucide="eye" class="w-4 h-4"></i>
+          </button>
           <button id="btnOpenSplit" class="tap lg-pill hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium">
             <i data-lucide="git-fork" class="w-3.5 h-3.5"></i>
             <span data-i18n="btn_split">แบ่งเงิน</span>
@@ -7975,7 +7400,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
           <div id="kuraVersionCard" class="k-card mt-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="font-semibold txt-ink">Kura</span>
-              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.84.0</span>
+              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.85.0</span>
             </div>
             <button id="btnCheckUpdateReload373" type="button" class="tap lg-pill px-3 py-1.5 rounded-full text-[11px] font-medium txt-ink inline-flex items-center gap-1.5">
               <i data-lucide="rotate-cw" class="w-3 h-3"></i>
@@ -8212,7 +7637,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
                 <div class="text-sm font-semibold txt-ink" data-i18n="hide_dec">ซ่อนทศนิยม (.00)</div>
                 <div class="text-xs txt-sub" data-i18n="hide_dec_sub">แสดงตัวเลขจำนวนเต็มเพื่อความสะอาดตา</div>
               </div>
-              <button id="btnToggleDec" type="button" role="switch" aria-checked="false" aria-label="Hide Decimals" class="kura-glass-switch"><span class="kura-glass-thumb"></span></button>
+              <button id="btnToggleDec" class="tap lg-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">ปิดอยู่</button>
             </div>
           </div>
         </div>
@@ -8229,7 +7654,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
                 <div class="text-sm font-semibold txt-ink" data-i18n="start_hidden">ซ่อนยอดเงินอัตโนมัติตอนเปิดแอป</div>
                 <div class="text-xs txt-sub" data-i18n="start_hidden_sub">เหมาะสำหรับเปิดดูในที่สาธารณะ (แตะยอดรวม 2 ครั้งเพื่อแสดง)</div>
               </div>
-              <button id="btnToggleStartHidden" type="button" role="switch" aria-checked="false" aria-label="Start Hidden" class="kura-glass-switch"><span class="kura-glass-thumb"></span></button>
+              <button id="btnToggleStartHidden" class="tap lg-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">ปิดอยู่</button>
             </div>
             <div class="p-4 flex items-center justify-between gap-3">
               <div>
@@ -8963,18 +8388,23 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
           uniform float u_fringe;
           uniform float u_pinchScale;
 
-          vec2 sampleContinuousBevelLens(vec2 c, vec2 n, float r, float zoom, float halfH) {
-            // v3.74.0: C0-continuous strictly monotonic convex-center + beveled-rim lens:
-            // h(r) = (1/zoom)*r + (1 - 1/zoom)*r^4
-            // h(0) = 0, h(1) = 1.0 EXACTLY, h'(r) >= 1/zoom > 0 everywhere on [0, 1]:
-            // -> Magnifies center ~1.18x, compresses smoothly at glass bevel, meets r=1.0 with ZERO jump & ZERO double image!
-            float invZ = 1.0 / max(zoom, 1.0);
-            float r2 = r * r;
-            float rSrc = invZ * r + (1.0 - invZ) * (r2 * r2);
-            vec2 ps = c + n * rSrc;
-            float sx = u_lensCx + ps.x * halfH;
-            float sy = u_navSize.y * 0.5 + ps.y * halfH;
-            return vec2(sx / max(u_navSize.x, 1.0), sy / max(u_navSize.y, 1.0));
+          // v3.85.0: Exact yinchao Circular-Arc Meniscus Snell Refraction
+          // Thickness = 20.0px outer curved wall -> 0% flat un-stretched center, dramatic outer wall bend & RGB dispersion!
+          vec2 sampleYinchaoMeniscus(vec2 pos, vec2 n, float distIn, float halfH, float iorEff) {
+            float thick = min(20.0, halfH * 0.88);
+            float u = 1.0 - clamp(distIn / max(1.0, thick), 0.0, 1.0);
+            if (u <= 0.0005) {
+              return vec2(pos.x / max(u_navSize.x, 1.0), pos.y / max(u_navSize.y, 1.0));
+            }
+            float hNorm = sqrt(max(0.002, 1.0 - u * u));
+            float slope = u / max(0.20, hNorm);
+            vec3 N = normalize(vec3(n * slope, 1.0));
+            vec3 I = vec3(0.0, 0.0, -1.0);
+            vec3 rVec = refract(I, N, 1.0 / iorEff);
+            // Backdrop Gap 0.05 * 20px = 1.0px base + optical dome depth
+            float optDepth = (thick * (0.45 + 0.90 * hNorm) + 1.0) * u_strength;
+            vec2 refrPos = pos + (rVec.xy / max(0.18, -rVec.z)) * optDepth;
+            return vec2(refrPos.x / max(u_navSize.x, 1.0), refrPos.y / max(u_navSize.y, 1.0));
           }
 
           float sampleFilled(vec2 uv) {
@@ -8999,11 +8429,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
             return v / max(length(v), 0.0001);
           }
 
-          // Dynamic directional ultra-thin outer bar rim:
-          // - Curved left/right semicircular ends: cool dark-navy/black base blending with backdrop
-          // - Top & bottom edges: ultra-thin whisper-white hairline
           vec4 evalBarRim(float sd, vec2 barN, float widthScale) {
-            // v3.84.0: Exact 1.0px anti-aliased directional rim matching CSS ::before (padding: 1px) 1:1 -> ZERO thickness snap!
             float halfW = 0.50 * widthScale;
             float line = smoothstep(-0.50 - halfW - 0.35, -0.50 - halfW + 0.35, sd)
                        * (1.0 - smoothstep(-0.50 + halfW - 0.35, -0.50 + halfW + 0.35, sd));
@@ -9032,11 +8458,11 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
           }
 
           void main() {
-            // Full-Bar Single-Pass SDF: canvas spans [navSize + (36, 28)] with (-18, -14) padding
+            // Exact v3.77.0 Full-Bar Single-Pass SDF: canvas spans [navSize + (36, 28)] with (-18, -14) padding
             vec2 canvasSize = u_navSize + vec2(36.0, 28.0);
             vec2 pos = v_uv * canvasSize - vec2(18.0, 14.0);
 
-            // Exact Stadium Capsule SDF: circular semicircular end-caps at ANY stretch width!
+            // Exact v3.77.0 Stadium Capsule SDF (Radius 50%, Smoothing 100%)
             float halfH = max(8.0, u_pillSize.y * 0.5);
             float aspect = max(1.0, u_pillSize.x / max(u_pillSize.y, 1.0));
             float halfSegNorm = max(0.0, aspect - 1.0);
@@ -9046,116 +8472,112 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
             float r = length(d);
             float distPx = (r - 1.0) * halfH;
 
-            // v3.84.0: Native CSS bar background & backdrop-filter stay 100% ON (0.0 RGB bar flash!)
-            // OUTSIDE DROPLET (distPx > 0.75): draw directional bar rim + soft diffused liquid water-edge bloom halo!
+            // OUTSIDE DROPLET (distPx > 0.75): exact v3.77.0 1px directional bar rim + soft yinchao Shadow (Intensity 15%, Spread 25, Offset 0,-10)
             if (distPx > 0.75) {
               float sdBarOut = sdfBar(pos, u_navSize);
               vec2 barNOut = sdfBarNormal(pos, u_navSize);
               vec4 rimOut = evalBarRim(sdBarOut, barNOut, 1.0);
-              float bloomEnv = exp(-pow(max(0.0, distPx - 0.65) / 4.4, 2.0)) * smoothstep(0.08, 0.55, u_strength);
-              float bloomA = bloomEnv * (u_isDark > 0.5 ? 0.24 : 0.34);
-              vec3 bloomCol = vec3(1.0, 0.995, 0.99);
-              vec3 outRgbB = rimOut.rgb + bloomCol * bloomA * (1.0 - rimOut.a);
-              float outAB = clamp(rimOut.a + bloomA * (1.0 - rimOut.a), 0.0, 1.0);
-              if (outAB < 0.004) discard;
-              gl_FragColor = vec4(outRgbB, outAB);
+
+              vec2 pSh = (pos - vec2(u_lensCx, u_navSize.y * 0.5 + 4.5)) / halfH;
+              vec2 cSh = vec2(clamp(pSh.x, -halfSegNorm, halfSegNorm), 0.0);
+              float distSh = max(0.0, (length(pSh - cSh) - 1.0) * halfH);
+              float shadA = exp(-pow(distSh / 9.5, 2.0)) * 0.15 * u_strength;
+              vec4 shadOut = vec4(vec3(0.0), shadA);
+
+              vec3 outRgb = rimOut.rgb + shadOut.rgb * (1.0 - rimOut.a);
+              float outA = rimOut.a + shadOut.a * (1.0 - rimOut.a);
+              if (outA < 0.004) discard;
+              gl_FragColor = vec4(outRgb, outA);
               return;
             }
 
-            // INSIDE DROPLET (distPx <= 0.75): FULL Edge-Pinch + FULL Filled-Icon Magnification & RGB Refraction!
+            // INSIDE DROPLET (distPx <= 0.75):
+            // 1. Exact yinchao Glass Material: Thickness 20, IOR 1.40, Dispersion 7.00, Tint #ffffff00 (0%), Blur 0 (0% flat center!)
             float mask = 1.0 - smoothstep(-0.75, 0.75, distPx);
             float rClamped = min(r, 1.0);
+            float distIn = max(0.0, -distPx);
             vec2 n = d / max(r, 0.0001);
 
-            // v3.84.0: Apple iOS 26/27 True Crystal Droplet Magnification & Real Icon RGB Prism Dispersion
-            float zoomG = 1.0 + 0.42 * u_strength;
-            float fringeZoom = 0.105 * u_fringe * u_strength;
-            float zoomR = zoomG + fringeZoom;
-            float zoomB = max(1.0, zoomG - fringeZoom);
-
-            vec2 uvR = sampleContinuousBevelLens(c, n, rClamped, zoomR, halfH);
-            vec2 uvG = sampleContinuousBevelLens(c, n, rClamped, zoomG, halfH);
-            vec2 uvB = sampleContinuousBevelLens(c, n, rClamped, zoomB, halfH);
+            float ior = 1.40;
+            float disp = 0.049 * clamp(u_fringe, 0.7, 1.5); // Dispersion 7.00
+            vec2 uvR = sampleYinchaoMeniscus(pos, n, distIn, halfH, ior - disp);
+            vec2 uvG = sampleYinchaoMeniscus(pos, n, distIn, halfH, ior);
+            vec2 uvB = sampleYinchaoMeniscus(pos, n, distIn, halfH, ior + disp);
             float aR = sampleFilled(uvR);
             float aG = sampleFilled(uvG);
             float aB = sampleFilled(uvB);
 
-            // C1-tangent-smooth inward edge-pinch (บีบขอบโค้งบิดจริง): stronger 4.2px liquid refraction bend
-            float pinchEnv = pow(max(0.0, sin(rClamped * 3.14159265)), 1.28);
-            vec2 barRefrPos = pos + n * (u_strength * 4.2 * pinchEnv);
+            // 2. Exact v3.77.0 C1-tangent-smooth Pinched Dock Rim (barRefrPos)
+            float pinchEnv = pow(max(0.0, sin(rClamped * 3.14159265)), 1.35);
+            vec2 barRefrPos = pos + n * (u_strength * 2.5 * pinchEnv);
             float sdBarIn = sdfBar(barRefrPos, u_navSize);
             vec2 barNIn = sdfBarNormal(barRefrPos, u_navSize);
-            float barMaskIn = (1.0 - smoothstep(-0.85, 0.85, sdBarIn)) * mask;
-            vec4 rimIn = evalBarRim(sdBarIn, barNIn, 1.02);
-            rimIn *= mask;
+            vec4 rimIn = evalBarRim(sdBarIn, barNIn, 1.02) * mask;
 
-            // Ultra-clear crystal glass overhang (zero milky haze, lets background & content shine through!)
-            float glassOverhangA = (1.0 - barMaskIn) * (u_isDark > 0.5 ? 0.032 : 0.042) * mask * u_strength;
-            vec3 glassOverhangCol = u_isDark > 0.5 ? vec3(0.18, 0.17, 0.16) : vec3(1.0, 1.0, 1.0);
+            // Tint = #ffffff00 (0% white haze inside droplet!)
+            vec3 bgRgb = rimIn.rgb;
+            float bgA = rimIn.a;
 
-            vec3 bgRgb = glassOverhangCol * glassOverhangA;
-            float bgA = glassOverhangA;
+            // 3. Outer Meniscus Profile & Clamped Reflection (Intensity 20, Range 30, Hardness 20)
+            float thick = min(20.0, halfH * 0.88);
+            float uWall = 1.0 - clamp(distIn / max(1.0, thick), 0.0, 1.0);
+            float fresnel = clamp(pow(uWall, 2.8), 0.0, 1.0) * 0.20 * u_strength;
 
-            // Composite pinched 1px directional bar rim inside droplet
-            bgRgb = rimIn.rgb + bgRgb * (1.0 - rimIn.a);
-            bgA = rimIn.a + bgA * (1.0 - rimIn.a);
-
-            // v3.84.0: Zero fake purple/violet perimeter haze! Pure crystal-white Apple optical rim;
-            // real rainbow RGB chromatic dispersion comes strictly from refracted icons/labels (aR/aG/aB)!
+            // Subtle chromatic prism whisper hugging the outer curved meniscus edge (Dispersion 7.00)
             float ang = atan(n.y, n.x);
-            float specArc = 0.5 + 0.5 * cos(ang * 2.0 + u_glareX * 1.4);
-            float innerBevel = exp(-pow((distPx + 0.95) / 1.45, 2.0)) * (0.45 + 0.55 * specArc);
-            vec3 fringeRgb = vec3(1.00, 0.995, 0.99) * innerBevel;
-            float fringeA = clamp(innerBevel * 0.34, 0.0, 1.0) * u_strength * (u_isDark > 0.5 ? 0.52 : 0.64) * mask;
+            float prismDir = 0.5 + 0.5 * cos(ang + u_glareX * 1.6);
+            float edgeRed  = exp(-pow((distIn - 0.85) / 0.95, 2.0)) * (0.45 + 0.55 * prismDir);
+            float edgeCyan = exp(-pow((distIn - 2.15) / 1.15, 2.0)) * (0.45 + 0.55 * (1.0 - prismDir));
+            vec3 fringeRgb = vec3(1.00, 0.46, 0.32) * edgeRed + vec3(0.28, 0.80, 1.00) * edgeCyan;
+            float fringeA = clamp((edgeRed + edgeCyan) * 0.42, 0.0, 1.0) * u_strength * (u_isDark > 0.5 ? 0.44 : 0.34) * mask;
 
-            // Ultra-clear optical crystal volume (near-zero fog so background & icons stay razor-sharp!)
-            float domeGlow = (0.20 + 0.80 * pow(1.0 - rClamped * 0.76, 1.8)) * u_strength * (u_isDark > 0.5 ? 0.012 : 0.018) * mask;
-            vec3 domeCol = vec3(1.00, 1.00, 1.00);
-
-            bgRgb = domeCol * domeGlow + bgRgb * (1.0 - domeGlow);
-            bgA = domeGlow + bgA * (1.0 - domeGlow);
             bgRgb = fringeRgb * fringeA + bgRgb * (1.0 - fringeA);
             bgA = fringeA + bgA * (1.0 - fringeA);
 
-            // v3.84.0: Native DOM .glass-pill-slider (z-index: 1) handles resting dark/light pill fade-in -> zero double-stack!
-            vec4 bgGlass = vec4(bgRgb, bgA);
+            // 4. Lighting / Glare (Light Angle 0, Intensity 90, Range 30, Hardness 20, Concentration 50, Opposite Side 80)
+            vec2 lightDir = normalize(vec2(-0.12 + u_glareX * 0.24, -0.992));
+            float dotL = dot(n, lightDir);
+            float glareDir = clamp(pow(max(0.0, dotL), 1.8) * 0.90 + pow(max(0.0, -dotL), 2.0) * 0.72, 0.0, 1.0);
+            float rimHair = exp(-pow((distIn - 0.75) / 0.78, 2.0)) * mask;
+            float innerMeniscusRing = exp(-pow((distIn - 3.4) / 2.2, 2.0)) * mask;
+            float liftVis = smoothstep(0.05, 0.38, u_strength);
+            float specA = clamp((rimHair * (0.86 * glareDir + 0.14) + innerMeniscusRing * (0.14 * glareDir + fresnel * 0.55) + fresnel * rimHair) * liftVis, 0.0, 0.90);
+            vec3 specBase = vec3(1.0, 1.0, 1.0);
+            vec3 specPrism = mix(vec3(0.62, 0.88, 1.0), vec3(1.0, 0.82, 0.64), prismDir);
+            vec3 specCol = mix(specBase, specPrism, 0.26 * u_strength);
 
-            // Pixel-space ultra-smooth Gaussian droplet rim (zero bumpiness, zero stair-stepping!)
+            // 5. Razor-sharp 1.0px iOS 27 Dark Edge (Intensity 60%, Width 1.0px, Coverage 75%, Fade 67%, Softness 0.0px)
+            float darkW = (1.0 - smoothstep(0.55, 1.25, distIn)) * mask;
+            float darkCov = clamp(1.0 - glareDir * 0.67, 0.0, 1.0);
+            float darkA = darkW * darkCov * 0.60 * liftVis;
+            vec3 darkCol = u_isDark > 0.5 ? vec3(0.01, 0.01, 0.02) : vec3(0.05, 0.06, 0.09);
+
+            // Composite Icon/Text refraction + Glass + Specular Glare + 1.0px Dark Edge
             float maxA = max(aR, max(aG, aB));
-            float rimHair = exp(-pow((distPx + 0.55) / 0.58, 2.0)) * mask;
-            float normX = clamp(p.x / max(aspect, 1.0), -1.0, 1.0);
-            float topSweep = exp(-pow((normX - u_glareX) / 0.58, 2.0)) * smoothstep(0.05, 0.92, -n.y);
-            float botSweep = exp(-pow((normX + u_glareX * 0.72) / 0.62, 2.0)) * smoothstep(0.05, 0.92, n.y);
-            float sideGlint = exp(-pow((normX - u_glareX) / 0.72, 2.0)) * smoothstep(0.45, 0.98, abs(n.x)) * 0.30;
-            float lumaBoost = u_isDark > 0.5 ? mix(0.75, 1.15, u_bgLuma) : mix(0.78, 1.10, u_bgLuma);
-            float dynGlow = clamp(0.18 + (topSweep * 0.48 + botSweep * 0.30 + sideGlint) * lumaBoost, 0.0, 0.68);
-            float specA = rimHair * dynGlow * smoothstep(0.05, 0.45, u_strength) * (u_isDark > 0.5 ? 0.58 : 0.72);
-            vec3 specBase = u_isDark > 0.5 ? vec3(0.98, 0.99, 1.0) : vec3(1.0, 1.0, 1.0);
-            vec3 specCol = specBase;
-
-            if (maxA < 0.01) {
-              float contourE = (u_isDark < 0.5) ? (exp(-pow((distPx + 0.6) / 0.75, 2.0)) * mask * 0.10 * smoothstep(0.05, 0.45, u_strength)) : 0.0;
-              vec3 outRgbE = bgGlass.rgb * (1.0 - specA) + specCol * specA + vec3(0.18, 0.15, 0.12) * contourE * (1.0 - specA);
-              float outAE = clamp(bgGlass.a + specA * (1.0 - bgGlass.a) + contourE * (1.0 - bgGlass.a), 0.0, 1.0);
-              gl_FragColor = vec4(outRgbE, outAE);
-              return;
+            vec3 baseRgb = bgRgb;
+            float baseA = bgA;
+            if (maxA >= 0.01) {
+              vec3 rgb;
+              if (u_isDark > 0.5) {
+                rgb = vec3(aR, aG, aB);
+              } else {
+                vec3 sub = vec3(1.0 - aR * 0.92, 1.0 - aG * 0.92, 1.0 - aB * 0.92);
+                float core = smoothstep(0.12, 0.65, aG);
+                vec3 ink = vec3(0.06, 0.08, 0.12);
+                rgb = mix(sub, ink, core);
+              }
+              float icoFade = smoothstep(0.05, 0.18, u_strength);
+              float outA = maxA * mask * icoFade;
+              baseRgb = rgb * outA + bgRgb * (1.0 - outA);
+              baseA = outA + bgA * (1.0 - outA);
             }
 
-            vec3 rgb;
-            if (u_isDark > 0.5) {
-              rgb = vec3(aR, aG, aB);
-            } else {
-              vec3 sub = vec3(1.0 - aR, 1.0 - aG, 1.0 - aB);
-              float overlap = min(aR, min(aG, aB));
-              vec3 ink = vec3(0.06, 0.09, 0.15);
-              rgb = mix(sub, ink, overlap);
-            }
-            float icoFade = smoothstep(0.05, 0.18, u_strength);
-            float outA = maxA * mask * icoFade;
-            vec3 fgPremul = rgb * outA;
-            vec3 baseRgb = fgPremul + bgGlass.rgb * (1.0 - outA);
-            float baseA = outA + bgGlass.a * (1.0 - outA);
-            gl_FragColor = vec4(baseRgb * (1.0 - specA) + specCol * specA, baseA + specA * (1.0 - baseA));
+            // Apply specular glare then crisp 1.0px iOS 27 Dark Edge
+            vec3 compRgb = baseRgb * (1.0 - specA) + specCol * specA;
+            float compA = baseA + specA * (1.0 - baseA);
+            compRgb = compRgb * (1.0 - darkA) + darkCol * darkA;
+            compA = clamp(compA + darkA * (1.0 - compA), 0.0, 1.0);
+            gl_FragColor = vec4(compRgb, compA);
           }
         `;
 
@@ -9163,7 +8585,12 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
           const sh = gl.createShader(type);
           gl.shaderSource(sh, src);
           gl.compileShader(sh);
-          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            const err = gl.getShaderInfoLog(sh);
+            window._kuraGlShaderErrors = (window._kuraGlShaderErrors || []).concat([err]);
+            return null;
+          }
+          window._kuraGlCompiledShaders = (window._kuraGlCompiledShaders || 0) + 1;
           return sh;
         }
         const vs = compile(gl.VERTEX_SHADER, vsSrc);
@@ -9517,7 +8944,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
           if (kuraGlLens) {
             const navWNow = (cachedNavRect && cachedNavRect.width > 0) ? cachedNavRect.width : (nav.offsetWidth || 300);
             const navHNow = (cachedNavRect && cachedNavRect.height > 0) ? cachedNavRect.height : (nav.offsetHeight || 62);
-            // v3.84.0: Measure exact resting DOM slider height (e.g. 52px on 62px dock) & taper squish to 0 as effStrength -> 0
+            // v3.85.0: Measure exact resting DOM slider height (e.g. 52px on 62px dock) & taper squish to 0 as effStrength -> 0
             if (slider && !nav.classList.contains('tapping') && !nav.classList.contains('scrubbing') && slider.offsetHeight > 20 && slider.offsetHeight < navHNow - 2) {
               nav._kuraRestSliderH = slider.offsetHeight;
             }
@@ -9534,11 +8961,6 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
             const impactCompX = effImpact > 0.001 ? (1 / Math.pow(1 + effImpact, 0.52)) : 1.0;
             const pW = Math.max(livePillH * 1.02, (maxX - minX) * impactCompX);
             const posNorm = Math.max(-1, Math.min(1, ((lensCx / Math.max(1, navWNow)) - 0.5) * 2));
-            if (nav.id === 'mainNavMobile' && window._kuraYinchaoCrystal) {
-              window._kuraYinchaoCrystal.update({
-                cx: lensCx, w: pW, h: livePillH, lift: effStrength, glare: posNorm, active: true
-              });
-            }
             const velTilt = Math.max(-0.55, Math.min(0.55, (velCx || 0) * 0.045));
             const glareNorm = Math.max(-0.95, Math.min(0.95, posNorm * 0.55 + velTilt));
             const nextLuma = state.dark ? 0.24 : 0.86;
@@ -9546,7 +8968,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
             kuraGlLens.draw(lensCx, pW, livePillH, effStrength, !!state.dark, glareNorm, nextLuma, 1);
           }
         }
-        // v3.84.0: Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction Handoff
+        // v3.85.0: Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction Handoff
         // Native CSS bar background & native DOM icons OUTSIDE droplet stay 100% untouched (ZERO bar/text flash!)
         const glReadyNow = !!(kuraGlLens && kuraGlLens.isReady());
         const punchActive = !!(lensActive && effStrength >= GL_CUTOFF && glReadyNow);
@@ -9573,16 +8995,6 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
           nav.classList.remove('gl-fullbar-active');
           if (glCanvasEl) glCanvasEl.style.opacity = '0';
           if (kuraGlLens && kuraGlLens.clear) kuraGlLens.clear();
-          if (nav.id === 'mainNavMobile' && window._kuraYinchaoCrystal) {
-            window._kuraYinchaoCrystal.update({
-              cx: (minX + maxX) * 0.5,
-              w: Math.max(44, maxX - minX),
-              h: Math.max(24, (nav._kuraRestSliderH || (nav.offsetHeight - 10))),
-              lift: 0,
-              glare: 0,
-              active: false
-            });
-          }
         } else {
           if (glCanvasEl) glCanvasEl.style.opacity = '1';
           nav.classList.add('gl-fullbar-active');
@@ -9600,7 +9012,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
           const btn = list[i];
           if (btn.style.transform) btn.style.transform = '';
           if (btn.style.clipPath || btn.style.webkitClipPath) { btn.style.clipPath = ''; btn.style.webkitClipPath = ''; }
-          if (punchActive && effStrength >= 0.14 && !(nav.id === 'mainNavMobile' && nav._kuraYcMounted)) {
+          if (punchActive && effStrength >= 0.14) {
             const mBtn = cachedMetrics[i] || measureItem(btn);
             const bL = mBtn.x, bR = mBtn.x + mBtn.w;
             if (dropR > bL + 1 && dropL < bR - 1) {
@@ -12368,15 +11780,13 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
       document.getElementById('eraPreview').textContent = fmtDate('2026-12-11');
       document.getElementById('timePreview').textContent = state.timeFmt === '24' ? (state.lang==='th'?'01:30 น.':'01:30') : '1:30 AM';
 
-      const syncSetSw = (id, on) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.className = `kura-glass-switch ${on ? 'is-on' : ''}`;
-        el.setAttribute('aria-checked', on ? 'true' : 'false');
-        if (!el.querySelector('.kura-glass-thumb')) el.innerHTML = '<span class="kura-glass-thumb"></span>';
-      };
-      syncSetSw('btnToggleDec', !!state.hideDecimals);
-      syncSetSw('btnToggleStartHidden', !!state.startHidden);
+      const decBtn = document.getElementById('btnToggleDec');
+      decBtn.textContent = state.hideDecimals ? L('เปิดอยู่','On','オン','已开启') : L('ปิดอยู่','Off','オフ','已关闭');
+      decBtn.className = `tap px-3.5 py-1.5 rounded-full text-xs font-semibold ${state.hideDecimals ? 'btn-accent' : 'lg-pill'}`;
+
+      const shBtn = document.getElementById('btnToggleStartHidden');
+      shBtn.textContent = state.startHidden ? L('เปิดอยู่','On','オン','已开启') : L('ปิดอยู่','Off','オフ','已关闭');
+      shBtn.className = `tap px-3.5 py-1.5 rounded-full text-xs font-semibold ${state.startHidden ? 'btn-accent' : 'lg-pill'}`;
 
       document.getElementById('pinStatusSub').textContent = state.pinCode
         ? L('เปิดใช้งาน PIN 4 หลักแล้ว','4-digit PIN enabled','4桁PIN有効','已启用4位PIN')
@@ -12626,11 +12036,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
         if (r.width > 0 && r.height > 0) {
           const ox = Math.max(10, Math.min(90, ((window._kuraLastTapOrigin.x - r.left) / r.width) * 100));
           const oy = Math.max(10, Math.min(90, ((window._kuraLastTapOrigin.y - r.top) / r.height) * 100));
-          const dx = Math.max(-42, Math.min(42, (window._kuraLastTapOrigin.x - (r.left + r.width / 2)) * 0.28));
-          const dy = Math.max(-38, Math.min(38, (window._kuraLastTapOrigin.y - (r.top + r.height / 2)) * 0.28));
           panel.style.transformOrigin = `${ox.toFixed(1)}% ${oy.toFixed(1)}%`;
-          panel.style.setProperty('--morph-dx', `${dx.toFixed(1)}px`);
-          panel.style.setProperty('--morph-dy', `${dy.toFixed(1)}px`);
         }
       }
       void panel.offsetWidth;
@@ -12652,8 +12058,6 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
         : `Proceed with "${name}"? (You can Undo right after.)`;
       const bg = document.getElementById('confirmBackdrop');
       bg.classList.remove('hidden'); bg.classList.add('flex');
-      const cp = bg.querySelector('.modal-panel');
-      if (cp) { cp.classList.remove('lg-morph-in'); void cp.offsetWidth; cp.classList.add('lg-morph-in'); }
     }
     document.getElementById('btnConfirmCancel').addEventListener('click', () => {
       document.getElementById('confirmBackdrop').classList.add('hidden');
@@ -14388,32 +13792,26 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
     };
 
 
-    // Mobile-ONLY strict left-edge (<= 24px) swipe right to pop Settings sub-page back (zero conflict with sliders/switches; disabled on desktop)
+    // Swipe right from left edge to pop Settings sub-page back cleanly
     (() => {
       let sx = 0, sy = 0, tracking = false;
       const vp = document.querySelector('.settings-viewport');
       if (!vp) return;
-      const isInteractive = (el) => el && el.closest && !!el.closest('.lg-slider-track-wrap, .kura-glass-switch, .lg-select-trigger, #kuraLgPopover, input, select, textarea, button, [role="slider"]');
       vp.addEventListener('touchstart', (e) => {
-        if (!e.touches || e.touches.length !== 1) return;
         if (!document.querySelector('.settings-sub.open')) return;
-        if (isInteractive(e.target)) return;
         const t = e.touches[0];
-        if (t.clientX <= 24) { sx = t.clientX; sy = t.clientY; tracking = true; }
+        if (t.clientX < 64) { sx = t.clientX; sy = t.clientY; tracking = true; }
       }, { passive: true });
       vp.addEventListener('touchend', (e) => {
         if (!tracking) return;
         tracking = false;
-        const t = e.changedTouches && e.changedTouches[0];
-        if (!t) return;
-        if (t.clientX - sx > 64 && Math.abs(t.clientY - sy) < 52) {
+        const t = e.changedTouches[0];
+        if (t.clientX - sx > 65 && Math.abs(t.clientY - sy) < 60) {
           document.querySelectorAll('.settings-sub').forEach(s => s.classList.remove('open'));
-          const sm = document.getElementById('settingsMain');
-          if (sm) sm.classList.remove('pushed');
+          document.getElementById('settingsMain').classList.remove('pushed');
           haptic(8);
         }
       }, { passive: true });
-      vp.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
     })();
 
     // Initial Render & Splash
@@ -14976,7 +14374,51 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
       const bSafe = document.getElementById('btnSafeModal');
       if (bSafe) bSafe.onclick = () => openSafeSettingsModal();
 
-      // 3. Desktop pointer swipe-back removed in v3.84.0 (mobile strict <=24px left-edge touch swipe handled in settings-viewport)
+      // 3. Silent Swipe-Right to Go Back on Settings Sub-Pages (touch + pointer)
+      document.querySelectorAll('.settings-sub').forEach(page => {
+        let sx = 0, sy = 0, tracking = false, swiping = false;
+        page.addEventListener('pointerdown', (e) => {
+          if (!page.classList.contains('open')) return;
+          if (e.target.closest('input, select, textarea, button')) return;
+          sx = e.clientX; sy = e.clientY; tracking = true; swiping = false;
+        });
+        page.addEventListener('pointermove', (e) => {
+          if (!tracking) return;
+          const dx = e.clientX - sx, dy = e.clientY - sy;
+          if (!swiping && dx > 14 && dx > Math.abs(dy) * 1.35) swiping = true;
+          if (swiping && dx > 0) {
+            page.style.transition = 'none';
+            page.style.transform = `translate3d(${Math.min(dx * 0.65, 160)}px, 0, 0)`;
+            page.style.opacity = String(Math.max(0.45, 1 - dx / 360));
+          }
+        });
+        const finishSwipe = (e) => {
+          if (!tracking) return;
+          tracking = false;
+          const dx = e.clientX - sx;
+          page.style.transition = 'transform 0.24s cubic-bezier(0.22,1,0.36,1), opacity 0.22s ease';
+          if (swiping && dx > 68) {
+            page.style.transform = 'translate3d(40px, 0, 0)';
+            page.style.opacity = '0';
+            setTimeout(() => {
+              page.classList.remove('open');
+              page.style.transform = '';
+              page.style.opacity = '';
+              page.style.transition = '';
+              const sm = document.getElementById('settingsMain');
+              if (sm) sm.classList.remove('pushed');
+              haptic(8);
+            }, 140);
+          } else {
+            page.style.transform = '';
+            page.style.opacity = '';
+            setTimeout(() => { page.style.transition = ''; }, 240);
+          }
+          swiping = false;
+        };
+        page.addEventListener('pointerup', finishSwipe);
+        page.addEventListener('pointercancel', finishSwipe);
+      });
 
       // 4. Tap active main tab again -> scroll to top & reset sub-view across ALL tabs
       const _origSwitch = switchMainTab;
@@ -15425,7 +14867,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
               if (window.syncGmailToggleUI) window.syncGmailToggleUI();
-              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.84.0 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.84.0 · ${pCnt} pockets · ${tCnt} txs)`));
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.85.0 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.85.0 · ${pCnt} pockets · ${tCnt} txs)`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -24278,7 +23720,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
     (function initKuraV3270AutoUpdater() {
       if (window._kuraV3270UpdaterInit) return;
       window._kuraV3270UpdaterInit = true;
-      const CURRENT_VER = '3.84.0';
+      const CURRENT_VER = '3.85.0';
       window.KURA_APP_VERSION = CURRENT_VER;
       try {
         const _curU = new URL(window.location.href);
@@ -25880,7 +25322,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
 
   </script>
 
-  <!-- Kura v3.84.0 — WWDC25 Adaptive Scroll Edge Effects -->
+  <!-- Kura v3.85.0 — WWDC25 Adaptive Scroll Edge Effects -->
   <div class="kura-scroll-edge-top" aria-hidden="true"></div>
   <div class="kura-scroll-edge-bottom" aria-hidden="true"></div>
 
@@ -25922,19 +25364,17 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
       const t = Math.max(0, Math.min(1, lgState.tint / 100));
       root.style.setProperty('--lg-tint', t.toFixed(3));
 
-      // v3.84.0: True Apple iOS 27 Crystal-Clear (0.0) -> Adaptive (0.5) -> Tinted (1.0) Curve
-      // At 0% (Ultra-Clear): razor-sharp crystal (0.75px blur, 0.015 dark / 0.060 light alpha, 2.35 vivid saturation)
-      const tCurve = Math.pow(t, 1.48);
-      const darkNavA   = 0.015 + tCurve * 0.765;      // 0.015 .. 0.780
-      const lightNavA  = 0.060 + tCurve * 0.820;      // 0.060 .. 0.880
-      const darkPillA  = 0.020 + tCurve * 0.750;      // 0.020 .. 0.770
-      const lightPillA = 0.080 + tCurve * 0.800;      // 0.080 .. 0.880
-      const blurPx = +(0.75 + Math.pow(t, 1.28) * 33.25).toFixed(2); // 0.75px (crystal clear) .. 34px (rich tinted)
-      const satVal = (2.35 - t * 0.80).toFixed(2);                   // 2.35 (vivid color transmission) .. 1.55
+      // Continuous Clear (0.0) -> Balanced (0.5) -> Tinted (1.0) interpolation
+      const darkNavA  = 0.14 + t * 0.60;   // 0.14 .. 0.74
+      const lightNavA = 0.22 + t * 0.64;   // 0.22 .. 0.86
+      const darkPillA  = 0.16 + t * 0.58;
+      const lightPillA = 0.26 + t * 0.62;
+      const blurPx = Math.round(10 + t * 24);        // 10px .. 34px
+      const satVal = (1.92 - t * 0.34).toFixed(2);   // 1.92 .. 1.58
 
-      root.style.setProperty('--lg-nav-bg-dark',  `rgba(34, 30, 28, ${darkNavA.toFixed(3)})`);
+      root.style.setProperty('--lg-nav-bg-dark',  `rgba(46, 40, 36, ${darkNavA.toFixed(3)})`);
       root.style.setProperty('--lg-nav-bg-light', `rgba(255, 255, 255, ${lightNavA.toFixed(3)})`);
-      root.style.setProperty('--lg-pill-bg-dark',  `rgba(38, 34, 31, ${darkPillA.toFixed(3)})`);
+      root.style.setProperty('--lg-pill-bg-dark',  `rgba(54, 47, 42, ${darkPillA.toFixed(3)})`);
       root.style.setProperty('--lg-pill-bg-light', `rgba(255, 255, 255, ${lightPillA.toFixed(3)})`);
 
       // Always update isolated live preview blur smoothly; commit global --lg-blur/--lg-sat only when not mid-drag
@@ -25942,8 +25382,8 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
       const stage = document.querySelector('.lg-preview-stage');
       const isDark = root.classList.contains('dark');
       const prevBg = isDark
-        ? `rgba(34, 30, 28, ${darkNavA.toFixed(3)})`
-        : `rgba(255, 255, 255, ${lightNavA.toFixed(3)})`;
+        ? `rgba(38, 33, 30, ${(0.14 + t * 0.66).toFixed(3)})`
+        : `rgba(255, 255, 255, ${(0.22 + t * 0.68).toFixed(3)})`;
       if (stage) {
         stage.style.setProperty('--lg-preview-bg', prevBg);
         stage.style.setProperty('--lg-preview-blur', `${blurPx}px`);
@@ -25973,21 +25413,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
       const sec = document.getElementById('lgSliderSection');
 
       const pct = Math.round(lgState.tint);
-      if (fill) {
-        if (Math.abs(pct - 50) <= 1) {
-          fill.style.left = '50%';
-          fill.style.width = '7px';
-          fill.style.transform = 'translateX(-50%)';
-        } else if (pct < 50) {
-          fill.style.left = `${pct}%`;
-          fill.style.width = `${50 - pct}%`;
-          fill.style.transform = 'none';
-        } else {
-          fill.style.left = '50%';
-          fill.style.width = `${pct - 50}%`;
-          fill.style.transform = 'none';
-        }
-      }
+      if (fill) fill.style.width = `${pct}%`;
       if (thumb) thumb.style.left = `${pct}%`;
       if (wrap) wrap.setAttribute('aria-valuenow', String(pct));
 
@@ -26069,8 +25495,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
       const updateFromClientX = (clientX) => {
         const r = wrap.getBoundingClientRect();
         if (!r.width) return;
-        let pct = ((clientX - r.left) / r.width) * 100;
-        if (Math.abs(pct - 50) <= 2.5) pct = 50; // iOS 27 magnetic center detent
+        const pct = ((clientX - r.left) / r.width) * 100;
         setTint(pct, true);
       };
 
@@ -26199,966 +25624,6 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
     else boot();
   })();
   </script>
-
-
-  <!-- Kura v3.84.0 App-Wide Apple iOS 27 Liquid Glass Popover Dropdown Engine -->
-  <div id="kuraLgPopover" role="listbox" aria-hidden="true"></div>
-  <script>
-  (() => {
-    if (window._kuraGlassSelectEngine378) return;
-    window._kuraGlassSelectEngine378 = true;
-
-    const popover = document.getElementById('kuraLgPopover');
-    if (!popover) return;
-    let activeSelect = null;
-    let activeTrigger = null;
-
-    const CHEVRON_SVG = '<svg class="lg-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
-    const CHECK_SVG = '<svg class="lg-popover-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-
-    function syncTriggerLabel(sel) {
-      const trig = sel._kuraLgTrigger;
-      if (!trig) return;
-      const opt = sel.options && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex] : null;
-      const lbl = trig.querySelector('.lg-select-trigger-label');
-      if (lbl) lbl.textContent = opt ? opt.textContent : '';
-      trig.disabled = !!sel.disabled;
-      trig.style.opacity = sel.disabled ? '0.5' : '';
-    }
-
-    let closeTimer = null;
-
-    function closePopover(immediate = false) {
-      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
-      if (!popover.classList.contains('is-open')) return;
-      const prevTrig = activeTrigger;
-      activeSelect = null;
-      activeTrigger = null;
-      if (prevTrig) prevTrig.setAttribute('aria-expanded', 'false');
-
-      const reduced = document.documentElement.getAttribute('data-lg-reduce-motion') === '1'
-        || document.documentElement.getAttribute('data-glass') === 'off';
-      if (immediate || reduced) {
-        popover.classList.remove('is-open', 'is-closing');
-        popover.setAttribute('aria-hidden', 'true');
-        return;
-      }
-      popover.classList.add('is-closing');
-      popover.setAttribute('aria-hidden', 'true');
-      closeTimer = setTimeout(() => {
-        popover.classList.remove('is-open', 'is-closing');
-        closeTimer = null;
-      }, 160);
-    }
-
-    function openPopover(sel, trig) {
-      if (activeSelect === sel && popover.classList.contains('is-open') && !popover.classList.contains('is-closing')) {
-        closePopover();
-        return;
-      }
-      closePopover(true);
-      activeSelect = sel;
-      activeTrigger = trig;
-      trig.setAttribute('aria-expanded', 'true');
-
-      // Populate options cleanly
-      popover.innerHTML = '';
-      const opts = Array.from(sel.options || []);
-      opts.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'lg-popover-item' + (idx === sel.selectedIndex ? ' is-selected' : '');
-        btn.style.setProperty('--item-idx', String(Math.min(idx, 7)));
-        btn.setAttribute('role', 'option');
-        btn.setAttribute('aria-selected', idx === sel.selectedIndex ? 'true' : 'false');
-        if (opt.disabled) btn.disabled = true;
-        const span = document.createElement('span');
-        span.textContent = opt.textContent;
-        span.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;';
-        btn.appendChild(span);
-        if (idx === sel.selectedIndex) {
-          const chk = document.createElement('span');
-          chk.innerHTML = CHECK_SVG;
-          btn.appendChild(chk);
-        }
-        btn.onclick = (ev) => {
-          ev.stopPropagation();
-          if (sel.selectedIndex !== idx) {
-            sel.selectedIndex = idx;
-            sel.value = opt.value;
-            syncTriggerLabel(sel);
-            sel.dispatchEvent(new Event('input', { bubbles: true }));
-            sel.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-          if (typeof haptic === 'function') haptic(6);
-          closePopover();
-        };
-        popover.appendChild(btn);
-      });
-
-      // Measure & position smartly near trigger (clamped inside viewport, auto-flip up/down)
-      popover.style.visibility = 'hidden';
-      popover.classList.add('is-open');
-      popover.setAttribute('aria-hidden', 'false');
-
-      const tr = trig.getBoundingClientRect();
-      const pw = Math.max(Math.min(Math.max(tr.width, 184), 320), 170);
-      popover.style.width = `${pw}px`;
-      const pr = popover.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-
-      let left = tr.left;
-      if (left + pr.width > vw - 12) left = Math.max(12, vw - pr.width - 12);
-      if (left < 12) left = 12;
-
-      const spaceBelow = vh - tr.bottom - 12;
-      const spaceAbove = tr.top - 12;
-      let top, originY;
-      if (spaceBelow >= pr.height || spaceBelow >= spaceAbove) {
-        top = Math.min(tr.bottom + 6, vh - pr.height - 12);
-        originY = '0%';
-      } else {
-        top = Math.max(12, tr.top - pr.height - 6);
-        originY = '100%';
-      }
-      const originX = Math.max(12, Math.min(88, ((tr.left + tr.width / 2 - left) / Math.max(1, pr.width)) * 100));
-
-      // Compute exact origin-locked FLIP morph vector from trigger pill to popover card (iOS 27 05:50)
-      const anchorX = left + (pr.width * (originX / 100));
-      const anchorY = top + (originY === '0%' ? 0 : pr.height);
-      const dx = Math.max(-44, Math.min(44, (tr.left + tr.width / 2) - anchorX));
-      const dy = Math.max(-28, Math.min(28, (tr.top + tr.height / 2) - anchorY));
-      const sx = Math.max(0.42, Math.min(0.94, tr.width / Math.max(1, pr.width)));
-      const sy = Math.max(0.18, Math.min(0.72, tr.height / Math.max(1, pr.height)));
-
-      popover.style.left = `${left.toFixed(1)}px`;
-      popover.style.top = `${top.toFixed(1)}px`;
-      popover.style.transformOrigin = `${originX.toFixed(1)}% ${originY}`;
-      popover.style.setProperty('--morph-dx', `${dx.toFixed(1)}px`);
-      popover.style.setProperty('--morph-dy', `${dy.toFixed(1)}px`);
-      popover.style.setProperty('--morph-sx', sx.toFixed(3));
-      popover.style.setProperty('--morph-sy', sy.toFixed(3));
-      popover.style.visibility = '';
-      // Retrigger spring morph animation cleanly
-      popover.classList.remove('is-open', 'is-closing');
-      void popover.offsetWidth;
-      popover.classList.add('is-open');
-    }
-
-    function enhanceSelect(sel) {
-      if (!sel || sel.tagName !== 'SELECT') return;
-      if (sel.dataset.kuraLgEnhanced === '1') {
-        syncTriggerLabel(sel);
-        return;
-      }
-      // Skip intentionally hidden selects (e.g., #txPocket custom picker)
-      if (sel.classList.contains('hidden') || sel.style.display === 'none' || sel.multiple) return;
-
-      sel.dataset.kuraLgEnhanced = '1';
-      const isFullWidth = sel.classList.contains('w-full') || sel.classList.contains('flex-1');
-      const trig = document.createElement('button');
-      trig.type = 'button';
-      trig.className = 'lg-select-trigger lg-illuminate tap' + (isFullWidth ? ' lg-select-block' : '');
-      if (sel.classList.contains('flex-1')) trig.classList.add('flex-1', 'min-w-0');
-      trig.setAttribute('aria-haspopup', 'listbox');
-      trig.setAttribute('aria-expanded', 'false');
-      trig.innerHTML = `<span class="lg-select-trigger-label"></span>${CHEVRON_SVG}`;
-
-      sel.classList.add('kura-lg-select-native');
-      sel.setAttribute('tabindex', '-1');
-      sel.setAttribute('aria-hidden', 'true');
-      sel._kuraLgTrigger = trig;
-      sel.insertAdjacentElement('afterend', trig);
-
-      syncTriggerLabel(sel);
-
-      trig.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        openPopover(sel, trig);
-      });
-      sel.addEventListener('change', () => syncTriggerLabel(sel));
-
-      // Watch dynamic option list or value updates on this select
-      const optObs = new MutationObserver(() => syncTriggerLabel(sel));
-      optObs.observe(sel, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
-    }
-
-    let scanScheduled = false;
-    function scanAllSelects() {
-      scanScheduled = false;
-      document.querySelectorAll('select:not(.hidden)').forEach(enhanceSelect);
-    }
-    function scheduleScan() {
-      if (scanScheduled) return;
-      scanScheduled = true;
-      requestAnimationFrame(scanAllSelects);
-    }
-
-    // Dismiss on outside click, Escape, scroll outside popover, or resize
-    document.addEventListener('pointerdown', (e) => {
-      if (!popover.classList.contains('is-open')) return;
-      if (popover.contains(e.target) || (activeTrigger && activeTrigger.contains(e.target))) return;
-      closePopover();
-    }, true);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && popover.classList.contains('is-open')) {
-        e.preventDefault();
-        closePopover();
-      }
-    });
-    window.addEventListener('resize', closePopover, { passive: true });
-    window.addEventListener('scroll', (e) => {
-      if (popover.classList.contains('is-open') && e.target !== popover) closePopover();
-    }, { passive: true, capture: true });
-
-    // Lightweight subtree observer for dynamically rendered tabs/modals
-    const domObs = new MutationObserver((muts) => {
-      for (const m of muts) {
-        if (m.addedNodes && m.addedNodes.length) {
-          for (const n of m.addedNodes) {
-            if (n.nodeType === 1 && (n.tagName === 'SELECT' || (n.querySelector && n.querySelector('select')))) {
-              scheduleScan();
-              return;
-            }
-          }
-        }
-      }
-    });
-
-    const bootSelects = () => {
-      scanAllSelects();
-      domObs.observe(document.body, { childList: true, subtree: true });
-    };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootSelects);
-    else bootSelects();
-
-    window.kuraGlassSelect = { scan: scanAllSelects, close: closePopover };
-  })();
-  </script>
-
-
-  <!-- Kura v3.84.0 WWDC25 Tap-Point Radial Illumination & Neighbor Spill Engine -->
-  <script>
-  (() => {
-    if (window._kuraTapIlluminate380) return;
-    window._kuraTapIlluminate380 = true;
-    const SEL = '#kuraHeaderToolsGroup, #brandHomeBtn, #btnOpenSplit, .settings-back-btn, .lg-select-trigger, .glass-toggle-seg';
-    let activeEl = null;
-    let releaseTimer = null;
-
-    function setOrigin(el, ev) {
-      const r = el.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      const x = ((ev.clientX - r.left) / r.width) * 100;
-      const y = ((ev.clientY - r.top) / r.height) * 100;
-      el.style.setProperty('--tap-x', `${Math.max(0, Math.min(100, x)).toFixed(1)}%`);
-      el.style.setProperty('--tap-y', `${Math.max(0, Math.min(100, y)).toFixed(1)}%`);
-    }
-
-    document.addEventListener('pointerdown', (ev) => {
-      const el = ev.target && ev.target.closest ? ev.target.closest(SEL) : null;
-      if (!el) return;
-      if (releaseTimer) { clearTimeout(releaseTimer); releaseTimer = null; }
-      if (activeEl && activeEl !== el) activeEl.classList.remove('is-energized');
-      activeEl = el;
-      setOrigin(el, ev);
-      el.classList.add('is-energized');
-    }, { passive: true });
-
-    document.addEventListener('pointermove', (ev) => {
-      if (!activeEl) return;
-      setOrigin(activeEl, ev);
-    }, { passive: true });
-
-    const endEnergize = () => {
-      if (!activeEl) return;
-      const target = activeEl;
-      activeEl = null;
-      releaseTimer = setTimeout(() => {
-        target.classList.remove('is-energized');
-        releaseTimer = null;
-      }, 280);
-    };
-    document.addEventListener('pointerup', endEnergize, { passive: true });
-    document.addEventListener('pointercancel', endEnergize, { passive: true });
-  })();
-  </script>
-
-
-  <!-- Kura v3.84.0 Body-Level Sibling Adaptive Background-Sampling Optical Rim Engine -->
-  <script>
-  (() => {
-    if (window._kuraAdaptiveRim3801) return;
-    window._kuraAdaptiveRim3801 = true;
-
-    const TARGETS = [
-      { sel: '#mainNavMobile', z: 49 },
-      { sel: '#mainNavDesktop', z: 49 },
-      { sel: '#kuraHeaderToolsGroup', z: 49 },
-      { sel: '#brandHomeBtn', z: 49 },
-      { sel: '#btnOpenSplit', z: 49 },
-      { sel: '.lg-preview-mini-bar', z: 45 }
-    ];
-
-    const pool = [];
-    let rafId = 0;
-
-    function ensureRim(entry) {
-      if (entry.rim && entry.rim.isConnected) return entry.rim;
-      const d = document.createElement('div');
-      d.className = 'kura-lg-adaptive-rim';
-      d.setAttribute('aria-hidden', 'true');
-      d.style.zIndex = String(entry.z);
-      document.body.appendChild(d);
-      entry.rim = d;
-      return d;
-    }
-
-    function hasBlockingOverlay() {
-      const blockers = document.querySelectorAll('#splashScreen, .modal-overlay.open, .modal-backdrop.open, #authOverlay:not(.hidden), #pinOverlay:not(.hidden), [role="dialog"]:not(.hidden)');
-      for (const b of blockers) {
-        if (b.id === 'splashScreen' && (b.classList.contains('hidden') || b.classList.contains('splash-done') || b.classList.contains('splash-opened'))) continue;
-        const cs = getComputedStyle(b);
-        if (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.05 && cs.pointerEvents !== 'none') return true;
-      }
-      return false;
-    }
-
-    function syncAll() {
-      rafId = 0;
-      const root = document.documentElement;
-      const glassOff = root.getAttribute('data-glass') === 'off' || root.getAttribute('data-lg-high-contrast') === '1' || hasBlockingOverlay();
-      for (const entry of pool) {
-        const el = document.querySelector(entry.sel);
-        const rim = ensureRim(entry);
-        if (glassOff || !el || el.classList.contains('is-energized') || el.classList.contains('tapping') || el.classList.contains('scrubbing')) {
-          rim.style.opacity = '0';
-          continue;
-        }
-        const r = el.getBoundingClientRect();
-        const cs = getComputedStyle(el);
-        if (r.width < 12 || r.height < 12 || r.bottom < 0 || r.top > window.innerHeight || cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) {
-          rim.style.opacity = '0';
-          continue;
-        }
-        const lgTintRaw = parseFloat(getComputedStyle(root).getPropertyValue('--lg-tint-t') || getComputedStyle(root).getPropertyValue('--lg-tint'));
-        const lgTintFrac = Number.isFinite(lgTintRaw) ? Math.max(0, Math.min(1, lgTintRaw)) : 0;
-        rim.style.opacity = (1 - lgTintFrac * 0.68).toFixed(2);
-        rim.style.left = `${r.left.toFixed(1)}px`;
-        rim.style.top = `${r.top.toFixed(1)}px`;
-        rim.style.width = `${r.width.toFixed(1)}px`;
-        rim.style.height = `${r.height.toFixed(1)}px`;
-        rim.style.borderRadius = cs.borderRadius || '9999px';
-      }
-    }
-
-    function schedule() {
-      if (rafId) return;
-      rafId = requestAnimationFrame(syncAll);
-    }
-
-    function init() {
-      if (!document.body) return;
-      TARGETS.forEach(t => pool.push({ sel: t.sel, z: t.z, rim: null }));
-      syncAll();
-      window.addEventListener('resize', schedule, { passive: true });
-      window.addEventListener('scroll', schedule, { passive: true });
-      document.addEventListener('scroll', schedule, { passive: true, capture: true });
-      document.addEventListener('pointerdown', schedule, { passive: true });
-      document.addEventListener('pointerup', () => setTimeout(schedule, 300), { passive: true });
-      const mo = new MutationObserver(schedule);
-      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-glass', 'data-lg-high-contrast'] });
-      if (document.body) {
-        mo.observe(document.body, { attributes: true, subtree: false, childList: true });
-      }
-      setInterval(schedule, 450);
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init, { once: true });
-    } else {
-      init();
-    }
-  })();
-  </script>
-
-
-<style id="kuraCrystalV3840Css">
-  #mainNavMobile.kura-yc-active {
-    background: transparent !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-  }
-  #mainNavMobile.kura-yc-active::before,
-  #mainNavMobile.kura-yc-active::after,
-  #mainNavMobile.kura-yc-active .glass-lens-gl,
-  #mainNavMobile.kura-yc-active .glass-pill-slider,
-  #mainNavMobile.kura-yc-active .glass-slider {
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-  #mainNavMobile.kura-yc-active .nav-item {
-    position: relative;
-    z-index: 6 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-  }
-  /* Hide adaptive rim sibling for mainNavMobile when Crystal WebGL dock renders its own exact 1px Dark Edge + Glare */
-  body.kura-yc-dock-ready .kura-lg-adaptive-rim[data-for="mainNavMobile"] {
-    opacity: 0 !important;
-    visibility: hidden !important;
-  }
-</style>
-
-<script id="kuraCrystalV3840Engine">
-(function() {
-  function mountKuraYinchaoCrystal() {
-    const nav = document.getElementById('mainNavMobile');
-    if (!nav || nav._kuraYcMounted) return;
-    if (window.state && window.state.glassEffects === false) return;
-
-    const PAD_L = 28, PAD_T = 28, PAD_R = 28, PAD_B = 28;
-    const dockCanvas = document.createElement('canvas');
-    dockCanvas.id = 'kuraYcDockCanvas';
-    dockCanvas.style.cssText = `position:absolute;left:-${PAD_L}px;top:-${PAD_T}px;width:calc(100% + ${PAD_L+PAD_R}px);height:calc(100% + ${PAD_T+PAD_B}px);pointer-events:none;z-index:2;`;
-
-    const topCanvas = document.createElement('canvas');
-    topCanvas.id = 'kuraYcTopCanvas';
-    topCanvas.style.cssText = `position:absolute;left:-${PAD_L}px;top:-${PAD_T}px;width:calc(100% + ${PAD_L+PAD_R}px);height:calc(100% + ${PAD_T+PAD_B}px);pointer-events:none;z-index:12;`;
-
-    function buildGL(canvas, fsSrc) {
-      const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true, powerPreference: 'high-performance' });
-      if (!gl) return null;
-      const vsSrc = `
-        attribute vec2 a_pos;
-        varying vec2 v_uv;
-        void main() { v_uv = a_pos * 0.5 + 0.5; gl_Position = vec4(a_pos, 0.0, 1.0); }
-      `;
-      function comp(t, s) {
-        const sh = gl.createShader(t);
-        gl.shaderSource(sh, s);
-        gl.compileShader(sh);
-        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-          const err = gl.getShaderInfoLog(sh);
-          window._kuraYcShaderErrors = (window._kuraYcShaderErrors || []).concat([err]);
-          console.error('[Kura v3.84.0 GLSL]', err);
-          return null;
-        }
-        window._kuraYcCompiledShaders = (window._kuraYcCompiledShaders || 0) + 1;
-        return sh;
-      }
-      const vs = comp(gl.VERTEX_SHADER, vsSrc);
-      const fs = comp(gl.FRAGMENT_SHADER, fsSrc);
-      if (!vs || !fs) return null;
-      const prog = gl.createProgram();
-      gl.attachShader(prog, vs);
-      gl.attachShader(prog, fs);
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
-      gl.useProgram(prog);
-      const buf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-      const aPos = gl.getAttribLocation(prog, 'a_pos');
-      gl.enableVertexAttribArray(aPos);
-      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-      const tex = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      return { gl, prog, tex };
-    }
-
-    const FS_DOCK = `
-      precision highp float;
-      varying vec2 v_uv;
-      uniform sampler2D u_bgTex;
-      uniform vec2 u_canvasSize;
-      uniform vec2 u_navSize;
-      uniform vec2 u_padLT;
-      uniform vec2 u_dropCenter;
-      uniform vec2 u_dropSize;
-      uniform float u_dropLift;
-      uniform float u_glareX;
-      uniform float u_isDark;
-
-      float sdPill(vec2 p, vec2 b, float r) {
-        vec2 q = abs(p) - b + vec2(r);
-        return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
-      }
-      vec2 gradPill(vec2 p, vec2 b, float r) {
-        float e = 0.65;
-        return normalize(vec2(
-          sdPill(p + vec2(e,0.0), b, r) - sdPill(p - vec2(e,0.0), b, r),
-          sdPill(p + vec2(0.0,e), b, r) - sdPill(p - vec2(0.0,e), b, r)
-        ) + vec2(1e-5));
-      }
-
-      void main() {
-        vec2 pxCanvas = vec2(v_uv.x * u_canvasSize.x, (1.0 - v_uv.y) * u_canvasSize.y);
-        vec2 pxNav = pxCanvas - u_padLT;
-        vec2 halfS = u_navSize * 0.5;
-        float sd = sdPill(pxNav - halfS, halfS, halfS.y);
-        float aa = 1.0 - smoothstep(-0.55, 0.55, sd);
-
-        // Exterior shadow (yinchao: Intensity 15%, Spread 25px)
-        float sdShad = sdPill(pxNav - vec2(0.0, 6.0) - halfS, halfS, halfS.y);
-        float extShad = exp(-pow(max(0.0, sdShad) / 10.0, 2.0)) * (1.0 - aa) * (u_isDark > 0.5 ? 0.36 : 0.14);
-        vec4 outCol = vec4(vec3(0.0) * extShad, extShad);
-
-        if (aa > 0.002) {
-          float distIn = max(0.0, -sd);
-          float thick = 17.0;
-          float u = 1.0 - clamp(distIn / thick, 0.0, 1.0);
-          float hNorm = sqrt(max(0.002, 1.0 - u * u));
-          vec2 g = gradPill(pxNav - halfS, halfS, halfS.y);
-          float slope = (u > 0.001) ? (u / max(0.24, hNorm)) : 0.0;
-          vec3 N = normalize(vec3(g * slope, 1.0));
-
-          float ior = 1.40;
-          float disp = 0.036;
-          vec3 I = vec3(0.0, 0.0, -1.0);
-          vec3 rR = refract(I, N, 1.0 / (ior - disp));
-          vec3 rG = refract(I, N, 1.0 / ior);
-          vec3 rB = refract(I, N, 1.0 / (ior + disp));
-          float depth = thick * (0.40 + 0.85 * hNorm) + 5.0;
-
-          vec2 uvR = clamp((pxCanvas + (rR.xy / max(0.22, -rR.z)) * depth) / u_canvasSize, 0.002, 0.998);
-          vec2 uvG = clamp((pxCanvas + (rG.xy / max(0.22, -rG.z)) * depth) / u_canvasSize, 0.002, 0.998);
-          vec2 uvB = clamp((pxCanvas + (rB.xy / max(0.22, -rB.z)) * depth) / u_canvasSize, 0.002, 0.998);
-
-          vec3 col = vec3(texture2D(u_bgTex, uvR).r, texture2D(u_bgTex, uvG).g, texture2D(u_bgTex, uvB).b);
-
-          // Subtle background-tinted dual-pole glare (Intensity 90 / Opposite 80) + Reflection 20
-          float dotL = dot(g, normalize(vec2(-0.15 + u_glareX * 0.12, -0.988)));
-          float glareDir = clamp(pow(max(0.0, dotL), 1.6) + pow(max(0.0, -dotL), 1.8) * 0.80, 0.0, 1.0);
-          float rimHair = exp(-pow((sd + 0.65) / 0.72, 2.0));
-          float fresnel = clamp(pow(u, 3.2), 0.0, 1.0) * 0.20;
-          vec3 glareCol = mix(vec3(1.0), clamp(col * 1.45 + vec3(0.32), 0.0, 1.0), 0.44);
-          col = mix(col, glareCol, clamp(rimHair * 0.85 * glareDir + fresnel * rimHair, 0.0, 0.88));
-
-          // 1.0px razor-sharp iOS 27 Dark Edge (Intensity 60%, Softness 0.0)
-          float darkW = 1.0 - smoothstep(0.55, 1.25, distIn);
-          col *= (1.0 - darkW * clamp(1.0 - glareDir * 0.78, 0.0, 1.0) * 0.56);
-
-          // Resting Shaded Active Pill (fades smoothly out as droplet lifts)
-          float restFade = 1.0 - smoothstep(0.02, 0.25, u_dropLift);
-          if (restFade > 0.01) {
-            vec2 dHalf = u_dropSize * 0.5;
-            float sdRest = sdPill(pxNav - u_dropCenter, dHalf, dHalf.y);
-            float rAA = (1.0 - smoothstep(-0.6, 0.6, sdRest)) * restFade;
-            vec3 shade = u_isDark > 0.5 ? vec3(0.04, 0.04, 0.05) : vec3(0.10, 0.09, 0.08);
-            col = mix(col, shade, (u_isDark > 0.5 ? 0.34 : 0.13) * rAA);
-          }
-
-          vec4 dCol = vec4(clamp(col, 0.0, 1.0) * aa, aa);
-          outCol = vec4(dCol.rgb + outCol.rgb * (1.0 - dCol.a), dCol.a + outCol.a * (1.0 - dCol.a));
-        }
-
-        if (outCol.a < 0.002) discard;
-        gl_FragColor = outCol;
-      }
-    `;
-
-    const FS_TOP_DROPLET = `
-      precision highp float;
-      varying vec2 v_uv;
-      uniform sampler2D u_sceneTex;
-      uniform vec2 u_canvasSize;
-      uniform vec2 u_navSize;
-      uniform vec2 u_padLT;
-      uniform vec2 u_dropCenter;
-      uniform vec2 u_dropSize;
-      uniform float u_dropLift;
-      uniform float u_glareX;
-      uniform float u_isDark;
-
-      float sdPill(vec2 p, vec2 b, float r) {
-        vec2 q = abs(p) - b + vec2(r);
-        return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
-      }
-      vec2 gradPill(vec2 p, vec2 b, float r) {
-        float e = 0.60;
-        return normalize(vec2(
-          sdPill(p + vec2(e,0.0), b, r) - sdPill(p - vec2(e,0.0), b, r),
-          sdPill(p + vec2(0.0,e), b, r) - sdPill(p - vec2(0.0,e), b, r)
-        ) + vec2(1e-5));
-      }
-
-      void main() {
-        if (u_dropLift < 0.025) discard;
-        vec2 pxCanvas = vec2(v_uv.x * u_canvasSize.x, (1.0 - v_uv.y) * u_canvasSize.y);
-        vec2 pxNav = pxCanvas - u_padLT;
-        vec2 dHalf = u_dropSize * 0.5;
-        vec2 dP = pxNav - u_dropCenter;
-
-        float rad = min(dHalf.x, dHalf.y * 0.94);
-        float sd = sdPill(dP, dHalf, rad);
-        float aa = 1.0 - smoothstep(-0.55, 0.55, sd);
-
-        // Soft cast shadow under lifted droplet
-        float sdShad = sdPill(dP - vec2(0.0, 5.0), dHalf, rad);
-        float castShad = exp(-pow(max(0.0, sdShad) / 7.5, 2.0)) * (1.0 - aa) * (u_isDark > 0.5 ? 0.40 : 0.15) * u_dropLift;
-        vec4 outCol = vec4(vec3(0.0) * castShad, castShad);
-
-        if (aa > 0.002) {
-          float distIn = max(0.0, -sd);
-          // 17.0px outer curved meniscus wall -> flat 0% stretched center, dramatic liquid wrap around perimeter!
-          float thickness = 17.0;
-          float t = clamp(distIn / thickness, 0.0, 1.0);
-          float u = 1.0 - t;
-          float hNorm = sqrt(max(0.002, 1.0 - u * u));
-          vec2 g = gradPill(dP, dHalf, rad);
-          float slope = (u > 0.001) ? (u / max(0.20, hNorm)) : 0.0;
-          vec3 N = normalize(vec3(g * slope, 1.0));
-
-          float ior = 1.40;
-          float disp = 0.048;
-          vec3 I = vec3(0.0, 0.0, -1.0);
-          vec3 rR = refract(I, N, 1.0 / (ior - disp));
-          vec3 rG = refract(I, N, 1.0 / ior);
-          vec3 rB = refract(I, N, 1.0 / (ior + disp));
-
-          float optDepth = (thickness * (0.48 + 0.94 * hNorm) + 5.2) * u_dropLift;
-
-          vec2 uvR = clamp((pxCanvas + (rR.xy / max(0.18, -rR.z)) * optDepth) / u_canvasSize, 0.002, 0.998);
-          vec2 uvG = clamp((pxCanvas + (rG.xy / max(0.18, -rG.z)) * optDepth) / u_canvasSize, 0.002, 0.998);
-          vec2 uvB = clamp((pxCanvas + (rB.xy / max(0.18, -rB.z)) * optDepth) / u_canvasSize, 0.002, 0.998);
-
-          vec3 col = vec3(
-            texture2D(u_sceneTex, uvR).r,
-            texture2D(u_sceneTex, uvG).g,
-            texture2D(u_sceneTex, uvB).b
-          );
-
-          // v3.77.0 C1-tangent-smooth Pinched Dock Rim glowing inside the droplet
-          vec2 dockHalf = u_navSize * 0.5;
-          float rNorm = clamp(1.0 - distIn / max(1.0, dHalf.y), 0.0, 1.0);
-          float pinchEnv = pow(max(0.0, sin(rNorm * 3.14159265)), 1.35);
-          vec2 barRefrNav = pxNav + g * (u_dropLift * 5.4 * pinchEnv);
-          float sdBarPinched = sdPill(barRefrNav - dockHalf, dockHalf, dockHalf.y);
-          float pinchedRim = exp(-pow((sdBarPinched + 0.65) / 0.85, 2.0)) * aa;
-
-          // Inner stretched meniscus ring
-          float innerRing = exp(-pow((distIn - 3.6) / 2.3, 2.0)) * aa;
-
-          float dotL = dot(g, normalize(vec2(-0.15 + u_glareX * 0.16, -0.988)));
-          float glareDir = clamp(pow(max(0.0, dotL), 1.6) + pow(max(0.0, -dotL), 1.8) * 0.80, 0.0, 1.0);
-          float rimHair = exp(-pow((sd + 0.65) / 0.72, 2.0));
-          float fresnel = clamp(pow(u, 3.0), 0.0, 1.0) * 0.22;
-
-          vec3 glareCol = mix(vec3(1.0), clamp(col * 1.45 + vec3(0.32), 0.0, 1.0), 0.42);
-          col = mix(col, glareCol, clamp(pinchedRim * 0.66 * u_dropLift, 0.0, 0.85));
-          col = clamp(col + glareCol * innerRing * (0.09 + 0.22 * glareDir), 0.0, 1.0);
-          col = mix(col, glareCol, clamp((rimHair * 0.88 + fresnel) * glareDir + fresnel * rimHair, 0.0, 0.90));
-
-          // 1.0px razor-sharp iOS 27 Dark Edge (Intensity 60%, Coverage 75%, Softness 0.0)
-          float darkW = 1.0 - smoothstep(0.55, 1.25, distIn);
-          float darkCov = clamp(1.0 - glareDir * 0.76, 0.0, 1.0);
-          col *= (1.0 - darkW * darkCov * 0.60);
-
-          float la = aa * smoothstep(0.025, 0.16, u_dropLift);
-          outCol = vec4(clamp(col, 0.0, 1.0) * la + outCol.rgb * (1.0 - la), la + outCol.a * (1.0 - la));
-        }
-
-        if (outCol.a < 0.002) discard;
-        gl_FragColor = outCol;
-      }
-    `;
-
-    const dockCtx = buildGL(dockCanvas, FS_DOCK);
-    const topCtx = buildGL(topCanvas, FS_TOP_DROPLET);
-    if (!dockCtx || !topCtx) return;
-
-    nav._kuraYcMounted = true;
-    nav.classList.add('kura-yc-active');
-    document.body.classList.add('kura-yc-dock-ready');
-    nav.insertBefore(dockCanvas, nav.firstChild);
-    nav.appendChild(topCanvas);
-
-    const bgSnap = document.createElement('canvas');
-    const bg2d = bgSnap.getContext('2d');
-    const sceneSnap = document.createElement('canvas');
-    const sc2d = sceneSnap.getContext('2d');
-
-    function drawSvgOnCtx(ctx, svgEl, color) {
-      if (!svgEl) return;
-      const isStroke = svgEl.classList.contains('nav-ico-outline') || !svgEl.classList.contains('nav-ico-filled');
-      if (isStroke) {
-        ctx.strokeStyle = color; ctx.lineWidth = 1.9; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      } else {
-        ctx.fillStyle = color;
-      }
-      svgEl.querySelectorAll('path, circle, rect, line, polyline, polygon').forEach(node => {
-        const tag = node.tagName.toLowerCase();
-        if (tag === 'path') {
-          const d = node.getAttribute('d');
-          if (!d) return;
-          const p = new Path2D(d);
-          if (isStroke) ctx.stroke(p);
-          else ctx.fill(p, node.getAttribute('fill-rule') === 'evenodd' ? 'evenodd' : 'nonzero');
-        } else if (tag === 'circle') {
-          const p = new Path2D();
-          p.arc(parseFloat(node.getAttribute('cx')||0), parseFloat(node.getAttribute('cy')||0), parseFloat(node.getAttribute('r')||0), 0, Math.PI * 2);
-          if (isStroke) ctx.stroke(p); else ctx.fill(p);
-        } else if (tag === 'rect') {
-          const x = parseFloat(node.getAttribute('x')||0), y = parseFloat(node.getAttribute('y')||0);
-          const w = parseFloat(node.getAttribute('width')||0), h = parseFloat(node.getAttribute('height')||0);
-          if (isStroke) ctx.strokeRect(x, y, w, h); else ctx.fillRect(x, y, w, h);
-        } else if (tag === 'line') {
-          ctx.beginPath();
-          ctx.moveTo(parseFloat(node.getAttribute('x1')||0), parseFloat(node.getAttribute('y1')||0));
-          ctx.lineTo(parseFloat(node.getAttribute('x2')||0), parseFloat(node.getAttribute('y2')||0));
-          if (isStroke) ctx.stroke();
-        }
-      });
-    }
-
-    function parseSolidOrBg(cs) {
-      const bg = cs.backgroundColor;
-      if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') return null;
-      return bg;
-    }
-
-    // Fast Live Kura DOM Snapshot Rasterizer (captures real visible cards, progress bars, chart canvases, and text behind #mainNavMobile!)
-    let snapQueued = false;
-    function captureLiveKuraSnapshot() {
-      snapQueued = false;
-      const nr = nav.getBoundingClientRect();
-      if (nr.width < 10 || nr.height < 10) return;
-      const cw = nr.width + PAD_L + PAD_R;
-      const ch = nr.height + PAD_T + PAD_B;
-      const dpr = Math.min(2, window.devicePixelRatio || 2);
-      const pw = Math.round(cw * dpr);
-      const ph = Math.round(ch * dpr);
-      if (bgSnap.width !== pw || bgSnap.height !== ph) {
-        bgSnap.width = pw; bgSnap.height = ph;
-        sceneSnap.width = pw; sceneSnap.height = ph;
-      }
-
-      const ox = nr.left - PAD_L;
-      const oy = nr.top - PAD_T;
-      const boxR = ox + cw, boxB = oy + ch;
-
-      // 1. Paint page body base background
-      bg2d.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const bodyCs = getComputedStyle(document.body);
-      const isDark = document.documentElement.classList.contains('dark');
-      bg2d.fillStyle = parseSolidOrBg(bodyCs) || (isDark ? '#14100d' : '#f6efe4');
-      bg2d.fillRect(0, 0, cw, ch);
-
-      // 2. Walk real visible Kura content elements intersecting the dock viewport band
-      const root = document.querySelector('main') || document.getElementById('app') || document.body;
-      const dockWrap = document.getElementById('mobileDockWrap');
-      const candidates = root.querySelectorAll('section, article, div, canvas, h1, h2, h3, h4, p, span, button');
-      const maxEls = 160;
-      let drawn = 0;
-
-      for (let i = 0; i < candidates.length && drawn < maxEls; i++) {
-        const el = candidates[i];
-        if (dockWrap && dockWrap.contains(el)) continue;
-        if (el.id === 'splashScreen' || el.closest('#splashScreen')) continue;
-        const r = el.getBoundingClientRect();
-        if (r.width < 2 || r.height < 2) continue;
-        if (r.right < ox || r.left > boxR || r.bottom < oy || r.top > boxB) continue;
-        const cs = getComputedStyle(el);
-        if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) continue;
-
-        const x = r.left - ox, y = r.top - oy;
-
-        // Draw live Chart.js or Sparkline <canvas> directly!
-        if (el.tagName === 'CANVAS' && el.width > 0 && el.height > 0) {
-          try { bg2d.drawImage(el, x, y, r.width, r.height); drawn++; } catch(_) {}
-          continue;
-        }
-
-        const bgCol = parseSolidOrBg(cs);
-        const bgImg = cs.backgroundImage;
-        if (bgCol || (bgImg && bgImg.startsWith('linear-gradient'))) {
-          const rad = Math.min(r.width * 0.5, r.height * 0.5, parseFloat(cs.borderRadius) || 0);
-          bg2d.save();
-          bg2d.beginPath();
-          if (bg2d.roundRect) bg2d.roundRect(x, y, r.width, r.height, rad);
-          else bg2d.rect(x, y, r.width, r.height);
-          if (bgImg && bgImg.startsWith('linear-gradient')) {
-            const cols = bgImg.match(/rgba?\([^)]+\)|#[0-9a-fA-F]{3,8}/g);
-            if (cols && cols.length >= 2) {
-              const g = bg2d.createLinearGradient(x, y, x + r.width, y + r.height);
-              g.addColorStop(0, cols[0]); g.addColorStop(1, cols[cols.length - 1]);
-              bg2d.fillStyle = g;
-            } else {
-              bg2d.fillStyle = bgCol || (isDark ? 'rgba(34,28,24,0.85)' : 'rgba(255,252,246,0.90)');
-            }
-          } else {
-            bg2d.fillStyle = bgCol;
-          }
-          bg2d.fill();
-          const bw = parseFloat(cs.borderTopWidth) || 0;
-          if (bw > 0 && cs.borderTopColor && cs.borderTopColor !== 'rgba(0, 0, 0, 0)') {
-            bg2d.lineWidth = bw;
-            bg2d.strokeStyle = cs.borderTopColor;
-            bg2d.stroke();
-          }
-          bg2d.restore();
-          drawn++;
-        }
-
-        // Draw direct leaf text nodes (numbers, card titles, badges)
-        if (el.childNodes.length === 1 && el.childNodes[0].nodeType === 3) {
-          const txt = el.childNodes[0].nodeValue.trim();
-          if (txt && txt.length <= 42) {
-            bg2d.save();
-            bg2d.fillStyle = cs.color || (isDark ? '#faf3e6' : '#1c1610');
-            bg2d.font = `${cs.fontWeight || 500} ${cs.fontSize || '13px'} -apple-system, BlinkMacSystemFont, "SF Pro Text", "Thonburi", sans-serif`;
-            bg2d.textBaseline = 'top';
-            bg2d.fillText(txt, x, y + 1);
-            bg2d.restore();
-            drawn++;
-          }
-        }
-      }
-
-      dockCtx.gl.bindTexture(dockCtx.gl.TEXTURE_2D, dockCtx.tex);
-      dockCtx.gl.pixelStorei(dockCtx.gl.UNPACK_FLIP_Y_WEBGL, false);
-      dockCtx.gl.texImage2D(dockCtx.gl.TEXTURE_2D, 0, dockCtx.gl.RGBA, dockCtx.gl.RGBA, dockCtx.gl.UNSIGNED_BYTE, bgSnap);
-
-      // 3. Composite Unified Scene Texture = Live Background + Live Tab SVG Icons & Thai Labels at exact 1:1 DOM coords!
-      sc2d.setTransform(1, 0, 0, 1, 0, 0);
-      sc2d.drawImage(bgSnap, 0, 0);
-      sc2d.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const items = Array.from(nav.querySelectorAll('.nav-item'));
-      items.forEach(item => {
-        const isAct = item.classList.contains('active');
-        const visSvg = isAct
-          ? (item.querySelector('.nav-ico-filled') || item.querySelector('svg'))
-          : (item.querySelector('.nav-ico-outline') || item.querySelector('svg'));
-        const lbl = item.querySelector('span');
-        const ics = getComputedStyle(item);
-        const inkColor = ics.color || (isDark ? '#faf3e6' : '#1c1610');
-
-        if (visSvg) {
-          const sr = visSvg.getBoundingClientRect();
-          if (sr.width > 0) {
-            const sc = Math.max(14, Math.min(26, sr.width)) / 24;
-            sc2d.save();
-            sc2d.translate(sr.left - ox, sr.top - oy);
-            sc2d.scale(sc, sc);
-            drawSvgOnCtx(sc2d, visSvg, inkColor);
-            sc2d.restore();
-          }
-        }
-        if (lbl) {
-          const lr = lbl.getBoundingClientRect();
-          if (lr.width > 0) {
-            const lcs = getComputedStyle(lbl);
-            sc2d.save();
-            sc2d.fillStyle = lcs.color || inkColor;
-            sc2d.font = `${isAct ? 700 : 500} ${parseFloat(lcs.fontSize) || 10.5}px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Thonburi", "Sukhumvit Set", sans-serif`;
-            sc2d.textAlign = 'center';
-            sc2d.textBaseline = 'middle';
-            sc2d.fillText(lbl.textContent.trim(), (lr.left + lr.width * 0.5) - ox, (lr.top + lr.height * 0.5) - oy);
-            sc2d.restore();
-          }
-        }
-      });
-
-      topCtx.gl.bindTexture(topCtx.gl.TEXTURE_2D, topCtx.tex);
-      topCtx.gl.pixelStorei(topCtx.gl.UNPACK_FLIP_Y_WEBGL, false);
-      topCtx.gl.texImage2D(topCtx.gl.TEXTURE_2D, 0, topCtx.gl.RGBA, topCtx.gl.RGBA, topCtx.gl.UNSIGNED_BYTE, sceneSnap);
-    }
-
-    function scheduleSnapshot() {
-      if (snapQueued) return;
-      snapQueued = true;
-      requestAnimationFrame(() => {
-        captureLiveKuraSnapshot();
-        renderBoth();
-      });
-    }
-
-    const liveState = { cx: null, w: 68, h: 50, lift: 0, glare: 0 };
-
-    function drawLayer(ctx, canvas, isTop) {
-      const nr = nav.getBoundingClientRect();
-      if (nr.width < 10 || nr.height < 10) return;
-      const cw = nr.width + PAD_L + PAD_R;
-      const ch = nr.height + PAD_T + PAD_B;
-      const dpr = Math.min(2, window.devicePixelRatio || 2);
-      const pw = Math.round(cw * dpr);
-      const ph = Math.round(ch * dpr);
-      if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
-
-      const { gl, prog, tex } = ctx;
-      gl.viewport(0, 0, pw, ph);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      if (isTop && liveState.lift < 0.025) return;
-
-      gl.useProgram(prog);
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.uniform1i(gl.getUniformLocation(prog, isTop ? 'u_sceneTex' : 'u_bgTex'), 0);
-      gl.uniform2f(gl.getUniformLocation(prog, 'u_canvasSize'), cw, ch);
-      gl.uniform2f(gl.getUniformLocation(prog, 'u_navSize'), nr.width, nr.height);
-      gl.uniform2f(gl.getUniformLocation(prog, 'u_padLT'), PAD_L, PAD_T);
-
-      let dCx = liveState.cx;
-      if (dCx === null) {
-        const act = nav.querySelector('.nav-item.active') || nav.querySelector('.nav-item');
-        dCx = act ? ((act.getBoundingClientRect().left + act.getBoundingClientRect().width * 0.5) - nr.left) : nr.width * 0.12;
-      }
-      gl.uniform2f(gl.getUniformLocation(prog, 'u_dropCenter'), dCx, nr.height * 0.5);
-      gl.uniform2f(gl.getUniformLocation(prog, 'u_dropSize'), liveState.w, liveState.h);
-      gl.uniform1f(gl.getUniformLocation(prog, 'u_dropLift'), liveState.lift);
-      gl.uniform1f(gl.getUniformLocation(prog, 'u_glareX'), liveState.glare);
-      gl.uniform1f(gl.getUniformLocation(prog, 'u_isDark'), document.documentElement.classList.contains('dark') ? 1.0 : 0.0);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    }
-
-    function renderBoth() {
-      drawLayer(dockCtx, dockCanvas, false);
-      drawLayer(topCtx, topCanvas, true);
-    }
-
-    // Listen for scroll, resize, theme changes, and pointerdown to keep snapshot 100% live!
-    window.addEventListener('scroll', scheduleSnapshot, { passive: true });
-    window.addEventListener('resize', scheduleSnapshot, { passive: true });
-    nav.addEventListener('pointerdown', () => { captureLiveKuraSnapshot(); }, { passive: true });
-    new MutationObserver(scheduleSnapshot).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    new MutationObserver(scheduleSnapshot).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
-    nav.addEventListener('click', () => setTimeout(scheduleSnapshot, 50), { passive: true });
-    const splashEl = document.getElementById('splashScreen');
-    if (splashEl) new MutationObserver(scheduleSnapshot).observe(splashEl, { attributes: true, attributeFilter: ['class', 'style'] });
-
-    window._kuraYinchaoCrystal = {
-      update(st) {
-        if (typeof st.cx === 'number') liveState.cx = st.cx;
-        if (typeof st.w === 'number') liveState.w = st.w;
-        if (typeof st.h === 'number') liveState.h = st.h;
-        if (typeof st.lift === 'number') liveState.lift = st.lift;
-        if (typeof st.glare === 'number') liveState.glare = st.glare;
-        renderBoth();
-      },
-      refresh: scheduleSnapshot
-    };
-
-    captureLiveKuraSnapshot();
-    renderBoth();
-    setTimeout(scheduleSnapshot, 450);
-    setTimeout(scheduleSnapshot, 1200);
-  }
-
-  if (document.readyState === 'complete') setTimeout(mountKuraYinchaoCrystal, 120);
-  else window.addEventListener('load', () => setTimeout(mountKuraYinchaoCrystal, 120));
-})();
-</script>
 
 </body>
 </html>
