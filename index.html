@@ -37,7 +37,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.75.7 — Personal Finance</title>
+  <title>Kura v3.76.0 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -5179,7 +5179,7 @@ html:not(.dark):not([data-glass="off"]) :is(.glass-nav, .glass-nav:not(#mainNavD
   box-shadow: none !important;
 }
 
-/* Kura v3.75.7 — Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction (Zero Bar/Rim/Text Flash) */
+/* Kura v3.76.0 — Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction (Zero Bar/Rim/Text Flash) */
 html.dark:not([data-glass="off"]) :is(.glass-nav, nav#mainNavDesktop.glass-nav, nav#mainNavMobile.glass-nav, .glass-nav:not(#mainNavDesktop)).gl-fullbar-active {
   background: rgba(62, 54, 48, 0.28) !important;
   border: 1px solid transparent !important;
@@ -5712,13 +5712,306 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
+
+/* ============================================================================
+   Kura v3.76.0 — Apple iOS 27 & WWDC25 Full Liquid Glass Engine
+   ============================================================================ */
+:root {
+  --lg-tint: 0.5;
+  --lg-nav-bg-dark: rgba(54, 47, 42, 0.34);
+  --lg-nav-bg-light: rgba(255, 255, 255, 0.50);
+  --lg-pill-bg-dark: rgba(58, 50, 44, 0.36);
+  --lg-pill-bg-light: rgba(255, 255, 255, 0.56);
+  --lg-blur: 20px;
+  --lg-sat: 1.78;
+  --lg-shadow-boost: 1;
+  --lg-border-alpha-dark: 0.16;
+  --lg-border-alpha-light: 0.42;
+}
+
+/* Continuous iOS 27 Clear <-> Tinted surface response (preserves lensing & glass feel at every level) */
+html.dark:not([data-glass="off"]) :is(.glass-nav, nav#mainNavDesktop.glass-nav, nav#mainNavMobile.glass-nav, .glass-nav:not(#mainNavDesktop), .header-bar-surface) {
+  background: var(--lg-nav-bg-dark) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) !important;
+  transition: background 0.18s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+}
+html:not(.dark):not([data-glass="off"]) :is(.glass-nav, nav#mainNavDesktop.glass-nav, nav#mainNavMobile.glass-nav, .glass-nav:not(#mainNavDesktop), .header-bar-surface) {
+  background: var(--lg-nav-bg-light) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) !important;
+  transition: background 0.18s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+}
+html.dark:not([data-glass="off"]) :is(.lg-pill, .kura-lg-drop, #brandHomeBtn, #btnQuickSyncHeader, #btnOpenHelp, #btnGlobalEye, #btnOpenSplit) {
+  background: var(--lg-pill-bg-dark) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) !important;
+}
+html:not(.dark):not([data-glass="off"]) :is(.lg-pill, .kura-lg-drop, #brandHomeBtn, #btnQuickSyncHeader, #btnOpenHelp, #btnGlobalEye, #btnOpenSplit) {
+  background: var(--lg-pill-bg-light) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) !important;
+}
+
+/* WWDC25 Context-Aware Adaptive Shadows (deepen when content scrolls behind floating bars) */
+html.dark:not([data-glass="off"])[data-lg-scrolled="1"] :is(.glass-nav, .header-bar-surface) {
+  box-shadow: 0 20px 46px -10px rgba(0, 0, 0, 0.78), 0 2px 10px rgba(0, 0, 0, 0.34) !important;
+}
+html:not(.dark):not([data-glass="off"])[data-lg-scrolled="1"] :is(.glass-nav, .header-bar-surface) {
+  box-shadow: 0 18px 40px -10px rgba(48, 30, 14, 0.24), 0 2px 8px rgba(48, 30, 14, 0.10) !important;
+}
+
+/* WWDC25 Adaptive Scroll Edge Effects (soft dissolve behind floating header & bottom nav) */
+.kura-scroll-edge-top,
+.kura-scroll-edge-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kura-scroll-edge-top {
+  top: 0;
+  height: 78px;
+}
+.kura-scroll-edge-bottom {
+  bottom: 0;
+  height: 98px;
+}
+html.dark:not([data-glass="off"]) .kura-scroll-edge-top {
+  background: linear-gradient(to bottom, rgba(16, 13, 11, 0.76) 0%, rgba(16, 13, 11, 0.34) 55%, rgba(16, 13, 11, 0) 100%);
+}
+html.dark:not([data-glass="off"]) .kura-scroll-edge-bottom {
+  background: linear-gradient(to top, rgba(16, 13, 11, 0.80) 0%, rgba(16, 13, 11, 0.36) 56%, rgba(16, 13, 11, 0) 100%);
+}
+html:not(.dark):not([data-glass="off"]) .kura-scroll-edge-top {
+  background: linear-gradient(to bottom, rgba(247, 244, 239, 0.86) 0%, rgba(247, 244, 239, 0.42) 55%, rgba(247, 244, 239, 0) 100%);
+}
+html:not(.dark):not([data-glass="off"]) .kura-scroll-edge-bottom {
+  background: linear-gradient(to top, rgba(247, 244, 239, 0.90) 0%, rgba(247, 244, 239, 0.44) 56%, rgba(247, 244, 239, 0) 100%);
+}
+html:not([data-glass="off"])[data-lg-scrolled="1"] .kura-scroll-edge-top { opacity: 1; }
+html:not([data-glass="off"])[data-lg-has-below="1"] .kura-scroll-edge-bottom { opacity: 1; }
+html[data-glass="off"] .kura-scroll-edge-top,
+html[data-glass="off"] .kura-scroll-edge-bottom { display: none !important; }
+
+/* WWDC25 Touch Illumination ("Illuminates from Within") + Gel-like Flex */
+html:not([data-glass="off"]) .lg-illuminate {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+}
+html:not([data-glass="off"]) .lg-illuminate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--lg-glow-a, 0);
+  background: radial-gradient(circle 64px at var(--lg-px, 50%) var(--lg-py, 50%), rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.14) 45%, rgba(255, 255, 255, 0) 75%);
+  transition: opacity 0.24s ease;
+  z-index: 3;
+}
+html:not(.dark):not([data-glass="off"]) .lg-illuminate::after {
+  background: radial-gradient(circle 64px at var(--lg-px, 50%) var(--lg-py, 50%), rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.28) 45%, rgba(255, 255, 255, 0) 75%);
+}
+html:not([data-glass="off"]):not([data-lg-reduce-motion="1"]) .lg-illuminate.lg-flexing {
+  transform: scale(1.045, 0.965);
+}
+
+/* WWDC25 Selective Tinting for primary floating CTA (#btnQuickLog) — translucent colored glass */
+html:not([data-glass="off"]) #btnQuickLog {
+  box-shadow: 0 12px 28px -8px color-mix(in srgb, var(--accent) 55%, transparent), inset 0 1px 1px rgba(255, 255, 255, 0.42) !important;
+}
+
+/* WWDC25 & iOS 27 Accessibility Modifiers */
+html[data-lg-reduce-transparency="1"]:not([data-glass="off"]) :is(.glass-nav, .header-bar-surface, .lg-pill, .kura-lg-drop) {
+  -webkit-backdrop-filter: blur(36px) saturate(1.2) !important;
+  backdrop-filter: blur(36px) saturate(1.2) !important;
+}
+html.dark[data-lg-reduce-transparency="1"]:not([data-glass="off"]) :is(.glass-nav, .header-bar-surface, .lg-pill, .kura-lg-drop) {
+  background: rgba(30, 27, 24, 0.88) !important;
+}
+html:not(.dark)[data-lg-reduce-transparency="1"]:not([data-glass="off"]) :is(.glass-nav, .header-bar-surface, .lg-pill, .kura-lg-drop) {
+  background: rgba(252, 250, 247, 0.92) !important;
+}
+
+html[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.glass-nav, .header-bar-surface, .lg-pill, .kura-lg-drop) {
+  outline: 1.5px solid rgba(255, 255, 255, 0.72) !important;
+  outline-offset: -1px;
+}
+html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.glass-nav, .header-bar-surface, .lg-pill, .kura-lg-drop) {
+  outline: 1.5px solid rgba(20, 18, 16, 0.65) !important;
+}
+
+html[data-lg-reduce-motion="1"] :is(.glass-pill-slider, .lg-illuminate, .lg-slider-thumb, .k-card, .tap) {
+  transition-duration: 0.08s !important;
+  animation: none !important;
+}
+
+/* iOS 27 Liquid Glass Slider & Live Preview Card */
+.lg-preview-stage {
+  position: relative;
+  height: 112px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 18% 25%, #ff6b8b 0%, transparent 48%),
+    radial-gradient(circle at 54% 72%, #38bdf8 0%, transparent 52%),
+    radial-gradient(circle at 86% 24%, #f59e0b 0%, transparent 48%),
+    linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #0f172a 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px;
+  user-select: none;
+}
+.lg-preview-bg-text {
+  position: absolute;
+  inset: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.34);
+  pointer-events: none;
+  line-height: 1.15;
+}
+.lg-preview-mini-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 44px;
+  border-radius: 9999px;
+  padding: 0 8px;
+  background: var(--lg-preview-bg, rgba(255, 255, 255, 0.45));
+  -webkit-backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.8));
+  backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.8));
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0.5px rgba(255, 255, 255, 0.55);
+  color: var(--lg-preview-ink, #ffffff);
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 0.12s ease;
+}
+.lg-preview-mini-pill {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--lg-preview-bg, rgba(255, 255, 255, 0.45));
+  -webkit-backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.8));
+  backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.8));
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: var(--lg-preview-ink, #ffffff);
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.4), inset 0 1px 0.5px rgba(255, 255, 255, 0.5);
+}
+
+.lg-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 2px 4px;
+}
+.lg-slider-track-wrap {
+  position: relative;
+  flex: 1;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+}
+.lg-slider-track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(128, 128, 128, 0.28);
+  overflow: hidden;
+}
+.lg-slider-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  border-radius: 9999px;
+  background: var(--accent, #0a84ff);
+}
+.lg-slider-thumb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 22px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%) scale(1);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+  transition: width 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+              height 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background 0.18s ease,
+              box-shadow 0.22s ease,
+              transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* iOS 27 Authentic Thumb Lift: lifts up into crystal-clear refractive Liquid Glass droplet while dragging! */
+.lg-slider-track-wrap.is-dragging .lg-slider-thumb {
+  width: 48px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(4px) saturate(1.9) brightness(1.08);
+  backdrop-filter: blur(4px) saturate(1.9) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 10px 24px -4px rgba(0, 0, 0, 0.36),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -1.5px 2px rgba(96, 165, 250, 0.35),
+    0 0 0 0.5px rgba(255, 160, 120, 0.28);
+}
+html[data-lg-reduce-motion="1"] .lg-slider-track-wrap.is-dragging .lg-slider-thumb {
+  width: 36px;
+  height: 24px;
+}
+.lg-slider-preset {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--txt-sub);
+  transition: all 0.16s ease;
+}
+.lg-slider-preset.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
 </style>
   <script src="https://unpkg.com/lucide@0.469.0"></script>
   
   <meta name="theme-color" content="#090C12" />
-  <link rel="manifest" href="manifest.json?v=3.75.7" />
-  <link rel="icon" type="image/png" href="favicon.png?v=3.75.7" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.75.7" />
+  <link rel="manifest" href="manifest.json?v=3.76.0" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3.76.0" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.76.0" />
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -6938,7 +7231,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           <div id="kuraVersionCard" class="k-card mt-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="font-semibold txt-ink">Kura</span>
-              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.75.7</span>
+              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.76.0</span>
             </div>
             <button id="btnCheckUpdateReload373" type="button" class="tap lg-pill px-3 py-1.5 rounded-full text-[11px] font-medium txt-ink inline-flex items-center gap-1.5">
               <i data-lucide="rotate-cw" class="w-3 h-3"></i>
@@ -6998,6 +7291,84 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
                 <div class="text-xs txt-sub" data-i18n="glass_mode_sub">ปิดเพื่อใช้โหมดผิวเรียบ (Solid Mode) ที่คมชัดและประหยัดแบต</div>
               </div>
               <button id="btnToggleGlass" class="tap px-3.5 py-1.5 rounded-full text-xs font-semibold btn-accent">เปิดอยู่</button>
+            </div>
+            <!-- iOS 27 Liquid Glass Continuous Slider (Clear <-> Tinted) + Live Preview -->
+            <div id="lgSliderSection" class="space-y-2.5 pt-1">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-semibold txt-ink" data-i18n="lg_slider_title">ระดับความใส Liquid Glass (iOS 27)</div>
+                  <div class="text-[11px] txt-sub" data-i18n="lg_slider_sub">เลื่อนปรับต่อเนื่องตั้งแต่ใสสุดไปจนถึงทึบอ่านง่าย โดยยังคงการหักเหแสง</div>
+                </div>
+                <span id="lgTintBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-muted-tok txt-ink">สมดุล 50%</span>
+              </div>
+
+              <!-- Live Preview Stage (inspired by iOS 27 Appearance Preview) -->
+              <div class="lg-preview-stage" aria-hidden="true">
+                <div class="lg-preview-bg-text">
+                  <span>KURA LIQUID GLASS</span>
+                  <span>CLEAR ↔ TINTED</span>
+                </div>
+                <div class="lg-preview-mini-pill">
+                  <span>✦</span><span id="lgPreviewLabel">Adaptive Glass</span>
+                </div>
+                <div class="lg-preview-mini-bar">
+                  <span style="opacity:1">ภาพรวม</span>
+                  <span style="opacity:0.78">สถิติ</span>
+                  <span style="opacity:0.78">เป้าหมาย</span>
+                  <span style="opacity:0.78">ตั้งค่า</span>
+                </div>
+              </div>
+
+              <!-- Authentic iOS 27 Liquid Glass Slider Control -->
+              <div class="lg-slider-row">
+                <button type="button" id="lgBtnClearEnd" class="tap p-1 txt-sub hover:txt-ink" title="Clear" aria-label="Ultra Clear">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12" height="10" rx="3" opacity="0.45"/><rect x="9" y="9" width="12" height="10" rx="3"/></svg>
+                </button>
+                <div id="lgTintSliderWrap" class="lg-slider-track-wrap" role="slider" tabindex="0" aria-label="Liquid Glass Transparency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                  <div class="lg-slider-track">
+                    <div id="lgTintFill" class="lg-slider-fill"></div>
+                  </div>
+                  <div id="lgTintThumb" class="lg-slider-thumb"></div>
+                </div>
+                <button type="button" id="lgBtnTintedEnd" class="tap p-1 txt-sub hover:txt-ink" title="Tinted" aria-label="Fully Tinted">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12" height="10" rx="3" fill="currentColor" fill-opacity="0.22"/><rect x="9" y="9" width="12" height="10" rx="3" fill="currentColor" fill-opacity="0.72"/></svg>
+                </button>
+              </div>
+
+              <!-- Quick Presets -->
+              <div class="flex items-center justify-between gap-1.5">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" class="lg-slider-preset tap" data-lg-preset="0" data-i18n="lg_preset_clear">ใสสุด 0%</button>
+                  <button type="button" class="lg-slider-preset tap active" data-lg-preset="50" data-i18n="lg_preset_balanced">สมดุล 50%</button>
+                  <button type="button" class="lg-slider-preset tap" data-lg-preset="100" data-i18n="lg_preset_tinted">ทึบ 100%</button>
+                </div>
+              </div>
+
+              <!-- WWDC25 / iOS 27 Accessibility Modifiers -->
+              <div class="pt-2 space-y-2 border-t border-[var(--border)]">
+                <div class="text-[11px] font-semibold txt-sub" data-i18n="lg_a11y_title">ตัวช่วยอ่านง่ายและการเคลื่อนไหว (Accessibility)</div>
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-medium txt-ink" data-i18n="lg_rt_label">ลดความโปร่งใส (Reduce Transparency)</div>
+                    <div class="text-[10px] txt-sub" data-i18n="lg_rt_sub">เพิ่มฝ้ากระจกให้อ่านข้อความชัดขึ้นทุกฉากหลัง</div>
+                  </div>
+                  <button id="btnLgReduceTrans" type="button" class="tap px-3 py-1 rounded-full text-[11px] font-semibold lg-pill">ปิด</button>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-medium txt-ink" data-i18n="lg_hc_label">เพิ่มความคมชัด (Increase Contrast)</div>
+                    <div class="text-[10px] txt-sub" data-i18n="lg_hc_sub">เน้นเส้นขอบและคอนทราสต์ให้แยกชั้น UI ชัดเจน</div>
+                  </div>
+                  <button id="btnLgHighContrast" type="button" class="tap px-3 py-1 rounded-full text-[11px] font-semibold lg-pill">ปิด</button>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-medium txt-ink" data-i18n="lg_rm_label">ลดการเคลื่อนไหว (Reduce Motion)</div>
+                    <div class="text-[10px] txt-sub" data-i18n="lg_rm_sub">ลดความยืดหยุ่นแบบเจลและแอนิเมชันเลนส์</div>
+                  </div>
+                  <button id="btnLgReduceMotion" type="button" class="tap px-3 py-1 rounded-full text-[11px] font-semibold lg-pill">ปิด</button>
+                </div>
+              </div>
             </div>
             <div class="h-px bg-[var(--border)]"></div>
             <div class="flex items-center justify-between gap-3">
@@ -7883,7 +8254,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           // - Curved left/right semicircular ends: cool dark-navy/black base blending with backdrop
           // - Top & bottom edges: ultra-thin whisper-white hairline
           vec4 evalBarRim(float sd, vec2 barN, float widthScale) {
-            // v3.75.7: Exact 1.0px anti-aliased directional rim matching CSS ::before (padding: 1px) 1:1 -> ZERO thickness snap!
+            // v3.76.0: Exact 1.0px anti-aliased directional rim matching CSS ::before (padding: 1px) 1:1 -> ZERO thickness snap!
             float halfW = 0.50 * widthScale;
             float line = smoothstep(-0.50 - halfW - 0.35, -0.50 - halfW + 0.35, sd)
                        * (1.0 - smoothstep(-0.50 + halfW - 0.35, -0.50 + halfW + 0.35, sd));
@@ -7926,7 +8297,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             float r = length(d);
             float distPx = (r - 1.0) * halfH;
 
-            // v3.75.7: Native CSS bar background & backdrop-filter stay 100% ON (0.0 RGB bar flash!)
+            // v3.76.0: Native CSS bar background & backdrop-filter stay 100% ON (0.0 RGB bar flash!)
             // OUTSIDE DROPLET (distPx > 0.75): draw ONLY exact 1px directional bar rim (native crisp DOM icons stay untouched outside!)
             if (distPx > 0.75) {
               float sdBarOut = sdfBar(pos, u_navSize);
@@ -7942,7 +8313,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             float rClamped = min(r, 1.0);
             vec2 n = d / max(r, 0.0001);
 
-            // v3.75.7: Stronger liquid-glass stretch & chromatic RGB refraction inside droplet
+            // v3.76.0: Stronger liquid-glass stretch & chromatic RGB refraction inside droplet
             float zoomG = 1.0 + 0.28 * u_strength;
             float fringeZoom = 0.048 * u_fringe * u_strength;
             float zoomR = zoomG + fringeZoom;
@@ -7998,7 +8369,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             bgRgb = fringeRgb * fringeA + bgRgb * (1.0 - fringeA);
             bgA = fringeA + bgA * (1.0 - fringeA);
 
-            // v3.75.7: Native DOM .glass-pill-slider (z-index: 1) handles resting dark/light pill fade-in -> zero double-stack!
+            // v3.76.0: Native DOM .glass-pill-slider (z-index: 1) handles resting dark/light pill fade-in -> zero double-stack!
             vec4 bgGlass = vec4(bgRgb, bgA);
 
             // Pixel-space ultra-smooth Gaussian droplet rim (zero bumpiness, zero stair-stepping!)
@@ -8399,7 +8770,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           if (kuraGlLens) {
             const navWNow = (cachedNavRect && cachedNavRect.width > 0) ? cachedNavRect.width : (nav.offsetWidth || 300);
             const navHNow = (cachedNavRect && cachedNavRect.height > 0) ? cachedNavRect.height : (nav.offsetHeight || 62);
-            // v3.75.7: Measure exact resting DOM slider height (e.g. 52px on 62px dock) & taper squish to 0 as effStrength -> 0
+            // v3.76.0: Measure exact resting DOM slider height (e.g. 52px on 62px dock) & taper squish to 0 as effStrength -> 0
             if (slider && !nav.classList.contains('tapping') && !nav.classList.contains('scrubbing') && slider.offsetHeight > 20 && slider.offsetHeight < navHNow - 2) {
               nav._kuraRestSliderH = slider.offsetHeight;
             }
@@ -8423,7 +8794,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             kuraGlLens.draw(lensCx, pW, livePillH, effStrength, !!state.dark, glareNorm, nextLuma, 1);
           }
         }
-        // v3.75.7: Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction Handoff
+        // v3.76.0: Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction Handoff
         // Native CSS bar background & native DOM icons OUTSIDE droplet stay 100% untouched (ZERO bar/text flash!)
         const glReadyNow = !!(kuraGlLens && kuraGlLens.isReady());
         const punchActive = !!(lensActive && effStrength >= GL_CUTOFF && glReadyNow);
@@ -14306,7 +14677,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
               if (window.syncGmailToggleUI) window.syncGmailToggleUI();
-              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.75.7 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.75.7 · ${pCnt} pockets · ${tCnt} txs)`));
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.76.0 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.76.0 · ${pCnt} pockets · ${tCnt} txs)`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -23159,7 +23530,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     (function initKuraV3270AutoUpdater() {
       if (window._kuraV3270UpdaterInit) return;
       window._kuraV3270UpdaterInit = true;
-      const CURRENT_VER = '3.75.7';
+      const CURRENT_VER = '3.76.0';
       window.KURA_APP_VERSION = CURRENT_VER;
       try {
         const _curU = new URL(window.location.href);
@@ -24756,5 +25127,268 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
   })();
 
   </script>
+
+  <!-- Kura v3.76.0 — WWDC25 Adaptive Scroll Edge Effects -->
+  <div class="kura-scroll-edge-top" aria-hidden="true"></div>
+  <div class="kura-scroll-edge-bottom" aria-hidden="true"></div>
+
+  <script>
+  (function initKuraLiquidGlassIOS27() {
+    'use strict';
+    const STORAGE_KEYS = {
+      tint: 'kura_lg_tint',
+      rt: 'kura_lg_rt',
+      hc: 'kura_lg_hc',
+      rm: 'kura_lg_rm'
+    };
+
+    const sysReduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lgState = {
+      tint: Math.max(0, Math.min(100, Number(localStorage.getItem(STORAGE_KEYS.tint) ?? 50))),
+      reduceTransparency: localStorage.getItem(STORAGE_KEYS.rt) === '1',
+      highContrast: localStorage.getItem(STORAGE_KEYS.hc) === '1',
+      reduceMotion: localStorage.getItem(STORAGE_KEYS.rm) !== null
+        ? localStorage.getItem(STORAGE_KEYS.rm) === '1'
+        : sysReduceMotion
+    };
+    if (!Number.isFinite(lgState.tint)) lgState.tint = 50;
+
+    function isThai() {
+      try { return (typeof state !== 'undefined' && state && state.lang) ? state.lang === 'th' : true; }
+      catch (_) { return true; }
+    }
+
+    function applyLiquidGlassTokens() {
+      const root = document.documentElement;
+      const t = Math.max(0, Math.min(1, lgState.tint / 100));
+      root.style.setProperty('--lg-tint', t.toFixed(3));
+
+      // Continuous Clear (0.0) -> Balanced (0.5) -> Tinted (1.0) interpolation
+      const darkNavA  = 0.14 + t * 0.60;   // 0.14 .. 0.74
+      const lightNavA = 0.22 + t * 0.64;   // 0.22 .. 0.86
+      const darkPillA  = 0.16 + t * 0.58;
+      const lightPillA = 0.26 + t * 0.62;
+      const blurPx = Math.round(10 + t * 24);        // 10px .. 34px
+      const satVal = (1.92 - t * 0.34).toFixed(2);   // 1.92 .. 1.58
+
+      root.style.setProperty('--lg-nav-bg-dark',  `rgba(46, 40, 36, ${darkNavA.toFixed(3)})`);
+      root.style.setProperty('--lg-nav-bg-light', `rgba(255, 255, 255, ${lightNavA.toFixed(3)})`);
+      root.style.setProperty('--lg-pill-bg-dark',  `rgba(54, 47, 42, ${darkPillA.toFixed(3)})`);
+      root.style.setProperty('--lg-pill-bg-light', `rgba(255, 255, 255, ${lightPillA.toFixed(3)})`);
+      root.style.setProperty('--lg-blur', `${blurPx}px`);
+      root.style.setProperty('--lg-sat', satVal);
+
+      // Update live preview card in Settings > Appearance
+      const isDark = root.classList.contains('dark');
+      const prevBg = isDark
+        ? `rgba(38, 33, 30, ${(0.14 + t * 0.66).toFixed(3)})`
+        : `rgba(255, 255, 255, ${(0.22 + t * 0.68).toFixed(3)})`;
+      root.style.setProperty('--lg-preview-bg', prevBg);
+      root.style.setProperty('--lg-preview-ink', isDark ? '#ffffff' : (t > 0.38 ? '#181411' : '#ffffff'));
+
+      // Accessibility attributes
+      root.setAttribute('data-lg-reduce-transparency', lgState.reduceTransparency ? '1' : '0');
+      root.setAttribute('data-lg-high-contrast', lgState.highContrast ? '1' : '0');
+      root.setAttribute('data-lg-reduce-motion', lgState.reduceMotion ? '1' : '0');
+
+      syncSettingsUI();
+    }
+
+    function syncSettingsUI() {
+      const th = isThai();
+      const fill = document.getElementById('lgTintFill');
+      const thumb = document.getElementById('lgTintThumb');
+      const wrap = document.getElementById('lgTintSliderWrap');
+      const badge = document.getElementById('lgTintBadge');
+      const prevLabel = document.getElementById('lgPreviewLabel');
+      const sec = document.getElementById('lgSliderSection');
+
+      const pct = Math.round(lgState.tint);
+      if (fill) fill.style.width = `${pct}%`;
+      if (thumb) thumb.style.left = `${pct}%`;
+      if (wrap) wrap.setAttribute('aria-valuenow', String(pct));
+
+      let modeName;
+      if (pct <= 18) modeName = th ? 'ใสสุด' : 'Ultra-Clear';
+      else if (pct >= 82) modeName = th ? 'ทึบอ่านง่าย' : 'Tinted';
+      else modeName = th ? 'สมดุล' : 'Adaptive';
+
+      if (badge) badge.textContent = `${modeName} ${pct}%`;
+      if (prevLabel) prevLabel.textContent = `${modeName} · ${pct}%`;
+
+      document.querySelectorAll('.lg-slider-preset').forEach(btn => {
+        const v = Number(btn.dataset.lgPreset);
+        btn.classList.toggle('active', Math.abs(v - pct) <= 4);
+      });
+
+      const glassOff = document.documentElement.getAttribute('data-glass') === 'off';
+      if (sec) {
+        sec.style.opacity = glassOff ? '0.45' : '1';
+        sec.style.pointerEvents = glassOff ? 'none' : '';
+      }
+
+      // Sync Accessibility toggle buttons
+      const syncBtn = (id, on) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = on ? (th ? 'เปิด' : 'On') : (th ? 'ปิด' : 'Off');
+        el.className = `tap px-3 py-1 rounded-full text-[11px] font-semibold ${on ? 'btn-accent' : 'lg-pill'}`;
+      };
+      syncBtn('btnLgReduceTrans', lgState.reduceTransparency);
+      syncBtn('btnLgHighContrast', lgState.highContrast);
+      syncBtn('btnLgReduceMotion', lgState.reduceMotion);
+
+      // Update bilingual labels
+      const i18nMap = {
+        lg_slider_title: th ? 'ระดับความใส Liquid Glass (iOS 27)' : 'Liquid Glass Translucency (iOS 27)',
+        lg_slider_sub: th ? 'เลื่อนปรับต่อเนื่องตั้งแต่ใสสุดไปจนถึงทึบอ่านง่าย โดยยังคงการหักเหแสง' : 'Continuously tune from ultra-clear to tinted while keeping glass lensing',
+        lg_preset_clear: th ? 'ใสสุด 0%' : 'Clear 0%',
+        lg_preset_balanced: th ? 'สมดุล 50%' : 'Adaptive 50%',
+        lg_preset_tinted: th ? 'ทึบ 100%' : 'Tinted 100%',
+        lg_a11y_title: th ? 'ตัวช่วยอ่านง่ายและการเคลื่อนไหว (Accessibility)' : 'Readability & Motion Modifiers',
+        lg_rt_label: th ? 'ลดความโปร่งใส (Reduce Transparency)' : 'Reduce Transparency',
+        lg_rt_sub: th ? 'เพิ่มฝ้ากระจกให้อ่านข้อความชัดขึ้นทุกฉากหลัง' : 'Increases glass frost for higher readability on any backdrop',
+        lg_hc_label: th ? 'เพิ่มความคมชัด (Increase Contrast)' : 'Increase Contrast',
+        lg_hc_sub: th ? 'เน้นเส้นขอบและคอนทราสต์ให้แยกชั้น UI ชัดเจน' : 'Adds crisp high-contrast outlines to separate glass layers',
+        lg_rm_label: th ? 'ลดการเคลื่อนไหว (Reduce Motion)' : 'Reduce Motion',
+        lg_rm_sub: th ? 'ลดความยืดหยุ่นแบบเจลและแอนิเมชันเลนส์' : 'Reduces elastic gel-flex and dynamic lens animation'
+      };
+      Object.entries(i18nMap).forEach(([k, val]) => {
+        document.querySelectorAll(`[data-i18n="${k}"]`).forEach(el => { el.textContent = val; });
+      });
+    }
+
+    function setTint(val) {
+      lgState.tint = Math.max(0, Math.min(100, Math.round(val)));
+      localStorage.setItem(STORAGE_KEYS.tint, String(lgState.tint));
+      applyLiquidGlassTokens();
+    }
+
+    // Wire iOS 27 Liquid Glass Slider (pointer drag + thumb lift + keyboard)
+    function bindSlider() {
+      const wrap = document.getElementById('lgTintSliderWrap');
+      if (!wrap || wrap.dataset.lgBound) return;
+      wrap.dataset.lgBound = '1';
+
+      const updateFromClientX = (clientX) => {
+        const r = wrap.getBoundingClientRect();
+        if (!r.width) return;
+        const pct = ((clientX - r.left) / r.width) * 100;
+        setTint(pct);
+      };
+
+      let dragging = false;
+      wrap.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        wrap.classList.add('is-dragging');
+        try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
+        updateFromClientX(e.clientX);
+        if (typeof haptic === 'function') haptic(6);
+      });
+      wrap.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        updateFromClientX(e.clientX);
+      });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        wrap.classList.remove('is-dragging');
+      };
+      wrap.addEventListener('pointerup', endDrag);
+      wrap.addEventListener('pointercancel', endDrag);
+      wrap.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); setTint(lgState.tint - 5); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); setTint(lgState.tint + 5); }
+      });
+
+      const btnClear = document.getElementById('lgBtnClearEnd');
+      const btnTinted = document.getElementById('lgBtnTintedEnd');
+      if (btnClear) btnClear.onclick = () => { setTint(0); if (typeof haptic === 'function') haptic(6); };
+      if (btnTinted) btnTinted.onclick = () => { setTint(100); if (typeof haptic === 'function') haptic(6); };
+
+      document.querySelectorAll('.lg-slider-preset').forEach(btn => {
+        btn.onclick = () => { setTint(Number(btn.dataset.lgPreset)); if (typeof haptic === 'function') haptic(6); };
+      });
+
+      const bindToggle = (id, key, prop) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.onclick = () => {
+          lgState[prop] = !lgState[prop];
+          localStorage.setItem(key, lgState[prop] ? '1' : '0');
+          applyLiquidGlassTokens();
+          if (typeof haptic === 'function') haptic(8);
+        };
+      };
+      bindToggle('btnLgReduceTrans', STORAGE_KEYS.rt, 'reduceTransparency');
+      bindToggle('btnLgHighContrast', STORAGE_KEYS.hc, 'highContrast');
+      bindToggle('btnLgReduceMotion', STORAGE_KEYS.rm, 'reduceMotion');
+    }
+
+    // WWDC25 Touch Illumination ("Illuminates from Within") + Gel-like Flex
+    function bindTouchIllumination() {
+      const selector = '.lg-pill, .kura-lg-drop, #brandHomeBtn, #btnQuickSyncHeader, #btnOpenHelp, #btnGlobalEye, #btnOpenSplit, #btnQuickLog';
+      const setPos = (el, e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--lg-px', `${(e.clientX - r.left).toFixed(1)}px`);
+        el.style.setProperty('--lg-py', `${(e.clientY - r.top).toFixed(1)}px`);
+      };
+      document.addEventListener('pointerdown', (e) => {
+        const el = e.target && e.target.closest ? e.target.closest(selector) : null;
+        if (!el) return;
+        el.classList.add('lg-illuminate', 'lg-flexing');
+        setPos(el, e);
+        el.style.setProperty('--lg-glow-a', '1');
+      }, { passive: true });
+      document.addEventListener('pointermove', (e) => {
+        if (!e.buttons) return;
+        const el = e.target && e.target.closest ? e.target.closest(selector) : null;
+        if (!el || !el.classList.contains('lg-flexing')) return;
+        setPos(el, e);
+      }, { passive: true });
+      const clearAll = () => {
+        document.querySelectorAll('.lg-flexing').forEach(el => {
+          el.classList.remove('lg-flexing');
+          el.style.setProperty('--lg-glow-a', '0');
+        });
+      };
+      document.addEventListener('pointerup', clearAll, { passive: true });
+      document.addEventListener('pointercancel', clearAll, { passive: true });
+    }
+
+    // WWDC25 Adaptive Scroll Edge Effects + Context-Aware Shadow Depth
+    function bindScrollEdgeEffects() {
+      let ticking = false;
+      const updateScroll = () => {
+        ticking = false;
+        const y = window.scrollY || document.documentElement.scrollTop || 0;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        document.documentElement.setAttribute('data-lg-scrolled', y > 10 ? '1' : '0');
+        document.documentElement.setAttribute('data-lg-has-below', (maxScroll - y) > 16 ? '1' : '0');
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateScroll); }
+      }, { passive: true });
+      window.addEventListener('resize', updateScroll, { passive: true });
+      setTimeout(updateScroll, 300);
+    }
+
+    // Observe theme / glass / language attribute changes to keep live preview & tokens synced
+    const mo = new MutationObserver(() => applyLiquidGlassTokens());
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-glass', 'data-pack'] });
+
+    window.kuraLiquidGlass = { getState: () => ({ ...lgState }), setTint, apply: applyLiquidGlassTokens };
+
+    const boot = () => {
+      bindSlider();
+      bindTouchIllumination();
+      bindScrollEdgeEffects();
+      applyLiquidGlassTokens();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  })();
+  </script>
+
 </body>
 </html>
