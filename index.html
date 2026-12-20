@@ -37,7 +37,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.78.3 — Personal Finance</title>
+  <title>Kura v3.79.0 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -5174,7 +5174,7 @@ html:not(.dark):not([data-glass="off"]) :is(.glass-nav, .glass-nav:not(#mainNavD
   box-shadow: none !important;
 }
 
-/* Kura v3.78.3 — Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction (Zero Bar/Rim/Text Flash) */
+/* Kura v3.79.0 — Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction (Zero Bar/Rim/Text Flash) */
 html.dark:not([data-glass="off"]) :is(.glass-nav, nav#mainNavDesktop.glass-nav, nav#mainNavMobile.glass-nav, .glass-nav:not(#mainNavDesktop)).gl-fullbar-active {
   background: rgba(62, 54, 48, 0.28) !important;
   border: 1px solid transparent !important;
@@ -5732,7 +5732,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     }
 
 /* ============================================================================
-   Kura v3.78.3 — Apple iOS 27 & WWDC25 Full Liquid Glass Engine
+   Kura v3.79.0 — Apple iOS 27 & WWDC25 Full Liquid Glass Engine
    ============================================================================ */
 :root {
   --lg-tint: 0.5;
@@ -5770,11 +5770,108 @@ html:not(.dark):not([data-glass="off"]) :is(.lg-pill, .kura-lg-drop, #brandHomeB
 }
 
 /* WWDC25 Context-Aware Adaptive Shadows (deepen across ALL floating bars & header pills when scrolling) */
-html.dark:not([data-glass="off"])[data-lg-scrolled="1"] :is(.glass-nav, .header-bar-surface, #brandHomeBtn, #btnQuickSyncHeader, #btnOpenHelp, #btnGlobalEye, #btnOpenSplit) {
+html.dark:not([data-glass="off"])[data-lg-scrolled="1"] :is(.glass-nav, .header-bar-surface, #brandHomeBtn, #kuraHeaderToolsGroup, #btnOpenSplit) {
   box-shadow: 0 20px 46px -10px rgba(0, 0, 0, 0.80), 0 3px 12px rgba(0, 0, 0, 0.38) !important;
 }
-html:not(.dark):not([data-glass="off"])[data-lg-scrolled="1"] :is(.glass-nav, .header-bar-surface, #brandHomeBtn, #btnQuickSyncHeader, #btnOpenHelp, #btnGlobalEye, #btnOpenSplit) {
+html:not(.dark):not([data-glass="off"])[data-lg-scrolled="1"] :is(.glass-nav, .header-bar-surface, #brandHomeBtn, #kuraHeaderToolsGroup, #btnOpenSplit) {
   box-shadow: 0 18px 40px -10px rgba(48, 30, 14, 0.26), 0 3px 10px rgba(48, 30, 14, 0.12) !important;
+}
+
+/* v3.79.0: Apple iOS 26/27 Grouped Floating Glass Utility Pill (#kuraHeaderToolsGroup) */
+#kuraHeaderToolsGroup.lg-tool-group {
+  position: relative;
+  height: 42px;
+  border-radius: 9999px;
+  isolation: isolate;
+  transition: box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
+}
+html.dark:not([data-glass="off"]) #kuraHeaderToolsGroup.lg-tool-group {
+  background: var(--lg-pill-bg-dark, rgba(38, 34, 31, 0.08)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur, 12px)) saturate(var(--lg-sat, 2.0)) !important;
+  backdrop-filter: blur(var(--lg-blur, 12px)) saturate(var(--lg-sat, 2.0)) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.24) !important;
+  box-shadow:
+    inset 0 0.8px 0.5px rgba(255, 255, 255, 0.42),
+    inset 0 -0.8px 0.5px rgba(255, 255, 255, 0.14),
+    0 10px 24px -10px rgba(0, 0, 0, 0.56) !important;
+}
+html:not(.dark):not([data-glass="off"]) #kuraHeaderToolsGroup.lg-tool-group {
+  background: var(--lg-pill-bg-light, rgba(255, 255, 255, 0.18)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur, 12px)) saturate(var(--lg-sat, 2.0)) !important;
+  backdrop-filter: blur(var(--lg-blur, 12px)) saturate(var(--lg-sat, 2.0)) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow:
+    inset 0 0.8px 0.6px rgba(255, 255, 255, 0.94),
+    inset 0 -0.8px 0.5px rgba(132, 92, 54, 0.10),
+    0 10px 22px -10px rgba(84, 56, 30, 0.18) !important;
+}
+html[data-glass="off"] #kuraHeaderToolsGroup.lg-tool-group {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border) !important;
+}
+html.dark[data-lg-high-contrast="1"]:not([data-glass="off"]) #kuraHeaderToolsGroup.lg-tool-group {
+  border: 1.5px solid rgba(255, 255, 255, 0.84) !important;
+}
+html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) #kuraHeaderToolsGroup.lg-tool-group {
+  border: 1.5px solid rgba(20, 18, 16, 0.72) !important;
+}
+/* Strip individual pill backgrounds/borders from the 3 grouped icons so they form ONE seamless Apple glass pill */
+#kuraHeaderToolsGroup .lg-tool-btn,
+#kuraHeaderToolsGroup #btnQuickSyncHeader,
+#kuraHeaderToolsGroup #btnOpenHelp,
+#kuraHeaderToolsGroup #btnGlobalEye {
+  width: 36px !important;
+  height: 36px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  position: relative;
+  transition: background 0.18s ease, transform 0.24s cubic-bezier(0.22, 1.32, 0.36, 1), color 0.16s ease !important;
+}
+html.dark #kuraHeaderToolsGroup .lg-tool-btn:hover,
+html.dark #kuraHeaderToolsGroup .lg-tool-btn:active {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 72%, transparent 100%) !important;
+  color: #ffffff !important;
+}
+html:not(.dark) #kuraHeaderToolsGroup .lg-tool-btn:hover,
+html:not(.dark) #kuraHeaderToolsGroup .lg-tool-btn:active {
+  background: radial-gradient(circle at 50% 50%, rgba(20, 18, 16, 0.12) 0%, rgba(20, 18, 16, 0.04) 72%, transparent 100%) !important;
+  color: #15110f !important;
+}
+#kuraHeaderToolsGroup .lg-tool-btn:active {
+  transform: scale(0.90) !important;
+}
+
+/* v3.79.0: Crisp Ultra-Clear 0% Icon & Label Legibility on Floating Glass Nav */
+html.dark:not([data-glass="off"]) .glass-nav .nav-item {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+html:not(.dark):not([data-glass="off"]) .glass-nav .nav-item {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
+}
+html.dark:not([data-glass="off"]) .glass-nav .glass-pill-slider {
+  background: rgba(255, 255, 255, 0.13) !important;
+  box-shadow: inset 0 0.8px 0.6px rgba(255, 255, 255, 0.28), 0 4px 12px -4px rgba(0, 0, 0, 0.42) !important;
+}
+html:not(.dark):not([data-glass="off"]) .glass-nav .glass-pill-slider {
+  background: rgba(20, 18, 16, 0.08) !important;
+  box-shadow: inset 0 0.8px 0.6px rgba(255, 255, 255, 0.88), 0 4px 10px -4px rgba(48, 30, 14, 0.14) !important;
+}
+
+/* v3.79.0: App-Wide Liquid Glass Sheen on Segmented Controls & Floating Back Pill */
+html.dark:not([data-glass="off"]) :is(.glass-toggle-seg, .settings-back-btn) {
+  background: var(--lg-pill-bg-dark, rgba(38, 34, 31, 0.18));
+  -webkit-backdrop-filter: blur(var(--lg-blur, 10px)) saturate(var(--lg-sat, 1.9));
+  backdrop-filter: blur(var(--lg-blur, 10px)) saturate(var(--lg-sat, 1.9));
+  box-shadow: inset 0 0.6px 0.5px rgba(255, 255, 255, 0.26);
+}
+html:not(.dark):not([data-glass="off"]) :is(.glass-toggle-seg, .settings-back-btn) {
+  background: var(--lg-pill-bg-light, rgba(255, 255, 255, 0.34));
+  -webkit-backdrop-filter: blur(var(--lg-blur, 10px)) saturate(var(--lg-sat, 1.9));
+  backdrop-filter: blur(var(--lg-blur, 10px)) saturate(var(--lg-sat, 1.9));
+  box-shadow: inset 0 0.6px 0.5px rgba(255, 255, 255, 0.88);
 }
 
 /* WWDC25 Progressive Blur Soft Edge Dissolve (content blurs & dissolves smoothly behind floating top/bottom bars) */
@@ -5826,7 +5923,7 @@ html[data-glass="off"] .kura-scroll-edge-top,
 html[data-glass="off"] .kura-scroll-edge-bottom { display: none !important; }
 
 /* =========================================================================
-   KURA v3.78.3 — GROUND-UP APPLE iOS 27 & WWDC25 LIQUID GLASS ENGINE
+   KURA v3.79.0 — GROUND-UP APPLE iOS 27 & WWDC25 LIQUID GLASS ENGINE
    ========================================================================= */
 
 /* 1. WWDC25 Tap-to-Energize Illumination ("Illuminates from Within") + Neighbor Spill + Apple Spring Gel-Flex */
@@ -6271,7 +6368,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
 }
 
 /* =========================================================================
-   KURA v3.78.3 — APP-WIDE APPLE iOS 27 LIQUID GLASS DROPDOWNS, MODALS & TOASTS
+   KURA v3.79.0 — APP-WIDE APPLE iOS 27 LIQUID GLASS DROPDOWNS, MODALS & TOASTS
    ========================================================================= */
 
 /* 1. Custom Liquid Glass Dropdown Trigger (replaces native <select> visually) */
@@ -6486,9 +6583,9 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
   <script src="https://unpkg.com/lucide@0.469.0"></script>
   
   <meta name="theme-color" content="#090C12" />
-  <link rel="manifest" href="manifest.json?v=3.78.3" />
-  <link rel="icon" type="image/png" href="favicon.png?v=3.78.3" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.78.3" />
+  <link rel="manifest" href="manifest.json?v=3.79.0" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3.79.0" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.79.0" />
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -7165,17 +7262,19 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
           </nav>
         </div>
 
-        <!-- Header Right Actions -->
+        <!-- Header Right Actions (Apple iOS 26/27 Grouped Floating Glass Utility Pill) -->
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btnQuickSyncHeader" class="tap lg-pill w-8 h-8 rounded-full flex items-center justify-center txt-sub hover:txt-ink" title="ซิงก์จาก Google Sheet">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          </button>
-          <button id="btnOpenHelp" class="tap lg-pill flex w-8 h-8 rounded-full items-center justify-center txt-sub hover:txt-ink" title="คู่มือใช้งาน Kura">
-            <i data-lucide="help-circle" class="w-4 h-4"></i>
-          </button>
-          <button id="btnGlobalEye" class="tap lg-pill w-8 h-8 rounded-full flex items-center justify-center txt-sub hover:txt-ink" title="Privacy (H)">
-            <i data-lucide="eye" class="w-4 h-4"></i>
-          </button>
+          <div id="kuraHeaderToolsGroup" class="lg-tool-group inline-flex items-center rounded-full p-[3px] gap-0.5" role="group" aria-label="Quick tools">
+            <button id="btnQuickSyncHeader" class="tap lg-tool-btn w-9 h-9 rounded-full flex items-center justify-center txt-sub hover:txt-ink" title="ซิงก์จาก Google Sheet">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            </button>
+            <button id="btnOpenHelp" class="tap lg-tool-btn flex w-9 h-9 rounded-full items-center justify-center txt-sub hover:txt-ink" title="คู่มือใช้งาน Kura">
+              <i data-lucide="help-circle" class="w-4 h-4"></i>
+            </button>
+            <button id="btnGlobalEye" class="tap lg-tool-btn w-9 h-9 rounded-full flex items-center justify-center txt-sub hover:txt-ink" title="Privacy (H)">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
           <button id="btnOpenSplit" class="tap lg-pill hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium">
             <i data-lucide="git-fork" class="w-3.5 h-3.5"></i>
             <span data-i18n="btn_split">แบ่งเงิน</span>
@@ -7708,7 +7807,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
           <div id="kuraVersionCard" class="k-card mt-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="font-semibold txt-ink">Kura</span>
-              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.78.3</span>
+              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.79.0</span>
             </div>
             <button id="btnCheckUpdateReload373" type="button" class="tap lg-pill px-3 py-1.5 rounded-full text-[11px] font-medium txt-ink inline-flex items-center gap-1.5">
               <i data-lucide="rotate-cw" class="w-3 h-3"></i>
@@ -8736,7 +8835,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
           // - Curved left/right semicircular ends: cool dark-navy/black base blending with backdrop
           // - Top & bottom edges: ultra-thin whisper-white hairline
           vec4 evalBarRim(float sd, vec2 barN, float widthScale) {
-            // v3.78.3: Exact 1.0px anti-aliased directional rim matching CSS ::before (padding: 1px) 1:1 -> ZERO thickness snap!
+            // v3.79.0: Exact 1.0px anti-aliased directional rim matching CSS ::before (padding: 1px) 1:1 -> ZERO thickness snap!
             float halfW = 0.50 * widthScale;
             float line = smoothstep(-0.50 - halfW - 0.35, -0.50 - halfW + 0.35, sd)
                        * (1.0 - smoothstep(-0.50 + halfW - 0.35, -0.50 + halfW + 0.35, sd));
@@ -8779,7 +8878,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
             float r = length(d);
             float distPx = (r - 1.0) * halfH;
 
-            // v3.78.3: Native CSS bar background & backdrop-filter stay 100% ON (0.0 RGB bar flash!)
+            // v3.79.0: Native CSS bar background & backdrop-filter stay 100% ON (0.0 RGB bar flash!)
             // OUTSIDE DROPLET (distPx > 0.75): draw ONLY exact 1px directional bar rim (native crisp DOM icons stay untouched outside!)
             if (distPx > 0.75) {
               float sdBarOut = sdfBar(pos, u_navSize);
@@ -8795,9 +8894,9 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
             float rClamped = min(r, 1.0);
             vec2 n = d / max(r, 0.0001);
 
-            // v3.78.3: Stronger liquid-glass stretch & chromatic RGB refraction inside droplet
-            float zoomG = 1.0 + 0.28 * u_strength;
-            float fringeZoom = 0.048 * u_fringe * u_strength;
+            // v3.79.0: Apple iOS 26/27 True Crystal Droplet Magnification & Real Icon RGB Prism Dispersion
+            float zoomG = 1.0 + 0.34 * u_strength;
+            float fringeZoom = 0.088 * u_fringe * u_strength;
             float zoomR = zoomG + fringeZoom;
             float zoomB = max(1.0, zoomG - fringeZoom);
 
@@ -8817,9 +8916,9 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
             vec4 rimIn = evalBarRim(sdBarIn, barNIn, 1.02);
             rimIn *= mask;
 
-            // Subtle crystal glass overhang tint (native bar background handles interior -> ZERO color jump!)
-            float glassOverhangA = (1.0 - barMaskIn) * (u_isDark > 0.5 ? 0.11 : 0.13) * mask * u_strength;
-            vec3 glassOverhangCol = u_isDark > 0.5 ? vec3(0.22, 0.20, 0.19) : vec3(1.0, 0.99, 0.98);
+            // Ultra-clear crystal glass overhang (zero milky haze, lets background & content shine through!)
+            float glassOverhangA = (1.0 - barMaskIn) * (u_isDark > 0.5 ? 0.032 : 0.042) * mask * u_strength;
+            vec3 glassOverhangCol = u_isDark > 0.5 ? vec3(0.18, 0.17, 0.16) : vec3(1.0, 1.0, 1.0);
 
             vec3 bgRgb = glassOverhangCol * glassOverhangA;
             float bgA = glassOverhangA;
@@ -8828,35 +8927,29 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
             bgRgb = rimIn.rgb + bgRgb * (1.0 - rimIn.a);
             bgA = rimIn.a + bgA * (1.0 - rimIn.a);
 
-            // v3.74.0: Crystal-clear glass center (70% less white haze) + crisp optical RGB Color Fringing tightly along the rim lines!
+            // v3.79.0: Zero fake purple/violet perimeter haze! Pure crystal-white Apple optical rim;
+            // real rainbow RGB chromatic dispersion comes strictly from refracted icons/labels (aR/aG/aB)!
             float ang = atan(n.y, n.x);
-            float prismDir = 0.5 + 0.5 * cos(ang + u_glareX * 1.6);
-            float prismAlt = 0.5 + 0.5 * sin(ang * 2.0 - u_glareX * 2.0);
-            // Tightly hug the bevel edge lines: outer warm red/amber caustic, mid cyan/blue caustic, inner violet whisper
-            float edgeRed  = exp(-pow((distPx + 0.55) / 0.90, 2.0)) * (0.45 + 0.55 * prismDir);
-            float edgeCyan = exp(-pow((distPx + 1.85) / 1.10, 2.0)) * (0.45 + 0.55 * (1.0 - prismDir));
-            float edgeViol = exp(-pow((distPx + 3.05) / 1.25, 2.0)) * (0.35 + 0.65 * prismAlt);
-            vec3 fringeRgb = vec3(1.00, 0.48, 0.34) * edgeRed
-                           + vec3(0.28, 0.78, 1.00) * edgeCyan
-                           + vec3(0.76, 0.46, 1.00) * edgeViol;
-            float fringeMask = clamp((edgeRed + edgeCyan + edgeViol) * 0.58, 0.0, 1.0);
-            float fringeA = fringeMask * u_strength * (u_isDark > 0.5 ? 0.46 : 0.36) * mask;
+            float specArc = 0.5 + 0.5 * cos(ang * 2.0 + u_glareX * 1.4);
+            float innerBevel = exp(-pow((distPx + 0.65) / 0.68, 2.0)) * (0.42 + 0.58 * specArc);
+            vec3 fringeRgb = vec3(1.00, 0.99, 0.98) * innerBevel;
+            float fringeA = clamp(innerBevel * 0.24, 0.0, 1.0) * u_strength * (u_isDark > 0.5 ? 0.42 : 0.54) * mask;
 
-            // Whisper-light clear glass volume (reduced white haze so icons & background stay ultra-crisp!)
-            float domeGlow = (0.25 + 0.75 * pow(1.0 - rClamped * 0.70, 1.6)) * u_strength * (u_isDark > 0.5 ? 0.024 : 0.032) * mask;
-            vec3 domeCol = u_isDark > 0.5 ? vec3(0.94, 0.96, 1.00) : vec3(1.00, 0.99, 0.98);
+            // Ultra-clear optical crystal volume (near-zero fog so background & icons stay razor-sharp!)
+            float domeGlow = (0.20 + 0.80 * pow(1.0 - rClamped * 0.76, 1.8)) * u_strength * (u_isDark > 0.5 ? 0.012 : 0.018) * mask;
+            vec3 domeCol = vec3(1.00, 1.00, 1.00);
 
             bgRgb = domeCol * domeGlow + bgRgb * (1.0 - domeGlow);
             bgA = domeGlow + bgA * (1.0 - domeGlow);
             bgRgb = fringeRgb * fringeA + bgRgb * (1.0 - fringeA);
             bgA = fringeA + bgA * (1.0 - fringeA);
 
-            // v3.78.3: Native DOM .glass-pill-slider (z-index: 1) handles resting dark/light pill fade-in -> zero double-stack!
+            // v3.79.0: Native DOM .glass-pill-slider (z-index: 1) handles resting dark/light pill fade-in -> zero double-stack!
             vec4 bgGlass = vec4(bgRgb, bgA);
 
             // Pixel-space ultra-smooth Gaussian droplet rim (zero bumpiness, zero stair-stepping!)
             float maxA = max(aR, max(aG, aB));
-            float rimHair = exp(-pow((distPx + 0.85) / 0.80, 2.0)) * mask;
+            float rimHair = exp(-pow((distPx + 0.55) / 0.58, 2.0)) * mask;
             float normX = clamp(p.x / max(aspect, 1.0), -1.0, 1.0);
             float topSweep = exp(-pow((normX - u_glareX) / 0.58, 2.0)) * smoothstep(0.05, 0.92, -n.y);
             float botSweep = exp(-pow((normX + u_glareX * 0.72) / 0.62, 2.0)) * smoothstep(0.05, 0.92, n.y);
@@ -9252,7 +9345,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
           if (kuraGlLens) {
             const navWNow = (cachedNavRect && cachedNavRect.width > 0) ? cachedNavRect.width : (nav.offsetWidth || 300);
             const navHNow = (cachedNavRect && cachedNavRect.height > 0) ? cachedNavRect.height : (nav.offsetHeight || 62);
-            // v3.78.3: Measure exact resting DOM slider height (e.g. 52px on 62px dock) & taper squish to 0 as effStrength -> 0
+            // v3.79.0: Measure exact resting DOM slider height (e.g. 52px on 62px dock) & taper squish to 0 as effStrength -> 0
             if (slider && !nav.classList.contains('tapping') && !nav.classList.contains('scrubbing') && slider.offsetHeight > 20 && slider.offsetHeight < navHNow - 2) {
               nav._kuraRestSliderH = slider.offsetHeight;
             }
@@ -9276,7 +9369,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
             kuraGlLens.draw(lensCx, pW, livePillH, effStrength, !!state.dark, glareNorm, nextLuma, 1);
           }
         }
-        // v3.78.3: Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction Handoff
+        // v3.79.0: Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction Handoff
         // Native CSS bar background & native DOM icons OUTSIDE droplet stay 100% untouched (ZERO bar/text flash!)
         const glReadyNow = !!(kuraGlLens && kuraGlLens.isReady());
         const punchActive = !!(lensActive && effStrength >= GL_CUTOFF && glReadyNow);
@@ -14696,7 +14789,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
       const bSafe = document.getElementById('btnSafeModal');
       if (bSafe) bSafe.onclick = () => openSafeSettingsModal();
 
-      // 3. Desktop pointer swipe-back removed in v3.78.3 (mobile strict <=24px left-edge touch swipe handled in settings-viewport)
+      // 3. Desktop pointer swipe-back removed in v3.79.0 (mobile strict <=24px left-edge touch swipe handled in settings-viewport)
 
       // 4. Tap active main tab again -> scroll to top & reset sub-view across ALL tabs
       const _origSwitch = switchMainTab;
@@ -15145,7 +15238,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
               if (window.syncGmailToggleUI) window.syncGmailToggleUI();
-              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.78.3 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.78.3 · ${pCnt} pockets · ${tCnt} txs)`));
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.79.0 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.79.0 · ${pCnt} pockets · ${tCnt} txs)`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -23998,7 +24091,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
     (function initKuraV3270AutoUpdater() {
       if (window._kuraV3270UpdaterInit) return;
       window._kuraV3270UpdaterInit = true;
-      const CURRENT_VER = '3.78.3';
+      const CURRENT_VER = '3.79.0';
       window.KURA_APP_VERSION = CURRENT_VER;
       try {
         const _curU = new URL(window.location.href);
@@ -25600,7 +25693,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
 
   </script>
 
-  <!-- Kura v3.78.3 — WWDC25 Adaptive Scroll Edge Effects -->
+  <!-- Kura v3.79.0 — WWDC25 Adaptive Scroll Edge Effects -->
   <div class="kura-scroll-edge-top" aria-hidden="true"></div>
   <div class="kura-scroll-edge-bottom" aria-hidden="true"></div>
 
@@ -25642,17 +25735,19 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
       const t = Math.max(0, Math.min(1, lgState.tint / 100));
       root.style.setProperty('--lg-tint', t.toFixed(3));
 
-      // Continuous Clear (0.0) -> Balanced (0.5) -> Tinted (1.0) interpolation
-      const darkNavA  = 0.14 + t * 0.60;   // 0.14 .. 0.74
-      const lightNavA = 0.22 + t * 0.64;   // 0.22 .. 0.86
-      const darkPillA  = 0.16 + t * 0.58;
-      const lightPillA = 0.26 + t * 0.62;
-      const blurPx = Math.round(10 + t * 24);        // 10px .. 34px
-      const satVal = (1.92 - t * 0.34).toFixed(2);   // 1.92 .. 1.58
+      // v3.79.0: Authentic Apple iOS 26/27 Perceptual Clear (0.0) -> Adaptive (0.5) -> Tinted (1.0) Curve
+      // At 0% (Ultra-Clear): true crystal glass (3px blur, 0.035 dark / 0.10 light alpha) so scrolling content visibly shines through!
+      const tCurve = Math.pow(t, 1.38);
+      const darkNavA   = 0.035 + tCurve * 0.745;      // 0.035 .. 0.780
+      const lightNavA  = 0.100 + tCurve * 0.780;      // 0.100 .. 0.880
+      const darkPillA  = 0.045 + tCurve * 0.725;      // 0.045 .. 0.770
+      const lightPillA = 0.120 + tCurve * 0.760;      // 0.120 .. 0.880
+      const blurPx = Math.round(3 + Math.pow(t, 1.15) * 31); // 3px (crystal clear) .. 34px (rich tinted)
+      const satVal = (2.15 - t * 0.58).toFixed(2);           // 2.15 (vivid crystal) .. 1.57
 
-      root.style.setProperty('--lg-nav-bg-dark',  `rgba(46, 40, 36, ${darkNavA.toFixed(3)})`);
+      root.style.setProperty('--lg-nav-bg-dark',  `rgba(34, 30, 28, ${darkNavA.toFixed(3)})`);
       root.style.setProperty('--lg-nav-bg-light', `rgba(255, 255, 255, ${lightNavA.toFixed(3)})`);
-      root.style.setProperty('--lg-pill-bg-dark',  `rgba(54, 47, 42, ${darkPillA.toFixed(3)})`);
+      root.style.setProperty('--lg-pill-bg-dark',  `rgba(38, 34, 31, ${darkPillA.toFixed(3)})`);
       root.style.setProperty('--lg-pill-bg-light', `rgba(255, 255, 255, ${lightPillA.toFixed(3)})`);
 
       // Always update isolated live preview blur smoothly; commit global --lg-blur/--lg-sat only when not mid-drag
@@ -25660,8 +25755,8 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
       const stage = document.querySelector('.lg-preview-stage');
       const isDark = root.classList.contains('dark');
       const prevBg = isDark
-        ? `rgba(38, 33, 30, ${(0.14 + t * 0.66).toFixed(3)})`
-        : `rgba(255, 255, 255, ${(0.22 + t * 0.68).toFixed(3)})`;
+        ? `rgba(34, 30, 28, ${darkNavA.toFixed(3)})`
+        : `rgba(255, 255, 255, ${lightNavA.toFixed(3)})`;
       if (stage) {
         stage.style.setProperty('--lg-preview-bg', prevBg);
         stage.style.setProperty('--lg-preview-blur', `${blurPx}px`);
@@ -25904,7 +25999,7 @@ html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-pa
   </script>
 
 
-  <!-- Kura v3.78.3 App-Wide Apple iOS 27 Liquid Glass Popover Dropdown Engine -->
+  <!-- Kura v3.79.0 App-Wide Apple iOS 27 Liquid Glass Popover Dropdown Engine -->
   <div id="kuraLgPopover" role="listbox" aria-hidden="true"></div>
   <script>
   (() => {
