@@ -37,7 +37,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.75.0 — Personal Finance</title>
+  <title>Kura v3.75.1 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -5648,9 +5648,9 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
   <script src="https://unpkg.com/lucide@0.469.0"></script>
   
   <meta name="theme-color" content="#090C12" />
-  <link rel="manifest" href="manifest.json?v=3.75.0" />
-  <link rel="icon" type="image/png" href="favicon.png?v=3.75.0" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.75.0" />
+  <link rel="manifest" href="manifest.json?v=3.75.1" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3.75.1" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.75.1" />
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -6870,7 +6870,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           <div id="kuraVersionCard" class="k-card mt-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="font-semibold txt-ink">Kura</span>
-              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.75.0</span>
+              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.75.1</span>
             </div>
             <button id="btnCheckUpdateReload373" type="button" class="tap lg-pill px-3 py-1.5 rounded-full text-[11px] font-medium txt-ink inline-flex items-center gap-1.5">
               <i data-lucide="rotate-cw" class="w-3 h-3"></i>
@@ -8236,16 +8236,17 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               _pendingBake = _lastBakeArgs;
             }
           },
-          draw(lensCx, pillW, pillH, strength, isDark, glareNorm = 0, bgLuma = 0.5) {
-            // v3.74.0: Unified GL_CUTOFF = 0.012 (matches updateRimMagnification & step() -> ZERO blank-frame flicker!)
-            if (strength < 0.012) {
+          canvas: glCanvas,
+          draw(lensCx, pillW, pillH, strength, isDark, glareNorm = 0, bgLuma = 0.5, alpha = 1) {
+            // v3.75.1: Unified GL_CUTOFF = 0.012 + smooth crossfade alpha support (no 1-frame opacity stomp!)
+            if (strength < 0.012 || alpha <= 0.001) {
               if (_inst) _inst.clear();
               glCanvas.style.opacity = '0';
               return;
             }
             const inst = _initGl();
             if (inst) {
-              glCanvas.style.opacity = '1';
+              glCanvas.style.opacity = alpha >= 0.999 ? '1' : alpha.toFixed(3);
               inst.draw(lensCx, pillW, pillH, strength, isDark, glareNorm, bgLuma);
             }
           },
@@ -8370,15 +8371,22 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             const velTilt = Math.max(-0.55, Math.min(0.55, (velCx || 0) * 0.045));
             const glareNorm = Math.max(-0.95, Math.min(0.95, posNorm * 0.55 + velTilt));
             const nextLuma = state.dark ? 0.24 : 0.86;
-            window._kuraLastGlPill = { w: pW, h: livePillH, cx: lensCx, strength: effStrength, impactSquish };
-            kuraGlLens.draw(lensCx, pW, livePillH, effStrength, !!state.dark, glareNorm, nextLuma);
+            // v3.75.1: True Smoothstep Crossfade WebGL -> DOM on real glCanvas (.fullbar-gl-canvas)
+            const GL_FADE_ZONE_3751 = 0.28;
+            const inFadeTail3751 = !dragging && !scrubbingMode && effStrength < GL_FADE_ZONE_3751;
+            const tFade3751 = inFadeTail3751
+              ? Math.max(0, Math.min(1, (effStrength - GL_CUTOFF) / (GL_FADE_ZONE_3751 - GL_CUTOFF)))
+              : 1;
+            const fadeAlpha3751 = inFadeTail3751 ? (tFade3751 * tFade3751 * (3 - 2 * tFade3751)) : 1;
+            window._kuraLastGlPill = { w: pW, h: livePillH, cx: lensCx, strength: effStrength, impactSquish, fadeAlpha: fadeAlpha3751 };
+            kuraGlLens.draw(lensCx, pW, livePillH, effStrength, !!state.dark, glareNorm, nextLuma, fadeAlpha3751);
           }
         }
-        // v3.74.5: Smooth Crossfade WebGL -> DOM Handoff (eliminates 1-frame release flicker/pop)
-        const GL_FADE_ZONE = 0.22;
+        // v3.75.1: Smoothstep Crossfade WebGL -> DOM Handoff (uses real glCanvas directly, zero 1-frame snap!)
+        const GL_FADE_ZONE = 0.28;
         const glReadyNow = !!(kuraGlLens && kuraGlLens.isReady());
         const punchActive = !!(lensActive && effStrength >= GL_CUTOFF && glReadyNow);
-        const glCanvasEl3745 = nav.querySelector('.kura-gl-fullbar-canvas') || (kuraGlLens && kuraGlLens.canvas);
+        const glCanvasEl = glCanvas || nav.querySelector('canvas.fullbar-gl-canvas');
         if (!punchActive) {
           if (nav._kuraClearPending3701) {
             cancelAnimationFrame(nav._kuraClearPending3701);
@@ -8388,24 +8396,31 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             nav.classList.remove('tapping');
           }
           nav.classList.remove('gl-fullbar-active');
-          if (glCanvasEl3745) glCanvasEl3745.style.opacity = '0';
+          if (glCanvasEl) glCanvasEl.style.opacity = '0';
           if (kuraGlLens && kuraGlLens.clear) kuraGlLens.clear();
         } else if (!dragging && !scrubbingMode && effStrength < GL_FADE_ZONE) {
-          // Tail settle zone: reveal resting DOM underneath while crossfading WebGL canvas smoothly 1 -> 0
+          // Tail settle zone: pre-sync DOM pill geometry underneath while dissolving real WebGL canvas 1 -> 0
           if (nav._kuraClearPending3701) {
             cancelAnimationFrame(nav._kuraClearPending3701);
             nav._kuraClearPending3701 = 0;
           }
+          if (typeof goalL === 'number' && typeof goalR === 'number' && slider) {
+            const restW = Math.max(24, goalR - goalL);
+            slider.style.width = `${restW.toFixed(2)}px`;
+            slider.style.transformOrigin = '50% 50%';
+            slider.style.transform = `translate3d(${goalL.toFixed(2)}px, 0, 0) scaleX(1.0000) scaleY(1.0000)`;
+          }
           nav.classList.remove('tapping');
           nav.classList.remove('gl-fullbar-active');
-          const fadeAlpha = Math.max(0, Math.min(1, (effStrength - GL_CUTOFF) / (GL_FADE_ZONE - GL_CUTOFF)));
-          if (glCanvasEl3745) glCanvasEl3745.style.opacity = fadeAlpha.toFixed(3);
+          const tFade = Math.max(0, Math.min(1, (effStrength - GL_CUTOFF) / (GL_FADE_ZONE - GL_CUTOFF)));
+          const fadeAlpha = tFade * tFade * (3 - 2 * tFade);
+          if (glCanvasEl) glCanvasEl.style.opacity = fadeAlpha.toFixed(3);
         } else {
           if (nav._kuraClearPending3701) {
             cancelAnimationFrame(nav._kuraClearPending3701);
             nav._kuraClearPending3701 = 0;
           }
-          if (glCanvasEl3745) glCanvasEl3745.style.opacity = '1';
+          if (glCanvasEl) glCanvasEl.style.opacity = '1';
           nav.classList.add('gl-fullbar-active');
         }
         const baseW = Math.max(20, maxX - minX);
@@ -14238,7 +14253,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
               if (window.syncGmailToggleUI) window.syncGmailToggleUI();
-              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.75.0 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.75.0 · ${pCnt} pockets · ${tCnt} txs)`));
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.75.1 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.75.1 · ${pCnt} pockets · ${tCnt} txs)`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -22995,7 +23010,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     (function initKuraV3270AutoUpdater() {
       if (window._kuraV3270UpdaterInit) return;
       window._kuraV3270UpdaterInit = true;
-      const CURRENT_VER = '3.75.0';
+      const CURRENT_VER = '3.75.1';
       window.KURA_APP_VERSION = CURRENT_VER;
       try {
         const _curU = new URL(window.location.href);
