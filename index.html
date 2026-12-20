@@ -37,7 +37,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.75.1 — Personal Finance</title>
+  <title>Kura v3.75.2 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -5618,6 +5618,31 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
       border-color: rgba(99, 102, 241, 0.24);
       background: linear-gradient(180deg, rgba(99, 102, 241, 0.05) 0%, rgba(99, 102, 241, 0.01) 100%);
     }
+  /* v3.75.2: Comfortable Mobile Touch Targets (>= 34-36px) on Sub-Tabs, Filter Pills & Quick Settings */
+  nav.glass-nav#subGoalNav .nav-item,
+  nav.glass-nav#subBillNav .nav-item,
+  nav.glass-nav#subDebtNav .nav-item,
+  nav.glass-nav#quickThemeSeg334 .nav-item,
+  nav.glass-nav#fontSizeSeg .nav-item,
+  nav.glass-nav#themeModeSeg .nav-item {
+    min-height: 36px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+  [data-bill-cycle] {
+    min-height: 34px !important;
+    min-width: 44px !important;
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+  }
+  #btnConfigGas,
+  #btnSyncNow,
+  #btnCheckUpdateReload373 {
+    min-height: 36px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+
     .k-budget-split-3744 {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -5648,9 +5673,9 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
   <script src="https://unpkg.com/lucide@0.469.0"></script>
   
   <meta name="theme-color" content="#090C12" />
-  <link rel="manifest" href="manifest.json?v=3.75.1" />
-  <link rel="icon" type="image/png" href="favicon.png?v=3.75.1" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.75.1" />
+  <link rel="manifest" href="manifest.json?v=3.75.2" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3.75.2" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.75.2" />
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -6870,7 +6895,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           <div id="kuraVersionCard" class="k-card mt-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="font-semibold txt-ink">Kura</span>
-              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.75.1</span>
+              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.75.2</span>
             </div>
             <button id="btnCheckUpdateReload373" type="button" class="tap lg-pill px-3 py-1.5 rounded-full text-[11px] font-medium txt-ink inline-flex items-center gap-1.5">
               <i data-lucide="rotate-cw" class="w-3 h-3"></i>
@@ -14253,7 +14278,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
               if (window.syncGmailToggleUI) window.syncGmailToggleUI();
-              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.75.1 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.75.1 · ${pCnt} pockets · ${tCnt} txs)`));
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.75.2 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.75.2 · ${pCnt} pockets · ${tCnt} txs)`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -22850,6 +22875,102 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     })();
 
     // =========================================================================
+    // v3.75.2: Complete 2-Language (TH/EN) Static Label Sync (Bills, Debts, Settings)
+    // =========================================================================
+    (function initKuraV3752I18nPolish() {
+      if (window._kuraV3752I18nInit) return;
+      window._kuraV3752I18nInit = true;
+
+      function syncV3752Labels_() {
+        const isEn = state && state.lang === 'en';
+        const setTxt = (sel, th, en) => {
+          const el = document.querySelector(sel);
+          if (el) el.textContent = isEn ? en : th;
+        };
+
+        // Bills cycle filter "Other" + Debts sub-tab "Installments"
+        setTxt('[data-bill-cycle="other"]', 'รอบอื่นๆ', 'Other');
+        setTxt('#subDebtNav [data-sub="installment"]', 'ผ่อนชำระ', 'Installments');
+
+        // Settings Cloud Card
+        const gasUrl = (typeof localStorage !== 'undefined' && localStorage.getItem('kura_v3_gas_url')) || '';
+        const isConn = Boolean(gasUrl && gasUrl.trim());
+        const badge = document.getElementById('cloudSyncBadge');
+        if (badge) {
+          badge.textContent = isConn
+            ? (isEn ? 'Cloud Sync Active' : 'ซิงก์คลาวด์พร้อมใช้งาน')
+            : (isEn ? 'Cloud Not Connected' : 'ยังไม่เชื่อมต่อคลาวด์');
+        }
+        const sub = document.getElementById('gsheetSyncSub');
+        if (sub && !isConn) {
+          sub.textContent = isEn
+            ? 'Not connected · tap Connect to sync'
+            : 'ยังไม่เชื่อมต่อคลาวด์ · กดตั้งค่าเชื่อมต่อเพื่อซิงก์ข้อมูล';
+        }
+        setTxt('#btnConfigGas', 'ตั้งค่าเชื่อมต่อ', 'Connect');
+        setTxt('#btnSyncNow span', 'ซิงก์ตอนนี้', 'Sync Now');
+
+        // Settings Quick Preferences Card
+        const quickCard = document.getElementById('quickThemeSeg334')?.closest('.k-card');
+        if (quickCard) {
+          const hdr = quickCard.querySelector('.uppercase.tracking-wider');
+          if (hdr) hdr.textContent = isEn ? 'Quick Settings' : 'ตั้งค่าด่วน';
+          const modeRow = document.getElementById('quickThemeSeg334')?.previousElementSibling;
+          if (modeRow && modeRow.children.length >= 2) {
+            modeRow.children[0].textContent = isEn ? 'Display Mode' : 'โหมดหน้าจอ';
+            modeRow.children[1].textContent = isEn ? 'Switch between light and dark instantly' : 'สลับโหมดสว่างหรือมืดได้ทันที';
+          }
+        }
+        setTxt('#btnQuickLight334 span', 'สว่าง', 'Light');
+        setTxt('#btnQuickDark334 span', 'มืด', 'Dark');
+        setTxt('#btnFontNormal span', 'ปกติ', 'Normal');
+        setTxt('#btnFontLarge span', 'ใหญ่', 'Large');
+
+        // Settings Category Subtitles & User Guide
+        const accBtn = document.querySelector('#settingsMain [data-open-sub="account"]');
+        if (accBtn) {
+          const accSub = accBtn.querySelector('.text-xs.txt-sub');
+          if (accSub) accSub.textContent = isEn ? 'Google Account · Email & Password' : 'บัญชี Google · อีเมลและรหัสผ่าน';
+        }
+        const locSub = document.getElementById('localeSubSummary');
+        if (locSub && isEn && /[฀-๿]/.test(locSub.textContent || '')) {
+          locSub.textContent = 'English · CE · 24h';
+        }
+        const appSub = document.getElementById('appearanceSubSummary');
+        if (appSub && isEn && /[฀-๿]/.test(appSub.textContent || '')) {
+          appSub.textContent = (appSub.textContent || '')
+            .replace(/วัดญี่ปุ่นช่วงปีใหม่/g, 'New Year Shrine')
+            .replace(/โหมดมืด/g, 'Dark')
+            .replace(/โหมดสว่าง/g, 'Light')
+            .replace(/อัตโนมัติ/g, 'Auto');
+        }
+        const helpBtn = document.getElementById('btnOpenHelpSettings373');
+        if (helpBtn) {
+          const tEl = helpBtn.querySelector('.text-sm.font-semibold');
+          const sEl = helpBtn.querySelector('.text-xs.txt-sub');
+          if (tEl) tEl.textContent = isEn ? 'Kura User Guide' : 'คู่มือใช้งาน Kura';
+          if (sEl) sEl.textContent = isEn ? 'Menus, pockets, #tags, sync & updates' : 'วิธีใช้แถบเมนู กระเป๋าเงิน #tag ซิงก์ และอัปเดตแอป';
+        }
+      }
+
+      if (typeof renderAll === 'function') {
+        const _prevRenderAll3752 = renderAll;
+        renderAll = function() {
+          _prevRenderAll3752();
+          syncV3752Labels_();
+        };
+      }
+      if (typeof applyLang === 'function') {
+        const _prevApplyLang3752 = applyLang;
+        applyLang = function() {
+          _prevApplyLang3752();
+          syncV3752Labels_();
+        };
+      }
+      setTimeout(syncV3752Labels_, 120);
+    })();
+
+    // =========================================================================
     // v3.75.0: Debt Payment & Closure History + Auto-Linked Transaction Timeline
     // =========================================================================
     (function initKuraV3750DebtHistory() {
@@ -23010,7 +23131,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     (function initKuraV3270AutoUpdater() {
       if (window._kuraV3270UpdaterInit) return;
       window._kuraV3270UpdaterInit = true;
-      const CURRENT_VER = '3.75.1';
+      const CURRENT_VER = '3.75.2';
       window.KURA_APP_VERSION = CURRENT_VER;
       try {
         const _curU = new URL(window.location.href);
@@ -23527,7 +23648,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             </div>
           </div>` : '';
         return `
-          <div class="kura-empty-state-329 k-card p-6 text-center space-y-3 col-span-full">
+          <div class="kura-empty-state-329 k-card p-6 text-center space-y-3 col-span-full" data-empty-lang="${state.lang}">
             <div class="w-11 h-11 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
               <i data-lucide="${icon}" class="w-5 h-5"></i>
             </div>
@@ -23587,12 +23708,13 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         const hasAnyPlan = (Array.isArray(state.goals) && state.goals.length > 0) ||
                            (Array.isArray(state.budgets) && state.budgets.length > 0) ||
                            (Array.isArray(state.standalonePlans) && state.standalonePlans.length > 0);
-        if (gGrid && !hasAnyPlan && !gGrid.querySelector('.kura-empty-state-329')) {
+        const prevGEmpty = gGrid ? gGrid.querySelector('.kura-empty-state-329') : null;
+        if (gGrid && !hasAnyPlan && (!prevGEmpty || prevGEmpty.dataset.emptyLang !== state.lang)) {
           gGrid.innerHTML = makeEmptyCardHtml329_(
             'target',
-            'ยังไม่มีเป้าหมายออมเงินหรืองบคุมรายจ่าย',
-            'ตั้งเป้าหมายเก็บเงินหรือคุมงบรายเดือน (เช่น เติมเกม ค่าอาหาร) ได้ทั้งแบบเชื่อมกระเป๋าและแบบอิสระ',
-            'สร้างเป้าหมายหรือคุมงบแรก',
+            L('ยังไม่มีเป้าหมายออมเงินหรืองบคุมรายจ่าย', 'No Savings Goals or Budgets Yet'),
+            L('ตั้งเป้าหมายเก็บเงินหรือคุมงบรายเดือน (เช่น เติมเกม ค่าอาหาร) ได้ทั้งแบบเชื่อมกระเป๋าและแบบอิสระ', 'Set savings goals or monthly budgets (e.g. games, food) linked to a pocket or standalone.'),
+            L('สร้างเป้าหมายหรือคุมงบแรก', 'Create First Goal or Budget'),
             'btnEmptyAddPlan329',
             false
           );
@@ -23606,12 +23728,13 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
 
         // 4. Bills Empty
         const billsList = document.getElementById('billsListWrap');
-        if (billsList && Array.isArray(state.bills) && state.bills.length === 0 && !billsList.querySelector('.kura-empty-state-329')) {
+        const prevBEmpty = billsList ? billsList.querySelector('.kura-empty-state-329') : null;
+        if (billsList && Array.isArray(state.bills) && state.bills.length === 0 && (!prevBEmpty || prevBEmpty.dataset.emptyLang !== state.lang)) {
           billsList.innerHTML = makeEmptyCardHtml329_(
             'calendar-clock',
-            'ยังไม่มีบิลหรือค่าใช้จ่ายประจำ',
-            'เพิ่มค่าเน็ต ค่าบริการรายเดือน หรือบิลประจำ เพื่อให้ Kura แจ้งเตือนก่อนถึงวันตัดรอบ',
-            'เพิ่มบิลประจำ',
+            L('ยังไม่มีบิลหรือค่าใช้จ่ายประจำ', 'No Recurring Bills Yet'),
+            L('เพิ่มค่าเน็ต ค่าบริการรายเดือน หรือบิลประจำ เพื่อให้ Kura แจ้งเตือนก่อนถึงวันตัดรอบ', 'Add internet, subscriptions, or recurring bills so Kura reminds you before due dates.'),
+            L('เพิ่มบิลประจำ', 'Add Recurring Bill'),
             'btnEmptyAddBill329',
             false
           );
@@ -23625,11 +23748,12 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
 
         // 5. Debts Empty
         const debtsList = document.getElementById('debtList');
-        if (debtsList && Array.isArray(state.debts) && state.debts.length === 0 && !debtsList.querySelector('.kura-empty-state-329')) {
+        const prevDEmpty = debtsList ? debtsList.querySelector('.kura-empty-state-329') : null;
+        if (debtsList && Array.isArray(state.debts) && state.debts.length === 0 && (!prevDEmpty || prevDEmpty.dataset.emptyLang !== state.lang)) {
           debtsList.innerHTML = makeEmptyCardHtml329_(
             'shield-check',
-            'ไม่มีรายการหนี้สินหรือผ่อนชำระ',
-            'ยอดเยี่ยม! หากมีรายการผ่อนของหรือยืมเงินที่อยากติดตาม สามารถเพิ่มได้ที่นี่',
+            L('ไม่มีรายการหนี้สินหรือผ่อนชำระ', 'No Debts or Installments'),
+            L('ยอดเยี่ยม! หากมีรายการผ่อนของหรือยืมเงินที่อยากติดตาม สามารถเพิ่มได้ที่นี่', 'All clear! Add any installments or personal loans here whenever you want to track them.'),
             'เพิ่มรายการหนี้ / ผ่อน',
             'btnEmptyAddDebt329',
             false
