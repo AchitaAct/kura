@@ -37,7 +37,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.88.0 — Personal Finance</title>
+  <title>Kura v3.89.0 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -5178,7 +5178,7 @@ html:not(.dark):not([data-glass="off"]) :is(.glass-nav, .glass-nav:not(#mainNavD
   box-shadow: none !important;
 }
 
-/* Kura v3.88.0 — Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction (Zero Bar/Rim/Text Flash) */
+/* Kura v3.89.0 — Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction (Zero Bar/Rim/Text Flash) */
 html.dark:not([data-glass="off"]) :is(.glass-nav, nav#mainNavDesktop.glass-nav, nav#mainNavMobile.glass-nav, .glass-nav:not(#mainNavDesktop)).gl-fullbar-active {
   background: rgba(62, 54, 48, 0.28) !important;
   border: 1px solid transparent !important;
@@ -5736,7 +5736,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     }
 
 /* ============================================================================
-   Kura v3.88.0 — Apple iOS 27 & WWDC25 Full Liquid Glass Engine
+   Kura v3.89.0 — Apple iOS 27 & WWDC25 Full Liquid Glass Engine
    ============================================================================ */
 :root {
   --lg-tint: 0.5;
@@ -5818,7 +5818,7 @@ html[data-glass="off"] .kura-scroll-edge-top,
 html[data-glass="off"] .kura-scroll-edge-bottom { display: none !important; }
 
 /* =========================================================================
-   KURA v3.88.0 — GROUND-UP APPLE iOS 27 & WWDC25 LIQUID GLASS ENGINE
+   KURA v3.89.0 — GROUND-UP APPLE iOS 27 & WWDC25 LIQUID GLASS ENGINE
    ========================================================================= */
 
 /* 1. WWDC25 Tap-to-Energize Illumination ("Illuminates from Within") + Neighbor Spill + Apple Spring Gel-Flex */
@@ -6178,9 +6178,9 @@ html[data-glass="off"] .kura-glass-switch.is-on {
   <script src="https://unpkg.com/lucide@0.469.0"></script>
   
   <meta name="theme-color" content="#090C12" />
-  <link rel="manifest" href="manifest.json?v=3.88.0" />
-  <link rel="icon" type="image/png" href="favicon.png?v=3.88.0" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.88.0" />
+  <link rel="manifest" href="manifest.json?v=3.89.0" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3.89.0" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.89.0" />
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -6251,7 +6251,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
 
 <style id="kuraLiquidV3880Css">
   /* =========================================================================
-     Kura v3.88.0 — Sub-Menu Icon Centering, Liquid Glass Pocket Cards,
+     Kura v3.89.0 — Sub-Menu Icon Centering, Liquid Glass Pocket Cards,
                     Action-Button Hold Bridge Fusion & Webtoon Droplet Ratio
      ========================================================================= */
 
@@ -6438,6 +6438,133 @@ html[data-glass="off"] .kura-glass-switch.is-on {
   }
   #kuraLiquidBridgeSvg.is-visible {
     opacity: 1;
+  }
+</style>
+
+
+<style id="kuraLiquidV3890Css">
+  /* 1. Prevent accidental browser horizontal swipe-back on nav/settings */
+  html, body, .settings-viewport, #mobileDockWrap, #mainNavMobile {
+    overscroll-behavior-x: none !important;
+  }
+  .settings-sub {
+    touch-action: pan-y;
+  }
+
+  /* 2. Unified Liquid Glass Card (20261220-1959-01.2678860.mp4 frosted rim-refraction style) */
+  /* Applies cleanly to Grid Pockets, Draggable Voronoi Chamber, and App Box Cards */
+  html.dark:not([data-glass="off"]) .kura-lg-pocket-card {
+    background: var(--lg-card-bg-dark, rgba(22, 20, 20, 0.56)) !important;
+    backdrop-filter: blur(var(--lg-blur, 22px)) saturate(var(--lg-sat, 1.85)) !important;
+    -webkit-backdrop-filter: blur(var(--lg-blur, 22px)) saturate(var(--lg-sat, 1.85)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow:
+      inset 0 1.2px 0.8px rgba(255, 255, 255, 0.34),
+      inset 0 -1.2px 1px color-mix(in srgb, var(--pc-col, #3b82f6) 45%, transparent),
+      inset 1.2px 0 1.5px color-mix(in srgb, var(--pc-col, #3b82f6) 28%, rgba(120, 210, 255, 0.22)),
+      inset -1.2px 0 1.5px rgba(255, 160, 120, 0.20),
+      0 10px 28px rgba(0, 0, 0, 0.36) !important;
+  }
+  html:not(.dark):not([data-glass="off"]) .kura-lg-pocket-card {
+    background: var(--lg-card-bg-light, rgba(255, 255, 255, 0.68)) !important;
+    backdrop-filter: blur(var(--lg-blur, 22px)) saturate(var(--lg-sat, 1.85)) !important;
+    -webkit-backdrop-filter: blur(var(--lg-blur, 22px)) saturate(var(--lg-sat, 1.85)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.78) !important;
+    box-shadow:
+      inset 0 1.2px 0.8px rgba(255, 255, 255, 0.92),
+      inset 0 -1.2px 1.2px color-mix(in srgb, var(--pc-col, #3b82f6) 35%, transparent),
+      0 8px 24px rgba(15, 23, 42, 0.08) !important;
+  }
+  /* Keep pocket card rim-glow orbs softly hugging the curved rim so interior text is razor-sharp */
+  .kura-lg-pocket-card .lg-card-orb {
+    filter: blur(26px) saturate(1.65) !important;
+    opacity: 0.42 !important;
+  }
+  .kura-lg-pocket-card .lg-card-orb-a {
+    width: 66%; height: 48%; top: -22%; right: -14%;
+  }
+  .kura-lg-pocket-card .lg-card-orb-b {
+    width: 58%; height: 46%; bottom: -22%; left: -12%;
+  }
+  .kura-lg-pocket-card .lg-card-orb-c {
+    width: 46%; height: 34%; bottom: -14%; right: -10%; opacity: 0.30 !important;
+  }
+
+  /* Apply frosted Liquid Glass Card rim to Draggable Voronoi Fluid Chamber & App Box Cards */
+  html.dark:not([data-glass="off"]) .fluid-chamber,
+  html.dark:not([data-glass="off"]) .k-card:not(.kura-lg-pocket-card),
+  html.dark:not([data-glass="off"]) .glass-card:not(.kura-lg-pocket-card) {
+    background: var(--lg-card-bg-dark, rgba(24, 21, 20, 0.56)) !important;
+    backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.75)) !important;
+    -webkit-backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.75)) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    box-shadow:
+      inset 0 1px 0.6px rgba(255, 255, 255, 0.24),
+      inset 0 -1px 0.8px rgba(0, 0, 0, 0.28),
+      inset 1px 0 1.2px rgba(120, 205, 255, 0.12),
+      inset -1px 0 1.2px rgba(255, 165, 120, 0.12),
+      0 8px 26px rgba(0, 0, 0, 0.28) !important;
+  }
+  html:not(.dark):not([data-glass="off"]) .fluid-chamber,
+  html:not(.dark):not([data-glass="off"]) .k-card:not(.kura-lg-pocket-card),
+  html:not(.dark):not([data-glass="off"]) .glass-card:not(.kura-lg-pocket-card) {
+    background: var(--lg-card-bg-light, rgba(255, 255, 255, 0.68)) !important;
+    backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.75)) !important;
+    -webkit-backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.75)) !important;
+    border-color: rgba(255, 255, 255, 0.72) !important;
+    box-shadow:
+      inset 0 1.2px 0.8px rgba(255, 255, 255, 0.92),
+      inset 0 -1px 0.8px rgba(15, 23, 42, 0.06),
+      0 8px 22px rgba(15, 23, 42, 0.07) !important;
+  }
+
+  /* 3. Clean Preview Stage styling for Transparency Slider */
+  .lg-preview-stage {
+    position: relative;
+    overflow: hidden;
+  }
+  .lg-preview-mini-bar {
+    background: var(--lg-preview-bg, rgba(38, 33, 30, 0.50)) !important;
+    backdrop-filter: blur(var(--lg-preview-blur, 18px)) saturate(var(--lg-preview-sat, 1.75)) !important;
+    -webkit-backdrop-filter: blur(var(--lg-preview-blur, 18px)) saturate(var(--lg-preview-sat, 1.75)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  }
+  .lg-preview-mini-tab.is-active {
+    background: rgba(16, 15, 18, 0.62) !important;
+    color: #ffffff !important;
+    border: 0.6px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.26) !important;
+  }
+
+  /* 4. Seamless Gooey Metaball Liquid Fusion Layer (BEHIND buttons, ZERO cut edges!) */
+  #kuraLiquidBridgeSvg {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+  }
+  #kuraLiquidBridgeSvg.is-visible {
+    opacity: 1 !important;
+  }
+  /* Elevate held & neighbor buttons slightly above the gooey silhouette layer and soften inner seam */
+  .lg-bridge-held,
+  .lg-bridge-neighbor {
+    position: relative;
+    z-index: 5 !important;
+  }
+  .lg-bridge-held {
+    transform: scale(1.08) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    transition: transform 0.22s cubic-bezier(0.22, 1.25, 0.36, 1), border-color 0.16s ease !important;
+  }
+  .lg-bridge-neighbor {
+    transform: translate3d(var(--lg-pull-x, 0px), 0, 0) scale(1.03) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    transition: transform 0.22s cubic-bezier(0.22, 1.25, 0.36, 1), border-color 0.16s ease !important;
   }
 </style>
 
@@ -7593,7 +7720,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
           <div id="kuraVersionCard" class="k-card mt-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="font-semibold txt-ink">Kura</span>
-              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.88.0</span>
+              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.89.0</span>
             </div>
             <button id="btnCheckUpdateReload373" type="button" class="tap lg-pill px-3 py-1.5 rounded-full text-[11px] font-medium txt-ink inline-flex items-center gap-1.5">
               <i data-lucide="rotate-cw" class="w-3 h-3"></i>
@@ -7642,7 +7769,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
         <div id="sub-appearance" class="settings-page settings-sub space-y-4">
           <div class="flex items-center gap-3">
             <button class="btn-back tap lg-pill px-3 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1"><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i><span data-i18n="btn_back">กลับ</span></button>
-            <h3 class="text-sm font-bold txt-ink" data-i18n="set_appearance">ตกแต่ง ธีม และฉากหลัง</h3>
+            <h3 class="text-sm font-bold txt-ink" data-i18n="set_appearance">ตกแต่งและกระจกใส</h3>
           </div>
 
           <!-- Glass Effects Toggle (Solid Mode) + Light/Dark -->
@@ -7666,10 +7793,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
 
               <!-- Live Preview Stage (inspired by iOS 27 Appearance Preview) -->
               <div class="lg-preview-stage" aria-hidden="true">
-                <div class="lg-preview-bg-text">
-                  <span>KURA LIQUID GLASS</span>
-                  <span>CLEAR ↔ TINTED</span>
-                </div>
+                <div class="lg-preview-bg-text" style="display:none !important;"></div>
                 <div class="lg-preview-top-row">
                   <div class="lg-preview-mini-pill">
                     <span>✦</span><span id="lgPreviewLabel">สมดุล · 50%</span>
@@ -7751,40 +7875,25 @@ html[data-glass="off"] .kura-glass-switch.is-on {
             </div>
           </div>
 
-          <!-- 6 Theme Packs -->
-          <div class="space-y-2">
-            <div class="text-xs font-semibold txt-sub px-1" data-i18n="theme_packs">ชุดธีม (Theme Packs)</div>
-            <div id="themePackGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          <!-- Ambient Aurora Glow Toggle -->
+          <div class="k-card p-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="text-sm font-semibold txt-ink" data-i18n="set_aurora_glow">แสงออโรราพื้นหลัง (Aurora Glow)</div>
+                <div class="text-xs txt-sub" data-i18n="set_aurora_glow_sub">เปิด/ปิดแสงฟุ้งบรรยากาศด้านหลังหน้าจอ</div>
+              </div>
+              <button id="btnToggleAurora" type="button" role="switch" aria-checked="true" aria-label="Toggle Aurora Glow" class="kura-glass-switch is-on"><span class="kura-glass-thumb"></span></button>
+            </div>
           </div>
 
-          <!-- Primary & Secondary Color Pickers -->
-          <div class="k-card p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="text-xs font-semibold txt-ink" data-i18n="primary_secondary_title">สีหลักและสีรอง (Primary & Secondary)</div>
-              <button id="btnResetColors" type="button" class="text-[11px] txt-sub hover:txt-ink underline" data-i18n="reset_theme_colors">รีเซ็ตสีตามธีม</button>
-            </div>
-            <div class="space-y-1.5">
-              <div class="text-[11px] txt-sub" data-i18n="primary_color_desc">สีหลัก (Primary — ปุ่มหลัก, แท็บแอ็กทีฟ, เส้นหลัก)</div>
-              <div id="primaryColorRow" class="flex flex-wrap items-center gap-2"></div>
-            </div>
-            <div class="space-y-1.5">
-              <div class="text-[11px] txt-sub" data-i18n="secondary_color_desc">สีรอง (Secondary — แสงธีม, กราฟรอง, ไฮไลต์)</div>
-              <div id="secondaryColorRow" class="flex flex-wrap items-center gap-2"></div>
-            </div>
-            <div id="accentRow" class="hidden"></div>
-          </div>
-
-          <!-- 5 Backdrops including None -->
-          <div class="space-y-2">
-            <div class="text-xs font-semibold txt-sub px-1" data-i18n="backdrop_title">ฉากหลัง (Backdrop)</div>
-            <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-tok">
-            <div>
-              <div class="text-xs font-medium txt-ink" data-i18n="set_aurora_glow">แสงออโรราพื้นหลัง (Aurora Glow)</div>
-              <div class="text-[11px] txt-sub" data-i18n="set_aurora_glow_sub">เปิด/ปิดแสงฟุ้งด้านหลังฉากหลังทุกแบบ</div>
-            </div>
-            <button id="btnToggleAurora" type="button" role="switch" aria-checked="true" aria-label="Toggle Aurora Glow" class="kura-glass-switch is-on"><span class="kura-glass-thumb"></span></button>
-          </div>
-          <div id="backdropGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+          <!-- Legacy hidden stubs (UI removed in v3.89.0) -->
+          <div class="hidden" aria-hidden="true">
+            <div id="themePackGrid"></div>
+            <button id="btnResetColors" type="button"></button>
+            <div id="primaryColorRow"></div>
+            <div id="secondaryColorRow"></div>
+            <div id="accentRow"></div>
+            <div id="backdropGrid"></div>
           </div>
         </div>
 
@@ -8193,7 +8302,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
         debts_title:'หนี้สิน & รอรับคืน', debts_sub:'แยกหนี้ที่เราติดและยอดรอคนอื่นคืน พร้อมทยอยจ่ายและตัดยอดเข้ากระเป๋าจริง',
         debt_all:'ทั้งหมด', debt_owed_tab:'หนี้ที่เราติด', debt_recv_tab:'รอคนอื่นคืน',
         kpi_owed:'หนี้ที่เราติด', kpi_recv:'รอคนอื่นคืน', kpi_net:'สถานะสุทธิ',
-        set_account:'บัญชีและการเชื่อมต่อ', set_appearance:'ตกแต่ง ธีม และฉากหลัง', set_locale:'ภาษา วันที่ เวลา และตัวเลข',
+        set_account:'บัญชีและการเชื่อมต่อ', set_appearance:'ตกแต่งและกระจกใส', set_locale:'ภาษา วันที่ เวลา และตัวเลข',
         set_privacy:'ความเป็นส่วนตัว PIN และสำรองข้อมูล', set_privacy_sub:'ซ่อนยอดตอนเปิด · รหัส PIN · สำรองและกู้คืนข้อมูล',
         primary_secondary_title:'สีหลักและสีรอง (Primary & Secondary)', reset_theme_colors:'รีเซ็ตสีตามธีม',
         primary_color_desc:'สีหลัก (Primary — ปุ่มหลัก, แท็บแอ็กทีฟ, เส้นหลัก)', secondary_color_desc:'สีรอง (Secondary — แสงธีม, กราฟรอง, ไฮไลต์)',
@@ -8581,11 +8690,11 @@ html[data-glass="off"] .kura-glass-switch.is-on {
           uniform float u_fringe;
           uniform float u_pinchScale;
 
-          // v3.88.0: Strictly Monotonic Progressive Extreme Rim-Peak Stretch
+          // v3.89.0: Strictly Monotonic Progressive Extreme Rim-Peak Stretch
           // Derivative g(t) = 0.06 + 0.94 * t^2.2 > 0 everywhere -> ZERO fold/ghost!
           // Center (t=1): 1.0x (0% flat) -> Mid-wall: ~3.5x -> Very Rim (t=0): ~16.6x MAXIMUM stretch!
           vec2 sampleYinchaoMeniscus(vec2 pos, vec2 n, float distIn, float halfH, float iorEff) {
-            float thick = min(15.0, halfH * 0.62);
+            float thick = min(20.0, halfH * 0.74);
             float t = clamp(distIn / max(1.0, thick), 0.0, 1.0);
             if (t >= 0.9995) {
               return vec2(pos.x / max(u_navSize.x, 1.0), pos.y / max(u_navSize.y, 1.0));
@@ -8672,10 +8781,11 @@ html[data-glass="off"] .kura-glass-switch.is-on {
               vec2 barNOut = sdfBarNormal(pos, u_navSize);
               vec4 rimOut = evalBarRim(sdBarOut, barNOut, 1.0);
 
-              vec2 pSh = (pos - vec2(u_lensCx, u_navSize.y * 0.5 + 4.5)) / halfH;
+              // Shadow: Intensity 15, Spread 25, Offset (0, -10 -> subtle upward lift)
+              vec2 pSh = (pos - vec2(u_lensCx, u_navSize.y * 0.5 - 3.5)) / halfH;
               vec2 cSh = vec2(clamp(pSh.x, -halfSegNorm, halfSegNorm), 0.0);
               float distSh = max(0.0, (length(pSh - cSh) - 1.0) * halfH);
-              float shadA = exp(-pow(distSh / 9.5, 2.0)) * 0.15 * u_strength;
+              float shadA = exp(-pow(distSh / 11.5, 2.0)) * 0.15 * u_strength;
               vec4 shadOut = vec4(vec3(0.0), shadA);
 
               vec3 outRgb = rimOut.rgb + shadOut.rgb * (1.0 - rimOut.a);
@@ -8713,7 +8823,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
             float bgA = rimIn.a;
 
             // 3. Outer Meniscus Profile & Clamped Reflection (Intensity 20, Range 30, Hardness 20)
-            float thick = min(15.0, halfH * 0.62);
+            float thick = min(20.0, halfH * 0.74);
             float uWall = 1.0 - clamp(distIn / max(1.0, thick), 0.0, 1.0);
             float fresnel = clamp(pow(uWall, 2.8), 0.0, 1.0) * 0.20 * u_strength;
 
@@ -8728,21 +8838,22 @@ html[data-glass="off"] .kura-glass-switch.is-on {
             bgRgb = fringeRgb * fringeA + bgRgb * (1.0 - fringeA);
             bgA = fringeA + bgA * (1.0 - fringeA);
 
-            // 4. Lighting / Glare (Light Angle 0, Intensity 90, Range 30, Hardness 20, Concentration 50, Opposite Side 80)
-            vec2 lightDir = normalize(vec2(-0.12 + u_glareX * 0.24, -0.992));
+            // 4. Lighting / Glare (Angle 0.00, Intensity 90, Range 30, Hardness 20, Concentration 50, Opposite Side 80)
+            vec2 lightDir = normalize(vec2(u_glareX * 0.16, -1.0));
             float dotL = dot(n, lightDir);
-            float glareDir = clamp(pow(max(0.0, dotL), 1.8) * 0.90 + pow(max(0.0, -dotL), 2.0) * 0.72, 0.0, 1.0);
-            float rimHair = exp(-pow((distIn - 0.75) / 0.78, 2.0)) * mask;
-            float innerMeniscusRing = exp(-pow((distIn - 3.4) / 2.2, 2.0)) * mask;
-            float liftVis = smoothstep(0.05, 0.38, u_strength);
-            float specA = clamp((rimHair * (0.86 * glareDir + 0.14) + innerMeniscusRing * (0.14 * glareDir + fresnel * 0.55) + fresnel * rimHair) * liftVis, 0.0, 0.90);
+            float glareDir = clamp(pow(max(0.0, dotL), 1.75) * 0.90 + pow(max(0.0, -dotL), 1.85) * 0.72, 0.0, 1.0);
+            // Range 30 / Hardness 20 specular rim + Reflection (Intensity 20, Range 30, Hardness 20)
+            float rimHair = exp(-pow((distIn - 0.85) / 0.95, 2.0)) * mask;
+            float innerMeniscusRing = exp(-pow((distIn - 3.8) / 2.8, 2.0)) * mask;
+            float liftVis = smoothstep(0.05, 0.36, u_strength);
+            float specA = clamp((rimHair * (0.90 * glareDir + 0.12) + innerMeniscusRing * (0.20 * glareDir + fresnel * 0.60) + fresnel * rimHair) * liftVis, 0.0, 0.92);
             vec3 specBase = vec3(1.0, 1.0, 1.0);
             vec3 specPrism = mix(vec3(0.62, 0.88, 1.0), vec3(1.0, 0.82, 0.64), prismDir);
-            vec3 specCol = mix(specBase, specPrism, 0.26 * u_strength);
+            vec3 specCol = mix(specBase, specPrism, 0.28 * u_strength);
 
-            // 5. Razor-sharp 1.0px iOS 27 Dark Edge (Intensity 60%, Width 1.0px, Coverage 75%, Fade 67%, Softness 0.0px)
-            float darkW = (1.0 - smoothstep(0.55, 1.25, distIn)) * mask;
-            float darkCov = clamp(1.0 - glareDir * 0.67, 0.0, 1.0);
+            // 5. Crisp 1.0px Dark Edge (Intensity 60%, Width 1.0px, Coverage 75%, Fade 67%, Softness 0.0px)
+            float darkW = (1.0 - smoothstep(0.75, 1.15, distIn)) * mask;
+            float darkCov = clamp(0.75 - glareDir * 0.50, 0.0, 1.0);
             float darkA = darkW * darkCov * 0.60 * liftVis;
             vec3 darkCol = u_isDark > 0.5 ? vec3(0.01, 0.01, 0.02) : vec3(0.05, 0.06, 0.09);
 
@@ -9138,7 +9249,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
           if (kuraGlLens) {
             const navWNow = (cachedNavRect && cachedNavRect.width > 0) ? cachedNavRect.width : (nav.offsetWidth || 300);
             const navHNow = (cachedNavRect && cachedNavRect.height > 0) ? cachedNavRect.height : (nav.offsetHeight || 62);
-            // v3.88.0: Measure exact resting DOM slider height (e.g. 52px on 62px dock) & taper squish to 0 as effStrength -> 0
+            // v3.89.0: Measure exact resting DOM slider height (e.g. 52px on 62px dock) & taper squish to 0 as effStrength -> 0
             if (slider && !nav.classList.contains('tapping') && !nav.classList.contains('scrubbing') && slider.offsetHeight > 20 && slider.offsetHeight < navHNow - 2) {
               nav._kuraRestSliderH = slider.offsetHeight;
             }
@@ -9164,7 +9275,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
             kuraGlLens.draw(lensCx, pW, livePillH, effStrength, !!state.dark, glareNorm, nextLuma, 1);
           }
         }
-        // v3.88.0: Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction Handoff
+        // v3.89.0: Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction Handoff
         // Native CSS bar background & native DOM icons OUTSIDE droplet stay 100% untouched (ZERO bar/text flash!)
         const glReadyNow = !!(kuraGlLens && kuraGlLens.isReady());
         const punchActive = !!(lensActive && effStrength >= GL_CUTOFF && glReadyNow);
@@ -9455,7 +9566,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
           if (!dragging && !scrubbingMode && tapGlide && remEdgeDist <= 14) {
             tapShrinking = true;
           }
-          // v3.88.0: Unified Tap & Press-and-Hold Droplet — tapping lifts full 1.0 press-and-hold droplet & releases fast!
+          // v3.89.0: Unified Tap & Press-and-Hold Droplet — tapping lifts full 1.0 press-and-hold droplet & releases fast!
           const targetStrength = (scrubbingMode || dragging || (tapGlide && !tapShrinking)) ? 1.0 : 0.0;
           const dtSecS = (dt * 16.667) / 1000;
           if (targetStrength === 0 && !dragging && !scrubbingMode) {
@@ -10720,9 +10831,10 @@ html[data-glass="off"] .kura-glass-switch.is-on {
                   <mask id="${botMaskId}"><rect x="${cMinX.toFixed(1)}" y="${cMinY.toFixed(1)}" width="${cW.toFixed(1)}" height="${cH.toFixed(1)}" fill="url(#${botBandId})"/></mask>`;
                 const isTarget = hoverTargetId === b.id || (b.id === draggedId && pointerPos.inChamber);
                 pathsHtml += `
-                  <path d="${pathOuter}" fill="url(#${gid})" stroke="${col}" stroke-opacity="${isTarget ? '0.88' : (isDark ? '0.54' : '0.60')}" stroke-width="${isTarget ? '1.9' : '1.15'}"/>
-                  <path d="${pathOuter}" fill="none" stroke="url(#${topSpecId})" stroke-width="${isTarget ? '1.5' : '1.15'}" mask="url(#${topMaskId})"/>
-                  <path d="${pathOuter}" fill="none" stroke="url(#${botSpecId})" stroke-width="${isTarget ? '1.3' : '1.0'}" mask="url(#${botMaskId})"/>`;
+                  <path d="${pathOuter}" fill="${isDark ? 'rgba(20,18,19,0.52)' : 'rgba(255,255,255,0.62)'}"/>
+                  <path d="${pathOuter}" fill="url(#${gid})" fill-opacity="${isDark ? '0.58' : '0.44'}" stroke="${col}" stroke-opacity="${isTarget ? '0.92' : (isDark ? '0.62' : '0.66')}" stroke-width="${isTarget ? '2.0' : '1.25'}"/>
+                  <path d="${pathOuter}" fill="none" stroke="url(#${topSpecId})" stroke-width="${isTarget ? '1.6' : '1.25'}" mask="url(#${topMaskId})"/>
+                  <path d="${pathOuter}" fill="none" stroke="url(#${botSpecId})" stroke-width="${isTarget ? '1.4' : '1.1'}" mask="url(#${botMaskId})"/>`;
               } else {
                 pathsHtml += `<path d="${pathOuter}" fill="var(--surface)" stroke="${col}" stroke-opacity="0.55" stroke-width="1.5"/>`;
               }
@@ -13995,27 +14107,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
     };
 
 
-    // Swipe right from left edge to pop Settings sub-page back cleanly
-    (() => {
-      let sx = 0, sy = 0, tracking = false;
-      const vp = document.querySelector('.settings-viewport');
-      if (!vp) return;
-      vp.addEventListener('touchstart', (e) => {
-        if (!document.querySelector('.settings-sub.open')) return;
-        const t = e.touches[0];
-        if (t.clientX < 64) { sx = t.clientX; sy = t.clientY; tracking = true; }
-      }, { passive: true });
-      vp.addEventListener('touchend', (e) => {
-        if (!tracking) return;
-        tracking = false;
-        const t = e.changedTouches[0];
-        if (t.clientX - sx > 65 && Math.abs(t.clientY - sy) < 60) {
-          document.querySelectorAll('.settings-sub').forEach(s => s.classList.remove('open'));
-          document.getElementById('settingsMain').classList.remove('pushed');
-          haptic(8);
-        }
-      }, { passive: true });
-    })();
+    // v3.89.0: duplicate edge swipe handler consolidated into unified .settings-sub handler below
 
     // Initial Render & Splash
     renderAll();
@@ -14577,50 +14669,63 @@ html[data-glass="off"] .kura-glass-switch.is-on {
       const bSafe = document.getElementById('btnSafeModal');
       if (bSafe) bSafe.onclick = () => openSafeSettingsModal();
 
-      // 3. Silent Swipe-Right to Go Back on Settings Sub-Pages (touch + pointer)
+      // 3. v3.89.0 Unified Swipe-Right to Go Back on Settings Sub-Pages (zero stuck transform, slider-safe)
       document.querySelectorAll('.settings-sub').forEach(page => {
-        let sx = 0, sy = 0, tracking = false, swiping = false;
+        let sx = 0, sy = 0, tracking = false, swiping = false, activePid = null;
+        const resetPageInline = () => {
+          page.style.transition = '';
+          page.style.transform = '';
+          page.style.opacity = '';
+        };
         page.addEventListener('pointerdown', (e) => {
           if (!page.classList.contains('open')) return;
-          if (e.target.closest('input, select, textarea, button')) return;
-          sx = e.clientX; sy = e.clientY; tracking = true; swiping = false;
-        });
+          if (e.target.closest('input, select, textarea, button, [role="slider"], .lg-slider-track-wrap, .glass-nav')) return;
+          sx = e.clientX; sy = e.clientY; tracking = true; swiping = false; activePid = e.pointerId;
+        }, { passive: true });
         page.addEventListener('pointermove', (e) => {
-          if (!tracking) return;
+          if (!tracking || e.pointerId !== activePid) return;
           const dx = e.clientX - sx, dy = e.clientY - sy;
-          if (!swiping && dx > 14 && dx > Math.abs(dy) * 1.35) swiping = true;
+          if (!swiping) {
+            if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) {
+              tracking = false; activePid = null; resetPageInline(); return;
+            }
+            if (dx > 16 && dx > Math.abs(dy) * 1.45) swiping = true;
+          }
           if (swiping && dx > 0) {
             page.style.transition = 'none';
-            page.style.transform = `translate3d(${Math.min(dx * 0.65, 160)}px, 0, 0)`;
-            page.style.opacity = String(Math.max(0.45, 1 - dx / 360));
+            page.style.transform = `translate3d(${Math.min(dx * 0.72, 180)}px, 0, 0)`;
+            page.style.opacity = String(Math.max(0.55, 1 - dx / 420));
           }
-        });
+        }, { passive: true });
         const finishSwipe = (e) => {
           if (!tracking) return;
-          tracking = false;
-          const dx = e.clientX - sx;
-          page.style.transition = 'transform 0.24s cubic-bezier(0.22,1,0.36,1), opacity 0.22s ease';
-          if (swiping && dx > 68) {
-            page.style.transform = 'translate3d(40px, 0, 0)';
+          tracking = false; activePid = null;
+          const dx = (e && typeof e.clientX === 'number') ? (e.clientX - sx) : 0;
+          const wasSwiping = swiping;
+          swiping = false;
+          if (wasSwiping && dx > 68) {
+            page.style.transition = 'transform 0.22s cubic-bezier(0.22,1,0.36,1), opacity 0.22s ease';
+            page.style.transform = 'translate3d(100%, 0, 0)';
             page.style.opacity = '0';
             setTimeout(() => {
               page.classList.remove('open');
-              page.style.transform = '';
-              page.style.opacity = '';
-              page.style.transition = '';
               const sm = document.getElementById('settingsMain');
               if (sm) sm.classList.remove('pushed');
-              haptic(8);
-            }, 140);
+              resetPageInline();
+            }, 210);
+            try { haptic(8); } catch(_) {}
           } else {
-            page.style.transform = '';
-            page.style.opacity = '';
-            setTimeout(() => { page.style.transition = ''; }, 240);
+            page.style.transition = 'transform 0.22s cubic-bezier(0.22,1,0.36,1), opacity 0.22s ease';
+            page.style.transform = 'translate3d(0, 0, 0)';
+            page.style.opacity = '1';
+            setTimeout(resetPageInline, 230);
           }
-          swiping = false;
         };
-        page.addEventListener('pointerup', finishSwipe);
-        page.addEventListener('pointercancel', finishSwipe);
+        page.addEventListener('pointerup', finishSwipe, { passive: true });
+        page.addEventListener('pointercancel', () => {
+          tracking = false; swiping = false; activePid = null;
+          resetPageInline();
+        }, { passive: true });
       });
 
       // 4. Tap active main tab again -> scroll to top & reset sub-view across ALL tabs
@@ -15070,7 +15175,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
               if (window.syncGmailToggleUI) window.syncGmailToggleUI();
-              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.88.0 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.88.0 · ${pCnt} pockets · ${tCnt} txs)`));
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.89.0 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.89.0 · ${pCnt} pockets · ${tCnt} txs)`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -17401,33 +17506,42 @@ html[data-glass="off"] .kura-glass-switch.is-on {
 
       function openVisualGuide(idx = 0) {
         const s = _guideSlides[idx];
-        openModal(`
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-bold txt-ink">${L('คู่มือใช้งาน Kura (แบบภาพ)','Kura Visual Guide','ビジュアルガイド','图文指南')}</h3>
-              <p class="text-[11px] txt-sub">${idx + 1} / ${_guideSlides.length}</p>
+        const innerHtml = `
+          <div id="kuraGuideRoot">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold txt-ink">${L('คู่มือใช้งาน Kura (แบบภาพ)','Kura Visual Guide','ビジュアルガイド','图文指南')}</h3>
+                <p class="text-[11px] txt-sub">${idx + 1} / ${_guideSlides.length}</p>
+              </div>
+              <button onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
-            <button onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
-          </div>
-          <div class="space-y-3">
-            ${s.svg}
-            <div class="p-3.5 rounded-2xl bg-muted-tok space-y-1.5">
+            <div class="mt-3 rounded-2xl overflow-hidden border border-tok bg-surface-tok">${s.svg}</div>
+            <div class="mt-3">
               <div class="text-sm font-bold txt-ink">${s.title}</div>
-              <p class="text-xs leading-relaxed txt-body">${s.desc}</p>
+              <p class="text-xs txt-body mt-1 leading-relaxed">${s.desc}</p>
             </div>
-            <div class="flex items-center justify-center gap-1.5">
-              ${_guideSlides.map((_, i) => `<button type="button" data-gdot="${i}" class="h-1.5 rounded-full transition-all ${i===idx?'w-6 bg-emerald-400':'w-1.5 bg-white/20'}"></button>`).join('')}
-            </div>
-            <div class="flex gap-2">
-              <button type="button" id="gPrev" class="flex-1 py-2.5 rounded-xl lg-pill text-xs font-medium ${idx===0?'opacity-30':''}" ${idx===0?'disabled':''}>${L('ก่อนหน้า','Prev','前へ','上一页')}</button>
-              <button type="button" id="gNext" class="flex-1 py-2.5 rounded-xl btn-accent text-xs font-semibold">${idx===_guideSlides.length-1 ? L('เริ่มใช้งานเลย','Done','完了','开始使用') : L('ถัดไป','Next','次へ','下一页')}</button>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <button type="button" id="gPrev" class="lg-pill px-3 py-1.5 text-xs ${idx===0?'opacity-30 pointer-events-none':''}">${L('ก่อนหน้า','Prev','前へ','上一页')}</button>
+              <div class="flex items-center justify-center gap-1.5">
+                ${_guideSlides.map((_, i) => `<button type="button" data-gdot="${i}" class="h-1.5 rounded-full transition-all ${i===idx?'w-6 bg-[#E05A2B]':'w-1.5 bg-[var(--border)]'}"></button>`).join('')}
+              </div>
+              <button type="button" id="gNext" class="btn-accent text-xs font-semibold">${idx===_guideSlides.length-1 ? L('เริ่มใช้งานเลย','Done','完了','开始使用') : L('ถัดไป','Next','次へ','下一页')}</button>
             </div>
           </div>
-        `);
+        `;
+        const overlay = document.getElementById('modalBackdrop');
+        const modalPanel = document.getElementById('modalPanel');
+        const existingGuide = modalPanel ? modalPanel.querySelector('#kuraGuideRoot') : null;
+        if (existingGuide && overlay && !overlay.classList.contains('hidden')) {
+          modalPanel.innerHTML = innerHtml;
+        } else {
+          openModal(innerHtml);
+        }
         document.querySelectorAll('[data-gdot]').forEach(b => b.onclick = () => openVisualGuide(+b.dataset.gdot));
         const gp = document.getElementById('gPrev');
         if (gp && idx > 0) gp.onclick = () => openVisualGuide(idx - 1);
-        document.getElementById('gNext').onclick = () => idx < _guideSlides.length - 1 ? openVisualGuide(idx + 1) : closeModal();
+        const gn = document.getElementById('gNext');
+        if (gn) gn.onclick = () => idx < _guideSlides.length - 1 ? openVisualGuide(idx + 1) : closeModal();
         refreshIcons(document.getElementById('modalBody'));
       }
 
@@ -23923,7 +24037,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
     (function initKuraV3270AutoUpdater() {
       if (window._kuraV3270UpdaterInit) return;
       window._kuraV3270UpdaterInit = true;
-      const CURRENT_VER = '3.88.0';
+      const CURRENT_VER = '3.89.0';
       window.KURA_APP_VERSION = CURRENT_VER;
       try {
         const _curU = new URL(window.location.href);
@@ -25525,7 +25639,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
 
   </script>
 
-  <!-- Kura v3.88.0 — WWDC25 Adaptive Scroll Edge Effects -->
+  <!-- Kura v3.89.0 — WWDC25 Adaptive Scroll Edge Effects -->
   <div class="kura-scroll-edge-top" aria-hidden="true"></div>
   <div class="kura-scroll-edge-bottom" aria-hidden="true"></div>
 
@@ -25579,6 +25693,10 @@ html[data-glass="off"] .kura-glass-switch.is-on {
       root.style.setProperty('--lg-nav-bg-light', `rgba(255, 255, 255, ${lightNavA.toFixed(3)})`);
       root.style.setProperty('--lg-pill-bg-dark',  `rgba(54, 47, 42, ${darkPillA.toFixed(3)})`);
       root.style.setProperty('--lg-pill-bg-light', `rgba(255, 255, 255, ${lightPillA.toFixed(3)})`);
+      const darkCardA = 0.24 + t * 0.56;
+      const lightCardA = 0.42 + t * 0.48;
+      root.style.setProperty('--lg-card-bg-dark', `rgba(24, 21, 20, ${darkCardA.toFixed(3)})`);
+      root.style.setProperty('--lg-card-bg-light', `rgba(255, 255, 255, ${lightCardA.toFixed(3)})`);
 
       // Always update isolated live preview blur smoothly; commit global --lg-blur/--lg-sat only when not mid-drag
       // (prevents Chromium GPU backdrop-filter compositor teardown/flicker on header & sibling glass-nav elements!)
@@ -25831,7 +25949,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
 
 <style id="kuraLiquidUiKitV3860Css">
   /* =========================================================================
-     Kura Liquid Glass UI Kit (v3.88.0)
+     Kura Liquid Glass UI Kit (v3.89.0)
      App-wide spring glass interactions inspired by bilalgursen/liquid-glass
      (Button, Action Button, Switch, Slider, Checkbox, Select/Modal/Popover,
       Input Clear Droplet, Accordion, Toast, Tab KPI Morph — NO Sweep burst!)
@@ -25899,7 +26017,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
                 0 6px 20px rgba(0, 0, 0, 0.22);
   }
 
-  /* 2. Switch (.kura-glass-switch): Knob swells into a clear liquid glass droplet while crossing (v3.88.0 zero-jump fix) */
+  /* 2. Switch (.kura-glass-switch): Knob swells into a clear liquid glass droplet while crossing (v3.89.0 zero-jump fix) */
   html:not([data-glass="off"]) .kura-glass-switch {
     overflow: visible !important;
     transition: background-color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
@@ -26029,9 +26147,15 @@ html[data-glass="off"] .kura-glass-switch.is-on {
     transition: transform 0.26s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.16s ease;
   }
   html:not([data-glass="off"]) input[type="checkbox"]:not(.sr-only):not(.hidden):checked {
-    background: var(--accent, #2563eb);
-    border-color: rgba(255, 255, 255, 0.55);
-    box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.55), 0 2px 10px rgba(37, 99, 235, 0.32);
+    background: #E05A2B !important;
+    border-color: rgba(255, 235, 224, 0.72) !important;
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45),
+      0 2px 10px rgba(224, 90, 43, 0.38) !important;
+  }
+  html:not([data-glass="off"]) input[type="checkbox"]:not(.sr-only):not(.hidden)::after {
+    border-left: 2.4px solid #ffffff !important;
+    border-bottom: 2.4px solid #ffffff !important;
   }
   html:not([data-glass="off"]) input[type="checkbox"]:not(.sr-only):not(.hidden):checked::after {
     transform: translateY(-1px) rotate(-45deg) scale(1);
@@ -26247,7 +26371,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
 
 
 <style id="kuraDockIos27ProportionsV3870">
-  /* v3.88.0: Native iOS 26/27 Tab Bar Proportions & Smoked Neutral Glass Palette */
+  /* v3.89.0: Native iOS 26/27 Tab Bar Proportions & Smoked Neutral Glass Palette */
   #mainNavMobile {
     height: 62px !important;
     max-width: 364px !important;
@@ -26327,20 +26451,24 @@ html[data-glass="off"] .kura-glass-switch.is-on {
 </style>
 
 
-<script id="kuraLiquidBridgeV3880Js">
+<script id="kuraLiquidBridgeV3890Js">
 (function() {
-  // 1. Press-and-Hold Adjacent Button Liquid-Bridge Fusion (Action Button style)
+  // 1. Seamless Gooey Metaball Liquid Fusion on Press-and-Hold (Action Button style)
+  // Renders button + neighbor pill silhouettes through an SVG gooey metaball filter BEHIND the buttons
+  // so the molten neck curves organically with ZERO vertical cut seams and ZERO text blur!
   let bridgeSvg = null;
   let heldBtn = null;
   let activeNeighbors = [];
   let holdTimer = null;
 
-  function ensureBridgeSvg() {
-    if (bridgeSvg && document.body.contains(bridgeSvg)) return bridgeSvg;
-    bridgeSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    bridgeSvg.id = 'kuraLiquidBridgeSvg';
-    bridgeSvg.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(bridgeSvg);
+  function ensureBridgeSvg(hostBtn) {
+    const host = (hostBtn && hostBtn.closest && hostBtn.closest('header, .modal-panel')) || document.body;
+    if (!bridgeSvg) {
+      bridgeSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      bridgeSvg.id = 'kuraLiquidBridgeSvg';
+      bridgeSvg.setAttribute('aria-hidden', 'true');
+    }
+    if (bridgeSvg.parentElement !== host) host.insertBefore(bridgeSvg, host.firstChild);
     return bridgeSvg;
   }
 
@@ -26368,59 +26496,6 @@ html[data-glass="off"] .kura-glass-switch.is-on {
     return el.matches('.lg-pill, .btn-accent, .glass-btn');
   }
 
-  function drawBridgeBetween(rA, rB, isAccent, isDark) {
-    // Ensure rA is on the left, rB on the right
-    const leftR = rA.left <= rB.left ? rA : rB;
-    const rightR = rA.left <= rB.left ? rB : rA;
-    const x1 = leftR.right - 6;
-    const x2 = rightR.left + 6;
-    const cy = (Math.max(leftR.top, rightR.top) + Math.min(leftR.bottom, rightR.bottom)) * 0.5;
-    const hMin = Math.min(leftR.height, rightR.height);
-    const halfH = Math.max(8, hMin * 0.42);
-    const neckHalfH = Math.max(4.5, halfH * 0.46);
-    const midX = (x1 + x2) * 0.5;
-
-    const topY1 = cy - halfH;
-    const topY2 = cy - halfH;
-    const botY1 = cy + halfH;
-    const botY2 = cy + halfH;
-
-    // Smooth concave liquid meniscus bridge path connecting left and right buttons
-    const d = [
-      `M ${x1.toFixed(1)} ${topY1.toFixed(1)}`,
-      `Q ${midX.toFixed(1)} ${(cy - neckHalfH).toFixed(1)}, ${x2.toFixed(1)} ${topY2.toFixed(1)}`,
-      `L ${x2.toFixed(1)} ${botY2.toFixed(1)}`,
-      `Q ${midX.toFixed(1)} ${(cy + neckHalfH).toFixed(1)}, ${x1.toFixed(1)} ${botY1.toFixed(1)}`,
-      'Z'
-    ].join(' ');
-
-    const topEdge = `M ${x1.toFixed(1)} ${(topY1 + 0.6).toFixed(1)} Q ${midX.toFixed(1)} ${(cy - neckHalfH + 0.6).toFixed(1)}, ${x2.toFixed(1)} ${(topY2 + 0.6).toFixed(1)}`;
-    const botEdge = `M ${x1.toFixed(1)} ${(botY1 - 0.6).toFixed(1)} Q ${midX.toFixed(1)} ${(cy + neckHalfH - 0.6).toFixed(1)}, ${x2.toFixed(1)} ${(botY2 - 0.6).toFixed(1)}`;
-
-    const gradId = 'lgBridgeGrad_' + Math.round(x1) + '_' + Math.round(x2);
-    const rootStyle = getComputedStyle(document.documentElement);
-    const rawAcc = (rootStyle.getPropertyValue('--accent-color') || rootStyle.getPropertyValue('--torii-red') || '').trim();
-    const accentHex = (rawAcc && rawAcc !== '#fff' && rawAcc !== '#ffffff' && !/^rgba?\(\s*255\s*,\s*255\s*,\s*255/i.test(rawAcc)) ? rawAcc : '#E05A2B';
-    const neutralCol = isDark ? 'rgba(54, 46, 40, 0.84)' : 'rgba(240, 240, 246, 0.88)';
-    const leftIsAcc = !!(rA.left <= rB.left ? rA._lgAcc : rB._lgAcc);
-    const rightIsAcc = !!(rA.left <= rB.left ? rB._lgAcc : rA._lgAcc);
-    const cLeft = leftIsAcc ? accentHex : neutralCol;
-    const cRight = rightIsAcc ? accentHex : neutralCol;
-    const specCol = isDark ? 'rgba(255, 244, 228, 0.48)' : 'rgba(255, 255, 255, 0.88)';
-
-    return `
-      <defs>
-        <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="${cLeft}" stop-opacity="0.88"/>
-          <stop offset="100%" stop-color="${cRight}" stop-opacity="0.88"/>
-        </linearGradient>
-      </defs>
-      <path d="${d}" fill="url(#${gradId})"/>
-      <path d="${topEdge}" fill="none" stroke="${specCol}" stroke-width="1.05" stroke-linecap="round"/>
-      <path d="${botEdge}" fill="none" stroke="${specCol}" stroke-width="0.85" stroke-opacity="0.52" stroke-linecap="round"/>
-    `;
-  }
-
   function activateBridge(btn) {
     if (document.documentElement.getAttribute('data-glass') === 'off') return;
     if (document.documentElement.getAttribute('data-lg-reduce-motion') === '1') return;
@@ -26437,12 +26512,11 @@ html[data-glass="off"] .kura-glass-switch.is-on {
       if (sib === btn) continue;
       const rSib = sib.getBoundingClientRect();
       if (rSib.width <= 0 || rSib.height <= 0) continue;
-      // Check same horizontal row (vertical overlap > 50%) and touching/near gap <= 20px
       const vOverlap = Math.min(rBtn.bottom, rSib.bottom) - Math.max(rBtn.top, rSib.top);
       if (vOverlap < Math.min(rBtn.height, rSib.height) * 0.5) continue;
       const hGap = rSib.left >= rBtn.right ? (rSib.left - rBtn.right) : (rBtn.left - rSib.right);
       if (hGap >= -6 && hGap <= 20) {
-        const dir = rSib.left >= rBtn.left ? -1 : 1; // pull neighbor slightly toward held btn
+        const dir = rSib.left >= rBtn.left ? -1 : 1;
         neighbors.push({ el: sib, rect: rSib, dir });
       }
     }
@@ -26451,57 +26525,95 @@ html[data-glass="off"] .kura-glass-switch.is-on {
     heldBtn = btn;
     btn.classList.add('lg-bridge-held');
     const isDark = document.documentElement.classList.contains('dark');
-    const svg = ensureBridgeSvg();
-    let paths = '';
+    const svg = ensureBridgeSvg(btn);
 
+    const accentHex = '#E05A2B';
+    const neutralCol = isDark ? '#3a322d' : '#ececf2';
+    const btnIsAcc = btn.classList.contains('btn-accent');
+
+    // Compute full bounding box of the fused cluster for gradient mapping
+    const allItems = [{ el: btn, rect: rBtn, isAcc: btnIsAcc, pad: 1.5 }];
     neighbors.forEach(n => {
       n.el.classList.add('lg-bridge-neighbor');
-      n.el.style.setProperty('--lg-pull-x', `${(n.dir * 2.5).toFixed(1)}px`);
+      n.el.style.setProperty('--lg-pull-x', `${(n.dir * 3.0).toFixed(1)}px`);
       activeNeighbors.push(n.el);
-      const isAcc = btn.classList.contains('btn-accent') || n.el.classList.contains('btn-accent');
-      paths += drawBridgeBetween(
-        { left: rBtn.left, right: rBtn.right, top: rBtn.top, bottom: rBtn.bottom, height: rBtn.height, _lgAcc: btn.classList.contains('btn-accent') },
-        { left: n.rect.left, right: n.rect.right, top: n.rect.top, bottom: n.rect.bottom, height: n.rect.height, _lgAcc: n.el.classList.contains('btn-accent') },
-        isAcc, isDark
-      );
+      allItems.push({ el: n.el, rect: n.rect, isAcc: n.el.classList.contains('btn-accent'), pad: 0.5 });
     });
 
-    svg.innerHTML = paths;
+    // Build SVG gooey metaball shapes: exact pill rects + thin connecting core bars
+    let shapes = '';
+    allItems.forEach(item => {
+      const r = item.rect;
+      const x = r.left - item.pad;
+      const y = r.top - item.pad;
+      const w = r.width + item.pad * 2;
+      const h = r.height + item.pad * 2;
+      const rx = Math.min(w, h) * 0.5;
+      const fill = item.isAcc ? accentHex : neutralCol;
+      shapes += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx.toFixed(1)}" fill="${fill}"/>`;
+    });
+
+    // Connecting bridge cores between held button and each neighbor (gooey filter melts these into smooth concave necks!)
+    let defsExtra = '';
+    neighbors.forEach((n, idx) => {
+      const leftR = rBtn.left <= n.rect.left ? rBtn : n.rect;
+      const rightR = rBtn.left <= n.rect.left ? n.rect : rBtn;
+      const leftAcc = rBtn.left <= n.rect.left ? btnIsAcc : n.el.classList.contains('btn-accent');
+      const rightAcc = rBtn.left <= n.rect.left ? n.el.classList.contains('btn-accent') : btnIsAcc;
+      const bx = leftR.right - 8;
+      const bw = Math.max(12, (rightR.left + 8) - bx);
+      const cy = (Math.max(leftR.top, rightR.top) + Math.min(leftR.bottom, rightR.bottom)) * 0.5;
+      const bh = Math.max(12, Math.min(leftR.height, rightR.height) * 0.52);
+      const by = cy - bh * 0.5;
+      const gid = `kuraMetaGrad_${idx}`;
+      defsExtra += `
+        <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="${leftAcc ? accentHex : neutralCol}"/>
+          <stop offset="100%" stop-color="${rightAcc ? accentHex : neutralCol}"/>
+        </linearGradient>`;
+      shapes += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(bh * 0.45).toFixed(1)}" fill="url(#${gid})"/>`;
+    });
+
+    // Subtle specular sheen stroke along the fused neck
+    svg.innerHTML = `
+      <defs>
+        <filter id="kuraGooeyFilter" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5.5" result="blur"/>
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9.5" result="goo"/>
+          <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+        </filter>
+        ${defsExtra}
+      </defs>
+      <g filter="url(#kuraGooeyFilter)" opacity="${isDark ? '0.92' : '0.94'}">
+        ${shapes}
+      </g>
+    `;
     svg.classList.add('is-visible');
   }
 
   document.addEventListener('pointerdown', (e) => {
+    if (e.button && e.button !== 0) return;
     const btn = e.target && e.target.closest ? e.target.closest('.lg-pill, .btn-accent, .glass-btn') : null;
-    if (!btn || !isBridgeCandidate(btn)) return;
-    if (btn.closest('.glass-nav')) return;
+    if (!btn || btn.closest('.glass-nav')) return;
     clearBridge();
-    // Activate quickly on press-and-hold (85ms) so both hold and lingering press fuse smoothly
     holdTimer = setTimeout(() => activateBridge(btn), 85);
   }, { passive: true });
 
-  window.addEventListener('pointerup', clearBridge, { passive: true });
-  window.addEventListener('pointercancel', clearBridge, { passive: true });
-  window.addEventListener('scroll', clearBridge, { passive: true });
+  ['pointerup', 'pointercancel', 'scroll'].forEach(ev => {
+    window.addEventListener(ev, clearBridge, { passive: true });
+  });
 
-  // 2. Pocket Liquid Glass Card subtle inner orb refraction parallax on pointer move
+  // 2. Subtle pointer orb-refraction parallax on Liquid Glass Pocket Cards
   document.addEventListener('pointermove', (e) => {
     const card = e.target && e.target.closest ? e.target.closest('.kura-lg-pocket-card') : null;
     if (!card) return;
     const r = card.getBoundingClientRect();
-    if (r.width <= 0 || r.height <= 0) return;
-    const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-    const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-    card.style.setProperty('--orb-x', `${(nx * -6).toFixed(1)}px`);
-    card.style.setProperty('--orb-y', `${(ny * -5).toFixed(1)}px`);
+    if (!r.width || !r.height) return;
+    const nx = ((e.clientX - r.left) / r.width) - 0.5;
+    const ny = ((e.clientY - r.top) / r.height) - 0.5;
+    card.style.setProperty('--lg-orb-x', `${(nx * 10).toFixed(1)}px`);
+    card.style.setProperty('--lg-orb-y', `${(ny * 8).toFixed(1)}px`);
   }, { passive: true });
-
-  document.addEventListener('pointerleave', (e) => {
-    const card = e.target && e.target.closest ? e.target.closest('.kura-lg-pocket-card') : null;
-    if (card) {
-      card.style.setProperty('--orb-x', '0px');
-      card.style.setProperty('--orb-y', '0px');
-    }
-  }, true);
 })();
 </script>
 
