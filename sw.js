@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kura-v3.75.2-cache';
+const CACHE_NAME = 'kura-v3.75.3-cache';
 const STATIC_ASSETS = [
   './manifest.json',
   './favicon.png',

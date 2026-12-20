@@ -37,7 +37,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.75.2 — Personal Finance</title>
+  <title>Kura v3.75.3 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -5673,9 +5673,9 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
   <script src="https://unpkg.com/lucide@0.469.0"></script>
   
   <meta name="theme-color" content="#090C12" />
-  <link rel="manifest" href="manifest.json?v=3.75.2" />
-  <link rel="icon" type="image/png" href="favicon.png?v=3.75.2" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.75.2" />
+  <link rel="manifest" href="manifest.json?v=3.75.3" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3.75.3" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.75.3" />
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -6895,7 +6895,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           <div id="kuraVersionCard" class="k-card mt-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="font-semibold txt-ink">Kura</span>
-              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.75.2</span>
+              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.75.3</span>
             </div>
             <button id="btnCheckUpdateReload373" type="button" class="tap lg-pill px-3 py-1.5 rounded-full text-[11px] font-medium txt-ink inline-flex items-center gap-1.5">
               <i data-lucide="rotate-cw" class="w-3 h-3"></i>
@@ -8384,31 +8384,32 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           if (kuraGlLens) {
             const navWNow = (cachedNavRect && cachedNavRect.width > 0) ? cachedNavRect.width : (nav.offsetWidth || 300);
             const navHNow = (cachedNavRect && cachedNavRect.height > 0) ? cachedNavRect.height : (nav.offsetHeight || 62);
-            const restPillH = Math.max(28, navHNow - 7);
+            // v3.75.3: Measure exact resting DOM slider height (e.g. 52px on 62px dock) & taper squish to 0 as effStrength -> 0
+            if (slider && !nav.classList.contains('tapping') && !nav.classList.contains('scrubbing') && slider.offsetHeight > 20 && slider.offsetHeight < navHNow - 2) {
+              nav._kuraRestSliderH = slider.offsetHeight;
+            }
+            const measuredSliderH = nav._kuraRestSliderH || (navHNow - 10);
+            const restPillH = Math.max(24, measuredSliderH);
             const activePillH = scrubbingMode ? (navHNow + 10) : (navHNow + 2);
             const basePillH = restPillH + (activePillH - restPillH) * effStrength;
-            const syFactor = (typeof liveSy === 'number' ? liveSy : 1) * (1 + impactSquish);
-            const livePillH = Math.max(28, Math.min(navHNow + 22, basePillH * syFactor));
-            // Volume-conserving horizontal compression during slow wall-impact vertical squish
-            const impactCompX = impactSquish > 0.001 ? (1 / Math.pow(1 + impactSquish, 0.52)) : 1.0;
-            const pW = Math.max(livePillH * 1.04, (maxX - minX) * impactCompX);
+            const squishFade = Math.max(0, Math.min(1, effStrength * 3.5));
+            const effSy = 1 + ((typeof liveSy === 'number' ? liveSy : 1) - 1) * squishFade;
+            const effImpact = (typeof impactSquish === 'number' ? impactSquish : 0) * squishFade;
+            const syFactor = effSy * (1 + effImpact);
+            const livePillH = Math.max(24, Math.min(navHNow + 22, basePillH * syFactor));
+            // Volume-conserving horizontal compression during wall-impact squish (also tapers cleanly to 1.0 at rest)
+            const impactCompX = effImpact > 0.001 ? (1 / Math.pow(1 + effImpact, 0.52)) : 1.0;
+            const pW = Math.max(livePillH * 1.02, (maxX - minX) * impactCompX);
             const posNorm = Math.max(-1, Math.min(1, ((lensCx / Math.max(1, navWNow)) - 0.5) * 2));
             const velTilt = Math.max(-0.55, Math.min(0.55, (velCx || 0) * 0.045));
             const glareNorm = Math.max(-0.95, Math.min(0.95, posNorm * 0.55 + velTilt));
             const nextLuma = state.dark ? 0.24 : 0.86;
-            // v3.75.1: True Smoothstep Crossfade WebGL -> DOM on real glCanvas (.fullbar-gl-canvas)
-            const GL_FADE_ZONE_3751 = 0.28;
-            const inFadeTail3751 = !dragging && !scrubbingMode && effStrength < GL_FADE_ZONE_3751;
-            const tFade3751 = inFadeTail3751
-              ? Math.max(0, Math.min(1, (effStrength - GL_CUTOFF) / (GL_FADE_ZONE_3751 - GL_CUTOFF)))
-              : 1;
-            const fadeAlpha3751 = inFadeTail3751 ? (tFade3751 * tFade3751 * (3 - 2 * tFade3751)) : 1;
-            window._kuraLastGlPill = { w: pW, h: livePillH, cx: lensCx, strength: effStrength, impactSquish, fadeAlpha: fadeAlpha3751 };
-            kuraGlLens.draw(lensCx, pW, livePillH, effStrength, !!state.dark, glareNorm, nextLuma, fadeAlpha3751);
+            window._kuraLastGlPill = { w: pW, h: livePillH, restH: restPillH, cx: lensCx, strength: effStrength, impactSquish: effImpact };
+            kuraGlLens.draw(lensCx, pW, livePillH, effStrength, !!state.dark, glareNorm, nextLuma, 1);
           }
         }
-        // v3.75.1: Smoothstep Crossfade WebGL -> DOM Handoff (uses real glCanvas directly, zero 1-frame snap!)
-        const GL_FADE_ZONE = 0.28;
+        // v3.75.3: Zero-Double-Stack Atomic WebGL -> DOM Handoff (Option A)
+        // Keeps gl-fullbar-active strictly mutually exclusive with DOM visibility so bar alpha NEVER spikes 0.28 -> 0.47 -> 0.28!
         const glReadyNow = !!(kuraGlLens && kuraGlLens.isReady());
         const punchActive = !!(lensActive && effStrength >= GL_CUTOFF && glReadyNow);
         const glCanvasEl = glCanvas || nav.querySelector('canvas.fullbar-gl-canvas');
@@ -8417,29 +8418,18 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             cancelAnimationFrame(nav._kuraClearPending3701);
             nav._kuraClearPending3701 = 0;
           }
+          if (typeof goalL === 'number' && typeof goalR === 'number' && slider && !dragging) {
+            const restW = Math.max(24, goalR - goalL);
+            slider.style.width = `${restW.toFixed(2)}px`;
+            slider.style.transformOrigin = '50% 50%';
+            slider.style.transform = `translate3d(${goalL.toFixed(2)}px, 0, 0) scaleX(1.0000) scaleY(1.0000)`;
+          }
           if (!dragging && !scrubbingMode) {
             nav.classList.remove('tapping');
           }
           nav.classList.remove('gl-fullbar-active');
           if (glCanvasEl) glCanvasEl.style.opacity = '0';
           if (kuraGlLens && kuraGlLens.clear) kuraGlLens.clear();
-        } else if (!dragging && !scrubbingMode && effStrength < GL_FADE_ZONE) {
-          // Tail settle zone: pre-sync DOM pill geometry underneath while dissolving real WebGL canvas 1 -> 0
-          if (nav._kuraClearPending3701) {
-            cancelAnimationFrame(nav._kuraClearPending3701);
-            nav._kuraClearPending3701 = 0;
-          }
-          if (typeof goalL === 'number' && typeof goalR === 'number' && slider) {
-            const restW = Math.max(24, goalR - goalL);
-            slider.style.width = `${restW.toFixed(2)}px`;
-            slider.style.transformOrigin = '50% 50%';
-            slider.style.transform = `translate3d(${goalL.toFixed(2)}px, 0, 0) scaleX(1.0000) scaleY(1.0000)`;
-          }
-          nav.classList.remove('tapping');
-          nav.classList.remove('gl-fullbar-active');
-          const tFade = Math.max(0, Math.min(1, (effStrength - GL_CUTOFF) / (GL_FADE_ZONE - GL_CUTOFF)));
-          const fadeAlpha = tFade * tFade * (3 - 2 * tFade);
-          if (glCanvasEl) glCanvasEl.style.opacity = fadeAlpha.toFixed(3);
         } else {
           if (nav._kuraClearPending3701) {
             cancelAnimationFrame(nav._kuraClearPending3701);
@@ -14278,7 +14268,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
               if (window.syncGmailToggleUI) window.syncGmailToggleUI();
-              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.75.2 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.75.2 · ${pCnt} pockets · ${tCnt} txs)`));
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.75.3 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.75.3 · ${pCnt} pockets · ${tCnt} txs)`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -23131,7 +23121,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     (function initKuraV3270AutoUpdater() {
       if (window._kuraV3270UpdaterInit) return;
       window._kuraV3270UpdaterInit = true;
-      const CURRENT_VER = '3.75.2';
+      const CURRENT_VER = '3.75.3';
       window.KURA_APP_VERSION = CURRENT_VER;
       try {
         const _curU = new URL(window.location.href);
