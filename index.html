@@ -37,7 +37,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.77.0 — Personal Finance</title>
+  <title>Kura v3.78.0 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -5178,7 +5178,7 @@ html:not(.dark):not([data-glass="off"]) :is(.glass-nav, .glass-nav:not(#mainNavD
   box-shadow: none !important;
 }
 
-/* Kura v3.77.0 — Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction (Zero Bar/Rim/Text Flash) */
+/* Kura v3.78.0 — Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction (Zero Bar/Rim/Text Flash) */
 html.dark:not([data-glass="off"]) :is(.glass-nav, nav#mainNavDesktop.glass-nav, nav#mainNavMobile.glass-nav, .glass-nav:not(#mainNavDesktop)).gl-fullbar-active {
   background: rgba(62, 54, 48, 0.28) !important;
   border: 1px solid transparent !important;
@@ -5736,7 +5736,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     }
 
 /* ============================================================================
-   Kura v3.77.0 — Apple iOS 27 & WWDC25 Full Liquid Glass Engine
+   Kura v3.78.0 — Apple iOS 27 & WWDC25 Full Liquid Glass Engine
    ============================================================================ */
 :root {
   --lg-tint: 0.5;
@@ -5781,7 +5781,7 @@ html:not(.dark):not([data-glass="off"])[data-lg-scrolled="1"] :is(.glass-nav, .h
   box-shadow: 0 18px 40px -10px rgba(48, 30, 14, 0.24), 0 2px 8px rgba(48, 30, 14, 0.10) !important;
 }
 
-/* WWDC25 Adaptive Scroll Edge Effects (soft dissolve behind floating header & bottom nav) */
+/* WWDC25 Center-Lit Elliptical Scroll Edge Fade (bright luminous center feathering cleanly to transparent sides) */
 .kura-scroll-edge-top,
 .kura-scroll-edge-bottom {
   position: fixed;
@@ -5790,27 +5790,35 @@ html:not(.dark):not([data-glass="off"])[data-lg-scrolled="1"] :is(.glass-nav, .h
   pointer-events: none;
   z-index: 25;
   opacity: 0;
-  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.30s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.38) 14%, rgba(0,0,0,0.92) 34%, #000 50%, rgba(0,0,0,0.92) 66%, rgba(0,0,0,0.38) 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.38) 14%, rgba(0,0,0,0.92) 34%, #000 50%, rgba(0,0,0,0.92) 66%, rgba(0,0,0,0.38) 86%, transparent 100%);
 }
 .kura-scroll-edge-top {
   top: 0;
-  height: 78px;
+  height: 76px;
 }
 .kura-scroll-edge-bottom {
   bottom: 0;
-  height: 98px;
+  height: 92px;
 }
 html.dark:not([data-glass="off"]) .kura-scroll-edge-top {
-  background: linear-gradient(to bottom, rgba(16, 13, 11, 0.76) 0%, rgba(16, 13, 11, 0.34) 55%, rgba(16, 13, 11, 0) 100%);
+  background:
+    radial-gradient(ellipse 58% 90% at 50% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 42%, rgba(255, 255, 255, 0) 76%),
+    linear-gradient(to bottom, rgba(14, 11, 9, 0.64) 0%, rgba(14, 11, 9, 0.24) 55%, rgba(14, 11, 9, 0) 100%);
 }
 html.dark:not([data-glass="off"]) .kura-scroll-edge-bottom {
-  background: linear-gradient(to top, rgba(16, 13, 11, 0.80) 0%, rgba(16, 13, 11, 0.36) 56%, rgba(16, 13, 11, 0) 100%);
+  background:
+    radial-gradient(ellipse 58% 90% at 50% 100%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 42%, rgba(255, 255, 255, 0) 76%),
+    linear-gradient(to top, rgba(14, 11, 9, 0.68) 0%, rgba(14, 11, 9, 0.26) 55%, rgba(14, 11, 9, 0) 100%);
 }
 html:not(.dark):not([data-glass="off"]) .kura-scroll-edge-top {
-  background: linear-gradient(to bottom, rgba(247, 244, 239, 0.86) 0%, rgba(247, 244, 239, 0.42) 55%, rgba(247, 244, 239, 0) 100%);
+  background:
+    radial-gradient(ellipse 62% 92% at 50% 0%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.42) 48%, rgba(255, 255, 255, 0) 82%);
 }
 html:not(.dark):not([data-glass="off"]) .kura-scroll-edge-bottom {
-  background: linear-gradient(to top, rgba(247, 244, 239, 0.90) 0%, rgba(247, 244, 239, 0.44) 56%, rgba(247, 244, 239, 0) 100%);
+  background:
+    radial-gradient(ellipse 62% 92% at 50% 100%, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.44) 48%, rgba(255, 255, 255, 0) 82%);
 }
 html:not([data-glass="off"])[data-lg-scrolled="1"] .kura-scroll-edge-top { opacity: 1; }
 html:not([data-glass="off"])[data-lg-has-below="1"] .kura-scroll-edge-bottom { opacity: 1; }
@@ -5818,7 +5826,7 @@ html[data-glass="off"] .kura-scroll-edge-top,
 html[data-glass="off"] .kura-scroll-edge-bottom { display: none !important; }
 
 /* =========================================================================
-   KURA v3.77.0 — GROUND-UP APPLE iOS 27 & WWDC25 LIQUID GLASS ENGINE
+   KURA v3.78.0 — GROUND-UP APPLE iOS 27 & WWDC25 LIQUID GLASS ENGINE
    ========================================================================= */
 
 /* 1. WWDC25 Tap-to-Energize Illumination ("Illuminates from Within") + Neighbor Spill + Apple Spring Gel-Flex */
@@ -6174,13 +6182,216 @@ html[data-glass="off"] .kura-glass-switch.is-on {
   left: 23px;
 }
 
+/* =========================================================================
+   KURA v3.78.0 — APP-WIDE APPLE iOS 27 LIQUID GLASS DROPDOWNS, MODALS & TOASTS
+   ========================================================================= */
+
+/* 1. Custom Liquid Glass Dropdown Trigger (replaces native <select> visually) */
+select.kura-lg-select-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+.lg-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+  text-align: left;
+  max-width: 100%;
+  color: var(--txt-ink);
+  transition: transform 0.28s cubic-bezier(0.22, 1.38, 0.36, 1), background 0.18s ease, border-color 0.18s ease, box-shadow 0.22s ease;
+}
+.lg-select-trigger.lg-select-block {
+  display: flex;
+  width: 100%;
+  border-radius: 14px;
+  min-height: 38px;
+  padding: 8px 12px;
+}
+html.dark:not([data-glass="off"]) .lg-select-trigger {
+  background: var(--lg-pill-bg-dark, rgba(54, 47, 42, 0.45));
+  -webkit-backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.75));
+  backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.75));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0.5px rgba(255, 255, 255, 0.26);
+}
+html:not(.dark):not([data-glass="off"]) .lg-select-trigger {
+  background: var(--lg-pill-bg-light, rgba(255, 255, 255, 0.58));
+  -webkit-backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.75));
+  backdrop-filter: blur(var(--lg-blur, 20px)) saturate(var(--lg-sat, 1.75));
+  border: 1px solid rgba(20, 18, 16, 0.14);
+  box-shadow: 0 6px 16px -8px rgba(48, 30, 14, 0.16), inset 0 1px 0.5px rgba(255, 255, 255, 0.85);
+}
+html[data-glass="off"] .lg-select-trigger {
+  background: var(--surface, var(--muted-bg));
+  border: 1px solid var(--border);
+}
+html.dark[data-lg-high-contrast="1"]:not([data-glass="off"]) .lg-select-trigger {
+  border-color: rgba(255, 255, 255, 0.72) !important;
+}
+html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) .lg-select-trigger {
+  border-color: rgba(20, 18, 16, 0.62) !important;
+}
+.lg-select-trigger-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+.lg-select-chevron {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: transform 0.26s cubic-bezier(0.22, 1.28, 0.36, 1);
+}
+.lg-select-trigger[aria-expanded="true"] .lg-select-chevron {
+  transform: rotate(180deg);
+}
+
+/* 2. Floating WWDC25 Liquid Glass Popover Menu (#kuraLgPopover) */
+#kuraLgPopover {
+  position: fixed;
+  z-index: 120;
+  min-width: 170px;
+  max-width: min(320px, calc(100vw - 24px));
+  max-height: min(320px, 52vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border-radius: 20px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  contain: layout style;
+}
+#kuraLgPopover.is-open {
+  display: flex;
+}
+html:not([data-glass="off"]):not([data-lg-reduce-motion="1"]) #kuraLgPopover.is-open {
+  animation: kuraLgMorphIn 0.24s cubic-bezier(0.22, 1.32, 0.36, 1) both;
+}
+html.dark:not([data-glass="off"]) #kuraLgPopover {
+  background: color-mix(in srgb, var(--lg-nav-bg-dark, rgba(34, 29, 25, 0.72)) 82%, rgba(20, 17, 15, 0.62));
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur, 20px) + 6px)) saturate(var(--lg-sat, 1.8));
+  backdrop-filter: blur(calc(var(--lg-blur, 20px) + 6px)) saturate(var(--lg-sat, 1.8));
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    0 22px 48px -12px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0.8px rgba(255, 255, 255, 0.08);
+  color: #f8f6f2;
+}
+html:not(.dark):not([data-glass="off"]) #kuraLgPopover {
+  background: color-mix(in srgb, var(--lg-nav-bg-light, rgba(255, 255, 255, 0.78)) 86%, rgba(255, 255, 255, 0.56));
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur, 20px) + 6px)) saturate(var(--lg-sat, 1.8));
+  backdrop-filter: blur(calc(var(--lg-blur, 20px) + 6px)) saturate(var(--lg-sat, 1.8));
+  border: 1px solid rgba(20, 18, 16, 0.14);
+  box-shadow:
+    0 20px 44px -12px rgba(48, 30, 14, 0.26),
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.94);
+  color: #181411;
+}
+html[data-glass="off"] #kuraLgPopover {
+  background: var(--modal-bg, #1b1714);
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.45);
+  color: var(--txt-ink);
+}
+html.dark[data-lg-high-contrast="1"]:not([data-glass="off"]) #kuraLgPopover {
+  border-color: rgba(255, 255, 255, 0.76) !important;
+}
+html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) #kuraLgPopover {
+  border-color: rgba(20, 18, 16, 0.66) !important;
+}
+.lg-popover-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+  transition: background 0.14s ease, transform 0.18s cubic-bezier(0.22, 1.38, 0.36, 1);
+}
+.lg-popover-item:hover,
+.lg-popover-item:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+html:not(.dark) .lg-popover-item:hover,
+html:not(.dark) .lg-popover-item:focus-visible {
+  background: rgba(20, 18, 16, 0.08);
+}
+.lg-popover-item:active {
+  transform: scale(0.98);
+}
+.lg-popover-item.is-selected {
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.lg-popover-check {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+/* 3. App-Wide Liquid Glass Modals & Toast Notifications (synchronized with iOS 27 Clear <-> Tinted) */
+html.dark:not([data-glass="off"]) .modal-panel,
+html.dark:not([data-glass="off"]) #toast {
+  background: color-mix(in srgb, var(--lg-nav-bg-dark, rgba(32, 27, 23, 0.76)) 74%, rgba(18, 15, 13, 0.72)) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur, 22px) + 6px)) saturate(var(--lg-sat, 1.72)) !important;
+  backdrop-filter: blur(calc(var(--lg-blur, 22px) + 6px)) saturate(var(--lg-sat, 1.72)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 26px 64px -14px rgba(0, 0, 0, 0.76), inset 0 1px 0.8px rgba(255, 255, 255, 0.30) !important;
+}
+html:not(.dark):not([data-glass="off"]) .modal-panel,
+html:not(.dark):not([data-glass="off"]) #toast {
+  background: color-mix(in srgb, var(--lg-nav-bg-light, rgba(255, 255, 255, 0.84)) 82%, rgba(255, 255, 255, 0.68)) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur, 22px) + 6px)) saturate(var(--lg-sat, 1.72)) !important;
+  backdrop-filter: blur(calc(var(--lg-blur, 22px) + 6px)) saturate(var(--lg-sat, 1.72)) !important;
+  border: 1px solid rgba(20, 18, 16, 0.14) !important;
+  box-shadow: 0 22px 52px -14px rgba(48, 30, 14, 0.24), inset 0 1px 0.8px rgba(255, 255, 255, 0.94) !important;
+}
+html.dark[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-panel, #toast) {
+  border-color: rgba(255, 255, 255, 0.74) !important;
+}
+html:not(.dark)[data-lg-high-contrast="1"]:not([data-glass="off"]) :is(.modal-panel, #toast) {
+  border-color: rgba(20, 18, 16, 0.64) !important;
+}
+
 </style>
   <script src="https://unpkg.com/lucide@0.469.0"></script>
   
   <meta name="theme-color" content="#090C12" />
-  <link rel="manifest" href="manifest.json?v=3.77.0" />
-  <link rel="icon" type="image/png" href="favicon.png?v=3.77.0" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.77.0" />
+  <link rel="manifest" href="manifest.json?v=3.78.0" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3.78.0" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.78.0" />
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -7400,7 +7611,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
           <div id="kuraVersionCard" class="k-card mt-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="font-semibold txt-ink">Kura</span>
-              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.77.0</span>
+              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.78.0</span>
             </div>
             <button id="btnCheckUpdateReload373" type="button" class="tap lg-pill px-3 py-1.5 rounded-full text-[11px] font-medium txt-ink inline-flex items-center gap-1.5">
               <i data-lucide="rotate-cw" class="w-3 h-3"></i>
@@ -7637,7 +7848,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
                 <div class="text-sm font-semibold txt-ink" data-i18n="hide_dec">ซ่อนทศนิยม (.00)</div>
                 <div class="text-xs txt-sub" data-i18n="hide_dec_sub">แสดงตัวเลขจำนวนเต็มเพื่อความสะอาดตา</div>
               </div>
-              <button id="btnToggleDec" class="tap lg-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">ปิดอยู่</button>
+              <button id="btnToggleDec" type="button" role="switch" aria-checked="false" aria-label="Hide Decimals" class="kura-glass-switch"><span class="kura-glass-thumb"></span></button>
             </div>
           </div>
         </div>
@@ -7654,7 +7865,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
                 <div class="text-sm font-semibold txt-ink" data-i18n="start_hidden">ซ่อนยอดเงินอัตโนมัติตอนเปิดแอป</div>
                 <div class="text-xs txt-sub" data-i18n="start_hidden_sub">เหมาะสำหรับเปิดดูในที่สาธารณะ (แตะยอดรวม 2 ครั้งเพื่อแสดง)</div>
               </div>
-              <button id="btnToggleStartHidden" class="tap lg-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">ปิดอยู่</button>
+              <button id="btnToggleStartHidden" type="button" role="switch" aria-checked="false" aria-label="Start Hidden" class="kura-glass-switch"><span class="kura-glass-thumb"></span></button>
             </div>
             <div class="p-4 flex items-center justify-between gap-3">
               <div>
@@ -8428,7 +8639,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
           // - Curved left/right semicircular ends: cool dark-navy/black base blending with backdrop
           // - Top & bottom edges: ultra-thin whisper-white hairline
           vec4 evalBarRim(float sd, vec2 barN, float widthScale) {
-            // v3.77.0: Exact 1.0px anti-aliased directional rim matching CSS ::before (padding: 1px) 1:1 -> ZERO thickness snap!
+            // v3.78.0: Exact 1.0px anti-aliased directional rim matching CSS ::before (padding: 1px) 1:1 -> ZERO thickness snap!
             float halfW = 0.50 * widthScale;
             float line = smoothstep(-0.50 - halfW - 0.35, -0.50 - halfW + 0.35, sd)
                        * (1.0 - smoothstep(-0.50 + halfW - 0.35, -0.50 + halfW + 0.35, sd));
@@ -8471,7 +8682,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
             float r = length(d);
             float distPx = (r - 1.0) * halfH;
 
-            // v3.77.0: Native CSS bar background & backdrop-filter stay 100% ON (0.0 RGB bar flash!)
+            // v3.78.0: Native CSS bar background & backdrop-filter stay 100% ON (0.0 RGB bar flash!)
             // OUTSIDE DROPLET (distPx > 0.75): draw ONLY exact 1px directional bar rim (native crisp DOM icons stay untouched outside!)
             if (distPx > 0.75) {
               float sdBarOut = sdfBar(pos, u_navSize);
@@ -8487,7 +8698,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
             float rClamped = min(r, 1.0);
             vec2 n = d / max(r, 0.0001);
 
-            // v3.77.0: Stronger liquid-glass stretch & chromatic RGB refraction inside droplet
+            // v3.78.0: Stronger liquid-glass stretch & chromatic RGB refraction inside droplet
             float zoomG = 1.0 + 0.28 * u_strength;
             float fringeZoom = 0.048 * u_fringe * u_strength;
             float zoomR = zoomG + fringeZoom;
@@ -8543,7 +8754,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
             bgRgb = fringeRgb * fringeA + bgRgb * (1.0 - fringeA);
             bgA = fringeA + bgA * (1.0 - fringeA);
 
-            // v3.77.0: Native DOM .glass-pill-slider (z-index: 1) handles resting dark/light pill fade-in -> zero double-stack!
+            // v3.78.0: Native DOM .glass-pill-slider (z-index: 1) handles resting dark/light pill fade-in -> zero double-stack!
             vec4 bgGlass = vec4(bgRgb, bgA);
 
             // Pixel-space ultra-smooth Gaussian droplet rim (zero bumpiness, zero stair-stepping!)
@@ -8944,7 +9155,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
           if (kuraGlLens) {
             const navWNow = (cachedNavRect && cachedNavRect.width > 0) ? cachedNavRect.width : (nav.offsetWidth || 300);
             const navHNow = (cachedNavRect && cachedNavRect.height > 0) ? cachedNavRect.height : (nav.offsetHeight || 62);
-            // v3.77.0: Measure exact resting DOM slider height (e.g. 52px on 62px dock) & taper squish to 0 as effStrength -> 0
+            // v3.78.0: Measure exact resting DOM slider height (e.g. 52px on 62px dock) & taper squish to 0 as effStrength -> 0
             if (slider && !nav.classList.contains('tapping') && !nav.classList.contains('scrubbing') && slider.offsetHeight > 20 && slider.offsetHeight < navHNow - 2) {
               nav._kuraRestSliderH = slider.offsetHeight;
             }
@@ -8968,7 +9179,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
             kuraGlLens.draw(lensCx, pW, livePillH, effStrength, !!state.dark, glareNorm, nextLuma, 1);
           }
         }
-        // v3.77.0: Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction Handoff
+        // v3.78.0: Hybrid Pure-Droplet + Pinched-Rim + Filled-Icon Refraction Handoff
         // Native CSS bar background & native DOM icons OUTSIDE droplet stay 100% untouched (ZERO bar/text flash!)
         const glReadyNow = !!(kuraGlLens && kuraGlLens.isReady());
         const punchActive = !!(lensActive && effStrength >= GL_CUTOFF && glReadyNow);
@@ -11780,13 +11991,15 @@ html[data-glass="off"] .kura-glass-switch.is-on {
       document.getElementById('eraPreview').textContent = fmtDate('2026-12-11');
       document.getElementById('timePreview').textContent = state.timeFmt === '24' ? (state.lang==='th'?'01:30 น.':'01:30') : '1:30 AM';
 
-      const decBtn = document.getElementById('btnToggleDec');
-      decBtn.textContent = state.hideDecimals ? L('เปิดอยู่','On','オン','已开启') : L('ปิดอยู่','Off','オフ','已关闭');
-      decBtn.className = `tap px-3.5 py-1.5 rounded-full text-xs font-semibold ${state.hideDecimals ? 'btn-accent' : 'lg-pill'}`;
-
-      const shBtn = document.getElementById('btnToggleStartHidden');
-      shBtn.textContent = state.startHidden ? L('เปิดอยู่','On','オン','已开启') : L('ปิดอยู่','Off','オフ','已关闭');
-      shBtn.className = `tap px-3.5 py-1.5 rounded-full text-xs font-semibold ${state.startHidden ? 'btn-accent' : 'lg-pill'}`;
+      const syncSetSw = (id, on) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = `kura-glass-switch ${on ? 'is-on' : ''}`;
+        el.setAttribute('aria-checked', on ? 'true' : 'false');
+        if (!el.querySelector('.kura-glass-thumb')) el.innerHTML = '<span class="kura-glass-thumb"></span>';
+      };
+      syncSetSw('btnToggleDec', !!state.hideDecimals);
+      syncSetSw('btnToggleStartHidden', !!state.startHidden);
 
       document.getElementById('pinStatusSub').textContent = state.pinCode
         ? L('เปิดใช้งาน PIN 4 หลักแล้ว','4-digit PIN enabled','4桁PIN有効','已启用4位PIN')
@@ -12058,6 +12271,8 @@ html[data-glass="off"] .kura-glass-switch.is-on {
         : `Proceed with "${name}"? (You can Undo right after.)`;
       const bg = document.getElementById('confirmBackdrop');
       bg.classList.remove('hidden'); bg.classList.add('flex');
+      const cp = bg.querySelector('.modal-panel');
+      if (cp) { cp.classList.remove('lg-morph-in'); void cp.offsetWidth; cp.classList.add('lg-morph-in'); }
     }
     document.getElementById('btnConfirmCancel').addEventListener('click', () => {
       document.getElementById('confirmBackdrop').classList.add('hidden');
@@ -13792,26 +14007,32 @@ html[data-glass="off"] .kura-glass-switch.is-on {
     };
 
 
-    // Swipe right from left edge to pop Settings sub-page back cleanly
+    // Mobile-ONLY strict left-edge (<= 24px) swipe right to pop Settings sub-page back (zero conflict with sliders/switches; disabled on desktop)
     (() => {
       let sx = 0, sy = 0, tracking = false;
       const vp = document.querySelector('.settings-viewport');
       if (!vp) return;
+      const isInteractive = (el) => el && el.closest && !!el.closest('.lg-slider-track-wrap, .kura-glass-switch, .lg-select-trigger, #kuraLgPopover, input, select, textarea, button, [role="slider"]');
       vp.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
         if (!document.querySelector('.settings-sub.open')) return;
+        if (isInteractive(e.target)) return;
         const t = e.touches[0];
-        if (t.clientX < 64) { sx = t.clientX; sy = t.clientY; tracking = true; }
+        if (t.clientX <= 24) { sx = t.clientX; sy = t.clientY; tracking = true; }
       }, { passive: true });
       vp.addEventListener('touchend', (e) => {
         if (!tracking) return;
         tracking = false;
-        const t = e.changedTouches[0];
-        if (t.clientX - sx > 65 && Math.abs(t.clientY - sy) < 60) {
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        if (t.clientX - sx > 64 && Math.abs(t.clientY - sy) < 52) {
           document.querySelectorAll('.settings-sub').forEach(s => s.classList.remove('open'));
-          document.getElementById('settingsMain').classList.remove('pushed');
+          const sm = document.getElementById('settingsMain');
+          if (sm) sm.classList.remove('pushed');
           haptic(8);
         }
       }, { passive: true });
+      vp.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
     })();
 
     // Initial Render & Splash
@@ -14374,51 +14595,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
       const bSafe = document.getElementById('btnSafeModal');
       if (bSafe) bSafe.onclick = () => openSafeSettingsModal();
 
-      // 3. Silent Swipe-Right to Go Back on Settings Sub-Pages (touch + pointer)
-      document.querySelectorAll('.settings-sub').forEach(page => {
-        let sx = 0, sy = 0, tracking = false, swiping = false;
-        page.addEventListener('pointerdown', (e) => {
-          if (!page.classList.contains('open')) return;
-          if (e.target.closest('input, select, textarea, button')) return;
-          sx = e.clientX; sy = e.clientY; tracking = true; swiping = false;
-        });
-        page.addEventListener('pointermove', (e) => {
-          if (!tracking) return;
-          const dx = e.clientX - sx, dy = e.clientY - sy;
-          if (!swiping && dx > 14 && dx > Math.abs(dy) * 1.35) swiping = true;
-          if (swiping && dx > 0) {
-            page.style.transition = 'none';
-            page.style.transform = `translate3d(${Math.min(dx * 0.65, 160)}px, 0, 0)`;
-            page.style.opacity = String(Math.max(0.45, 1 - dx / 360));
-          }
-        });
-        const finishSwipe = (e) => {
-          if (!tracking) return;
-          tracking = false;
-          const dx = e.clientX - sx;
-          page.style.transition = 'transform 0.24s cubic-bezier(0.22,1,0.36,1), opacity 0.22s ease';
-          if (swiping && dx > 68) {
-            page.style.transform = 'translate3d(40px, 0, 0)';
-            page.style.opacity = '0';
-            setTimeout(() => {
-              page.classList.remove('open');
-              page.style.transform = '';
-              page.style.opacity = '';
-              page.style.transition = '';
-              const sm = document.getElementById('settingsMain');
-              if (sm) sm.classList.remove('pushed');
-              haptic(8);
-            }, 140);
-          } else {
-            page.style.transform = '';
-            page.style.opacity = '';
-            setTimeout(() => { page.style.transition = ''; }, 240);
-          }
-          swiping = false;
-        };
-        page.addEventListener('pointerup', finishSwipe);
-        page.addEventListener('pointercancel', finishSwipe);
-      });
+      // 3. Desktop pointer swipe-back removed in v3.78.0 (mobile strict <=24px left-edge touch swipe handled in settings-viewport)
 
       // 4. Tap active main tab again -> scroll to top & reset sub-view across ALL tabs
       const _origSwitch = switchMainTab;
@@ -14867,7 +15044,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
               if (window.syncGmailToggleUI) window.syncGmailToggleUI();
-              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.77.0 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.77.0 · ${pCnt} pockets · ${tCnt} txs)`));
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.78.0 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.78.0 · ${pCnt} pockets · ${tCnt} txs)`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -23720,7 +23897,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
     (function initKuraV3270AutoUpdater() {
       if (window._kuraV3270UpdaterInit) return;
       window._kuraV3270UpdaterInit = true;
-      const CURRENT_VER = '3.77.0';
+      const CURRENT_VER = '3.78.0';
       window.KURA_APP_VERSION = CURRENT_VER;
       try {
         const _curU = new URL(window.location.href);
@@ -25322,7 +25499,7 @@ html[data-glass="off"] .kura-glass-switch.is-on {
 
   </script>
 
-  <!-- Kura v3.77.0 — WWDC25 Adaptive Scroll Edge Effects -->
+  <!-- Kura v3.78.0 — WWDC25 Adaptive Scroll Edge Effects -->
   <div class="kura-scroll-edge-top" aria-hidden="true"></div>
   <div class="kura-scroll-edge-bottom" aria-hidden="true"></div>
 
@@ -25622,6 +25799,215 @@ html[data-glass="off"] .kura-glass-switch.is-on {
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
+  })();
+  </script>
+
+
+  <!-- Kura v3.78.0 App-Wide Apple iOS 27 Liquid Glass Popover Dropdown Engine -->
+  <div id="kuraLgPopover" role="listbox" aria-hidden="true"></div>
+  <script>
+  (() => {
+    if (window._kuraGlassSelectEngine378) return;
+    window._kuraGlassSelectEngine378 = true;
+
+    const popover = document.getElementById('kuraLgPopover');
+    if (!popover) return;
+    let activeSelect = null;
+    let activeTrigger = null;
+
+    const CHEVRON_SVG = '<svg class="lg-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+    const CHECK_SVG = '<svg class="lg-popover-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+    function syncTriggerLabel(sel) {
+      const trig = sel._kuraLgTrigger;
+      if (!trig) return;
+      const opt = sel.options && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex] : null;
+      const lbl = trig.querySelector('.lg-select-trigger-label');
+      if (lbl) lbl.textContent = opt ? opt.textContent : '';
+      trig.disabled = !!sel.disabled;
+      trig.style.opacity = sel.disabled ? '0.5' : '';
+    }
+
+    function closePopover() {
+      if (!popover.classList.contains('is-open')) return;
+      popover.classList.remove('is-open');
+      popover.setAttribute('aria-hidden', 'true');
+      if (activeTrigger) activeTrigger.setAttribute('aria-expanded', 'false');
+      activeSelect = null;
+      activeTrigger = null;
+    }
+
+    function openPopover(sel, trig) {
+      if (activeSelect === sel && popover.classList.contains('is-open')) {
+        closePopover();
+        return;
+      }
+      closePopover();
+      activeSelect = sel;
+      activeTrigger = trig;
+      trig.setAttribute('aria-expanded', 'true');
+
+      // Populate options cleanly
+      popover.innerHTML = '';
+      const opts = Array.from(sel.options || []);
+      opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lg-popover-item' + (idx === sel.selectedIndex ? ' is-selected' : '');
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', idx === sel.selectedIndex ? 'true' : 'false');
+        if (opt.disabled) btn.disabled = true;
+        const span = document.createElement('span');
+        span.textContent = opt.textContent;
+        span.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;';
+        btn.appendChild(span);
+        if (idx === sel.selectedIndex) {
+          const chk = document.createElement('span');
+          chk.innerHTML = CHECK_SVG;
+          btn.appendChild(chk);
+        }
+        btn.onclick = (ev) => {
+          ev.stopPropagation();
+          if (sel.selectedIndex !== idx) {
+            sel.selectedIndex = idx;
+            sel.value = opt.value;
+            syncTriggerLabel(sel);
+            sel.dispatchEvent(new Event('input', { bubbles: true }));
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          if (typeof haptic === 'function') haptic(6);
+          closePopover();
+        };
+        popover.appendChild(btn);
+      });
+
+      // Measure & position smartly near trigger (clamped inside viewport, auto-flip up/down)
+      popover.style.visibility = 'hidden';
+      popover.classList.add('is-open');
+      popover.setAttribute('aria-hidden', 'false');
+
+      const tr = trig.getBoundingClientRect();
+      const pw = Math.max(Math.min(Math.max(tr.width, 184), 320), 170);
+      popover.style.width = `${pw}px`;
+      const pr = popover.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      let left = tr.left;
+      if (left + pr.width > vw - 12) left = Math.max(12, vw - pr.width - 12);
+      if (left < 12) left = 12;
+
+      const spaceBelow = vh - tr.bottom - 12;
+      const spaceAbove = tr.top - 12;
+      let top, originY;
+      if (spaceBelow >= pr.height || spaceBelow >= spaceAbove) {
+        top = Math.min(tr.bottom + 6, vh - pr.height - 12);
+        originY = '0%';
+      } else {
+        top = Math.max(12, tr.top - pr.height - 6);
+        originY = '100%';
+      }
+      const originX = Math.max(12, Math.min(88, ((tr.left + tr.width / 2 - left) / Math.max(1, pr.width)) * 100));
+
+      popover.style.left = `${left.toFixed(1)}px`;
+      popover.style.top = `${top.toFixed(1)}px`;
+      popover.style.transformOrigin = `${originX.toFixed(1)}% ${originY}`;
+      popover.style.visibility = '';
+      // Retrigger spring morph animation cleanly
+      popover.classList.remove('is-open');
+      void popover.offsetWidth;
+      popover.classList.add('is-open');
+    }
+
+    function enhanceSelect(sel) {
+      if (!sel || sel.tagName !== 'SELECT') return;
+      if (sel.dataset.kuraLgEnhanced === '1') {
+        syncTriggerLabel(sel);
+        return;
+      }
+      // Skip intentionally hidden selects (e.g., #txPocket custom picker)
+      if (sel.classList.contains('hidden') || sel.style.display === 'none' || sel.multiple) return;
+
+      sel.dataset.kuraLgEnhanced = '1';
+      const isFullWidth = sel.classList.contains('w-full') || sel.classList.contains('flex-1');
+      const trig = document.createElement('button');
+      trig.type = 'button';
+      trig.className = 'lg-select-trigger lg-illuminate tap' + (isFullWidth ? ' lg-select-block' : '');
+      if (sel.classList.contains('flex-1')) trig.classList.add('flex-1', 'min-w-0');
+      trig.setAttribute('aria-haspopup', 'listbox');
+      trig.setAttribute('aria-expanded', 'false');
+      trig.innerHTML = `<span class="lg-select-trigger-label"></span>${CHEVRON_SVG}`;
+
+      sel.classList.add('kura-lg-select-native');
+      sel.setAttribute('tabindex', '-1');
+      sel.setAttribute('aria-hidden', 'true');
+      sel._kuraLgTrigger = trig;
+      sel.insertAdjacentElement('afterend', trig);
+
+      syncTriggerLabel(sel);
+
+      trig.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openPopover(sel, trig);
+      });
+      sel.addEventListener('change', () => syncTriggerLabel(sel));
+
+      // Watch dynamic option list or value updates on this select
+      const optObs = new MutationObserver(() => syncTriggerLabel(sel));
+      optObs.observe(sel, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
+    }
+
+    let scanScheduled = false;
+    function scanAllSelects() {
+      scanScheduled = false;
+      document.querySelectorAll('select:not(.hidden)').forEach(enhanceSelect);
+    }
+    function scheduleScan() {
+      if (scanScheduled) return;
+      scanScheduled = true;
+      requestAnimationFrame(scanAllSelects);
+    }
+
+    // Dismiss on outside click, Escape, scroll outside popover, or resize
+    document.addEventListener('pointerdown', (e) => {
+      if (!popover.classList.contains('is-open')) return;
+      if (popover.contains(e.target) || (activeTrigger && activeTrigger.contains(e.target))) return;
+      closePopover();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && popover.classList.contains('is-open')) {
+        e.preventDefault();
+        closePopover();
+      }
+    });
+    window.addEventListener('resize', closePopover, { passive: true });
+    window.addEventListener('scroll', (e) => {
+      if (popover.classList.contains('is-open') && e.target !== popover) closePopover();
+    }, { passive: true, capture: true });
+
+    // Lightweight subtree observer for dynamically rendered tabs/modals
+    const domObs = new MutationObserver((muts) => {
+      for (const m of muts) {
+        if (m.addedNodes && m.addedNodes.length) {
+          for (const n of m.addedNodes) {
+            if (n.nodeType === 1 && (n.tagName === 'SELECT' || (n.querySelector && n.querySelector('select')))) {
+              scheduleScan();
+              return;
+            }
+          }
+        }
+      }
+    });
+
+    const bootSelects = () => {
+      scanAllSelects();
+      domObs.observe(document.body, { childList: true, subtree: true });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootSelects);
+    else bootSelects();
+
+    window.kuraGlassSelect = { scan: scanAllSelects, close: closePopover };
   })();
   </script>
 
