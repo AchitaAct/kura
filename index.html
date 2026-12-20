@@ -37,7 +37,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.74.3 — Personal Finance</title>
+  <title>Kura v3.74.5 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -5592,13 +5592,65 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     details.k-details-3743 > .k-details-body {
       padding: 0 12px 12px 12px;
     }
+
+    /* v3.74.4: Clear Split Goals & Budgets (Remaining vs Spent) */
+    #planFilterBar button[data-pf] {
+      min-height: 36px !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .k-plan-sec-3744 {
+      border-radius: 20px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      background: var(--muted-bg, rgba(128,128,128,0.04));
+    }
+    .k-plan-sec-rem {
+      border-color: rgba(16, 185, 129, 0.28);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, rgba(16, 185, 129, 0.01) 100%);
+    }
+    .k-plan-sec-spent {
+      border-color: rgba(244, 63, 94, 0.28);
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.06) 0%, rgba(244, 63, 94, 0.01) 100%);
+    }
+    .k-plan-sec-goal {
+      border-color: rgba(99, 102, 241, 0.24);
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.05) 0%, rgba(99, 102, 241, 0.01) 100%);
+    }
+    .k-budget-split-3744 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .k-budget-split-3744 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .k-plan-cards-1col-3744 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    .k-plan-cards-2col-3744 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .k-plan-cards-2col-3744 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
 </style>
   <script src="https://unpkg.com/lucide@0.469.0"></script>
   
   <meta name="theme-color" content="#090C12" />
-  <link rel="manifest" href="manifest.json?v=3.74.3" />
-  <link rel="icon" type="image/png" href="favicon.png?v=3.74.3" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.74.3" />
+  <link rel="manifest" href="manifest.json?v=3.74.5" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3.74.5" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.74.5" />
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -6818,7 +6870,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           <div id="kuraVersionCard" class="k-card mt-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="font-semibold txt-ink">Kura</span>
-              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.74.3</span>
+              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.74.5</span>
             </div>
             <button id="btnCheckUpdateReload373" type="button" class="tap lg-pill px-3 py-1.5 rounded-full text-[11px] font-medium txt-ink inline-flex items-center gap-1.5">
               <i data-lucide="rotate-cw" class="w-3 h-3"></i>
@@ -8322,26 +8374,38 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             kuraGlLens.draw(lensCx, pW, livePillH, effStrength, !!state.dark, glareNorm, nextLuma);
           }
         }
-        const punchActive = !!(lensActive && effStrength >= GL_CUTOFF && kuraGlLens && kuraGlLens.isReady());
+        // v3.74.5: Smooth Crossfade WebGL -> DOM Handoff (eliminates 1-frame release flicker/pop)
+        const GL_FADE_ZONE = 0.22;
+        const glReadyNow = !!(kuraGlLens && kuraGlLens.isReady());
+        const punchActive = !!(lensActive && effStrength >= GL_CUTOFF && glReadyNow);
+        const glCanvasEl3745 = nav.querySelector('.kura-gl-fullbar-canvas') || (kuraGlLens && kuraGlLens.canvas);
         if (!punchActive) {
-          // v3.74.0 Zero-Flicker Handoff: reveal DOM in 0ms (transition: none!) FIRST, then clear WebGL on next rAF
+          if (nav._kuraClearPending3701) {
+            cancelAnimationFrame(nav._kuraClearPending3701);
+            nav._kuraClearPending3701 = 0;
+          }
           if (!dragging && !scrubbingMode) {
             nav.classList.remove('tapping');
           }
           nav.classList.remove('gl-fullbar-active');
-          if (kuraGlLens && kuraGlLens.clear && !nav._kuraClearPending3701) {
-            nav._kuraClearPending3701 = requestAnimationFrame(() => {
-              nav._kuraClearPending3701 = 0;
-              if (!nav.classList.contains('gl-fullbar-active')) {
-                kuraGlLens.clear();
-              }
-            });
+          if (glCanvasEl3745) glCanvasEl3745.style.opacity = '0';
+          if (kuraGlLens && kuraGlLens.clear) kuraGlLens.clear();
+        } else if (!dragging && !scrubbingMode && effStrength < GL_FADE_ZONE) {
+          // Tail settle zone: reveal resting DOM underneath while crossfading WebGL canvas smoothly 1 -> 0
+          if (nav._kuraClearPending3701) {
+            cancelAnimationFrame(nav._kuraClearPending3701);
+            nav._kuraClearPending3701 = 0;
           }
+          nav.classList.remove('tapping');
+          nav.classList.remove('gl-fullbar-active');
+          const fadeAlpha = Math.max(0, Math.min(1, (effStrength - GL_CUTOFF) / (GL_FADE_ZONE - GL_CUTOFF)));
+          if (glCanvasEl3745) glCanvasEl3745.style.opacity = fadeAlpha.toFixed(3);
         } else {
           if (nav._kuraClearPending3701) {
             cancelAnimationFrame(nav._kuraClearPending3701);
             nav._kuraClearPending3701 = 0;
           }
+          if (glCanvasEl3745) glCanvasEl3745.style.opacity = '1';
           nav.classList.add('gl-fullbar-active');
         }
         const baseW = Math.max(20, maxX - minX);
@@ -11360,10 +11424,10 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     let confirmCb = null;
     function confirmDelete(name, cb) {
       confirmCb = cb;
-      document.getElementById('confirmTitle').textContent = state.lang==='th' ? 'ยืนยันการลบรายการ' : 'Confirm Deletion';
+      document.getElementById('confirmTitle').textContent = state.lang==='th' ? 'ยืนยันการดำเนินการ' : 'Confirm Action';
       document.getElementById('confirmMsg').textContent = state.lang==='th'
-        ? `ต้องการลบ "${name}" ออกจากระบบใช่หรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้`
-        : `Are you sure you want to delete "${name}"? This action cannot be undone.`;
+        ? `ต้องการดำเนินการกับ "${name}" ใช่หรือไม่? (สามารถกดย้อนกลับได้ทันทีหลังทำ)`
+        : `Proceed with "${name}"? (You can Undo right after.)`;
       const bg = document.getElementById('confirmBackdrop');
       bg.classList.remove('hidden'); bg.classList.add('flex');
     }
@@ -11374,7 +11438,13 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     document.getElementById('btnConfirmOk').addEventListener('click', () => {
       document.getElementById('confirmBackdrop').classList.add('hidden');
       document.getElementById('confirmBackdrop').classList.remove('flex');
+      if (typeof saveUndoSnapshot === 'function') saveUndoSnapshot();
       if (confirmCb) confirmCb();
+      const tUndo = document.getElementById('btnUndoToast');
+      const toastEl = document.getElementById('toast');
+      if (toastEl && (toastEl.classList.contains('hidden') || (tUndo && tUndo.classList.contains('hidden')))) {
+        showToast(state.lang==='th' ? 'ดำเนินการเรียบร้อย' : 'Action completed', true);
+      }
       haptic(12);
     });
 
@@ -13371,7 +13441,19 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           if (cs) cs.onclick = () => window.openCustomColorModal('secondary');
         }
         const rstBtn = document.getElementById('btnResetColors');
-        if (rstBtn) rstBtn.onclick = () => { state.primaryColor = null; state.secondaryColor = null; applyTheme(); renderSettings(); showToast(L('รีเซ็ตสีตามชุดธีมแล้ว','Theme colors reset','テーマカラーをリセットしました','已恢复默认色')); };
+        if (rstBtn) rstBtn.onclick = () => {
+          const doReset = () => {
+            if (typeof saveUndoSnapshot === 'function') saveUndoSnapshot();
+            state.primaryColor = null; state.secondaryColor = null;
+            applyTheme(); renderSettings();
+            showToast(L('รีเซ็ตสีตามชุดธีมแล้ว','Theme colors reset'), true);
+          };
+          if (typeof kuraGlassConfirm === 'function') {
+            kuraGlassConfirm(L('รีเซ็ตสีตามชุดธีม?','Reset theme colors?'), L('สีหลักและสีรองจะกลับเป็นค่าเริ่มต้นของธีม (กดย้อนกลับได้)','Primary and secondary colors will return to theme defaults (Undo available).')).then(ok => { if (ok) doReset(); });
+          } else {
+            confirmDelete(L('รีเซ็ตสีตามชุดธีม','Reset theme colors'), doReset);
+          }
+        };
         const aBtn = document.getElementById('btnToggleAurora');
         if (aBtn) {
           const on = state.auroraGlow !== false;
@@ -14156,7 +14238,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
               if (window.syncGmailToggleUI) window.syncGmailToggleUI();
-              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.74.3 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.74.3 · ${pCnt} pockets · ${tCnt} txs)`));
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.74.5 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.74.5 · ${pCnt} pockets · ${tCnt} txs)`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -18016,15 +18098,57 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           if (rb) {
             const d = (state.debts || []).find(x => x.id === rb.dataset.reopenDebt);
             if (!d) return;
-            saveUndoSnapshot();
-            d.paid = 0;
-            d.settledDate = '';
-            if ((d.type === 'installment' || d.category === 'installment') && d.instTotal && d.instPaid >= d.instTotal) {
-              d.instPaid = Math.max(0, d.instTotal - 1);
-            }
-            d.updated = kuraTodayIso();
-            renderAll();
-            showToast(L(`คืนสถานะ "${d.title}" กลับไปรายการค้างชำระแล้ว`, `Reopened "${d.title}"`), true);
+            const prevTotal = Number(d.total) || 0;
+            openModal(`
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold txt-ink">${L('คืนสถานะหนี้ (ระบุยอดเพิ่ม)', 'Reopen Settled Debt')}</h3>
+                <button type="button" onclick="closeModal()" class="lg-pill w-7 h-7 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+              </div>
+              <div class="space-y-3 text-xs">
+                <div class="p-3 rounded-xl bg-muted-tok border border-tok/60 space-y-1">
+                  <div class="font-semibold txt-ink">${escHtml(d.title)}</div>
+                  <div class="text-[11px] txt-sub">${L('ยอดเดิมที่ปิดไปแล้ว','Previously settled total')}: <span class="font-mono txt-ink font-semibold">${fmtMoney(prevTotal)}</span></div>
+                </div>
+                <div>
+                  <label for="reopenDebtAmt3745" class="text-[11px] font-medium txt-body block mb-1">${L('ยอดหนี้ที่เพิ่มเข้ามา / คงเหลือใหม่','Added / New Remaining Debt Amount')}</label>
+                  <input id="reopenDebtAmt3745" type="number" step="0.01" min="0.01" placeholder="${escAttr(L('ระบุจำนวนเงิน เช่น 500','Enter amount e.g. 500'))}" class="w-full p-3 rounded-xl bg-muted-tok txt-ink text-base font-mono border border-tok" />
+                </div>
+                <div>
+                  <label for="reopenDebtNote3745" class="text-[11px] font-medium txt-body block mb-1">${L('หมายเหตุเพิ่มเติม (ไม่บังคับ)','Additional Note (optional)')}</label>
+                  <input id="reopenDebtNote3745" type="text" placeholder="${escAttr(L('เช่น ยืมเพิ่มรอบใหม่','e.g. New added balance'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <button type="button" onclick="closeModal()" class="py-2.5 rounded-xl bg-muted-tok txt-ink border border-tok font-semibold">${L('ยกเลิก','Cancel')}</button>
+                  <button type="button" id="btnConfirmReopenDebt3745" class="py-2.5 rounded-xl btn-accent font-semibold">${L('ยืนยันคืนสถานะ','Confirm Reopen')}</button>
+                </div>
+              </div>
+            `);
+            const amtIn = document.getElementById('reopenDebtAmt3745');
+            if (amtIn) setTimeout(() => amtIn.focus(), 60);
+            const okBtn = document.getElementById('btnConfirmReopenDebt3745');
+            if (okBtn) okBtn.onclick = () => {
+              const addAmt = parseFloat(amtIn && amtIn.value);
+              if (!addAmt || addAmt <= 0) {
+                showToast(L('กรุณาระบุยอดหนี้ที่เพิ่ม (มากกว่า 0)', 'Please enter an amount greater than 0'));
+                return;
+              }
+              const extraNote = String((document.getElementById('reopenDebtNote3745') || {}).value || '').trim();
+              saveUndoSnapshot();
+              const basePaid = Math.max(0, Number(d.paid) || prevTotal);
+              d.paid = basePaid;
+              d.total = Math.round((basePaid + addAmt) * 100) / 100;
+              d.settledDate = '';
+              if (extraNote) {
+                d.note = d.note ? `${d.note} · ${extraNote}` : extraNote;
+              }
+              if ((d.type === 'installment' || d.category === 'installment') && d.instTotal && d.instPaid >= d.instTotal) {
+                d.instTotal = d.instPaid + 1;
+              }
+              d.updated = kuraTodayIso();
+              closeModal();
+              renderAll();
+              showToast(L(`คืนสถานะ "${d.title}" (+${fmtMoney(addAmt)}) แล้ว`, `Reopened "${d.title}" (+${fmtMoney(addAmt)})`), true);
+            };
             return;
           }
           const eb = e.target.closest ? e.target.closest('[data-edit-debt]') : null;
@@ -22029,7 +22153,9 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           if (resetAt && dt < String(resetAt).slice(0, 10)) return;
           if (Array.isArray(resetSkipIds) && resetSkipIds.length && t.id && resetSkipIds.includes(t.id)) return;
           let inCycle = false;
-          if (c === 'daily') inCycle = (dt === todayIso);
+          if (c === 'all') inCycle = true;
+          else if (resetAt && String(resetAt).trim()) inCycle = (dt >= String(resetAt).slice(0, 10) && dt <= todayIso);
+          else if (c === 'daily') inCycle = (dt === todayIso);
           else if (c === 'weekly') inCycle = (dt >= minIso && dt <= todayIso);
           else if (c === 'yearly') inCycle = dt.startsWith(yr);
           else if (c === 'custom') inCycle = (dt >= minIso && dt <= todayIso);
@@ -22065,6 +22191,35 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         return { total, count: matched.length, items: matched, grossSpent: Math.round(expSum * 100) / 100, coverCredit: Math.round(coverCredit * 100) / 100 };
       }
       window._kuraGetKeywordCycleExpense = getKeywordCycleExpense325_;
+      function getKeywordGoalTotal3745_(keywordsCsv, resetAt = '', resetSkipIds = null, planName = '') {
+        const rawTokens = String(keywordsCsv || '')
+          .split(',')
+          .map(s => s.trim().toLowerCase())
+          .filter(Boolean);
+        const kws = Array.from(new Set(rawTokens.flatMap(k => {
+          const bare = k.replace(/^#+/, '').trim();
+          return bare ? [bare, '#' + bare] : [];
+        })));
+        if (!kws.length) return { total: 0, count: 0, items: [] };
+        const minDate = resetAt ? String(resetAt).slice(0, 10) : '';
+        let sum = 0;
+        const matched = [];
+        (state.txs || []).forEach(t => {
+          if (!t) return;
+          const dt = String(t.date || '').slice(0, 10);
+          if (!dt) return;
+          if (minDate && dt < minDate) return;
+          if (Array.isArray(resetSkipIds) && resetSkipIds.length && t.id && resetSkipIds.includes(t.id)) return;
+          const hay = `${t.title || ''} ${t.desc || ''} ${t.cat || ''} ${t.note || ''}`.toLowerCase();
+          if (!kws.some(k => hay.includes(k))) return;
+          const amt = Math.abs(Number(t.signedAmount !== undefined ? t.signedAmount : t.amount) || 0);
+          if (amt <= 0) return;
+          sum += amt;
+          matched.push(t);
+        });
+        return { total: Math.round(sum * 100) / 100, count: matched.length, items: matched };
+      }
+      window._kuraGetKeywordGoalTotal3745 = getKeywordGoalTotal3745_;
 
       // Wrap openPlanModal to support __UNLINKED__ (Standalone Goals/Budgets -> 'Goals' tab)
       const _v350OpenPlanModal = window.openPlanModal;
@@ -22109,9 +22264,18 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             <span class="text-[11px] font-semibold text-sky-400">✨ ${L('แยกอิสระ','Standalone Plan (Goals tab · separate from Pocket)')}</span>
             <span id="pmKwMatchBadge" class="text-[10px] font-mono txt-sub"></span>
           </div>
-          <div id="pmKeywordsBox">
-            <label for="pmKeywords" class="txt-body block mb-1 text-[10px]">${L('แท็ก','Auto-track keywords (comma-separated, e.g. game, pokemon)')}</label>
-            <input id="pmKeywords" type="text" value="${escAttr(existingSp ? (existingSp.keywords || '') : '')}" placeholder="${escAttr(L('เช่น food หรือ ค่ารถ (ไม่บังคับ)','Leave blank for manual amount'))}" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink border border-tok text-xs" />
+          <div id="pmKeywordsBox" class="space-y-2">
+            <div>
+              <label for="pmKeywords" class="txt-body block mb-1 text-[10px]">${L('แท็ก / คีย์เวิร์ดนับอัตโนมัติ','Auto-track Tags / Keywords (comma-separated)')}</label>
+              <input id="pmKeywords" type="text" value="${escAttr(existingSp ? (existingSp.keywords || '') : '')}" placeholder="${escAttr(L('เช่น food, ค่ารถ, #ออม (ไม่บังคับ)','e.g. food, savings, #trip (optional)'))}" class="w-full p-2 rounded-lg bg-[var(--surface)] txt-ink border border-tok text-xs" />
+            </div>
+            <div>
+              <label for="pmResetAt3745" class="txt-body block mb-1 text-[10px]">${L('เริ่มนับแท็กตั้งแต่วันที่ (แก้เองได้)','Tag Count Start Date (editable)')}</label>
+              <div class="flex items-center gap-1.5">
+                <input id="pmResetAt3745" type="date" value="${escAttr(existingSp && existingSp.resetAt ? String(existingSp.resetAt).slice(0,10) : '')}" class="flex-1 p-2 rounded-lg bg-[var(--surface)] txt-ink border border-tok text-xs font-mono" />
+                <button type="button" id="btnClearResetAt3745" class="px-2.5 py-2 rounded-lg bg-muted-tok txt-sub hover:txt-ink border border-tok text-[11px] shrink-0">${L('ล้างวันที่','Clear')}</button>
+              </div>
+            </div>
           </div>
           <div>
             <label for="pmSpNote" class="txt-body block mb-1 text-[10px]">${L('หมายเหตุ (ไม่บังคับ)','Note (optional)')}</label>
@@ -22126,6 +22290,10 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         const kwBox = document.getElementById('pmKeywordsBox');
         const kwBadge = document.getElementById('pmKwMatchBadge');
         const noteIn = document.getElementById('pmSpNote');
+        const resetAtIn = document.getElementById('pmResetAt3745');
+        const clearResetAtBtn = document.getElementById('btnClearResetAt3745');
+        const origResetAtStr = existingSp && existingSp.resetAt ? String(existingSp.resetAt).slice(0, 10) : '';
+        let resetDateEdited = false;
 
         const getModalMode = () => (budgetOnly && !budgetOnly.classList.contains('hidden')) ? 'budget' : 'goal';
 
@@ -22134,13 +22302,17 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           const curMode = getModalMode();
           if (newPkBox) newPkBox.classList.toggle('hidden', pkSel.value !== '__CREATE_NEW__');
           kwWrap.classList.toggle('hidden', !isUnlinked);
-          if (kwBox) kwBox.classList.toggle('hidden', curMode !== 'budget');
+          if (kwBox) kwBox.classList.remove('hidden');
 
           if (curEl) {
             if (isUnlinked) {
-              const hasKw = curMode === 'budget' && kwIn && kwIn.value.trim().length > 0;
+              const hasKw = kwIn && kwIn.value.trim().length > 0;
               if (hasKw) {
-                const res = getKeywordCycleExpense325_(kwIn.value, cycSel ? cycSel.value : 'monthly', daysIn ? daysIn.value : 30);
+                const effResetAt = resetAtIn ? String(resetAtIn.value || '').trim() : '';
+                const effSkip = (!resetDateEdited && effResetAt === origResetAtStr && existingSp && Array.isArray(existingSp.resetSkipIds)) ? existingSp.resetSkipIds : null;
+                const res = curMode === 'budget'
+                  ? getKeywordCycleExpense325_(kwIn.value, cycSel ? cycSel.value : 'monthly', daysIn ? daysIn.value : 30, effResetAt, effSkip, existingSp ? existingSp.name : '')
+                  : getKeywordGoalTotal3745_(kwIn.value, effResetAt, effSkip, existingSp ? existingSp.name : '');
                 curEl.value = res.total;
                 curEl.readOnly = true;
                 curEl.classList.add('opacity-75', 'cursor-not-allowed', 'txt-sub');
@@ -22159,6 +22331,8 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             }
           }
         };
+        if (resetAtIn) resetAtIn.onchange = () => { resetDateEdited = true; syncStandaloneUI(); };
+        if (clearResetAtBtn && resetAtIn) clearResetAtBtn.onclick = () => { resetAtIn.value = ''; resetDateEdited = true; syncStandaloneUI(); };
 
         // Pre-populate if editing an existing standalone plan
         if (existingSp) {
@@ -22237,11 +22411,15 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             if (!name) return showToast(L('กรุณากรอกชื่อแผน / เป้าหมาย', 'Please enter a plan name'));
             const curMode = getModalMode();
             const target = Math.max(0, parseFloat(tgtEl && tgtEl.value) || 0);
-            const kwStr = curMode === 'budget' ? String((kwIn && kwIn.value) || '').trim() : '';
+            const kwStr = String((kwIn && kwIn.value) || '').trim();
             const cyc = (cycSel && cycSel.value) || 'monthly';
             const cycDays = Math.max(1, parseInt(daysIn && daysIn.value, 10) || 30);
-            const currentVal = (curMode === 'budget' && kwStr)
-              ? getKeywordCycleExpense325_(kwStr, cyc, cycDays).total
+            const effResetAt = resetAtIn ? String(resetAtIn.value || '').trim() : '';
+            const effSkip = (!resetDateEdited && effResetAt === origResetAtStr && existingSp && Array.isArray(existingSp.resetSkipIds)) ? existingSp.resetSkipIds : [];
+            const currentVal = kwStr
+              ? (curMode === 'budget'
+                  ? getKeywordCycleExpense325_(kwStr, cyc, cycDays, effResetAt, effSkip, name).total
+                  : getKeywordGoalTotal3745_(kwStr, effResetAt, effSkip, name).total)
               : Math.round((Number(curEl && curEl.value) || 0) * 100) / 100;
             const activeDm = document.querySelector('#pmBudgetModePills button.btn-accent');
             const dm = (activeDm && activeDm.dataset.bm) || 'spent';
@@ -22254,14 +22432,16 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               Object.assign(existingSp, {
                 name, role: curMode, target, current: currentVal,
                 keywords: kwStr, budgetCycle: cyc, budgetCycleDays: cycDays,
-                displayMode: dm, color: col, note: noteStr
+                displayMode: dm, color: col, note: noteStr,
+                resetAt: effResetAt, resetSkipIds: effSkip
               });
             } else {
               state.standalonePlans.push({
                 id: 'sp' + Date.now(),
                 name, role: curMode, target, current: currentVal,
                 keywords: kwStr, budgetCycle: cyc, budgetCycleDays: cycDays,
-                displayMode: dm, color: col, note: noteStr
+                displayMode: dm, color: col, note: noteStr,
+                resetAt: effResetAt, resetSkipIds: effSkip
               });
             }
             closeModal();
@@ -22344,12 +22524,17 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
                 <span class="${over ? 'text-rose-400 font-semibold' : ''}">${!hasLimit ? L('แตะเพื่อตั้งวงเงิน','Tap to set limit') : (over ? `${L('เกินงบ','Over')} ${fmtMoney(Math.abs(rem))}` : `${L('เหลือ','Left')} ${fmtMoney(rem)}`)}</span>
               </div>`;
           } else {
-            const cur = Math.max(0, Number(sp.current) || 0);
+            const hasKwGoal = Boolean(String(sp.keywords || '').trim());
+            const kwGoalRes = hasKwGoal && typeof getKeywordGoalTotal3745_ === 'function'
+              ? getKeywordGoalTotal3745_(sp.keywords, sp.resetAt || '', sp.resetSkipIds || null, sp.name || '')
+              : null;
+            const cur = hasKwGoal && kwGoalRes ? kwGoalRes.total : Math.max(0, Number(sp.current) || 0);
             const tgt = Math.max(0, Number(sp.target) || 0);
             spGoalSum += cur;
             const pct = tgt > 0 ? Math.min(100, Math.round((cur / tgt) * 100)) : 0;
             const done = tgt > 0 && cur >= tgt;
             const barCol = sp.color || '#10B981';
+            const kwGoalTag = hasKwGoal && kwGoalRes ? ` · ${L(`นับแท็ก ${kwGoalRes.count} รายการ`, `${kwGoalRes.count} tagged`)}` : '';
 
             card.innerHTML = `
               <div class="flex items-start justify-between gap-3">
@@ -22358,9 +22543,9 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
                     <span class="text-[15px] font-semibold txt-ink tracking-tight truncate">${escHtml(sp.name)}</span>
                     <span class="px-1.5 py-0.5 rounded-full text-[9px] font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/25 shrink-0">${L('อิสระ','Unlinked')}</span>
                   </div>
-                  <div class="flex items-center gap-1.5 mt-1 text-[11px] txt-sub">
+                  <div class="flex items-center gap-1.5 mt-1 text-[11px] txt-sub flex-wrap">
                     <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${barCol}"></span>
-                    <span>${L('เป้าหมายออม','Goal')}${done ? ' · ' + L('ถึงเป้าแล้ว ✓','Reached ✓') : ''}</span>
+                    <span>${L('เป้าหมายออม','Goal')}${escHtml(kwGoalTag)}${done ? ' · ' + L('ถึงเป้าแล้ว ✓','Reached ✓') : ''}</span>
                   </div>
                 </div>
                 <div class="text-right shrink-0">
@@ -22393,12 +22578,248 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
 
 
     // =========================================================================
+    // v3.74.4: Clear Split Goals & Budgets (Goals / Remaining Side / Spent Side)
+    // =========================================================================
+    (function initKuraV3744SplitPlans() {
+      if (window._kuraV3744SplitPlansInit || typeof renderGoalsAndPort !== 'function') return;
+      window._kuraV3744SplitPlansInit = true;
+
+      const _prevRender3744 = renderGoalsAndPort;
+      renderGoalsAndPort = function() {
+        const origFilter = state.planFilter || 'all';
+        const isSubBudgetFilter = (origFilter === 'budget_rem' || origFilter === 'budget_spent');
+        if (isSubBudgetFilter) state.planFilter = 'budget';
+
+        _prevRender3744();
+
+        state.planFilter = origFilter;
+
+        const grid = document.getElementById('goalsGrid');
+        const sumEl = document.getElementById('goalsTotalSummary');
+        if (!grid) return;
+
+        // Collect all rendered plan card DOM nodes (preserving their click handlers)
+        const allCards = Array.from(grid.querySelectorAll('[data-plan-card]'));
+
+        // Helper to determine budget displayMode ('remaining' vs 'spent')
+        const getBudgetMode = (card) => {
+          const pkId = card.getAttribute('data-plan-pk');
+          const spId = card.getAttribute('data-standalone-id');
+          if (pkId) {
+            const p = (state.pockets || []).find(x => x.id === pkId);
+            return (p && p.displayMode === 'remaining') ? 'remaining' : 'spent';
+          }
+          if (spId) {
+            const sp = (state.standalonePlans || []).find(x => x.id === spId);
+            return (sp && sp.displayMode === 'remaining') ? 'remaining' : 'spent';
+          }
+          return 'spent';
+        };
+
+        const goalCards = [];
+        const remCards = [];
+        const spentCards = [];
+
+        allCards.forEach(card => {
+          const kind = card.getAttribute('data-plan-card');
+          if (kind === 'goal') {
+            goalCards.push(card);
+          } else {
+            const mode = getBudgetMode(card);
+            card.setAttribute('data-budget-mode', mode);
+            if (mode === 'remaining') remCards.push(card);
+            else spentCards.push(card);
+          }
+        });
+
+        // Compute true counts across all pockets & standalonePlans for filter badges
+        const pkGoals = (state.pockets || []).filter(p => p.role === 'goal');
+        const pkBudgets = (state.pockets || []).filter(p => p.role === 'budget');
+        const spList = Array.isArray(state.standalonePlans) ? state.standalonePlans.filter(s => s && s.name) : [];
+        const spGoals = spList.filter(s => s.role !== 'budget');
+        const spBudgets = spList.filter(s => s.role === 'budget');
+
+        const totalGoalCount = pkGoals.length + spGoals.length;
+        const totalRemCount = pkBudgets.filter(p => p.displayMode === 'remaining').length + spBudgets.filter(s => s.displayMode === 'remaining').length;
+        const totalSpentCount = pkBudgets.filter(p => (p.displayMode || 'spent') !== 'remaining').length + spBudgets.filter(s => (s.displayMode || 'spent') !== 'remaining').length;
+        const totalAllCount = totalGoalCount + totalRemCount + totalSpentCount;
+
+        // Compute clean separate totals for summary bar
+        const totalSaved = pkGoals.reduce((s, p) => s + Math.max(0, Number(p.balance) || 0), 0)
+          + spGoals.reduce((s, sp) => s + Math.max(0, Number(sp.current) || 0), 0);
+
+        let remTotalBal = 0, remTotalLim = 0;
+        let spentTotalVal = 0, spentTotalLim = 0;
+
+        pkBudgets.forEach(p => {
+          const cyc = p.budgetCycle || 'monthly';
+          const cycDays = p.budgetCycleDays || 14;
+          const lim = Math.max(0, Number(p.budgetLimit) || 0);
+          if (p.displayMode === 'remaining') {
+            remTotalBal += Math.max(0, Number(p.balance) || 0);
+            remTotalLim += lim;
+          } else {
+            const sp = typeof getPocketCycleExpense350_ === 'function' ? getPocketCycleExpense350_(p.id, cyc, cycDays) : 0;
+            spentTotalVal += sp;
+            spentTotalLim += lim;
+          }
+        });
+        spBudgets.forEach(sp => {
+          const cyc = sp.budgetCycle || 'monthly';
+          const cycDays = sp.budgetCycleDays || 30;
+          const hasKw = Boolean(String(sp.keywords || '').trim());
+          const kwRes = hasKw && typeof getKeywordCycleExpense325_ === 'function'
+            ? getKeywordCycleExpense325_(sp.keywords, cyc, cycDays, sp.resetAt || '', sp.resetSkipIds || null, sp.name || '')
+            : null;
+          const used = hasKw && kwRes ? kwRes.total : Math.max(0, Number(sp.current) || 0);
+          const lim = Math.max(0, Number(sp.target) || 0);
+          if (sp.displayMode === 'remaining') {
+            remTotalBal += Math.max(0, lim - used);
+            remTotalLim += lim;
+          } else {
+            spentTotalVal += used;
+            spentTotalLim += lim;
+          }
+        });
+
+        // Rebuild filter bar with 4 clear pills: All, Goals, Remaining Budgets, Spent Budgets
+        if (sumEl) {
+          const withTarget = pkGoals.filter(p => Number(p.goalTarget) > 0);
+          const reachedCount = typeof isGoalReached370_ === 'function' ? withTarget.filter(isGoalReached370_).length : 0;
+          const pillCls = (key) => `px-3 py-1.5 rounded-full text-xs font-medium transition ${origFilter === key ? 'btn-accent' : 'bg-muted-tok txt-sub border border-tok hover:txt-ink'}`;
+
+          sumEl.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2.5 w-full">
+              <div class="flex flex-wrap items-center gap-1.5" id="planFilterBar">
+                <button type="button" data-pf="all" class="${pillCls('all')}">${L('ทั้งหมด','All')} (${totalAllCount})</button>
+                <button type="button" data-pf="goal" class="${pillCls('goal')}">🎯 ${L('เป้าหมายออม','Goals')} (${totalGoalCount})</button>
+                <button type="button" data-pf="budget_rem" class="${pillCls('budget_rem')}">🛡️ ${L('งบคงเหลือ','Remaining')} (${totalRemCount})</button>
+                <button type="button" data-pf="budget_spent" class="${pillCls('budget_spent')}">🔥 ${L('งบใช้ไป','Spent')} (${totalSpentCount})</button>
+                ${withTarget.length > 0 ? `<span data-goal-reached-counter="1" class="px-2.5 py-1 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 ${reachedCount > 0 ? 'k-goal-badge-reached' : 'bg-muted-tok txt-sub border border-tok'}">🏆 ${L('ถึงเป้าแล้ว','Reached')} ${reachedCount}/${withTarget.length}</span>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] txt-sub font-mono">
+                <span>${L('ออมรวม','Saved')} <span class="txt-ink font-semibold">${fmtMoney(totalSaved)}</span></span>
+                ${totalRemCount > 0 ? `<span>· <span class="text-emerald-400 font-semibold">${L('คงเหลือ','Left')}</span> <span class="txt-ink font-semibold">${fmtMoney(remTotalBal)}</span></span>` : ''}
+                ${totalSpentCount > 0 ? `<span>· <span class="text-rose-400 font-semibold">${L('ใช้ไป','Spent')}</span> <span class="txt-ink font-semibold">${fmtMoney(spentTotalVal)}</span> / ${fmtMoney(spentTotalLim)}</span>` : ''}
+              </div>
+            </div>`;
+          sumEl.querySelectorAll('[data-pf]').forEach(btn => {
+            btn.onclick = () => { state.planFilter = btn.dataset.pf; renderGoalsAndPort(); };
+          });
+        }
+
+        // Determine which sections to display
+        const showGoals = (origFilter === 'all' || origFilter === 'goal') && goalCards.length > 0;
+        const showRem = (origFilter === 'all' || origFilter === 'budget' || origFilter === 'budget_rem') && remCards.length > 0;
+        const showSpent = (origFilter === 'all' || origFilter === 'budget' || origFilter === 'budget_spent') && spentCards.length > 0;
+
+        // Convert #goalsGrid from a flat 2-col grid into a full-width vertical container of clearly separated sections
+        grid.className = 'space-y-6';
+        grid.innerHTML = '';
+
+        const makeSection = ({ id, secCls, badgeCls, icon, title, subtitle, count, cards, colsCls }) => {
+          const sec = document.createElement('div');
+          sec.id = id;
+          sec.className = `k-plan-sec-3744 ${secCls} space-y-3.5`;
+          sec.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${badgeCls}">${icon} ${title}</span>
+                <span class="text-[11px] txt-sub truncate">${subtitle}</span>
+              </div>
+              <span class="text-[11px] font-mono txt-sub shrink-0">${count} ${L('รายการ','items')}</span>
+            </div>
+            <div class="${colsCls}"></div>`;
+          const inner = sec.lastElementChild;
+          cards.forEach(c => inner.appendChild(c));
+          return sec;
+        };
+
+        // 1. Budgets Split Area (Remaining Side vs Spent Side) — put Budgets side-by-side on desktop when both exist!
+        if (showRem && showSpent) {
+          const splitWrap = document.createElement('div');
+          splitWrap.id = 'budgetSplitCols3744';
+          splitWrap.className = 'k-budget-split-3744';
+          splitWrap.appendChild(makeSection({
+            id: 'budgetRemSection3744',
+            secCls: 'k-plan-sec-rem',
+            badgeCls: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25',
+            icon: '🛡️',
+            title: L('ฝั่งงบคงเหลือ', 'Remaining Budgets'),
+            subtitle: L('แสดงยอดเงินที่เหลือใช้ · เหลือเยอะ = ปลอดภัย', 'Shows money left · higher bar = safer'),
+            count: remCards.length,
+            cards: remCards,
+            colsCls: 'k-plan-cards-1col-3744'
+          }));
+          splitWrap.appendChild(makeSection({
+            id: 'budgetSpentSection3744',
+            secCls: 'k-plan-sec-spent',
+            badgeCls: 'bg-rose-500/15 text-rose-400 border border-rose-500/25',
+            icon: '🔥',
+            title: L('ฝั่งงบใช้ไป', 'Spent Budgets'),
+            subtitle: L('แสดงยอดที่ใช้ไปแล้ว · หลอดเต็ม = ใกล้เกินงบ', 'Shows amount spent · fuller bar = near limit'),
+            count: spentCards.length,
+            cards: spentCards,
+            colsCls: 'k-plan-cards-1col-3744'
+          }));
+          grid.appendChild(splitWrap);
+        } else {
+          if (showRem) {
+            grid.appendChild(makeSection({
+              id: 'budgetRemSection3744',
+              secCls: 'k-plan-sec-rem',
+              badgeCls: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25',
+              icon: '🛡️',
+              title: L('ฝั่งงบคงเหลือ', 'Remaining Budgets'),
+              subtitle: L('แสดงยอดเงินที่เหลือใช้ · เหลือเยอะ = ปลอดภัย', 'Shows money left · higher bar = safer'),
+              count: remCards.length,
+              cards: remCards,
+              colsCls: 'k-plan-cards-2col-3744'
+            }));
+          }
+          if (showSpent) {
+            grid.appendChild(makeSection({
+              id: 'budgetSpentSection3744',
+              secCls: 'k-plan-sec-spent',
+              badgeCls: 'bg-rose-500/15 text-rose-400 border border-rose-500/25',
+              icon: '🔥',
+              title: L('ฝั่งงบใช้ไป', 'Spent Budgets'),
+              subtitle: L('แสดงยอดที่ใช้ไปแล้ว · หลอดเต็ม = ใกล้เกินงบ', 'Shows amount spent · fuller bar = near limit'),
+              count: spentCards.length,
+              cards: spentCards,
+              colsCls: 'k-plan-cards-2col-3744'
+            }));
+          }
+        }
+
+        // 2. Savings Goals Section
+        if (showGoals) {
+          grid.appendChild(makeSection({
+            id: 'goalsOnlySection3744',
+            secCls: 'k-plan-sec-goal',
+            badgeCls: 'bg-indigo-500/15 text-indigo-400 border border-indigo-500/25',
+            icon: '🎯',
+            title: L('เป้าหมายออมเงิน', 'Savings Goals'),
+            subtitle: L('สะสมยอดเงินให้ครบตามเป้าหมายที่ตั้งไว้', 'Accumulate savings toward your target'),
+            count: goalCards.length,
+            cards: goalCards,
+            colsCls: 'k-plan-cards-2col-3744'
+          }));
+        }
+
+        if (!showGoals && !showRem && !showSpent) {
+          grid.innerHTML = `<div class="k-card p-8 text-center text-xs txt-sub">${L('ยังไม่มีรายการในหมวดนี้ — กด "+ เพิ่มแผน / งบ" เพื่อสร้างใหม่ได้เลย','No items in this category yet — tap "+ Add Plan / Budget" to create one')}</div>`;
+        }
+      };
+    })();
+
+    // =========================================================================
     // v3.74.0: Safe Auto-OTA Updater, Pull-to-Refresh & Settings Manual Reload
     // =========================================================================
     (function initKuraV3270AutoUpdater() {
       if (window._kuraV3270UpdaterInit) return;
       window._kuraV3270UpdaterInit = true;
-      const CURRENT_VER = '3.74.3';
+      const CURRENT_VER = '3.74.5';
       window.KURA_APP_VERSION = CURRENT_VER;
       try {
         const _curU = new URL(window.location.href);
@@ -22787,10 +23208,14 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               saveUndoSnapshot();
               if (existingSp) {
                 existingSp.current = 0;
-                if (existingSp.role === 'budget' && String(existingSp.keywords || '').trim()) {
-                  const matchedNow = window._kuraGetKeywordCycleExpense
-                    ? window._kuraGetKeywordCycleExpense(existingSp.keywords, existingSp.budgetCycle || 'monthly', existingSp.budgetCycleDays || 30)
-                    : { items: [] };
+                if (String(existingSp.keywords || '').trim()) {
+                  const matchedNow = existingSp.role === 'budget'
+                    ? (window._kuraGetKeywordCycleExpense
+                        ? window._kuraGetKeywordCycleExpense(existingSp.keywords, existingSp.budgetCycle || 'monthly', existingSp.budgetCycleDays || 30, '', null, existingSp.name || '')
+                        : { items: [] })
+                    : (window._kuraGetKeywordGoalTotal3745
+                        ? window._kuraGetKeywordGoalTotal3745(existingSp.keywords, '', null, existingSp.name || '')
+                        : { items: [] });
                   existingSp.resetAt = kuraTodayIso();
                   existingSp.resetSkipIds = (matchedNow.items || []).map(t => t.id).filter(Boolean);
                 }
