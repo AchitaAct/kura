@@ -37,7 +37,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.75.3 — Personal Finance</title>
+  <title>Kura v3.75.4 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -5179,6 +5179,33 @@ html:not(.dark):not([data-glass="off"]) :is(.glass-nav, .glass-nav:not(#mainNavD
   box-shadow: none !important;
 }
 
+/* Kura v3.75.4 — Pure-Droplet Overlay: Lock resting DOM pill geometry/fill & active icon state (Zero blink on tap/release) */
+html.dark:not([data-glass="off"]) :is(.glass-nav, nav.glass-nav#mainNavDesktop, nav.glass-nav#mainNavMobile).tapping .glass-pill-slider,
+html.dark:not([data-glass="off"]) :is(.glass-nav, nav.glass-nav#mainNavDesktop, nav.glass-nav#mainNavMobile).scrubbing .glass-pill-slider {
+  background: rgba(8, 10, 14, 0.56) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.09), inset 0 -0.5px 0 rgba(0, 0, 0, 0.40) !important;
+  top: 5px !important;
+  bottom: 5px !important;
+  z-index: 1 !important;
+}
+html:not(.dark):not([data-glass="off"]) :is(.glass-nav, nav.glass-nav#mainNavDesktop, nav.glass-nav#mainNavMobile).tapping .glass-pill-slider,
+html:not(.dark):not([data-glass="off"]) :is(.glass-nav, nav.glass-nav#mainNavDesktop, nav.glass-nav#mainNavMobile).scrubbing .glass-pill-slider {
+  background: rgba(20, 18, 16, 0.11) !important;
+  border: 0.5px solid rgba(20, 18, 16, 0.08) !important;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.45), inset 0 -0.5px 0 rgba(20, 18, 16, 0.08) !important;
+  top: 5px !important;
+  bottom: 5px !important;
+  z-index: 1 !important;
+}
+html:not([data-glass="off"]) nav.glass-nav#mainNavDesktop.tapping .glass-pill-slider,
+html:not([data-glass="off"]) nav.glass-nav#mainNavDesktop.scrubbing .glass-pill-slider {
+  top: 3px !important;
+  bottom: 3px !important;
+}
+.glass-nav .nav-item.active .nav-ico-outline { display: none !important; }
+.glass-nav .nav-item.active .nav-ico-filled { display: block !important; }
+
 /* Kura v3.74.0 — Frameless Thin-Bar Splash Loader + Slow Breathing Tap Prompt */
 @keyframes kuraTapBreath373 {
   0%, 100% {
@@ -5673,9 +5700,9 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
   <script src="https://unpkg.com/lucide@0.469.0"></script>
   
   <meta name="theme-color" content="#090C12" />
-  <link rel="manifest" href="manifest.json?v=3.75.3" />
-  <link rel="icon" type="image/png" href="favicon.png?v=3.75.3" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.75.3" />
+  <link rel="manifest" href="manifest.json?v=3.75.4" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3.75.4" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.75.4" />
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -6895,7 +6922,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           <div id="kuraVersionCard" class="k-card mt-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="font-semibold txt-ink">Kura</span>
-              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.75.3</span>
+              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.75.4</span>
             </div>
             <button id="btnCheckUpdateReload373" type="button" class="tap lg-pill px-3 py-1.5 rounded-full text-[11px] font-medium txt-ink inline-flex items-center gap-1.5">
               <i data-lucide="rotate-cw" class="w-3 h-3"></i>
@@ -7882,86 +7909,29 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             float r = length(d);
             float distPx = (r - 1.0) * halfH;
 
-            // Exact match to resting CSS .glass-nav tint while backdrop-filter stays continuously ON
-            vec3 barFillCol = u_isDark > 0.5 ? vec3(0.243, 0.212, 0.188) : vec3(1.0, 1.0, 1.0);
-            float barFillAlpha = u_isDark > 0.5 ? 0.28 : 0.44;
-
-            // OUTSIDE DROPLET (r > 1.0): frosted bar fill + ultra-thin directional rim + full-brightness crisp white icons!
-            if (distPx > 0.75) {
-              float sdBarOut = sdfBar(pos, u_navSize);
-              vec2 barNOut = sdfBarNormal(pos, u_navSize);
-              float barMaskOut = 1.0 - smoothstep(-0.75, 0.75, sdBarOut);
-              vec4 rimOut = evalBarRim(sdBarOut, barNOut, 1.0);
-
-              vec2 uvPlain = pos / max(u_navSize, vec2(1.0));
-              float aOutline = 0.0;
-              if (uvPlain.x >= 0.0 && uvPlain.x <= 1.0 && uvPlain.y >= 0.0 && uvPlain.y <= 1.0) {
-                aOutline = texture2D(u_tex, uvPlain).r;
-              }
-
-              float fillA = barMaskOut * barFillAlpha;
-              if (fillA < 0.004 && rimOut.a < 0.004 && aOutline < 0.004) discard;
-
-              vec3 outRgb = barFillCol * fillA;
-              float outA = fillA;
-
-              // Composite directional ultra-thin outer bar rim
-              outRgb = rimOut.rgb + outRgb * (1.0 - rimOut.a);
-              outA = rimOut.a + outA * (1.0 - rimOut.a);
-
-              // Full-brightness crisp white icons (no dimming!)
-              vec3 plainCol = u_isDark > 0.5 ? vec3(0.97, 0.96, 0.95) : vec3(0.11, 0.09, 0.07);
-              float outIcoA = aOutline * (u_isDark > 0.5 ? 0.94 : 0.90);
-              outRgb = plainCol * outIcoA + outRgb * (1.0 - outIcoA);
-              outA = outIcoA + outA * (1.0 - outIcoA);
-
-              gl_FragColor = vec4(outRgb, outA);
-              return;
+            // v3.75.4: Pure-Droplet Optical Liquid Glass Shell Overlay
+            // Native DOM bar, native 1px CSS rim, and native crisp SVG/text icons stay 100% untouched underneath -> ZERO bar/rim/text flash!
+            if (distPx > 0.75 || u_strength < 0.002) {
+              discard;
             }
 
-            // INSIDE DROPLET (distPx <= 0.75): silky sub-pixel anti-aliased edge + C1-smooth gentle inward pinch!
+            // INSIDE DROPLET (distPx <= 0.75): pure transparent crystal glass shell whose alpha -> 0.000 smoothly as u_strength -> 0
             float mask = 1.0 - smoothstep(-0.75, 0.75, distPx);
             float rClamped = min(r, 1.0);
             vec2 n = d / max(r, 0.0001);
 
-            float zoomG = 1.0 + 0.18 * u_strength;
-            float fringeZoom = 0.028 * u_fringe * u_strength;
-            float zoomR = zoomG + fringeZoom;
-            float zoomB = max(1.0, zoomG - fringeZoom);
-
-            vec2 uvR = sampleContinuousBevelLens(c, n, rClamped, zoomR, halfH);
-            vec2 uvG = sampleContinuousBevelLens(c, n, rClamped, zoomG, halfH);
-            vec2 uvB = sampleContinuousBevelLens(c, n, rClamped, zoomB, halfH);
-            float aR = sampleFilled(uvR);
-            float aG = sampleFilled(uvG);
-            float aB = sampleFilled(uvB);
-
-            // C1-tangent-smooth gentle inward pinch: pow(sin(r*PI), 1.35) has slope=0 at r=1.0 -> ZERO kink, ~2.4px curve!
-            float pinchEnv = pow(max(0.0, sin(rClamped * 3.14159265)), 1.35);
-            vec2 barRefrPos = pos + n * (u_strength * 4.2 * pinchEnv);
-            float sdBarIn = sdfBar(barRefrPos, u_navSize);
-            vec2 barNIn = sdfBarNormal(barRefrPos, u_navSize);
+            float sdBarIn = sdfBar(pos, u_navSize);
             float barMaskIn = (1.0 - smoothstep(-0.85, 0.85, sdBarIn)) * mask;
-            vec4 rimIn = evalBarRim(sdBarIn, barNIn, 1.05);
-            rimIn *= mask;
+            float glassOverhangA = (1.0 - barMaskIn) * (u_isDark > 0.5 ? 0.14 : 0.16) * mask * u_strength;
+            vec3 glassOverhangCol = u_isDark > 0.5 ? vec3(0.20, 0.18, 0.16) : vec3(1.0, 0.99, 0.98);
 
-            // Matched translucent pinched bar fill + subtle crystal glass overhang tint
-            float inFillA = barMaskIn * barFillAlpha;
-            float glassOverhangA = (1.0 - barMaskIn) * (u_isDark > 0.5 ? 0.09 : 0.11) * mask * u_strength;
-            vec3 glassOverhangCol = u_isDark > 0.5 ? vec3(0.22, 0.20, 0.19) : vec3(1.0, 0.99, 0.98);
+            vec3 bgRgb = glassOverhangCol * glassOverhangA;
+            float bgA = glassOverhangA;
 
-            vec3 bgRgb = barFillCol * inFillA + glassOverhangCol * glassOverhangA;
-            float bgA = inFillA + glassOverhangA;
-
-            // Composite pinched directional ultra-thin bar rim
-            bgRgb = rimIn.rgb + bgRgb * (1.0 - rimIn.a);
-            bgA = rimIn.a + bgA * (1.0 - rimIn.a);
-
-            // v3.74.0: Crystal-clear glass center (70% less white haze) + crisp optical RGB Color Fringing tightly along the rim lines!
+            // Crisp optical RGB Color Fringing tightly along the droplet bevel edge
             float ang = atan(n.y, n.x);
             float prismDir = 0.5 + 0.5 * cos(ang + u_glareX * 1.6);
             float prismAlt = 0.5 + 0.5 * sin(ang * 2.0 - u_glareX * 2.0);
-            // Tightly hug the bevel edge lines: outer warm red/amber caustic, mid cyan/blue caustic, inner violet whisper
             float edgeRed  = exp(-pow((distPx + 0.55) / 0.90, 2.0)) * (0.45 + 0.55 * prismDir);
             float edgeCyan = exp(-pow((distPx + 1.85) / 1.10, 2.0)) * (0.45 + 0.55 * (1.0 - prismDir));
             float edgeViol = exp(-pow((distPx + 3.05) / 1.25, 2.0)) * (0.35 + 0.65 * prismAlt);
@@ -7969,10 +7939,10 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
                            + vec3(0.28, 0.78, 1.00) * edgeCyan
                            + vec3(0.76, 0.46, 1.00) * edgeViol;
             float fringeMask = clamp((edgeRed + edgeCyan + edgeViol) * 0.58, 0.0, 1.0);
-            float fringeA = fringeMask * u_strength * (u_isDark > 0.5 ? 0.30 : 0.24) * mask;
+            float fringeA = fringeMask * u_strength * (u_isDark > 0.5 ? 0.34 : 0.26) * mask;
 
-            // Whisper-light clear glass volume (reduced white haze so icons & background stay ultra-crisp!)
-            float domeGlow = (0.25 + 0.75 * pow(1.0 - rClamped * 0.70, 1.6)) * u_strength * (u_isDark > 0.5 ? 0.024 : 0.032) * mask;
+            // Whisper-light clear glass volume (keeps native icons razor-sharp underneath!)
+            float domeGlow = (0.28 + 0.72 * pow(1.0 - rClamped * 0.70, 1.6)) * u_strength * (u_isDark > 0.5 ? 0.045 : 0.055) * mask;
             vec3 domeCol = u_isDark > 0.5 ? vec3(0.94, 0.96, 1.00) : vec3(1.00, 0.99, 0.98);
 
             bgRgb = domeCol * domeGlow + bgRgb * (1.0 - domeGlow);
@@ -7980,15 +7950,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             bgRgb = fringeRgb * fringeA + bgRgb * (1.0 - fringeA);
             bgA = fringeA + bgA * (1.0 - fringeA);
 
-            // Darker WEBTOON-matched resting-pill fade-in as u_strength -> 0 (exact 0.56 dark / 0.11 light match -> ZERO release twitch!)
-            float restFillA = (1.0 - smoothstep(0.0, 0.42, u_strength)) * (u_isDark > 0.5 ? 0.56 : 0.11) * mask;
-            vec3 restFillCol = u_isDark > 0.5 ? vec3(0.031, 0.039, 0.055) : vec3(0.078, 0.071, 0.063);
-            bgRgb = restFillCol * restFillA + bgRgb * (1.0 - restFillA);
-            bgA = restFillA + bgA * (1.0 - restFillA);
-            vec4 bgGlass = vec4(bgRgb, bgA);
-
-            // Pixel-space ultra-smooth Gaussian droplet rim (zero bumpiness, zero stair-stepping!)
-            float maxA = max(aR, max(aG, aB));
+            // Pixel-space ultra-smooth Gaussian specular droplet rim (fades cleanly to 0 as u_strength -> 0)
             float rimHair = exp(-pow((distPx + 0.85) / 0.80, 2.0)) * mask;
             float normX = clamp(p.x / max(aspect, 1.0), -1.0, 1.0);
             float topSweep = exp(-pow((normX - u_glareX) / 0.58, 2.0)) * smoothstep(0.05, 0.92, -n.y);
@@ -7996,33 +7958,15 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             float sideGlint = exp(-pow((normX - u_glareX) / 0.72, 2.0)) * smoothstep(0.45, 0.98, abs(n.x)) * 0.30;
             float lumaBoost = u_isDark > 0.5 ? mix(0.75, 1.15, u_bgLuma) : mix(0.78, 1.10, u_bgLuma);
             float dynGlow = clamp(0.18 + (topSweep * 0.48 + botSweep * 0.30 + sideGlint) * lumaBoost, 0.0, 0.68);
-            float specA = rimHair * dynGlow * smoothstep(0.05, 0.45, u_strength) * (u_isDark > 0.5 ? 0.58 : 0.72);
+            float specA = rimHair * dynGlow * smoothstep(0.02, 0.42, u_strength) * (u_isDark > 0.5 ? 0.62 : 0.74);
             vec3 specBase = u_isDark > 0.5 ? vec3(0.98, 0.99, 1.0) : vec3(1.0, 1.0, 1.0);
             vec3 specPrism = mix(vec3(0.55, 0.86, 1.0), vec3(1.0, 0.76, 0.56), prismDir);
             vec3 specCol = mix(specBase, specPrism, 0.26 * u_strength);
+            float contourE = (u_isDark < 0.5) ? (exp(-pow((distPx + 0.6) / 0.75, 2.0)) * mask * 0.12 * smoothstep(0.02, 0.42, u_strength)) : 0.0;
 
-            if (maxA < 0.01) {
-              float contourE = (u_isDark < 0.5) ? (exp(-pow((distPx + 0.6) / 0.75, 2.0)) * mask * 0.10 * smoothstep(0.05, 0.45, u_strength)) : 0.0;
-              vec3 outRgbE = bgGlass.rgb * (1.0 - specA) + specCol * specA + vec3(0.18, 0.15, 0.12) * contourE * (1.0 - specA);
-              float outAE = clamp(bgGlass.a + specA * (1.0 - bgGlass.a) + contourE * (1.0 - bgGlass.a), 0.0, 1.0);
-              gl_FragColor = vec4(outRgbE, outAE);
-              return;
-            }
-
-            vec3 rgb;
-            if (u_isDark > 0.5) {
-              rgb = vec3(aR, aG, aB);
-            } else {
-              vec3 sub = vec3(1.0 - aR, 1.0 - aG, 1.0 - aB);
-              float overlap = min(aR, min(aG, aB));
-              vec3 ink = vec3(0.06, 0.09, 0.15);
-              rgb = mix(sub, ink, overlap);
-            }
-            float outA = maxA * mask;
-            vec3 fgPremul = rgb * outA;
-            vec3 baseRgb = fgPremul + bgGlass.rgb * (1.0 - outA);
-            float baseA = outA + bgGlass.a * (1.0 - outA);
-            gl_FragColor = vec4(baseRgb * (1.0 - specA) + specCol * specA, baseA + specA * (1.0 - baseA));
+            vec3 outRgbE = bgRgb * (1.0 - specA) + specCol * specA + vec3(0.18, 0.15, 0.12) * contourE * (1.0 - specA);
+            float outAE = clamp(bgA + specA * (1.0 - bgA) + contourE * (1.0 - bgA), 0.0, 1.0);
+            gl_FragColor = vec4(outRgbE, outAE);
           }
         `;
 
@@ -8384,7 +8328,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           if (kuraGlLens) {
             const navWNow = (cachedNavRect && cachedNavRect.width > 0) ? cachedNavRect.width : (nav.offsetWidth || 300);
             const navHNow = (cachedNavRect && cachedNavRect.height > 0) ? cachedNavRect.height : (nav.offsetHeight || 62);
-            // v3.75.3: Measure exact resting DOM slider height (e.g. 52px on 62px dock) & taper squish to 0 as effStrength -> 0
+            // v3.75.4: Measure exact resting DOM slider height (e.g. 52px on 62px dock) & taper squish to 0 as effStrength -> 0
             if (slider && !nav.classList.contains('tapping') && !nav.classList.contains('scrubbing') && slider.offsetHeight > 20 && slider.offsetHeight < navHNow - 2) {
               nav._kuraRestSliderH = slider.offsetHeight;
             }
@@ -8408,16 +8352,23 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             kuraGlLens.draw(lensCx, pW, livePillH, effStrength, !!state.dark, glareNorm, nextLuma, 1);
           }
         }
-        // v3.75.3: Zero-Double-Stack Atomic WebGL -> DOM Handoff (Option A)
-        // Keeps gl-fullbar-active strictly mutually exclusive with DOM visibility so bar alpha NEVER spikes 0.28 -> 0.47 -> 0.28!
+        // v3.75.4: Pure-Droplet Overlay Handoff (Zero Bar/Rim/Text Flash!)
+        // NEVER adds gl-fullbar-active: native DOM bar, 1px rim, and crisp SVG/text icons stay 100% untouched.
         const glReadyNow = !!(kuraGlLens && kuraGlLens.isReady());
         const punchActive = !!(lensActive && effStrength >= GL_CUTOFF && glReadyNow);
         const glCanvasEl = glCanvas || nav.querySelector('canvas.fullbar-gl-canvas');
+        nav.classList.remove('gl-fullbar-active');
+        if (nav._kuraClearPending3701) {
+          cancelAnimationFrame(nav._kuraClearPending3701);
+          nav._kuraClearPending3701 = 0;
+        }
+        // C1 smoothstep crossfade for native DOM resting pill: 0 while droplet active, smoothly 0 -> 1 as effStrength 0.42 -> 0
+        if (slider) {
+          const tFade = punchActive ? Math.max(0, Math.min(1, effStrength / 0.42)) : 0;
+          const restPillOp = 1 - (tFade * tFade * (3 - 2 * tFade));
+          slider.style.opacity = restPillOp.toFixed(4);
+        }
         if (!punchActive) {
-          if (nav._kuraClearPending3701) {
-            cancelAnimationFrame(nav._kuraClearPending3701);
-            nav._kuraClearPending3701 = 0;
-          }
           if (typeof goalL === 'number' && typeof goalR === 'number' && slider && !dragging) {
             const restW = Math.max(24, goalR - goalL);
             slider.style.width = `${restW.toFixed(2)}px`;
@@ -8427,16 +8378,10 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           if (!dragging && !scrubbingMode) {
             nav.classList.remove('tapping');
           }
-          nav.classList.remove('gl-fullbar-active');
           if (glCanvasEl) glCanvasEl.style.opacity = '0';
           if (kuraGlLens && kuraGlLens.clear) kuraGlLens.clear();
         } else {
-          if (nav._kuraClearPending3701) {
-            cancelAnimationFrame(nav._kuraClearPending3701);
-            nav._kuraClearPending3701 = 0;
-          }
           if (glCanvasEl) glCanvasEl.style.opacity = '1';
-          nav.classList.add('gl-fullbar-active');
         }
         const baseW = Math.max(20, maxX - minX);
         // Compute ACTUAL visual stretched droplet bounds (accounting for live scaleX squash-and-stretch!)
@@ -8446,7 +8391,15 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         const visMaxX = visCx + visW * 0.5 - 4;
         for (let i = 0; i < list.length; i++) {
           const btn = list[i];
-          if (btn.style.transform) btn.style.transform = '';
+          if (punchActive) {
+            const mBtn = cachedMetrics[i] || measureItem(btn);
+            const btnCx = mBtn.x + mBtn.w * 0.5;
+            const overlap = Math.max(0, Math.min(1, 1 - Math.abs(btnCx - visCx) / Math.max(20, visW * 0.58)));
+            const icoScale = 1 + 0.12 * overlap * effStrength;
+            btn.style.transform = icoScale > 1.001 ? `scale(${icoScale.toFixed(4)})` : '';
+          } else {
+            if (btn.style.transform) btn.style.transform = '';
+          }
           if (btn.style.clipPath || btn.style.webkitClipPath) { btn.style.clipPath = ''; btn.style.webkitClipPath = ''; }
           if (btn.style.maskImage || btn.style.webkitMaskImage) { btn.style.webkitMaskImage = ''; btn.style.maskImage = ''; }
           if (btn.style.opacity === '0') btn.style.opacity = '';
@@ -14268,7 +14221,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
               if (window.syncGmailToggleUI) window.syncGmailToggleUI();
-              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.75.3 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.75.3 · ${pCnt} pockets · ${tCnt} txs)`));
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.75.4 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.75.4 · ${pCnt} pockets · ${tCnt} txs)`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -23121,7 +23074,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     (function initKuraV3270AutoUpdater() {
       if (window._kuraV3270UpdaterInit) return;
       window._kuraV3270UpdaterInit = true;
-      const CURRENT_VER = '3.75.3';
+      const CURRENT_VER = '3.75.4';
       window.KURA_APP_VERSION = CURRENT_VER;
       try {
         const _curU = new URL(window.location.href);
