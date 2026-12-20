@@ -37,7 +37,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Kura v3.74.2 — Personal Finance</title>
+  <title>Kura v3.74.3 — Personal Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -5534,13 +5534,71 @@ html:not(.dark) .kura-pin-key.is-pressed {
 html:not(.dark) .kura-pin-key.kura-pin-faceid {
   color: #B44B34;
 }
+
+    /* v3.74.3: Comfortable Mobile Touch Targets (>= 36px) & Progressive Disclosure */
+    #btnPrevMonth, #btnNextMonth {
+      min-width: 38px !important;
+      min-height: 38px !important;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+    }
+    #btnViewGrid, #btnViewFluid {
+      min-width: 38px !important;
+      min-height: 38px !important;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+    }
+    #btnTxListView, #btnTxCalView, #btnJumpDue,
+    #btnQuickTransfer, #btnMobileSplit, #btnManagePresets,
+    #btnAddPocket, #btnOpenSummaryModal, #btnTxShowAll, #btnSafeModal {
+      min-height: 38px !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    details.k-details-3743 {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--muted-bg, rgba(128,128,128,0.06));
+      overflow: hidden;
+    }
+    details.k-details-3743 > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 40px;
+      user-select: none;
+    }
+    details.k-details-3743 > summary::-webkit-details-marker { display: none; }
+    details.k-details-3743 > summary::after {
+      content: '▾';
+      font-size: 12px;
+      color: var(--sub);
+      transition: transform 0.2s ease;
+    }
+    details.k-details-3743[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    details.k-details-3743 > .k-details-body {
+      padding: 0 12px 12px 12px;
+    }
 </style>
   <script src="https://unpkg.com/lucide@0.469.0"></script>
   
   <meta name="theme-color" content="#090C12" />
-  <link rel="manifest" href="manifest.json?v=3.74.2" />
-  <link rel="icon" type="image/png" href="favicon.png?v=3.74.2" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.74.2" />
+  <link rel="manifest" href="manifest.json?v=3.74.3" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3.74.3" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.74.3" />
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -6760,7 +6818,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           <div id="kuraVersionCard" class="k-card mt-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="font-semibold txt-ink">Kura</span>
-              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.74.2</span>
+              <span id="kuraVersionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/10 txt-ink border border-tok">v3.74.3</span>
             </div>
             <button id="btnCheckUpdateReload373" type="button" class="tap lg-pill px-3 py-1.5 rounded-full text-[11px] font-medium txt-ink inline-flex items-center gap-1.5">
               <i data-lucide="rotate-cw" class="w-3 h-3"></i>
@@ -6946,7 +7004,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             <div id="faceIdRow374" class="p-4 flex items-center justify-between gap-3">
               <div>
                 <div class="text-sm font-semibold txt-ink">ปลดล็อกด้วย Face ID</div>
-                <div id="faceIdStatusSub374" class="text-xs txt-sub">ตั้งรหัส PIN ก่อนเพื่อเปิดใช้สแกนใบหน้า (WebAuthn)</div>
+                <div id="faceIdStatusSub374" class="text-xs txt-sub">ตั้งรหัส PIN ก่อนเพื่อเปิดใช้สแกนใบหน้า</div>
               </div>
               <button id="btnToggleFaceId374" type="button" class="kura-glass-switch w-12 h-7 rounded-full relative shrink-0" aria-label="ปลดล็อกด้วย Face ID"><span class="kura-glass-thumb w-5 h-5 rounded-full absolute top-1 left-1"></span></button>
             </div>
@@ -11926,7 +11984,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         return false;
       }
       if (!isWebAuthnSupported374_()) {
-        showToast(state.lang === 'th' ? 'เบราว์เซอร์หรือโหมดนี้ไม่รองรับ Face ID (ต้องใช้ผ่าน HTTPS)' : 'Face ID requires HTTPS Safari/WebAuthn');
+        showToast(state.lang === 'th' ? 'เบราว์เซอร์หรือโหมดนี้ไม่รองรับ Face ID (ต้องใช้ผ่าน HTTPS)' : 'Face ID requires HTTPS (Safari or supported browser)');
         return false;
       }
       try {
@@ -13748,7 +13806,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
             <summary class="text-[11px] font-semibold txt-ink cursor-pointer select-none">${L('ตั้งค่าการเชื่อมต่อและตัวเลือกขั้นสูง','Connection & Advanced Options','接続設定と高度なオプション','连接与高级选项')}</summary>
             <div class="space-y-2.5 mt-3">
               <div>
-                <label class="text-[11px] txt-sub block mb-1">${L('ลิงก์เชื่อมต่อคลาวด์ (Web App Link)','Cloud Connection Link (Web App)','クラウド接続リンク','云端连接链接')}</label>
+                <label class="text-[11px] txt-sub block mb-1">${L('ลิงก์เชื่อมต่อคลาวด์','Cloud Connection Link')}</label>
                 <input id="inGasUrl" type="url" value="${curUrl.replace(/"/g,'&quot;')}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 rounded-xl bg-muted-tok border border-tok txt-ink font-mono text-[11px]" />
               </div>
               <div>
@@ -14098,7 +14156,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
               const tCnt = Array.isArray(state.txs) ? state.txs.length : 0;
               window._kuraGasSyncUI(L(`ซิงก์ล่าสุด ${nowStr()} · ${pCnt} กระเป๋า · ${tCnt} รายการ`, `Synced ${nowStr()} · ${pCnt} pockets`, `最終同期 ${nowStr()}`, `上次同步 ${nowStr()}`), true);
               if (window.syncGmailToggleUI) window.syncGmailToggleUI();
-              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.74.2 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.74.2 · ${pCnt} pockets · ${tCnt} txs)`,`同期完了 ✓ (v3.74.2)`,`同步成功 ✓ (v3.74.2)`));
+              showSyncBanner('ok', L(`ซิงก์สำเร็จ ✓ (v3.74.3 · ${pCnt} กระเป๋า · ${tCnt} รายการ)`,`Synced ✓ (v3.74.3 · ${pCnt} pockets · ${tCnt} txs)`));
             } else if (hasFinancialData(state)) {
               await window._kuraSyncSheet('push', true);
               window._kuraGasSyncUI(L(`เริ่มต้นซิงก์ Sheet แล้ว · ${nowStr()}`, `Initialized Sheet Sync · ${nowStr()}`, `初期同期完了 · ${nowStr()}`, `已初始化同步 · ${nowStr()}`), true);
@@ -14809,10 +14867,20 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         if (banner) {
           const todayDay = nowD.getDate();
           const curMo = nowD.getMonth() + 1;
+          const todayMid = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
           const soonItems = [];
           (state.bills || []).forEach(b => {
             if (b.paid) return;
-            if ((b.cycle || 'monthly') === 'yearly' && b.dueMonth && Number(b.dueMonth) !== curMo) return;
+            const cyc = b.cycle || 'monthly';
+            if (b.nextDue && /^\d{4}-\d{2}-\d{2}$/.test(String(b.nextDue))) {
+              const nd = new Date(String(b.nextDue) + 'T00:00:00');
+              if (!isNaN(nd.getTime())) {
+                const diff = Math.round((nd - todayMid) / 86400000);
+                if (diff >= 0 && diff <= 5) soonItems.push({ name: b.name, amount: b.amount, diff, tab: 'bills' });
+                return;
+              }
+            }
+            if (cyc === 'yearly' && b.dueMonth && Number(b.dueMonth) !== curMo) return;
             const dDay = parseInt(b.day || (b.due ? String(b.due).slice(-2) : 0), 10);
             if (!dDay) return;
             const diff = dDay - todayDay;
@@ -15527,26 +15595,36 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           <div class="space-y-3 text-xs">
             <input id="pkName" value="${escAttr(p.customName ? p.name : DN(p.name, false))}" placeholder="${th?'ชื่อกระเป๋า':'Pocket name'}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok" />
             ${!pid ? `<input id="pkBal" type="number" value="0" placeholder="${th?'ยอดเริ่มต้น':'Starting balance'}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink font-mono border border-tok" />` : ''}
-            <div>
-              <div class="text-[11px] txt-sub mb-1.5">${th ? 'เลือกไอคอนประจำกระเป๋า' : 'Pocket Icon'}</div>
-              <div class="grid grid-cols-6 gap-2" id="pkIconGrid">
-                ${ICONS.map(ic => `<button type="button" class="p-2 rounded-xl flex items-center justify-center ${ic===selIcon?'btn-accent':'lg-pill'}" data-pk-ic="${ic}"><i data-lucide="${ic}" class="w-4 h-4"></i></button>`).join('')}
+            <details class="k-details-3743">
+              <summary>
+                <span class="inline-flex items-center gap-2">
+                  <span id="pkColDot3743" class="w-3 h-3 rounded-full inline-block shrink-0" style="background:${selColor}"></span>
+                  <span>${th ? 'ปรับแต่งไอคอนและสี' : 'Customize Icon & Color'}</span>
+                </span>
+              </summary>
+              <div class="k-details-body space-y-3">
+                <div>
+                  <div class="text-[11px] txt-sub mb-1.5">${th ? 'เลือกไอคอนประจำกระเป๋า' : 'Pocket Icon'}</div>
+                  <div class="grid grid-cols-6 gap-2" id="pkIconGrid">
+                    ${ICONS.map(ic => `<button type="button" class="p-2 rounded-xl flex items-center justify-center ${ic===selIcon?'btn-accent':'lg-pill'}" data-pk-ic="${ic}"><i data-lucide="${ic}" class="w-4 h-4"></i></button>`).join('')}
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <div class="text-[11px] txt-sub">${th ? 'เลือกสี' : 'Choose Color'}</div>
+                  <div class="flex flex-wrap items-center gap-2" id="pkColRow">
+                    ${allSwatches.map(c => `<button type="button" class="w-7 h-7 rounded-full ${c.toLowerCase()===selColor.toLowerCase()?'ring-2 ring-offset-2 ring-[var(--ink)]':''}" style="background:${c}" data-pk-col="${c}"></button>`).join('')}
+                  </div>
+                  <div class="flex items-center gap-2 pt-1">
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-muted-tok border border-tok cursor-pointer">
+                      <input id="pkCustomCol" type="color" value="${selColor}" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0 p-0" />
+                      <span class="txt-ink text-[11px]">${L('จานสีอิสระ','Color Picker')}</span>
+                    </label>
+                    <input id="pkHexIn" type="text" value="${selColor}" maxlength="7" placeholder="#10B981" class="w-24 px-2.5 py-1.5 rounded-xl bg-muted-tok border border-tok font-mono txt-ink uppercase" />
+                    <button type="button" id="btnSaveCustomCol" class="px-2.5 py-1.5 rounded-xl lg-pill text-[11px] txt-ink">${L('+ บันทึกสี','+ Save')}</button>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="space-y-2">
-              <div class="text-[11px] txt-sub">${th ? 'เลือกสี' : 'Choose Color'}</div>
-              <div class="flex flex-wrap items-center gap-2" id="pkColRow">
-                ${allSwatches.map(c => `<button type="button" class="w-7 h-7 rounded-full ${c.toLowerCase()===selColor.toLowerCase()?'ring-2 ring-offset-2 ring-[var(--ink)]':''}" style="background:${c}" data-pk-col="${c}"></button>`).join('')}
-              </div>
-              <div class="flex items-center gap-2 pt-1">
-                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-muted-tok border border-tok cursor-pointer">
-                  <input id="pkCustomCol" type="color" value="${selColor}" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0 p-0" />
-                  <span class="txt-ink text-[11px]">${L('จานสีอิสระ','Color Picker','カラー','调色盘')}</span>
-                </label>
-                <input id="pkHexIn" type="text" value="${selColor}" maxlength="7" placeholder="#10B981" class="w-24 px-2.5 py-1.5 rounded-xl bg-muted-tok border border-tok font-mono txt-ink uppercase" />
-                <button type="button" id="btnSaveCustomCol" class="px-2.5 py-1.5 rounded-xl lg-pill text-[11px] txt-ink">${L('+ บันทึกสี','+ Save','+ 保存','+ 收藏')}</button>
-              </div>
-            </div>
+            </details>
             <div class="flex gap-2 pt-2">
               ${pid ? `<button id="btnDelPk" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-500 font-semibold">${th?'ลบกระเป๋า':'Delete'}</button>` : ''}
               <button id="btnSavePk" class="flex-1 py-2.5 rounded-xl btn-accent font-semibold">${th?'บันทึก':'Save'}</button>
@@ -15557,6 +15635,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
           selColor = col;
           document.getElementById('pkCustomCol').value = col;
           document.getElementById('pkHexIn').value = col;
+          const _dot3743 = document.getElementById('pkColDot3743'); if (_dot3743) _dot3743.style.background = col;
           document.querySelectorAll('[data-pk-col]').forEach(x => {
             x.className = `w-7 h-7 rounded-full ${x.dataset.pkCol.toLowerCase()===selColor.toLowerCase()?'ring-2 ring-offset-2 ring-[var(--ink)]':''}`;
           });
@@ -18512,30 +18591,35 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
                 </div>
               </div>
             </div>
-            <div class="p-3 rounded-xl bg-muted-tok border border-tok/60 space-y-2">
-              <label class="flex items-center gap-2 cursor-pointer select-none">
-                <input id="dbNoDue" type="checkbox" ${!hasDue?'checked':''} class="rounded w-4 h-4 accent-emerald-500" />
-                <span class="txt-ink font-medium">${L('ไม่มีกำหนดวันคืน','No Due Date')}</span>
-              </label>
-              <div id="dbDueWrap" class="${!hasDue?'hidden':''} pt-1 space-y-1.5">
-                <div id="dbDueExactWrap" class="${isMultiInstInit?'hidden':''}">
-                  <label for="dbDue" class="text-[11px] font-medium txt-body block mb-1">${L('วันครบกำหนดคืน (แสดงบนปฏิทินด้วย)','Due Date (shows on Calendar)')}</label>
-                  <input id="dbDue" type="date" value="${escAttr(d.dueDate || kuraTodayIso())}" class="w-full p-2.5 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+            <details class="k-details-3743" ${(hasDue || d.note) ? 'open' : ''}>
+              <summary>${L('วันครบกำหนดและหมายเหตุเพิ่มเติม','Due Date & More Options')}</summary>
+              <div class="k-details-body space-y-3">
+                <div class="p-3 rounded-xl bg-muted-tok border border-tok/60 space-y-2">
+                  <label class="flex items-center gap-2 cursor-pointer select-none">
+                    <input id="dbNoDue" type="checkbox" ${!hasDue?'checked':''} class="rounded w-4 h-4 accent-emerald-500" />
+                    <span class="txt-ink font-medium">${L('ไม่มีกำหนดวันคืน','No Due Date')}</span>
+                  </label>
+                  <div id="dbDueWrap" class="${!hasDue?'hidden':''} pt-1 space-y-1.5">
+                    <div id="dbDueExactWrap" class="${isMultiInstInit?'hidden':''}">
+                      <label for="dbDue" class="text-[11px] font-medium txt-body block mb-1">${L('วันครบกำหนดคืน (แสดงบนปฏิทินด้วย)','Due Date (shows on Calendar)')}</label>
+                      <input id="dbDue" type="date" value="${escAttr(d.dueDate || kuraTodayIso())}" class="w-full p-2.5 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                    </div>
+                    <div id="dbDueDayWrap" class="${isMultiInstInit?'':'hidden'}">
+                      <label for="dbDueDay" class="text-[11px] font-medium txt-body block mb-1">${L('จ่ายทุกวันที่เท่าไหร่ของเดือน (1–31 · แสดงบนปฏิทินทุกเดือน)','Monthly Due Day (1–31 · repeats on Calendar)')}</label>
+                      <input id="dbDueDay" type="number" min="1" max="31" value="${d.dueDay || 10}" placeholder="10" class="w-full p-2.5 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                    </div>
+                  </div>
                 </div>
-                <div id="dbDueDayWrap" class="${isMultiInstInit?'':'hidden'}">
-                  <label for="dbDueDay" class="text-[11px] font-medium txt-body block mb-1">${L('จ่ายทุกวันที่เท่าไหร่ของเดือน (1–31 · แสดงบนปฏิทินทุกเดือน)','Monthly Due Day (1–31 · repeats on Calendar)')}</label>
-                  <input id="dbDueDay" type="number" min="1" max="31" value="${d.dueDay || 10}" placeholder="10" class="w-full p-2.5 rounded-lg bg-[var(--surface)] txt-ink font-mono border border-tok" />
+                <div>
+                  <label for="dbNote" class="text-[11px] font-medium txt-body block mb-1">${L('หมายเหตุ / รายละเอียด','Details / Note')}</label>
+                  <textarea id="dbNote" rows="3" placeholder="${escAttr(L('รายละเอียดเพิ่มเติม / รอบบิล / แจกแจงยอด','Full details / billing cycle / breakdown'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok leading-relaxed resize-y">${escHtml(d.note||'')}</textarea>
                 </div>
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input id="dbNet" type="checkbox" ${d.includeInNet!==false?'checked':''} class="rounded w-4 h-4 accent-emerald-500" />
+                  <span class="txt-body">${L('นับรวมในยอดสุทธิหน้าแรก','Include in Home Net Balance')}</span>
+                </label>
               </div>
-            </div>
-            <div>
-              <label for="dbNote" class="text-[11px] font-medium txt-body block mb-1">${L('หมายเหตุ / รายละเอียด','Details / Note')}</label>
-              <textarea id="dbNote" rows="3" placeholder="${escAttr(L('รายละเอียดเพิ่มเติม / รอบบิล / แจกแจงยอด','Full details / billing cycle / breakdown'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok leading-relaxed resize-y">${escHtml(d.note||'')}</textarea>
-            </div>
-            <label class="flex items-center gap-2 cursor-pointer select-none">
-              <input id="dbNet" type="checkbox" ${d.includeInNet!==false?'checked':''} class="rounded w-4 h-4 accent-emerald-500" />
-              <span class="txt-body">${L('นับรวมในยอดสุทธิหน้าแรก','Include in Home Net Balance')}</span>
-            </label>
+            </details>
             <div class="flex gap-2 pt-1">
               ${isEdit ? `<button type="button" id="btnDelDebt330" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 font-semibold">${L('ลบ','Delete')}</button>` : ''}
               <button type="button" id="btnSaveDebt330" class="flex-1 py-2.5 rounded-xl btn-accent font-semibold">${L('จดรายการ','Save')}</button>
@@ -20702,11 +20786,11 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
         extraDiv.className = 'space-y-2.5';
         extraDiv.innerHTML = `
           <div>
-            <label for="ebDetail" class="text-[11px] font-medium txt-body block mb-1">${L('แพ็กเกจ / รายละเอียด (คอลัมน์ H ใน Sheet)','Package / Details (Sheet Col H)')}</label>
+            <label for="ebDetail" class="text-[11px] font-medium txt-body block mb-1">${L('แพ็กเกจ / รายละเอียด','Package / Details')}</label>
             <input id="ebDetail" value="${escAttr((b && b.detail) || '')}" placeholder="${escAttr(L('เช่น แพ็กเกจ 200GB / แชร์ครอบครัว','e.g. 200GB Plan / Family share'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
           </div>
           <div>
-            <label for="ebStatusNote" class="text-[11px] font-medium txt-body block mb-1">${L('สถานะ / หมายเหตุ (คอลัมน์ K ใน Sheet)','Status / Note (Sheet Col K)')}</label>
+            <label for="ebStatusNote" class="text-[11px] font-medium txt-body block mb-1">${L('สถานะ / หมายเหตุ','Status / Note')}</label>
             <input id="ebStatusNote" value="${escAttr((b && b.statusNote) || '')}" placeholder="${escAttr(L('เช่น ✅ ใช้งานอยู่ปกติ / ตัดผ่านบัตร','e.g. Active / Auto-pay card'))}" class="w-full p-2.5 rounded-xl bg-muted-tok txt-ink border border-tok"/>
           </div>
         `;
@@ -22314,7 +22398,7 @@ html:not(.dark) .kura-pin-key.kura-pin-faceid {
     (function initKuraV3270AutoUpdater() {
       if (window._kuraV3270UpdaterInit) return;
       window._kuraV3270UpdaterInit = true;
-      const CURRENT_VER = '3.74.2';
+      const CURRENT_VER = '3.74.3';
       window.KURA_APP_VERSION = CURRENT_VER;
       try {
         const _curU = new URL(window.location.href);
